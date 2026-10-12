@@ -13,7 +13,7 @@ struct ContentView: View {
             Tab("Home", systemImage: "house.fill") {
                 Text("Home")
             }
-            Tab("News", systemImage: "map") {
+            Tab("News", systemImage: "newspaper") {
                 Text("News")
             }
             Tab("Upcoming", systemImage: "calendar") {
