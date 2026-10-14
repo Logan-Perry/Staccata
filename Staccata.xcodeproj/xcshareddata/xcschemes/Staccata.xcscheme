@@ -16,8 +16,8 @@
             <BuildableReference
                BuildableIdentifier = "primary"
                BlueprintIdentifier = "87336AD12FB14269005702EC"
-               BuildableName = "StaccataMotorsport.app"
-               ReferencedContainer = "container:StaccataMotorsport.xcodeproj">
+               BuildableName = "Staccata.app"
+               ReferencedContainer = "container:Staccata.xcodeproj">
             </BuildableReference>
          </BuildActionEntry>
       </BuildActionEntries>
@@ -45,8 +45,8 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "87336AD12FB14269005702EC"
-            BuildableName = "StaccataMotorsport.app"
-            ReferencedContainer = "container:StaccataMotorsport.xcodeproj">
+            BuildableName = "Staccata.app"
+            ReferencedContainer = "container:Staccata.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
    </LaunchAction>
@@ -61,8 +61,8 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "87336AD12FB14269005702EC"
-            BuildableName = "StaccataMotorsport.app"
-            ReferencedContainer = "container:StaccataMotorsport.xcodeproj">
+            BuildableName = "Staccata.app"
+            ReferencedContainer = "container:Staccata.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
    </ProfileAction>

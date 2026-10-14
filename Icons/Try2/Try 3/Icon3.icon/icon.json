@@ -1,0 +1,45 @@
+{
+  "fill-specializations" : [
+    {
+      "value" : "system-light"
+    },
+    {
+      "appearance" : "dark",
+      "value" : "system-dark"
+    }
+  ],
+  "groups" : [
+    {
+      "layers" : [
+        {
+          "image-name" : "Left.svg",
+          "name" : "Left",
+          "opacity" : 0.5
+        },
+        {
+          "image-name" : "Middle.svg",
+          "name" : "Middle",
+          "opacity" : 0.75
+        },
+        {
+          "image-name" : "Right.svg",
+          "name" : "Right"
+        }
+      ],
+      "shadow" : {
+        "kind" : "neutral",
+        "opacity" : 0.5
+      },
+      "translucency" : {
+        "enabled" : true,
+        "value" : 0.3
+      }
+    }
+  ],
+  "supported-platforms" : {
+    "circles" : [
+      "watchOS"
+    ],
+    "squares" : "shared"
+  }
+}
