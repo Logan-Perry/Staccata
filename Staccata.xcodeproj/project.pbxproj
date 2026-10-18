@@ -7,6 +7,8 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		87A0339F3085834A00846FF6 /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 87A0339E3085834A00846FF6 /* HomeView.swift */; };
+		87A033A1308588EE00846FF6 /* LiveRaceView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 87A033A0308588EE00846FF6 /* LiveRaceView.swift */; };
 		87EC66A3307EE11200876B76 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 87EC669F307EE11200876B76 /* Assets.xcassets */; };
 		87EC66A4307EE11200876B76 /* Upcoming.swift in Sources */ = {isa = PBXBuildFile; fileRef = 87EC669D307EE11200876B76 /* Upcoming.swift */; };
 		87EC66A5307EE11200876B76 /* Results.swift in Sources */ = {isa = PBXBuildFile; fileRef = 87EC669C307EE11200876B76 /* Results.swift */; };
@@ -18,6 +20,8 @@
 
 /* Begin PBXFileReference section */
 		87336AD22FB14269005702EC /* Staccata.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Staccata.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		87A0339E3085834A00846FF6 /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
+		87A033A0308588EE00846FF6 /* LiveRaceView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiveRaceView.swift; sourceTree = "<group>"; };
 		87EC669A307EE11200876B76 /* Home.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Home.swift; sourceTree = "<group>"; };
 		87EC669B307EE11200876B76 /* News.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = News.swift; sourceTree = "<group>"; };
 		87EC669C307EE11200876B76 /* Results.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Results.swift; sourceTree = "<group>"; };
@@ -68,6 +72,8 @@
 				87EC669B307EE11200876B76 /* News.swift */,
 				87EC669C307EE11200876B76 /* Results.swift */,
 				87EC669D307EE11200876B76 /* Upcoming.swift */,
+				87A0339E3085834A00846FF6 /* HomeView.swift */,
+				87A033A0308588EE00846FF6 /* LiveRaceView.swift */,
 			);
 			path = Tabs;
 			sourceTree = "<group>";
@@ -157,7 +163,9 @@
 			buildActionMask = 2147483647;
 			files = (
 				87EC66A4307EE11200876B76 /* Upcoming.swift in Sources */,
+				87A0339F3085834A00846FF6 /* HomeView.swift in Sources */,
 				87EC66A5307EE11200876B76 /* Results.swift in Sources */,
+				87A033A1308588EE00846FF6 /* LiveRaceView.swift in Sources */,
 				87EC66A6307EE11200876B76 /* StaccataApp.swift in Sources */,
 				87EC66A7307EE11200876B76 /* Home.swift in Sources */,
 				87EC66A8307EE11200876B76 /* News.swift in Sources */,
@@ -296,6 +304,7 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = BUKM2QMN39;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
@@ -327,6 +336,7 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = BUKM2QMN39;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
