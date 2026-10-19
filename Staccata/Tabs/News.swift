@@ -1,6 +1,6 @@
 //
 //  News.swift
-//  StaccataMotorsport
+//  Staccata
 //
 //  Created by Logan Perry on 5/17/26.
 //

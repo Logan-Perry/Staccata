@@ -1,6 +1,6 @@
 //
-//  StaccataMotorsportApp.swift
-//  StaccataMotorsport
+//  StaccataApp.swift
+//  Staccata
 //
 //  Created by Logan Perry on 5/10/26.
 //

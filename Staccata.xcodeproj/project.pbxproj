@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		87979CED3086D16000D06469 /* UpcomingRaceView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 87979CEC3086D16000D06469 /* UpcomingRaceView.swift */; };
 		87A0339F3085834A00846FF6 /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 87A0339E3085834A00846FF6 /* HomeView.swift */; };
 		87A033A1308588EE00846FF6 /* LiveRaceView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 87A033A0308588EE00846FF6 /* LiveRaceView.swift */; };
 		87EC66A3307EE11200876B76 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 87EC669F307EE11200876B76 /* Assets.xcassets */; };
@@ -20,6 +21,7 @@
 
 /* Begin PBXFileReference section */
 		87336AD22FB14269005702EC /* Staccata.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Staccata.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		87979CEC3086D16000D06469 /* UpcomingRaceView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UpcomingRaceView.swift; sourceTree = "<group>"; };
 		87A0339E3085834A00846FF6 /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
 		87A033A0308588EE00846FF6 /* LiveRaceView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiveRaceView.swift; sourceTree = "<group>"; };
 		87EC669A307EE11200876B76 /* Home.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Home.swift; sourceTree = "<group>"; };
@@ -74,6 +76,7 @@
 				87EC669D307EE11200876B76 /* Upcoming.swift */,
 				87A0339E3085834A00846FF6 /* HomeView.swift */,
 				87A033A0308588EE00846FF6 /* LiveRaceView.swift */,
+				87979CEC3086D16000D06469 /* UpcomingRaceView.swift */,
 			);
 			path = Tabs;
 			sourceTree = "<group>";
@@ -170,6 +173,7 @@
 				87EC66A7307EE11200876B76 /* Home.swift in Sources */,
 				87EC66A8307EE11200876B76 /* News.swift in Sources */,
 				87EC66A9307EE11200876B76 /* ContentView.swift in Sources */,
+				87979CED3086D16000D06469 /* UpcomingRaceView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

@@ -8,6 +8,9 @@
 import SwiftUI
 
 struct HomeView: View {
+    /// Called when the "Upcoming Races" header is tapped, so the parent can switch tabs.
+    var onShowUpcoming: () -> Void = {}
+
     var body: some View {
         NavigationStack {
             content
@@ -30,13 +33,33 @@ struct HomeView: View {
                 }
                 .buttonStyle(.plain)
 
-                Text("Upcoming Races")
+                Button(action: onShowUpcoming) {
+                    HStack(spacing: 6) {
+                        Text("Upcoming Races")
+//                        Spacer()
+//                        Image(systemName: "chevron.right")
+//                            .foregroundStyle(.primary)
+                    }
                     .font(.title2.weight(.semibold))
-                    .padding(.top, 16)
+                    // Make the empty space between the text and arrow tappable too.
+                    .contentShape(.rect)
+                }
+                .buttonStyle(.plain)
+                .padding(.top, 16)
 
                 VStack(spacing: 14) {
                     ForEach(UpcomingRace.samples) { race in
-                        UpcomingRaceRow(race: race)
+                        // Only races with detail info open a detail screen for now.
+                        if let detail = race.detail {
+                            NavigationLink {
+                                UpcomingRaceView(race: race, detail: detail)
+                            } label: {
+                                UpcomingRaceRow(race: race)
+                            }
+                            .buttonStyle(.plain)
+                        } else {
+                            UpcomingRaceRow(race: race)
+                        }
                     }
                 }
             }
@@ -49,7 +72,7 @@ struct HomeView: View {
     private var header: some View {
         HStack {
             Text("Staccata")
-                .font(.largeTitle.weight(.heavy))
+                .font(.largeTitle.weight(.bold))
 
             Spacer()
 
@@ -265,15 +288,71 @@ struct LiveRace {
     )
 }
 
-private struct UpcomingRace: Identifiable {
+struct UpcomingRace: Identifiable, Hashable {
+    struct Session: Identifiable {
+        let name: String
+        let time: String
+        var isMainEvent = false
+        var id: String { name }
+    }
+
+    /// Extra info shown on the race's detail screen. Only some sample races have it.
+    struct Detail {
+        let seriesName: String
+        let eventName: String
+        let circuit: LiveRace.Circuit
+        let trackImageName: String
+        let schedule: [Session]
+    }
+
     let id = UUID()
     let name: String
     let series: String
     let date: Date
+    var detail: Detail?
+
+    static func == (lhs: UpcomingRace, rhs: UpcomingRace) -> Bool { lhs.id == rhs.id }
+    func hash(into hasher: inout Hasher) { hasher.combine(id) }
+
+    static let spa = UpcomingRace(
+        name: "24 Hours of Spa",
+        series: "GTWC",
+        date: makeDate(month: 6, day: 27, hour: 10, minute: 30),
+        detail: Detail(
+            seriesName: "GT World Challenge",
+            eventName: "CrowdStrike 24 Hours of Spa",
+            circuit: LiveRace.Circuit(name: "Spa-Francorchamps", length: "7.004km", turns: 19, country: "Belgium"),
+            trackImageName: "Spa",
+            schedule: [
+                Session(name: "Qualifying", time: "Thu • 7:30 PM"),
+                Session(name: "Superpole", time: "Fri • 8:00 PM"),
+                Session(name: "Race start", time: "Sat • 4:30 PM", isMainEvent: true)
+            ]
+        )
+    )
+
+    static let imola = UpcomingRace(
+        name: "6 Hours of Imola",
+        series: "WEC",
+        date: makeDate(month: 6, day: 22, hour: 11, minute: 0),
+        detail: Detail(
+            seriesName: "FIA World Endurance Championship",
+            eventName: "6 Hours of Imola",
+            circuit: LiveRace.Circuit(name: "Autodromo Internazionale Enzo e Dino Ferrari", length: "4.909km", turns: 19, country: "Italy"),
+            trackImageName: "Imola",
+            schedule: [
+                Session(name: "LMGT3 Qualifying", time: "Sat • 8:30 AM"),
+                Session(name: "LMGT3 Hyperpole", time: "Sat • 8:50 AM"),
+                Session(name: "Hypercar Qualifying", time: "Sat • 9:10 AM"),
+                Session(name: "Hypercar Hyperpole", time: "Sat • 9:30 AM"),
+                Session(name: "Race start", time: "Sun • 7:00 AM", isMainEvent: true)
+            ]
+        )
+    )
 
     static let samples: [UpcomingRace] = [
-        UpcomingRace(name: "6 Hours of Imola", series: "WEC", date: makeDate(month: 6, day: 22, hour: 11, minute: 0)),
-        UpcomingRace(name: "24 Hours of Spa", series: "GTWC", date: makeDate(month: 6, day: 27, hour: 10, minute: 30)),
+        imola,
+        spa,
         UpcomingRace(name: "Austrian Grand Prix", series: "F1", date: makeDate(month: 6, day: 28, hour: 9, minute: 0))
     ]
 
