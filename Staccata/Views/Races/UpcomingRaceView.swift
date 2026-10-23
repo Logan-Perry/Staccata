@@ -241,3 +241,9 @@ private struct ScheduleCard: View {
         UpcomingRaceView(race: .imola, detail: UpcomingRace.imola.detail!)
     }
 }
+
+#Preview("Austria") {
+    NavigationStack {
+        UpcomingRaceView(race: .austria, detail: UpcomingRace.austria.detail!)
+    }
+}

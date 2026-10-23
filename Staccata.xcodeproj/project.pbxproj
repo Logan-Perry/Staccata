@@ -8,6 +8,8 @@
 
 /* Begin PBXBuildFile section */
 		87979CED3086D16000D06469 /* UpcomingRaceView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 87979CEC3086D16000D06469 /* UpcomingRaceView.swift */; };
+		87979CF43086DDCD00D06469 /* LiveRace.swift in Sources */ = {isa = PBXBuildFile; fileRef = 87979CF33086DDCD00D06469 /* LiveRace.swift */; };
+		87979CF63086DDD500D06469 /* UpcomingRace.swift in Sources */ = {isa = PBXBuildFile; fileRef = 87979CF53086DDD500D06469 /* UpcomingRace.swift */; };
 		87A0339F3085834A00846FF6 /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 87A0339E3085834A00846FF6 /* HomeView.swift */; };
 		87A033A1308588EE00846FF6 /* LiveRaceView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 87A033A0308588EE00846FF6 /* LiveRaceView.swift */; };
 		87EC66A3307EE11200876B76 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 87EC669F307EE11200876B76 /* Assets.xcassets */; };
@@ -22,6 +24,8 @@
 /* Begin PBXFileReference section */
 		87336AD22FB14269005702EC /* Staccata.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Staccata.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		87979CEC3086D16000D06469 /* UpcomingRaceView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UpcomingRaceView.swift; sourceTree = "<group>"; };
+		87979CF33086DDCD00D06469 /* LiveRace.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiveRace.swift; sourceTree = "<group>"; };
+		87979CF53086DDD500D06469 /* UpcomingRace.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UpcomingRace.swift; sourceTree = "<group>"; };
 		87A0339E3085834A00846FF6 /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
 		87A033A0308588EE00846FF6 /* LiveRaceView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiveRaceView.swift; sourceTree = "<group>"; };
 		87EC669A307EE11200876B76 /* Home.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Home.swift; sourceTree = "<group>"; };
@@ -60,35 +64,61 @@
 			name = Products;
 			sourceTree = "<group>";
 		};
-		87EC6699307EE11200876B76 /* Resoucres */ = {
+		87979CEE3086DD9E00D06469 /* App */ = {
 			isa = PBXGroup;
 			children = (
+				87EC66A1307EE11200876B76 /* StaccataApp.swift */,
+				87EC66A0307EE11200876B76 /* ContentView.swift */,
 			);
-			path = Resoucres;
+			path = App;
 			sourceTree = "<group>";
 		};
-		87EC669E307EE11200876B76 /* Tabs */ = {
+		87979CEF3086DD9E00D06469 /* Models */ = {
 			isa = PBXGroup;
 			children = (
 				87EC669A307EE11200876B76 /* Home.swift */,
 				87EC669B307EE11200876B76 /* News.swift */,
 				87EC669C307EE11200876B76 /* Results.swift */,
 				87EC669D307EE11200876B76 /* Upcoming.swift */,
+				87979CF33086DDCD00D06469 /* LiveRace.swift */,
+				87979CF53086DDD500D06469 /* UpcomingRace.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		87979CF03086DDA400D06469 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				87979CF13086DDAA00D06469 /* Home */,
+				87979CF23086DDAB00D06469 /* Races */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		87979CF13086DDAA00D06469 /* Home */ = {
+			isa = PBXGroup;
+			children = (
 				87A0339E3085834A00846FF6 /* HomeView.swift */,
+			);
+			path = Home;
+			sourceTree = "<group>";
+		};
+		87979CF23086DDAB00D06469 /* Races */ = {
+			isa = PBXGroup;
+			children = (
 				87A033A0308588EE00846FF6 /* LiveRaceView.swift */,
 				87979CEC3086D16000D06469 /* UpcomingRaceView.swift */,
 			);
-			path = Tabs;
+			path = Races;
 			sourceTree = "<group>";
 		};
 		87EC66A2307EE11200876B76 /* Staccata */ = {
 			isa = PBXGroup;
 			children = (
-				87EC6699307EE11200876B76 /* Resoucres */,
-				87EC669E307EE11200876B76 /* Tabs */,
 				87EC669F307EE11200876B76 /* Assets.xcassets */,
-				87EC66A0307EE11200876B76 /* ContentView.swift */,
-				87EC66A1307EE11200876B76 /* StaccataApp.swift */,
+				87979CEE3086DD9E00D06469 /* App */,
+				87979CEF3086DD9E00D06469 /* Models */,
+				87979CF03086DDA400D06469 /* Views */,
 			);
 			path = Staccata;
 			sourceTree = "<group>";
@@ -165,8 +195,10 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				87979CF63086DDD500D06469 /* UpcomingRace.swift in Sources */,
 				87EC66A4307EE11200876B76 /* Upcoming.swift in Sources */,
 				87A0339F3085834A00846FF6 /* HomeView.swift in Sources */,
+				87979CF43086DDCD00D06469 /* LiveRace.swift in Sources */,
 				87EC66A5307EE11200876B76 /* Results.swift in Sources */,
 				87A033A1308588EE00846FF6 /* LiveRaceView.swift in Sources */,
 				87EC66A6307EE11200876B76 /* StaccataApp.swift in Sources */,
