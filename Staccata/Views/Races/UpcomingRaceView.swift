@@ -11,16 +11,32 @@ struct UpcomingRaceView: View {
     let race: UpcomingRace
     let detail: UpcomingRace.Detail
 
+    @State private var showsTrackTime = false
+
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 16) {
                 OverviewCard(detail: detail)
 
-                Text("Schedule")
-                    .font(.title2.weight(.semibold))
-                    .padding(.top, 16)
+                HStack {
+                    Text("Schedule")
+                        .font(.title2.weight(.semibold))
 
-                ScheduleCard(sessions: detail.schedule)
+                    Spacer()
+
+                    Toggle("Track time", isOn: $showsTrackTime)
+                        .font(.subheadline)
+                        .foregroundStyle(.secondary)
+                        .tint(.red)
+                        .fixedSize()
+                }
+                .padding(.top, 16)
+
+                ScheduleCard(
+                    sessions: detail.schedule,
+                    timeZone: showsTrackTime ? detail.trackTimeZone : UpcomingRace.localTimeZone
+                )
+                .animation(.default, value: showsTrackTime)
 
                 HStack(spacing: 12) {
                     Button {
@@ -198,6 +214,17 @@ private struct CountdownSeparator: View {
 
 private struct ScheduleCard: View {
     let sessions: [UpcomingRace.Session]
+    /// The time zone the session times are shown in.
+    let timeZone: TimeZone
+
+    /// Formats a session start like "Fri • 7:30 AM" in the selected time zone.
+    private func formattedTime(_ date: Date) -> String {
+        var weekday = Date.FormatStyle.dateTime.weekday(.abbreviated)
+        weekday.timeZone = timeZone
+        var time = Date.FormatStyle.dateTime.hour().minute()
+        time.timeZone = timeZone
+        return "\(date.formatted(weekday)) • \(date.formatted(time))"
+    }
 
     var body: some View {
         VStack(spacing: 0) {
@@ -206,9 +233,10 @@ private struct ScheduleCard: View {
                     Text(session.name)
                         .fontWeight(session.isMainEvent ? .semibold : .regular)
                     Spacer()
-                    Text(session.time)
+                    Text(formattedTime(session.date))
                         .fontWeight(session.isMainEvent ? .semibold : .regular)
                         .foregroundStyle(session.isMainEvent ? AnyShapeStyle(.red) : AnyShapeStyle(.secondary))
+                        .contentTransition(.numericText())
                 }
                 .padding(.vertical, 14)
 

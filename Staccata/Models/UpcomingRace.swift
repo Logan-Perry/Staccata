@@ -11,7 +11,7 @@ import Foundation
 struct UpcomingRace: Identifiable, Hashable {
     struct Session: Identifiable {
         let name: String
-        let time: String
+        let date: Date
         var isMainEvent = false
         var id: String { name }
     }
@@ -22,8 +22,13 @@ struct UpcomingRace: Identifiable, Hashable {
         let eventName: String
         let circuit: LiveRace.Circuit
         let trackImageName: String
+        /// The time zone at the circuit, used when showing the schedule in track time.
+        let trackTimeZone: TimeZone
         let schedule: [Session]
     }
+
+    /// Stand-in for the user's time zone until real location data is wired up.
+    static let localTimeZone = TimeZone(identifier: "America/New_York") ?? .current
 
     let id = UUID()
     let name: String
@@ -43,10 +48,11 @@ struct UpcomingRace: Identifiable, Hashable {
             eventName: "CrowdStrike 24 Hours of Spa",
             circuit: LiveRace.Circuit(name: "Spa-Francorchamps", length: "7.004km", turns: 19, country: "Belgium"),
             trackImageName: "Spa",
+            trackTimeZone: TimeZone(identifier: "Europe/Brussels") ?? .current,
             schedule: [
-                Session(name: "Qualifying", time: "Thu • 7:30 PM"),
-                Session(name: "Superpole", time: "Fri • 8:00 PM"),
-                Session(name: "Race start", time: "Sat • 4:30 PM", isMainEvent: true)
+                Session(name: "Qualifying", date: easternDate(month: 6, day: 25, hour: 19, minute: 30)),
+                Session(name: "Superpole", date: easternDate(month: 6, day: 26, hour: 20, minute: 0)),
+                Session(name: "Race start", date: easternDate(month: 6, day: 27, hour: 16, minute: 30), isMainEvent: true)
             ]
         )
     )
@@ -60,12 +66,13 @@ struct UpcomingRace: Identifiable, Hashable {
             eventName: "6 Hours of Imola",
             circuit: LiveRace.Circuit(name: "Autodromo Internazionale Enzo e Dino Ferrari", length: "4.909km", turns: 19, country: "Italy"),
             trackImageName: "Imola",
+            trackTimeZone: TimeZone(identifier: "Europe/Rome") ?? .current,
             schedule: [
-                Session(name: "LMGT3 Qualifying", time: "Sat • 8:30 AM"),
-                Session(name: "LMGT3 Hyperpole", time: "Sat • 8:50 AM"),
-                Session(name: "Hypercar Qualifying", time: "Sat • 9:10 AM"),
-                Session(name: "Hypercar Hyperpole", time: "Sat • 9:30 AM"),
-                Session(name: "Race start", time: "Sun • 7:00 AM", isMainEvent: true)
+                Session(name: "LMGT3 Qualifying", date: easternDate(month: 6, day: 20, hour: 8, minute: 30)),
+                Session(name: "LMGT3 Hyperpole", date: easternDate(month: 6, day: 20, hour: 8, minute: 50)),
+                Session(name: "Hypercar Qualifying", date: easternDate(month: 6, day: 20, hour: 9, minute: 10)),
+                Session(name: "Hypercar Hyperpole", date: easternDate(month: 6, day: 20, hour: 9, minute: 30)),
+                Session(name: "Race start", date: easternDate(month: 6, day: 21, hour: 7, minute: 0), isMainEvent: true)
             ]
         )
     )
@@ -79,12 +86,13 @@ struct UpcomingRace: Identifiable, Hashable {
             eventName: "Lenovo Austrian Grand Prix",
             circuit: LiveRace.Circuit(name: "Red Bull Ring", length: "4.326km", turns: 10, country: "Austria"),
             trackImageName: "RedBullRing",
+            trackTimeZone: TimeZone(identifier: "Europe/Vienna") ?? .current,
             schedule: [
-                Session(name: "Practice 1", time: "Fri • 7:30 AM"),
-                Session(name: "Practice 2", time: "Fri • 11:00 AM"),
-                Session(name: "Practice 3", time: "Sat • 6:30 AM"),
-                Session(name: "Qualifying", time: "Sat • 10:00 AM"),
-                Session(name: "Race start", time: "Sun • 9:00 AM", isMainEvent: true)
+                Session(name: "Practice 1", date: easternDate(month: 6, day: 26, hour: 7, minute: 30)),
+                Session(name: "Practice 2", date: easternDate(month: 6, day: 26, hour: 11, minute: 0)),
+                Session(name: "Practice 3", date: easternDate(month: 6, day: 27, hour: 6, minute: 30)),
+                Session(name: "Qualifying", date: easternDate(month: 6, day: 27, hour: 10, minute: 0)),
+                Session(name: "Race start", date: easternDate(month: 6, day: 28, hour: 9, minute: 0), isMainEvent: true)
             ]
         )
     )
@@ -98,5 +106,13 @@ struct UpcomingRace: Identifiable, Hashable {
     private static func makeDate(month: Int, day: Int, hour: Int, minute: Int) -> Date {
         let components = DateComponents(year: 2026, month: month, day: day, hour: hour, minute: minute)
         return Calendar.current.date(from: components) ?? .now
+    }
+
+    /// Builds a 2026 date from a wall-clock time in US Eastern time, which is how the sample schedules are written.
+    private static func easternDate(month: Int, day: Int, hour: Int, minute: Int) -> Date {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = localTimeZone
+        let components = DateComponents(year: 2026, month: month, day: day, hour: hour, minute: minute)
+        return calendar.date(from: components) ?? .now
     }
 }
