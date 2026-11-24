@@ -22,8 +22,8 @@ struct ContentView: View {
             Tab("News", systemImage: "newspaper", value: .news) {
                 Text("News")
             }
-            Tab("Upcoming", systemImage: "calendar", value: .upcoming) {
-                Text("Upcoming")
+            Tab("Calander", systemImage: "calendar", value: .upcoming) {
+                Text("Calander")
             }
             Tab("Results", systemImage: "flag.pattern.checkered", value: .results) {
                 Text("Results")

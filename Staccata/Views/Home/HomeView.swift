@@ -36,12 +36,8 @@ struct HomeView: View {
                 Button(action: onShowUpcoming) {
                     HStack(spacing: 6) {
                         Text("Upcoming Races")
-//                        Spacer()
-//                        Image(systemName: "chevron.right")
-//                            .foregroundStyle(.primary)
                     }
                     .font(.title2.weight(.semibold))
-                    // Make the empty space between the text and arrow tappable too.
                     .contentShape(.rect)
                 }
                 .buttonStyle(.plain)
