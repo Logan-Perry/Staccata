@@ -16,16 +16,16 @@ struct ContentView: View {
 
     var body: some View {
         TabView(selection: $selectedTab) {
-            Tab("Home", systemImage: "house.fill", value: .home) {
+            Tab("Home", systemImage: "house", value: .home) {
                 HomeView(onShowUpcoming: { selectedTab = .upcoming })
             }
-            Tab("News", systemImage: "newspaper", value: .news) {
+            Tab("News", systemImage: "text.document", value: .news) {
                 Text("News")
             }
-            Tab("Calander", systemImage: "calendar", value: .upcoming) {
-                Text("Calander")
+            Tab("Calendar", systemImage: "calendar", value: .upcoming) {
+                Text("Calendar")
             }
-            Tab("Results", systemImage: "flag.pattern.checkered", value: .results) {
+            Tab("Results", systemImage: "flag", value: .results) {
                 Text("Results")
             }
         }
