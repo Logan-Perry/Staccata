@@ -72,14 +72,41 @@ struct HomeView: View {
 
             Spacer()
 
-            Image(systemName: "person.crop.circle.fill")
-                .font(.system(size: 36))
-                .symbolRenderingMode(.hierarchical)
-                .foregroundStyle(.secondary)
-                .shadow(color: .black.opacity(0.1), radius: 6, y: 2)
-                .accessibilityLabel("Profile")
+            HeaderMenu()
         }
         .padding(.top, 8)
+    }
+}
+
+// MARK: - Header Menu
+
+/// A glass capsule holding the menu and profile buttons. Actions are placeholders for now.
+private struct HeaderMenu: View {
+    var body: some View {
+        HStack(spacing: 4) {
+            Button {
+                // TODO: Show menu
+            } label: {
+                Image(systemName: "line.3.horizontal")
+                    .frame(width: 44, height: 44)
+                    .contentShape(.rect)
+            }
+            .accessibilityLabel("Menu")
+
+            Button {
+                // TODO: Show profile
+            } label: {
+                Image(systemName: "person.fill")
+                    .frame(width: 44, height: 44)
+                    .contentShape(.rect)
+            }
+            .accessibilityLabel("Profile")
+        }
+        .font(.title3.weight(.medium))
+        .foregroundStyle(.primary)
+        .buttonStyle(.plain)
+        .padding(.horizontal, 8)
+        .glassEffect(.regular.interactive(), in: .capsule)
     }
 }
 
