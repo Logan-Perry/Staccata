@@ -13,6 +13,7 @@ enum AppTab: Hashable {
 
 struct ContentView: View {
     @State private var selectedTab: AppTab = .home
+    @State private var calendarViewModel = CalendarViewModel(dependencies: .live)
 
     var body: some View {
         TabView(selection: $selectedTab) {
@@ -23,7 +24,7 @@ struct ContentView: View {
                 Text("News")
             }
             Tab("Calendar", systemImage: "calendar", value: .upcoming) {
-                Text("Calendar")
+                CalendarScreen(viewModel: calendarViewModel)
             }
             Tab("Results", systemImage: "flag", value: .results) {
                 Text("Results")
