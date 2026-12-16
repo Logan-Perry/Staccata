@@ -14,7 +14,12 @@ enum CalendarSheetPosition: Int, CaseIterable {
 }
 
 enum CalendarToolbarAction {
-    case menu, profile
+    case profile
+}
+
+/// Whether the calendar shows a single week or the whole month.
+enum CalendarViewMode: CaseIterable {
+    case week, month
 }
 
 /// One cell in the month grid, precomputed so the grid does no date math while animating.
@@ -56,6 +61,8 @@ final class CalendarViewModel {
     let weekdaySymbols: [String]
 
     private(set) var displayedMonth: Date
+    /// Week or month, picked with the switcher in the header.
+    private(set) var viewMode: CalendarViewMode = .month
     private(set) var selectedDate: Date
 
     /// Continuous sheet position: 0 = fullscreen, 1 = dots, 2 = pills, 3 = detail.
@@ -230,10 +237,16 @@ final class CalendarViewModel {
         isMonthPickerPresented = false
     }
 
+    /// Switches between week and month view.
+    func selectViewMode(_ mode: CalendarViewMode) {
+        guard mode != viewMode else { return }
+        viewMode = mode
+        selectionFeedbackCount += 1
+        // TODO: Show the week layout when `viewMode == .week` (the grid is always the month for now).
+    }
+
     func handleToolbarAction(_ action: CalendarToolbarAction) {
         switch action {
-        case .menu:
-            break // TODO: Show the menu.
         case .profile:
             break // TODO: Show the profile.
         }

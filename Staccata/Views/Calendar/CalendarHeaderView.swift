@@ -5,15 +5,19 @@
 
 import SwiftUI
 
-/// Month title with a chevron, plus the menu and profile capsule.
+/// Month title with a chevron, plus a capsule with the week/month switcher and the profile button.
 struct CalendarHeaderView: View {
     private typealias M = CalendarMetrics
 
     let title: String
     /// Used for the VoiceOver hint while the month picker is open.
     var isMonthPickerPresented = false
+    var viewMode: CalendarViewMode = .month
     let onTitleTapped: () -> Void
+    var onSelectViewMode: (CalendarViewMode) -> Void = { _ in }
     let onAction: (CalendarToolbarAction) -> Void
+
+    @Namespace private var modeHighlight
 
     var body: some View {
         HStack {
@@ -39,7 +43,8 @@ struct CalendarHeaderView: View {
             Spacer()
 
             HStack(spacing: 4) {
-                toolbarButton(systemImage: "line.3.horizontal", label: "Menu", action: .menu)
+                modeButton(.week, systemImage: "rectangle.split.3x1", label: "Week")
+                modeButton(.month, systemImage: "square.grid.4x3.fill", label: "Month")
                 toolbarButton(systemImage: "person.fill", label: "Profile", action: .profile)
             }
             .font(.title3.weight(.medium))
@@ -50,6 +55,32 @@ struct CalendarHeaderView: View {
         }
         .padding(.horizontal, M.headerHorizontalPadding)
         .frame(height: M.headerHeight)
+    }
+
+    /// One side of the week/month switcher. The selected one sits on a highlight that slides between them.
+    private func modeButton(_ mode: CalendarViewMode, systemImage: String, label: String) -> some View {
+        let isSelected = viewMode == mode
+        return Button {
+            withAnimation(.smooth(duration: 0.3)) {
+                onSelectViewMode(mode)
+            }
+        } label: {
+            Image(systemName: systemImage)
+                .font(.body.weight(.semibold))
+                .foregroundStyle(isSelected ? CalendarStyle.accent : Color.primary)
+                .frame(width: 44, height: 44)
+                .background {
+                    if isSelected {
+                        Circle()
+                            .fill(Color.primary.opacity(0.1))
+                            .padding(4)
+                            .matchedGeometryEffect(id: "modeHighlight", in: modeHighlight)
+                    }
+                }
+                .contentShape(.rect)
+        }
+        .accessibilityLabel("\(label) view")
+        .accessibilityAddTraits(isSelected ? .isSelected : [])
     }
 
     private func toolbarButton(systemImage: String, label: String, action: CalendarToolbarAction) -> some View {
@@ -90,5 +121,12 @@ private struct UpDownChevronShape: Shape {
 }
 
 #Preview("Header", traits: .sizeThatFitsLayout) {
-    CalendarHeaderView(title: "December", onTitleTapped: {}, onAction: { _ in })
+    @Previewable @State var mode = CalendarViewMode.month
+    CalendarHeaderView(
+        title: "December",
+        viewMode: mode,
+        onTitleTapped: {},
+        onSelectViewMode: { mode = $0 },
+        onAction: { _ in }
+    )
 }

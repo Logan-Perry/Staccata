@@ -127,7 +127,9 @@ struct CalendarScreen: View {
         let header = CalendarHeaderView(
             title: viewModel.monthTitle,
             isMonthPickerPresented: viewModel.isMonthPickerPresented,
+            viewMode: viewModel.viewMode,
             onTitleTapped: { toggleMonthPicker() },
+            onSelectViewMode: { viewModel.selectViewMode($0) },
             onAction: { viewModel.handleToolbarAction($0) }
         )
         let calendar = calendarArea(progress: progress, geometry: geometry, width: width)
