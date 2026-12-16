@@ -132,6 +132,9 @@ enum CalendarStyle {
     /// The app's red accent (matches the `AccentColor` asset, system red).
     static let accent = Color.red
 
+    /// The race list sheet's background.
+    static let sheetBackground = Color(.secondarySystemGroupedBackground)
+
     /// The accent color for a series. Every series uses the app red for now.
     static func color(for series: String) -> Color {
         accent

@@ -19,14 +19,16 @@ struct RaceListView: View {
 
     /// The race day pinned to the top of the list. `nil` when the selected date is past the month's last race.
     @State private var anchorDay: Date?
-    /// Days before this are hidden. While sliding down to a later day it waits until the slide ends,
-    /// so the days above stay visible as they move out of view.
-    @State private var hiddenBefore: Date = .distantPast
+    /// Days before this aren't drawn (card and shadow), so they can't show when the list bounces
+    /// past its top. While sliding forward it stays put until the slide ends, so the days above
+    /// stay visible as they move off the top.
+    @State private var visibleFrom: Date = .distantPast
     /// Height of each day section, measured from layout. Heights (unlike positions) don't change
     /// when the content slides, so measuring them can't feed back into the slide.
     @State private var sectionHeights: [Date: CGFloat] = [:]
 
-    private static let slideAnimation: Animation = .smooth(duration: 0.4)
+    private static let slideDuration: Double = 0.4
+    private static let slideAnimation: Animation = .smooth(duration: slideDuration)
 
     /// How far the content is slid up so `anchorDay` sits at the top of the list:
     /// the total height of the days before it (or of all days if there's no anchor).
@@ -91,18 +93,21 @@ struct RaceListView: View {
     }
 
     private var days: some View {
-        // One container renders all the glass day cards together instead of one pass per card.
-        // Spacing 0 keeps separate cards from blending into each other.
-        GlassEffectContainer(spacing: 0) {
-            VStack(alignment: .leading, spacing: 0) {
-                ForEach(viewModel.listDays, id: \.self) { day in
+        // Note: no GlassEffectContainer here. Inside one, hidden days still drew, the list took on a
+        // darker tint, and the layout could lock up; each card renders its own glass instead.
+        VStack(alignment: .leading, spacing: 0) {
+            ForEach(viewModel.listDays, id: \.self) { day in
+                if day < visibleFrom, let height = sectionHeights[day] {
+                    // An earlier day: not drawn at all, just an empty space of its measured height,
+                    // so nothing of it (card or shadow) can show when the list bounces.
+                    Color.clear
+                        .frame(height: height)
+                } else {
                     RaceDaySection(
                         day: day,
                         sessions: viewModel.sessions(on: day),
                         onSelectSession: { viewModel.onSelectSession($0) }
                     )
-                    .opacity(day < hiddenBefore ? 0 : 1)
-                    .allowsHitTesting(day >= hiddenBefore)
                     .onGeometryChange(for: CGFloat.self) { proxy in
                         proxy.size.height
                     } action: { height in
@@ -119,32 +124,34 @@ struct RaceListView: View {
     /// Pins the requested day to the top of the list.
     /// Date taps slide there smoothly from exactly what's on screen; month changes and first load jump.
     private func show(_ request: ListScrollRequest) {
-        let target = request.day
-        let hideBefore = target ?? .distantFuture
+        // With no race left this month, nothing is shown.
+        let newVisibleFrom = request.day ?? .distantFuture
 
         guard request.animated else {
             withoutAnimation {
-                anchorDay = target
-                hiddenBefore = hideBefore
+                anchorDay = request.day
+                visibleFrom = newVisibleFrom
                 viewModel.listScrollPosition.scrollTo(y: 0)
             }
             return
         }
 
-        // Going back to an earlier day: show the days in between first, so they slide in.
-        if hideBefore < hiddenBefore {
-            withoutAnimation { hiddenBefore = hideBefore }
+        // Going back: show the earlier days right away so they slide in.
+        if newVisibleFrom < visibleFrom {
+            withoutAnimation { visibleFrom = newVisibleFrom }
         }
         // The slide and any hand-scrolled offset animate together on the same curve, so the
         // list moves in one continuous motion from wherever it is now.
         withAnimation(Self.slideAnimation) {
-            anchorDay = target
+            anchorDay = request.day
             viewModel.listScrollPosition.scrollTo(y: 0)
-        } completion: {
-            // A newer tap has taken over.
-            guard request.id == viewModel.scrollRequest.id else { return }
-            // Going forward: hide the days that just slid out above.
-            hiddenBefore = hideBefore
+        }
+        // Going forward: once the slide is over, stop drawing the days that moved off the top.
+        // A timer (rather than the animation's completion) so this always happens.
+        Task { @MainActor in
+            try? await Task.sleep(for: .seconds(Self.slideDuration + 0.05))
+            guard request.id == viewModel.scrollRequest.id else { return } // A newer tap took over.
+            withoutAnimation { visibleFrom = newVisibleFrom }
         }
     }
 

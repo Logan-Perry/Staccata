@@ -204,7 +204,7 @@ struct CalendarSheet<Content: View>: View {
         .clipShape(shape)
         .background {
             shape
-                .fill(Color(.secondarySystemGroupedBackground))
+                .fill(CalendarStyle.sheetBackground)
                 .shadow(color: .black.opacity(0.1), radius: 18, y: -2)
         }
         .offset(y: top)
