@@ -127,9 +127,7 @@ struct CalendarScreen: View {
         let header = CalendarHeaderView(
             title: viewModel.monthTitle,
             isMonthPickerPresented: viewModel.isMonthPickerPresented,
-            viewMode: viewModel.viewMode,
             onTitleTapped: { toggleMonthPicker() },
-            onSelectViewMode: { viewModel.selectViewMode($0) },
             onAction: { viewModel.handleToolbarAction($0) }
         )
         let calendar = calendarArea(progress: progress, geometry: geometry, width: width)
@@ -164,23 +162,24 @@ struct CalendarScreen: View {
 
     /// Weekday labels and the month grid. Horizontal drags change months, vertical drags move the sheet.
     private func calendarArea(progress: CGFloat, geometry: SheetGeometry, width: CGFloat) -> some View {
-        let clamped = min(max(progress, 0), 3)
+        let clamped = min(max(progress, 0), CalendarSheetPosition.detail.progress)
         let rowHeight = geometry.rowHeight(forProgress: progress)
         let cellWidth = max((width - 2 * M.gridHorizontalPadding) / 7, 0)
-        let height = M.weekdayRowHeight + rowHeight * CGFloat(viewModel.monthLayout.rowCount)
+        let gridHeight = rowHeight * CGFloat(viewModel.monthLayout.rowCount)
+        let strip = monthStrip(
+            progress: progress,
+            rowHeight: rowHeight,
+            cellWidth: cellWidth,
+            width: width,
+            cardCapacity: geometry.cardCapacity
+        )
 
         let stack = VStack(spacing: 0) {
             WeekdayHeaderView(symbols: viewModel.weekdaySymbols, cellWidth: cellWidth)
-            monthStrip(
-                progress: progress,
-                rowHeight: rowHeight,
-                cellWidth: cellWidth,
-                width: width,
-                cardCapacity: geometry.cardCapacity
-            )
+            strip
         }
         return stack
-            .frame(height: height, alignment: .top)
+            .frame(height: M.weekdayRowHeight + gridHeight, alignment: .top)
             .contentShape(.rect)
             // Going to Fullscreen, the grid fades as the sheet covers it.
             .opacity(min(clamped, 1))
@@ -236,7 +235,7 @@ struct CalendarScreen: View {
     // MARK: Date selection and paging
 
     private func handleDayTap(_ date: Date, width: CGFloat) {
-        let offset = viewModel.monthOffset(to: date)
+        let offset = viewModel.pageOffset(to: date)
         if offset == 0 {
             withAnimation(M.selectionAnimation) {
                 viewModel.select(date)
@@ -391,7 +390,7 @@ struct CalendarScreen: View {
             progress = CalendarSheetPosition.fullscreen.progress
             let overflow = fullscreenTop - desiredTop
             let listOffset = min(drag.startListOffset + overflow, viewModel.listMaxContentOffset)
-            viewModel.listScrollPosition.scrollTo(y: max(listOffset, 0))
+            viewModel.scrollList(toY: max(listOffset, 0))
             if !drag.isScrollingList {
                 snapCrossingCount += 1 // Tick as the sheet arrives at Fullscreen.
             }
@@ -399,7 +398,7 @@ struct CalendarScreen: View {
         } else {
             if drag.isScrollingList {
                 // Dragged back down: put the list back where it was before the sheet moves again.
-                viewModel.listScrollPosition.scrollTo(y: drag.startListOffset)
+                viewModel.scrollList(toY: drag.startListOffset)
                 updated.isScrollingList = false
             }
             progress = geometry.progress(forTop: geometry.rubberBanded(desiredTop))
@@ -421,9 +420,7 @@ struct CalendarScreen: View {
             // Released while scrolling the list at Fullscreen: let the list coast with the flick's momentum.
             let momentum = -(value.predictedEndTranslation.height - value.translation.height)
             let target = min(max(viewModel.listContentOffset + momentum, 0), viewModel.listMaxContentOffset)
-            withAnimation(.smooth(duration: 0.6)) {
-                viewModel.listScrollPosition.scrollTo(y: target)
-            }
+            viewModel.scrollList(toY: target, animated: true)
             return
         }
 

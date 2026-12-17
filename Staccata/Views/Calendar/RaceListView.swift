@@ -12,13 +12,15 @@ import SwiftUI
 /// past the selected date, and a date tap is one smooth, exactly measured slide in either direction
 /// (no adding or removing sections mid-scroll).
 struct RaceListView: View {
-    @Bindable var viewModel: CalendarViewModel
+    let viewModel: CalendarViewModel
     /// True while a downward drag on the list is moving the sheet instead of scrolling.
     let isScrollDisabled: Bool
     let bottomInset: CGFloat
 
     /// The race day pinned to the top of the list. `nil` when the selected date is past the month's last race.
     @State private var anchorDay: Date?
+    /// The list's own scroll position. Kept here, not in the view model (see `listOffsetCommand`).
+    @State private var scrollPosition = ScrollPosition()
     /// Days before this aren't drawn (card and shadow), so they can't show when the list bounces
     /// past its top. While sliding forward it stays put until the slide ends, so the days above
     /// stay visible as they move off the top.
@@ -55,12 +57,13 @@ struct RaceListView: View {
         // the area under the grabber whenever an earlier day is scrolled above it.
         .scrollEdgeEffectHidden(true, for: .top)
         .contentMargins(.bottom, bottomInset, for: .scrollContent)
-        .scrollPosition($viewModel.listScrollPosition)
+        .scrollPosition($scrollPosition)
         .onScrollGeometryChange(for: ListScrollMetrics.self) { geometry in
             let offset = geometry.contentOffset.y + geometry.contentInsets.top
             let maxOffset = geometry.contentSize.height + geometry.contentInsets.top
                 + geometry.contentInsets.bottom - geometry.containerSize.height
-            return ListScrollMetrics(offset: offset, maxOffset: max(maxOffset, 0))
+            // Rounded to whole points so sub-point layout jitter doesn't count as a change.
+            return ListScrollMetrics(offset: offset.rounded(), maxOffset: max(maxOffset, 0).rounded())
         } action: { _, metrics in
             viewModel.isListAtTop = metrics.offset <= 1
             viewModel.listContentOffset = metrics.offset
@@ -68,6 +71,16 @@ struct RaceListView: View {
         }
         .onChange(of: viewModel.scrollRequest) { _, request in
             show(request)
+        }
+        .onChange(of: viewModel.listOffsetCommand) { _, command in
+            if command.animated {
+                // Coasting after a flick.
+                withAnimation(.smooth(duration: 0.6)) {
+                    scrollPosition.scrollTo(y: command.y)
+                }
+            } else {
+                withoutAnimation { scrollPosition.scrollTo(y: command.y) }
+            }
         }
         .onAppear {
             var request = viewModel.scrollRequest
@@ -111,7 +124,11 @@ struct RaceListView: View {
                     .onGeometryChange(for: CGFloat.self) { proxy in
                         proxy.size.height
                     } action: { height in
-                        sectionHeights[day] = height
+                        // Only store real changes: re-storing tiny sub-point differences re-runs
+                        // layout, which made the list re-measure several times per frame.
+                        if abs((sectionHeights[day] ?? -1) - height) > 0.5 {
+                            sectionHeights[day] = height
+                        }
                     }
                 }
             }
@@ -131,7 +148,7 @@ struct RaceListView: View {
             withoutAnimation {
                 anchorDay = request.day
                 visibleFrom = newVisibleFrom
-                viewModel.listScrollPosition.scrollTo(y: 0)
+                scrollPosition.scrollTo(y: 0)
             }
             return
         }
@@ -144,7 +161,7 @@ struct RaceListView: View {
         // list moves in one continuous motion from wherever it is now.
         withAnimation(Self.slideAnimation) {
             anchorDay = request.day
-            viewModel.listScrollPosition.scrollTo(y: 0)
+            scrollPosition.scrollTo(y: 0)
         }
         // Going forward: once the slide is over, stop drawing the days that moved off the top.
         // A timer (rather than the animation's completion) so this always happens.

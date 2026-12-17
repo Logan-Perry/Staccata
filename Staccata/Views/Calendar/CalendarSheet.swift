@@ -55,9 +55,11 @@ struct SheetGeometry {
         return min(max(fitting, 1), M.maxCards)
     }
 
+    private var lastIndex: Int { snapTops.count - 1 }
+
     /// The sheet's top edge for a progress value. Extrapolates past the ends (for rubber-banding).
     func top(forProgress progress: CGFloat) -> CGFloat {
-        let segment = min(max(Int(progress.rounded(.down)), 0), 2)
+        let segment = min(max(Int(progress.rounded(.down)), 0), lastIndex - 1)
         let fraction = progress - CGFloat(segment)
         return snapTops[segment] + (snapTops[segment + 1] - snapTops[segment]) * fraction
     }
@@ -65,7 +67,7 @@ struct SheetGeometry {
     /// The progress value for a sheet top edge. The inverse of `top(forProgress:)`.
     func progress(forTop top: CGFloat) -> CGFloat {
         var segment = 0
-        while segment < 2 && top > snapTops[segment + 1] {
+        while segment < lastIndex - 1 && top > snapTops[segment + 1] {
             segment += 1
         }
         let start = snapTops[segment]
@@ -76,17 +78,17 @@ struct SheetGeometry {
     /// Grid row height for a progress value. From Dots down, rows exactly fill the space above the sheet.
     /// Toward Fullscreen they collapse while the sheet covers them.
     func rowHeight(forProgress progress: CGFloat) -> CGFloat {
-        let clamped = min(max(progress, 0), 3)
-        if clamped >= 1 {
-            return (top(forProgress: clamped) - gridBase) / rows
+        let p = min(max(progress, 0), CGFloat(lastIndex))
+        if p >= 1 {
+            return (top(forProgress: p) - gridBase) / rows
         }
-        return M.collapsedRowHeight + (M.dotsRowHeight - M.collapsedRowHeight) * clamped
+        return M.collapsedRowHeight + (M.dotsRowHeight - M.collapsedRowHeight) * p
     }
 
     /// Adds resistance when dragging past the first or last position.
     func rubberBanded(_ top: CGFloat) -> CGFloat {
         let minTop = snapTops[0]
-        let maxTop = snapTops[3]
+        let maxTop = snapTops[lastIndex]
         if top < minTop { return minTop - Self.resistance(minTop - top) }
         if top > maxTop { return maxTop + Self.resistance(top - maxTop) }
         return top
@@ -128,7 +130,7 @@ struct SheetGeometry {
         let lower = min(old, new)
         let upper = max(old, new)
         let next = lower.rounded(.down) + 1
-        return next < upper && next >= 0 && next <= 3
+        return next < upper && next >= 0 && next <= CGFloat(CalendarSheetPosition.detail.rawValue)
     }
 
     private static func resistance(_ distance: CGFloat) -> CGFloat {

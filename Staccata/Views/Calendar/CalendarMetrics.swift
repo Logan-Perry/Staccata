@@ -101,7 +101,7 @@ struct CalendarMetrics {
     static let flickVelocity: CGFloat = 1100
     /// A flick must also have moved the sheet at least this far, so quick small touches don't change position.
     static let flickMinimumDistance: CGFloat = 24
-    /// Leaving Fullscreen is easier than the other moves, because the gap down to Dots is large.
+    /// Leaving Fullscreen is easier than the other moves.
     /// Pulling the sheet down at least this far from Fullscreen drops it to Dots on release.
     static let fullscreenReleaseDistance: CGFloat = 60
     /// A downward flick from Fullscreen faster than this (points per second) drops it to Dots.

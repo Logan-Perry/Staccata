@@ -17,11 +17,6 @@ enum CalendarToolbarAction {
     case profile
 }
 
-/// Whether the calendar shows a single week or the whole month.
-enum CalendarViewMode: CaseIterable {
-    case week, month
-}
-
 /// One cell in the month grid, precomputed so the grid does no date math while animating.
 struct CalendarDay: Identifiable {
     let date: Date
@@ -46,6 +41,13 @@ struct MonthLayout {
     }
 }
 
+/// Asks the race list to scroll to a vertical offset.
+struct ListOffsetCommand: Equatable {
+    var y: CGFloat
+    var animated: Bool
+    var id: Int
+}
+
 /// Asks the race list to scroll so `day`'s header is at the top.
 struct ListScrollRequest: Equatable {
     var day: Date?
@@ -60,9 +62,8 @@ final class CalendarViewModel {
     let today: Date
     let weekdaySymbols: [String]
 
+    /// The month in the title and the grid.
     private(set) var displayedMonth: Date
-    /// Week or month, picked with the switcher in the header.
-    private(set) var viewMode: CalendarViewMode = .month
     private(set) var selectedDate: Date
 
     /// Continuous sheet position: 0 = fullscreen, 1 = dots, 2 = pills, 3 = detail.
@@ -72,7 +73,7 @@ final class CalendarViewModel {
     /// The snap position closest to the current progress.
     var sheetPosition: CalendarSheetPosition {
         let index = Int(sheetProgress.rounded())
-        return CalendarSheetPosition(rawValue: min(max(index, 0), 3)) ?? .dots
+        return CalendarSheetPosition(rawValue: min(max(index, 0), CalendarSheetPosition.detail.rawValue)) ?? .dots
     }
 
     /// Sessions grouped by the start of their day in Eastern time. Built once after loading.
@@ -101,8 +102,10 @@ final class CalendarViewModel {
     /// The race list's current and largest vertical scroll offsets. Only read from gesture handlers.
     @ObservationIgnored var listContentOffset: CGFloat = 0
     @ObservationIgnored var listMaxContentOffset: CGFloat = 0
-    /// Lets a sheet drag keep going as a list scroll once the sheet reaches Fullscreen.
-    var listScrollPosition = ScrollPosition()
+    /// Asks the race list to scroll to an offset. Lets a sheet drag keep going as a list scroll once
+    /// the sheet reaches Fullscreen. The list keeps its own scroll position and applies these; storing
+    /// the position here instead made SwiftUI update in an endless loop while scrolling.
+    private(set) var listOffsetCommand = ListOffsetCommand(y: 0, animated: false, id: 0)
 
     @ObservationIgnored private let repository: any RaceRepository
     @ObservationIgnored private var hasLoaded = false
@@ -174,7 +177,7 @@ final class CalendarViewModel {
     }
 
     /// -1 if `date` is before the displayed month, 1 if after, 0 if inside it.
-    func monthOffset(to date: Date) -> Int {
+    func pageOffset(to date: Date) -> Int {
         if isInDisplayedMonth(date) { return 0 }
         return date < displayedMonth ? -1 : 1
     }
@@ -237,12 +240,9 @@ final class CalendarViewModel {
         isMonthPickerPresented = false
     }
 
-    /// Switches between week and month view.
-    func selectViewMode(_ mode: CalendarViewMode) {
-        guard mode != viewMode else { return }
-        viewMode = mode
-        selectionFeedbackCount += 1
-        // TODO: Show the week layout when `viewMode == .week` (the grid is always the month for now).
+    /// Scrolls the race list to a vertical offset (see `listOffsetCommand`).
+    func scrollList(toY y: CGFloat, animated: Bool = false) {
+        listOffsetCommand = ListOffsetCommand(y: y, animated: animated, id: listOffsetCommand.id + 1)
     }
 
     func handleToolbarAction(_ action: CalendarToolbarAction) {
@@ -265,6 +265,7 @@ final class CalendarViewModel {
         scrollRequest = ListScrollRequest(day: target, animated: animated, id: scrollRequest.id + 1)
     }
 
+    /// Rebuilds the grid layouts (current and both neighbors, for paging) and the race list days.
     private func rebuildMonth() {
         monthLayout = makeLayout(for: displayedMonth)
         if let previous = calendar.date(byAdding: .month, value: -1, to: displayedMonth) {
