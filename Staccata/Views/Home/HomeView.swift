@@ -72,41 +72,29 @@ struct HomeView: View {
 
             Spacer()
 
-            HeaderMenu()
+            ProfileButton()
         }
         .padding(.top, 8)
     }
 }
 
-// MARK: - Header Menu
+// MARK: - Profile Button
 
-/// A glass capsule holding the menu and profile buttons. Actions are placeholders for now.
-private struct HeaderMenu: View {
+/// The profile button in a glass circle, matching the Calendar header. The action is a placeholder for now.
+private struct ProfileButton: View {
     var body: some View {
-        HStack(spacing: 4) {
-            Button {
-                // TODO: Show menu
-            } label: {
-                Image(systemName: "line.3.horizontal")
-                    .frame(width: 44, height: 44)
-                    .contentShape(.rect)
-            }
-            .accessibilityLabel("Menu")
-
-            Button {
-                // TODO: Show profile
-            } label: {
-                Image(systemName: "person.fill")
-                    .frame(width: 44, height: 44)
-                    .contentShape(.rect)
-            }
-            .accessibilityLabel("Profile")
+        Button {
+            // TODO: Show profile
+        } label: {
+            Image(systemName: "person.fill")
+                .frame(width: 44, height: 44)
+                .contentShape(.rect)
         }
+        .accessibilityLabel("Profile")
         .font(.title3.weight(.medium))
         .foregroundStyle(.primary)
         .buttonStyle(.plain)
-        .padding(.horizontal, 8)
-        .glassEffect(.regular.interactive(), in: .capsule)
+        .glassEffect(.regular.interactive(), in: .circle)
     }
 }
 
