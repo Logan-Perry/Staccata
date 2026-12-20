@@ -88,6 +88,8 @@ final class CalendarViewModel {
     /// Increments on date taps and month changes, to drive the selection haptic.
     private(set) var selectionFeedbackCount = 0
     private(set) var loadErrorMessage: String?
+    /// True until the first load finishes, so the list shows progress instead of "No races".
+    private(set) var isLoading = true
 
     /// Whether the month/year picker is showing under the header.
     private(set) var isMonthPickerPresented = false
@@ -156,6 +158,7 @@ final class CalendarViewModel {
             hasLoaded = false
             loadErrorMessage = "Couldn't load the race schedule."
         }
+        isLoading = false
         rebuildMonth()
         requestScroll(to: selectedDate, animated: false)
     }

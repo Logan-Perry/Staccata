@@ -12,6 +12,7 @@ struct CalendarScreen: View {
     let viewModel: CalendarViewModel
 
     @Namespace private var selectionNamespace
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     // Sheet drag
     @State private var sheetDrag: SheetDragState?
@@ -104,19 +105,21 @@ struct CalendarScreen: View {
             .padding(.horizontal, M.monthPickerHorizontalInset)
             .padding(.top, M.monthPickerTopInset)
             .accessibilityAddTraits(.isModal)
-            .transition(MonthPickerTransition())
+            // With Reduce Motion, the picker fades in place instead of growing out of the title.
+            .transition(reduceMotion ? AnyTransition.opacity : AnyTransition(MonthPickerTransition()))
         }
     }
 
     private func toggleMonthPicker() {
         let isOpening = !viewModel.isMonthPickerPresented
-        withAnimation(isOpening ? M.monthPickerOpenAnimation : M.monthPickerCloseAnimation) {
+        let animation = isOpening ? M.monthPickerOpenAnimation : M.monthPickerCloseAnimation
+        withAnimation(reduceMotion ? M.reducedMotionFade : animation) {
             viewModel.onMonthTitleTapped()
         }
     }
 
     private func dismissMonthPicker() {
-        withAnimation(M.monthPickerCloseAnimation) {
+        withAnimation(reduceMotion ? M.reducedMotionFade : M.monthPickerCloseAnimation) {
             viewModel.dismissMonthPicker()
         }
     }

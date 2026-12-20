@@ -37,6 +37,7 @@ struct MonthGridView: View {
             }
         }
         .padding(.horizontal, CalendarMetrics.gridHorizontalPadding)
+        .dynamicTypeSize(...CalendarMetrics.gridMaxDynamicTypeSize)
     }
 }
 
@@ -49,13 +50,14 @@ struct WeekdayHeaderView: View {
         HStack(spacing: 0) {
             ForEach(symbols.indices, id: \.self) { index in
                 Text(symbols[index])
-                    .font(.system(size: CalendarMetrics.weekdayFontSize, weight: .semibold))
+                    .font(.footnote.weight(.semibold))
                     .foregroundStyle(.secondary)
                     .frame(width: cellWidth)
             }
         }
         .padding(.horizontal, CalendarMetrics.gridHorizontalPadding)
         .frame(height: CalendarMetrics.weekdayRowHeight)
+        .dynamicTypeSize(...CalendarMetrics.gridMaxDynamicTypeSize)
         .accessibilityHidden(true)
     }
 }

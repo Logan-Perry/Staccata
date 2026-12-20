@@ -91,7 +91,13 @@ struct RaceListView: View {
 
     @ViewBuilder
     private var content: some View {
-        if let message = viewModel.loadErrorMessage {
+        if viewModel.isLoading {
+            // Inline, never full-screen, so the calendar stays usable while the schedule loads.
+            ProgressView()
+                .frame(maxWidth: .infinity)
+                .padding(.top, 40)
+                .accessibilityLabel("Loading races")
+        } else if let message = viewModel.loadErrorMessage {
             emptyState(message)
         } else if viewModel.listDays.isEmpty {
             emptyState("No races scheduled")

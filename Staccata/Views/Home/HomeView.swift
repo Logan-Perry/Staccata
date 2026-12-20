@@ -25,6 +25,7 @@ struct HomeView: View {
 
                 Text("Live")
                     .font(.title2.weight(.semibold))
+                    .accessibilityAddTraits(.isHeader)
 
                 NavigationLink {
                     LiveRaceView(race: .sample)
@@ -41,6 +42,8 @@ struct HomeView: View {
                     .contentShape(.rect)
                 }
                 .buttonStyle(.plain)
+                .accessibilityAddTraits(.isHeader)
+                .accessibilityHint("Opens the calendar")
                 .padding(.top, 16)
 
                 VStack(spacing: 14) {
@@ -91,7 +94,7 @@ private struct ProfileButton: View {
                 .contentShape(.rect)
         }
         .accessibilityLabel("Profile")
-        .font(.title3.weight(.medium))
+        .font(.body.weight(.medium))
         .foregroundStyle(.primary)
         .buttonStyle(.plain)
         .glassEffect(.regular.interactive(), in: .circle)
@@ -136,6 +139,7 @@ private struct LiveRaceCard: View {
                             .foregroundStyle(.secondary)
                     }
                     .font(.body)
+                    .accessibilityElement(children: .combine)
                 }
             }
             .padding(.horizontal, 20)
@@ -146,6 +150,7 @@ private struct LiveRaceCard: View {
             HStack(spacing: 20) {
                 ProgressView(value: Double(race.currentLap), total: Double(race.totalLaps))
                     .tint(.red)
+                    .accessibilityHidden(true) // The text beside it says the same thing.
 
                 Text("Lap \(race.currentLap) of \(race.totalLaps)")
                     .font(.subheadline)
@@ -165,6 +170,7 @@ private struct LiveBadge: View {
             Circle()
                 .fill(.red)
                 .frame(width: 22, height: 22)
+                .accessibilityHidden(true)
             Text("Live")
                 .font(.title3.weight(.semibold))
                 .foregroundStyle(.red)
@@ -183,8 +189,9 @@ private struct UpcomingRaceRow: View {
 
     @Environment(\.colorScheme) private var colorScheme
 
-    private let badgeWidth: CGFloat = 60
-    private let badgeHeight: CGFloat = 76
+    // Scaled so the month and day inside the badge never clip at larger text sizes.
+    @ScaledMetric(relativeTo: .title) private var badgeWidth: CGFloat = 60
+    @ScaledMetric(relativeTo: .title) private var badgeHeight: CGFloat = 76
     private let inset: CGFloat = 6
 
     /// The row's corner radius is the badge's radius plus the inset, so the two
@@ -235,6 +242,7 @@ private struct UpcomingRaceRow: View {
                     )
             }
             .shadow(color: .black.opacity(colorScheme == .dark ? 0.4 : 0.12), radius: 6, y: 3)
+            .accessibilityHidden(true) // The date is read from the label below.
 
             VStack(alignment: .leading, spacing: 2) {
                 Text(race.name)
@@ -248,6 +256,9 @@ private struct UpcomingRaceRow: View {
         }
         .padding(inset)
         .glassEffect(.regular, in: .rect(cornerRadius: rowCornerRadius))
+        // One VoiceOver stop per race, with the full date spoken.
+        .accessibilityElement(children: .combine)
+        .accessibilityValue(Text(race.date, format: .dateTime.weekday(.wide).month(.wide).day()))
     }
 }
 

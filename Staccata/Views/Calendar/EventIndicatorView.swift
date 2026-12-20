@@ -20,6 +20,9 @@ struct EventIndicatorView: View {
     /// Days outside the displayed month draw their marks faded.
     var isDimmed = false
 
+    /// With Increase Contrast on, faded marks are less faded.
+    @Environment(\.colorSchemeContrast) private var contrast
+
     var body: some View {
         let slotCount = min(sessions.count, M.maxDots)
         // Only dots (and the start of the dots → pills morph) overlap, so only they need gaps.
@@ -43,7 +46,8 @@ struct EventIndicatorView: View {
     private func fillColor(at index: Int) -> Color {
         let color = CalendarStyle.color(for: sessions[min(index, sessions.count - 1)].seriesID)
         guard isDimmed else { return color }
-        return color.mix(with: Color(.systemBackground), by: 1 - M.outsideMonthIndicatorOpacity)
+        let opacity = contrast == .increased ? M.outsideMonthIndicatorOpacityIncreasedContrast : M.outsideMonthIndicatorOpacity
+        return color.mix(with: Color(.systemBackground), by: 1 - opacity)
     }
 
     // MARK: Slots

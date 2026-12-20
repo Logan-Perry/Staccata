@@ -10,7 +10,6 @@ struct CalendarMetrics {
     // MARK: Header
     static let headerHeight: CGFloat = 60
     static let headerHorizontalPadding: CGFloat = 20
-    static let titleFontSize: CGFloat = 34
     /// The up/down chevron next to the month title.
     static let titleChevronWidth: CGFloat = 10
     /// Height of each chevron (from its tip to the ends of its arms).
@@ -33,10 +32,11 @@ struct CalendarMetrics {
     static let monthPickerAnchor = UnitPoint(x: 0.2, y: 0.05)
     /// The panel's size at the start of opening (and end of closing).
     static let monthPickerCollapsedScale: CGFloat = 0.3
+    /// Used instead of the springs above when Reduce Motion is on.
+    static let reducedMotionFade: Animation = .easeInOut(duration: 0.2)
 
     // MARK: Grid
     static let weekdayRowHeight: CGFloat = 34
-    static let weekdayFontSize: CGFloat = 13
     /// Space between the screen edge and the grid. Cards inherit this, so keep it at 12 or more.
     static let gridHorizontalPadding: CGFloat = 12
     /// Space between the last grid row and the sheet's top edge.
@@ -56,12 +56,16 @@ struct CalendarMetrics {
     static let detailMinimumPeek: CGFloat = 76
 
     // MARK: Day cell
-    static let dayNumberFontSize: CGFloat = 20
+    /// Largest Dynamic Type size the month grid follows. Its rows have fixed heights that the sheet
+    /// positions depend on, so text beyond this would overflow the cells.
+    static let gridMaxDynamicTypeSize: DynamicTypeSize = .xxLarge
     static let selectionCircleDiameter: CGFloat = 36
     /// Distance from the top of a cell to its first indicator.
     static let indicatorTop: CGFloat = 40
     /// Opacity of indicators on days outside the displayed month.
     static let outsideMonthIndicatorOpacity: Double = 0.4
+    /// The same, when the user has Increase Contrast turned on.
+    static let outsideMonthIndicatorOpacityIncreasedContrast: Double = 0.65
 
     // MARK: Dots
     static let maxDots = 3

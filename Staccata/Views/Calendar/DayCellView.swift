@@ -53,7 +53,7 @@ struct DayCellView: View {
                 selectionCircle
             }
             Text(day.dayNumber, format: .number)
-                .font(.system(size: M.dayNumberFontSize, weight: isSelected ? .semibold : .regular))
+                .font(.title3.weight(isSelected ? .semibold : .regular))
                 .foregroundStyle(numberColor)
         }
     }

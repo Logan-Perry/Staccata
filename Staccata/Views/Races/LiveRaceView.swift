@@ -15,11 +15,13 @@ struct LiveRaceView: View {
             VStack(alignment: .leading, spacing: 16) {
                 Text("Track")
                     .font(.title2.weight(.semibold))
+                    .accessibilityAddTraits(.isHeader)
 
                 TrackCard(race: race)
 
                 Text("Leaderboard")
                     .font(.title2.weight(.semibold))
+                    .accessibilityAddTraits(.isHeader)
                     .padding(.top, 16)
 
                 LeaderboardCard(standings: race.standings)
@@ -36,11 +38,13 @@ struct LiveRaceView: View {
                     Circle()
                         .fill(.red)
                         .frame(width: 16, height: 16)
+                        .accessibilityHidden(true)
                     Text("Live")
                         .fontWeight(.semibold)
                         .foregroundStyle(.red)
                 }
                 .padding(.horizontal, 6)
+                .accessibilityElement(children: .combine)
             }
         }
     }
@@ -83,6 +87,7 @@ private struct TrackCard: View {
             HStack(spacing: 20) {
                 ProgressView(value: Double(race.currentLap), total: Double(race.totalLaps))
                     .tint(.red)
+                    .accessibilityHidden(true) // The text beside it says the same thing.
 
                 Text("Lap \(race.currentLap) of \(race.totalLaps)")
                     .font(.subheadline)
@@ -113,6 +118,7 @@ private struct LeaderboardCard: View {
                     Text(standing.gap)
                         .foregroundStyle(.secondary)
                 }
+                .accessibilityElement(children: .combine)
             }
         }
         .padding(.horizontal, 20)

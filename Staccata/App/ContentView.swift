@@ -21,13 +21,13 @@ struct ContentView: View {
                 HomeView(onShowUpcoming: { selectedTab = .upcoming })
             }
             Tab("News", systemImage: "text.document", value: .news) {
-                Text("News")
+                ContentUnavailableView("News is coming soon", systemImage: "text.document", description: Text("Race news and headlines will show up here."))
             }
             Tab("Calendar", systemImage: "calendar", value: .upcoming) {
                 CalendarScreen(viewModel: calendarViewModel)
             }
             Tab("Results", systemImage: "flag", value: .results) {
-                Text("Results")
+                ContentUnavailableView("Results are coming soon", systemImage: "flag", description: Text("Finishing orders and standings will show up here."))
             }
         }
     }

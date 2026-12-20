@@ -20,7 +20,9 @@ struct CalendarHeaderView: View {
             Button(action: onTitleTapped) {
                 HStack(alignment: .firstTextBaseline, spacing: 8) {
                     Text(title)
-                        .font(.system(size: M.titleFontSize, weight: .bold))
+                        .font(.largeTitle.bold())
+                        // Scales with Dynamic Type, up to the size that still fits the fixed-height header.
+                        .dynamicTypeSize(...DynamicTypeSize.xxLarge)
                         .foregroundStyle(.primary)
                         .contentTransition(.opacity)
                     UpDownChevronShape(gap: M.titleChevronGap, lineWidth: M.titleChevronLineWidth)
@@ -39,7 +41,7 @@ struct CalendarHeaderView: View {
             Spacer()
 
             toolbarButton(systemImage: "person.fill", label: "Profile", action: .profile)
-                .font(.title3.weight(.medium))
+                .font(.body.weight(.medium))
                 .foregroundStyle(.primary)
                 .buttonStyle(.plain)
                 .glassEffect(.regular.interactive(), in: .circle)
