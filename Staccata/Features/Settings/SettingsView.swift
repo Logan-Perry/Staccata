@@ -333,15 +333,17 @@ struct InfoPageView: View {
 
     var body: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: 16) {
+            LazyVStack(alignment: .leading, spacing: 16) {
                 switch page {
                 case .dataSources:
-                    Text("Circuit outlines")
-                        .font(.title3.bold())
-                        .accessibilityAddTraits(.isHeader)
-                    Text(app.library.circuitLicense)
-                        .font(.footnote)
-                        .foregroundStyle(Color(.inkSecondary))
+                    heading("About this app")
+                    ForEach(app.library.credits.about, id: \.self) { Text($0).font(.body) }
+                    heading("Circuit outlines").padding(.top, 8)
+                    ForEach(Array(app.library.credits.sources.enumerated()), id: \.offset) { _, paragraph in
+                        Text(paragraph)
+                            .font(.footnote)
+                            .foregroundStyle(Color(.inkSecondary))
+                    }
                 case .terms, .privacy:
                     // Stand-ins until the real pages exist.
                     Text("This page is not ready yet.")
@@ -356,6 +358,12 @@ struct InfoPageView: View {
         .background(Color(.sheetBackground))
         .navigationTitle(page.title)
         .navigationBarTitleDisplayMode(.inline)
+    }
+
+    private func heading(_ text: String) -> some View {
+        Text(text)
+            .font(.title3.bold())
+            .accessibilityAddTraits(.isHeader)
     }
 }
 

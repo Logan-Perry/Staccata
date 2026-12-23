@@ -94,6 +94,771 @@
      "detail": "Points are on offer on Saturday too"
     }
    ]
+  },
+  {
+   "weekendId": "indycar-2026-gateway",
+   "weather": null,
+   "facts": [
+    [
+     "1.25 mi",
+     "Lap length"
+    ],
+    [
+     "4",
+     "Corners"
+    ],
+    [
+     "260",
+     "Laps"
+    ]
+   ],
+   "watch": []
+  },
+  {
+   "weekendId": "wec-2026-le-mans",
+   "weather": null,
+   "facts": [
+    [
+     "13.626 km",
+     "Lap length"
+    ],
+    [
+     "38",
+     "Corners"
+    ],
+    [
+     "24 hours",
+     "Race length"
+    ]
+   ],
+   "watch": []
+  },
+  {
+   "weekendId": "indycar-2026-road-america",
+   "weather": null,
+   "facts": [
+    [
+     "4.014 mi",
+     "Lap length"
+    ],
+    [
+     "14",
+     "Corners"
+    ],
+    [
+     "55",
+     "Laps"
+    ]
+   ],
+   "watch": []
+  },
+  {
+   "weekendId": "wec-2026-sao-paulo",
+   "weather": null,
+   "facts": [
+    [
+     "4.309 km",
+     "Lap length"
+    ],
+    [
+     "15",
+     "Corners"
+    ],
+    [
+     "6 hours",
+     "Race length"
+    ]
+   ],
+   "watch": [
+    {
+     "icon": "trophy",
+     "title": "Cadillac won here last year",
+     "detail": "The No. 12 car, for its first WEC victory"
+    },
+    {
+     "icon": "stopwatch",
+     "title": "It starts at 11:30 AM in São Paulo",
+     "detail": "And finishes at 5:30 PM local time"
+    }
+   ]
+  },
+  {
+   "weekendId": "indycar-2026-mid-ohio",
+   "weather": null,
+   "facts": [
+    [
+     "2.258 mi",
+     "Lap length"
+    ],
+    [
+     "13",
+     "Corners"
+    ],
+    [
+     "90",
+     "Laps"
+    ]
+   ],
+   "watch": [
+    {
+     "icon": "trophy",
+     "title": "Scott Dixon won here last year",
+     "detail": "From ninth on the grid"
+    },
+    {
+     "icon": "stopwatch",
+     "title": "Passing is hard here",
+     "detail": "13 corners in 2.258 miles"
+    }
+   ]
+  },
+  {
+   "weekendId": "imsa-2026-ctmp",
+   "weather": null,
+   "facts": [
+    [
+     "2.459 mi",
+     "Lap length"
+    ],
+    [
+     "10",
+     "Corners"
+    ],
+    [
+     "2 h 40 m",
+     "Race length"
+    ]
+   ],
+   "watch": [
+    {
+     "icon": "trophy",
+     "title": "Ferrari won GTD Pro here last year",
+     "detail": "Albert Costa and Giacomo Altoè, from last"
+    },
+    {
+     "icon": "stopwatch",
+     "title": "No GTP cars this weekend",
+     "detail": "LMP2 cars race for the overall win"
+    }
+   ]
+  },
+  {
+   "weekendId": "f1-2026-belgium",
+   "weather": null,
+   "facts": [
+    [
+     "7.004 km",
+     "Lap length"
+    ],
+    [
+     "19",
+     "Corners"
+    ],
+    [
+     "44",
+     "Laps"
+    ]
+   ],
+   "watch": [
+    {
+     "icon": "trophy",
+     "title": "Oscar Piastri won here last year",
+     "detail": "McLaren finished first and second"
+    },
+    {
+     "icon": "stopwatch",
+     "title": "The longest lap of the season",
+     "detail": "7.004 km through the Ardennes"
+    }
+   ]
+  },
+  {
+   "weekendId": "indycar-2026-nashville",
+   "weather": null,
+   "facts": [
+    [
+     "1.33 mi",
+     "Lap length"
+    ],
+    [
+     "4",
+     "Corners"
+    ],
+    [
+     "Oval",
+     "Track type"
+    ]
+   ],
+   "watch": [
+    {
+     "icon": "trophy",
+     "title": "Josef Newgarden won here last year",
+     "detail": "Ahead of Alex Palou"
+    },
+    {
+     "icon": "stopwatch",
+     "title": "The race starts in the evening",
+     "detail": "Coverage begins at 5:30 PM ET"
+    }
+   ]
+  },
+  {
+   "weekendId": "gtwc-2026-misano",
+   "weather": null,
+   "facts": [
+    [
+     "4.226 km",
+     "Lap length"
+    ],
+    [
+     "16",
+     "Corners"
+    ],
+    [
+     "1 hour",
+     "Each race"
+    ]
+   ],
+   "watch": [
+    {
+     "icon": "trophy",
+     "title": "McLaren won Race 2 here last year",
+     "detail": "Marvin Kirchhöfer and Benjamin Goethe"
+    },
+    {
+     "icon": "stopwatch",
+     "title": "Two races this weekend",
+     "detail": "One on Saturday, one on Sunday"
+    }
+   ]
+  },
+  {
+   "weekendId": "f1-2026-hungary",
+   "weather": null,
+   "facts": [
+    [
+     "4.381 km",
+     "Lap length"
+    ],
+    [
+     "14",
+     "Corners"
+    ],
+    [
+     "70",
+     "Laps"
+    ]
+   ],
+   "watch": [
+    {
+     "icon": "trophy",
+     "title": "Lando Norris won here last year",
+     "detail": "Just ahead of Oscar Piastri"
+    },
+    {
+     "icon": "stopwatch",
+     "title": "Passing is hard here",
+     "detail": "So Saturday qualifying matters more"
+    }
+   ]
+  },
+  {
+   "weekendId": "imsa-2026-road-america",
+   "weather": null,
+   "facts": [
+    [
+     "4.048 mi",
+     "Lap length"
+    ],
+    [
+     "14",
+     "Corners"
+    ],
+    [
+     "6 hours",
+     "Race length"
+    ]
+   ],
+   "watch": [
+    {
+     "icon": "trophy",
+     "title": "BMW won here last year",
+     "detail": "Philipp Eng and Dries Vanthoor, No. 24"
+    },
+    {
+     "icon": "stopwatch",
+     "title": "Now a six hour race",
+     "detail": "Last year it was 2 hours 40 minutes"
+    }
+   ]
+  },
+  {
+   "weekendId": "gtwc-2026-magny-cours",
+   "weather": null,
+   "facts": [
+    [
+     "4.411 km",
+     "Lap length"
+    ],
+    [
+     "17",
+     "Corners"
+    ],
+    [
+     "1 hour",
+     "Each race"
+    ]
+   ],
+   "watch": [
+    {
+     "icon": "trophy",
+     "title": "McLaren won Race 2 here last year",
+     "detail": "Marvin Kirchhöfer and Benjamin Goethe"
+    },
+    {
+     "icon": "stopwatch",
+     "title": "Two races this weekend",
+     "detail": "One on Saturday, one on Sunday"
+    }
+   ]
+  },
+  {
+   "weekendId": "indycar-2026-portland",
+   "weather": null,
+   "facts": [
+    [
+     "1.964 mi",
+     "Lap length"
+    ],
+    [
+     "12",
+     "Corners"
+    ],
+    [
+     "110",
+     "Laps"
+    ]
+   ],
+   "watch": [
+    {
+     "icon": "trophy",
+     "title": "Will Power won here last year",
+     "detail": "And the year before that"
+    },
+    {
+     "icon": "stopwatch",
+     "title": "The first corner is tight",
+     "detail": "A long straight leads into a slow chicane"
+    }
+   ]
+  },
+  {
+   "weekendId": "indycar-2026-markham",
+   "weather": null,
+   "facts": [
+    [
+     "2.19 mi",
+     "Lap length"
+    ],
+    [
+     "12",
+     "Corners"
+    ],
+    [
+     "90",
+     "Laps"
+    ]
+   ],
+   "watch": [
+    {
+     "icon": "trophy",
+     "title": "The first IndyCar race in Markham",
+     "detail": "It replaces the race in Toronto"
+    },
+    {
+     "icon": "stopwatch",
+     "title": "A street course",
+     "detail": "Nobody has raced on it before"
+    }
+   ]
+  },
+  {
+   "weekendId": "f1-2026-netherlands",
+   "weather": null,
+   "facts": [
+    [
+     "4.259 km",
+     "Lap length"
+    ],
+    [
+     "14",
+     "Corners"
+    ],
+    [
+     "72",
+     "Laps"
+    ]
+   ],
+   "watch": [
+    {
+     "icon": "trophy",
+     "title": "Oscar Piastri won here last year",
+     "detail": "He started from pole position"
+    },
+    {
+     "icon": "stopwatch",
+     "title": "This is a sprint weekend",
+     "detail": "Points are on offer on Saturday too"
+    }
+   ]
+  },
+  {
+   "weekendId": "imsa-2026-vir",
+   "weather": null,
+   "facts": [
+    [
+     "3.27 mi",
+     "Lap length"
+    ],
+    [
+     "17",
+     "Corners"
+    ],
+    [
+     "2 h 40 m",
+     "Race length"
+    ]
+   ],
+   "watch": [
+    {
+     "icon": "trophy",
+     "title": "Corvette won here last year",
+     "detail": "Antonio Garcia and Alexander Sims, No. 3"
+    },
+    {
+     "icon": "stopwatch",
+     "title": "Only GT cars this weekend",
+     "detail": "No prototypes at this round"
+    }
+   ]
+  },
+  {
+   "weekendId": "indycar-2026-washington-dc",
+   "weather": null,
+   "facts": [
+    [
+     "1.7 mi",
+     "Lap length"
+    ],
+    [
+     "7",
+     "Corners"
+    ],
+    [
+     "147",
+     "Laps"
+    ]
+   ],
+   "watch": [
+    {
+     "icon": "trophy",
+     "title": "The first IndyCar race in Washington",
+     "detail": "On the streets around the National Mall"
+    },
+    {
+     "icon": "stopwatch",
+     "title": "The start is on 3rd Street",
+     "detail": "Just west of the U.S. Capitol"
+    }
+   ]
+  },
+  {
+   "weekendId": "indycar-2026-milwaukee",
+   "weather": null,
+   "facts": [
+    [
+     "1.015 mi",
+     "Lap length"
+    ],
+    [
+     "4",
+     "Corners"
+    ],
+    [
+     "2",
+     "Races"
+    ]
+   ],
+   "watch": [
+    {
+     "icon": "trophy",
+     "title": "Christian Rasmussen won here last year",
+     "detail": "His first IndyCar victory"
+    },
+    {
+     "icon": "stopwatch",
+     "title": "Two races this weekend",
+     "detail": "One on Saturday, one on Sunday"
+    }
+   ]
+  },
+  {
+   "weekendId": "gtwc-2026-nurburgring",
+   "weather": null,
+   "facts": [
+    [
+     "5.137 km",
+     "Lap length"
+    ],
+    [
+     "3 hours",
+     "Race length"
+    ]
+   ],
+   "watch": [
+    {
+     "icon": "trophy",
+     "title": "BMW won here last year",
+     "detail": "Farfus, Krohn and Marciello, No. 98"
+    },
+    {
+     "icon": "stopwatch",
+     "title": "The title fight is close to its end",
+     "detail": "Only Portimão is left for the endurance cars"
+    }
+   ]
+  },
+  {
+   "weekendId": "f1-2026-italy",
+   "weather": null,
+   "facts": [
+    [
+     "5.793 km",
+     "Lap length"
+    ],
+    [
+     "11",
+     "Corners"
+    ],
+    [
+     "53",
+     "Laps"
+    ]
+   ],
+   "watch": [
+    {
+     "icon": "trophy",
+     "title": "Max Verstappen won here last year",
+     "detail": "He started from pole position"
+    },
+    {
+     "icon": "stopwatch",
+     "title": "The fastest track of the season",
+     "detail": "Long straights and very little wing"
+    }
+   ]
+  },
+  {
+   "weekendId": "wec-2026-cota",
+   "weather": null,
+   "facts": [
+    [
+     "5.513 km",
+     "Lap length"
+    ],
+    [
+     "20",
+     "Corners"
+    ],
+    [
+     "6 hours",
+     "Race length"
+    ]
+   ],
+   "watch": [
+    {
+     "icon": "trophy",
+     "title": "Porsche won here last year",
+     "detail": "The No. 6 car, in a very wet race"
+    },
+    {
+     "icon": "stopwatch",
+     "title": "The race starts at 1 PM in Austin",
+     "detail": "And finishes at 7 PM local time"
+    }
+   ]
+  },
+  {
+   "weekendId": "indycar-2026-laguna-seca",
+   "weather": null,
+   "facts": [
+    [
+     "2.238 mi",
+     "Lap length"
+    ],
+    [
+     "11",
+     "Corners"
+    ]
+   ],
+   "watch": [
+    {
+     "icon": "trophy",
+     "title": "Alex Palou won here last year",
+     "detail": "He started from pole position"
+    },
+    {
+     "icon": "stopwatch",
+     "title": "This is the last race of the season",
+     "detail": "The title is settled by Sunday night"
+    }
+   ]
+  },
+  {
+   "weekendId": "f1-2026-spain-madrid",
+   "weather": null,
+   "facts": [
+    [
+     "5.474 km",
+     "Lap length"
+    ],
+    [
+     "22",
+     "Corners"
+    ]
+   ],
+   "watch": [
+    {
+     "icon": "trophy",
+     "title": "The first Formula 1 race on this track",
+     "detail": "Madrid last had a Grand Prix in 1981"
+    },
+    {
+     "icon": "stopwatch",
+     "title": "Part street, part new track",
+     "detail": "Nobody has old notes to rely on"
+    }
+   ]
+  },
+  {
+   "weekendId": "gtwc-2026-zandvoort",
+   "weather": null,
+   "facts": [
+    [
+     "4.259 km",
+     "Lap length"
+    ],
+    [
+     "14",
+     "Corners"
+    ],
+    [
+     "1 hour",
+     "Each race"
+    ]
+   ],
+   "watch": [
+    {
+     "icon": "trophy",
+     "title": "Porsche won Race 1 here last year",
+     "detail": "Patric Niederhauser and Sven Müller"
+    },
+    {
+     "icon": "stopwatch",
+     "title": "Two races this weekend",
+     "detail": "One on Saturday, one on Sunday"
+    }
+   ]
+  },
+  {
+   "weekendId": "imsa-2026-indianapolis",
+   "weather": null,
+   "facts": [
+    [
+     "2.439 mi",
+     "Lap length"
+    ],
+    [
+     "14",
+     "Corners"
+    ],
+    [
+     "2 h 40 m",
+     "Race length"
+    ]
+   ],
+   "watch": [
+    {
+     "icon": "trophy",
+     "title": "Cadillac won here last year",
+     "detail": "The No. 31 car, from pole position"
+    },
+    {
+     "icon": "stopwatch",
+     "title": "A shorter race this year",
+     "detail": "Last year it was six hours"
+    }
+   ]
+  },
+  {
+   "weekendId": "f1-2026-azerbaijan",
+   "weather": null,
+   "facts": [
+    [
+     "6.003 km",
+     "Lap length"
+    ],
+    [
+     "20",
+     "Corners"
+    ],
+    [
+     "51",
+     "Laps"
+    ]
+   ],
+   "watch": [
+    {
+     "icon": "trophy",
+     "title": "Max Verstappen won here last year",
+     "detail": "He started from pole position"
+    },
+    {
+     "icon": "stopwatch",
+     "title": "The race is on Saturday",
+     "detail": "Qualifying is on Friday"
+    }
+   ]
+  },
+  {
+   "weekendId": "wec-2026-fuji",
+   "weather": null,
+   "facts": [
+    [
+     "4.563 km",
+     "Lap length"
+    ],
+    [
+     "16",
+     "Corners"
+    ],
+    [
+     "6 hours",
+     "Race length"
+    ]
+   ],
+   "watch": [
+    {
+     "icon": "trophy",
+     "title": "Alpine won here last year",
+     "detail": "The No. 35 car"
+    },
+    {
+     "icon": "stopwatch",
+     "title": "It starts on Saturday night in the US",
+     "detail": "That is Sunday morning in Japan"
+    }
+   ]
   }
  ]
 }

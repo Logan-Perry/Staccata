@@ -16,8 +16,8 @@ nonisolated protocol WeekendRepository: Sendable {
 nonisolated protocol LiveRaceRepository: Sendable {
     func liveRaces() async throws -> [LiveRace]
     func circuitPaths() async throws -> [String: [CGPoint]]
-    /// The license text that has to be shown with the circuit outlines.
-    func circuitLicense() async throws -> String
+    /// The credits that have to be shown with the circuit pictures.
+    func credits() async throws -> Credits
 }
 
 nonisolated protocol ResultsRepository: Sendable {
@@ -58,15 +58,11 @@ nonisolated struct BundledJSONLiveRaceRepository: LiveRaceRepository {
         return file.circuits
     }
 
-    func circuitLicense() async throws -> String {
+    func credits() async throws -> Credits {
         guard let url = Bundle.main.url(forResource: "LICENSE-circuits", withExtension: "txt") else {
             throw RaceRepositoryError.missingResource("LICENSE-circuits")
         }
-        // The file breaks lines at a fixed width. Keep only the breaks between paragraphs.
-        return try String(contentsOf: url, encoding: .utf8)
-            .components(separatedBy: "\n\n")
-            .map { $0.split(separator: "\n").joined(separator: " ") }
-            .joined(separator: "\n\n")
+        return Credits(text: try String(contentsOf: url, encoding: .utf8))
     }
 }
 

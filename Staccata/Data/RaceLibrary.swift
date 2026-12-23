@@ -22,7 +22,7 @@ final class RaceLibrary {
     private(set) var search: SearchFile?
     private(set) var liveRaces: [LiveRace] = []
     private(set) var circuitPaths: [String: [CGPoint]] = [:]
-    private(set) var circuitLicense = ""
+    private(set) var credits = Credits(text: "")
     private var details: [String: RaceDetail] = [:]
     /// Weekend ID to result ID.
     private var resultIDs: [String: String] = [:]
@@ -50,7 +50,7 @@ final class RaceLibrary {
             search = try await dependencies.searchRepository.search()
             liveRaces = try await dependencies.liveRaceRepository.liveRaces()
             circuitPaths = try await dependencies.liveRaceRepository.circuitPaths()
-            circuitLicense = try await dependencies.liveRaceRepository.circuitLicense()
+            credits = try await dependencies.liveRaceRepository.credits()
             resultIDs = Self.match(results: results, weekends: weekends)
             phase = .loaded
         } catch {
@@ -69,6 +69,25 @@ final class RaceLibrary {
     func path(forImage name: String?) -> [CGPoint] {
         guard let name else { return [] }
         return circuitPaths[name.replacingOccurrences(of: "circuit-", with: "")] ?? []
+    }
+
+    /// How far a circuit picture can move up under the page header before the track touches the text,
+    /// which fills about the left half of the width.
+    func headerOverlap(forImage name: String?, preferred: CGFloat) -> CGFloat {
+        let pictureHeight: CGFloat = 315
+        let halfTrack: CGFloat = 14
+        guard let top = path(forImage: name).filter({ $0.x < 0.5 }).map(\.y).min() else { return preferred }
+        return max(0, min(preferred, top * pictureHeight - halfTrack))
+    }
+
+    /// The empty space above and below the track in its picture that Today can close up, so the track sits
+    /// under the date and the card starts just below it without covering it.
+    func heroTrim(forImage name: String?) -> (top: CGFloat, bottom: CGFloat) {
+        let pictureHeight: CGFloat = 315
+        let ys = path(forImage: name).map(\.y)
+        guard let top = ys.min(), let bottom = ys.max() else { return (0, 0) }
+        // Above: the date, a gap and half a car. Below: the side of the track, its shadow and a gap.
+        return (max(0, top * pictureHeight - 44), max(0, (1 - bottom) * pictureHeight - 34))
     }
 
     /// Joins the schedule with the display details. Weekends without details use the session's own name.

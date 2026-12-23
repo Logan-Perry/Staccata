@@ -75,7 +75,7 @@
   {
    "title": "Indianapolis",
    "subtitle": "Road course, Indiana",
-   "image": "circuit-indy",
+   "image": "circuit-indianapolis-purple",
    "opens": "schedule"
   }
  ],
@@ -104,7 +104,7 @@
   {
    "series": "INDYCAR",
    "label": "IndyCar",
-   "image": "circuit-indy",
+   "image": "circuit-indianapolis-purple",
    "opens": "standings:INDYCAR",
    "wide": false
   },
