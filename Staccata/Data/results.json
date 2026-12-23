@@ -1,0 +1,409 @@
+{
+ "note": "Real 2026 results. gapSeconds null means the gap is not known: show nothing there, and leave out the At the flag chart.",
+ "results": [
+  {
+   "id": "road",
+   "series": "INDYCAR",
+   "group": "June 21",
+   "date": "June 21",
+   "tileTitle": "Road America",
+   "tileWinner": "Lundgaard",
+   "tileDetail": "Arrow McLaren",
+   "tileMargin": "+0.6s",
+   "title": "Road America",
+   "seriesLabel": "IndyCar",
+   "winner": "Lundgaard",
+   "winnerDetail": "Arrow McLaren, by 0.6 seconds",
+   "winningTime": "1:51:06.443",
+   "numberImage": "number-7-indycar",
+   "listTitle": "Top five",
+   "finishers": [
+    {
+     "position": 1,
+     "name": "Lundgaard",
+     "team": "Arrow McLaren",
+     "gapSeconds": 0
+    },
+    {
+     "position": 2,
+     "name": "Malukas",
+     "team": "Team Penske",
+     "gapSeconds": 0.624
+    },
+    {
+     "position": 3,
+     "name": "Power",
+     "team": "Andretti Global",
+     "gapSeconds": 1.557
+    },
+    {
+     "position": 4,
+     "name": "Simpson",
+     "team": "Chip Ganassi Racing",
+     "gapSeconds": 2.31
+    },
+    {
+     "position": 5,
+     "name": "Palou",
+     "team": "Chip Ganassi Racing",
+     "gapSeconds": 2.968
+    }
+   ],
+   "didNotFinish": null
+  },
+  {
+   "id": "barca",
+   "series": "F1",
+   "group": "June 14",
+   "date": "June 14",
+   "tileTitle": "Barcelona",
+   "tileWinner": "Hamilton",
+   "tileDetail": "Ferrari",
+   "tileMargin": "+19.6s",
+   "title": "Barcelona Grand Prix",
+   "seriesLabel": "Formula 1",
+   "winner": "Hamilton",
+   "winnerDetail": "Ferrari, by 19.6 seconds",
+   "winningTime": "1:32:28.105",
+   "numberImage": "number-44",
+   "listTitle": "Top five",
+   "finishers": [
+    {
+     "position": 1,
+     "name": "Hamilton",
+     "team": "Ferrari",
+     "gapSeconds": 0
+    },
+    {
+     "position": 2,
+     "name": "Russell",
+     "team": "Mercedes",
+     "gapSeconds": 19.561
+    },
+    {
+     "position": 3,
+     "name": "Norris",
+     "team": "McLaren",
+     "gapSeconds": 23.719
+    },
+    {
+     "position": 4,
+     "name": "Verstappen",
+     "team": "Red Bull",
+     "gapSeconds": 40.497
+    },
+    {
+     "position": 5,
+     "name": "Piastri",
+     "team": "McLaren",
+     "gapSeconds": 58.661
+    }
+   ],
+   "didNotFinish": null
+  },
+  {
+   "id": "lemans",
+   "series": "WEC",
+   "group": "June 14",
+   "date": "June 14",
+   "tileTitle": "Le Mans",
+   "tileWinner": "Toyota",
+   "tileDetail": "381 laps",
+   "tileMargin": "+10.9s",
+   "title": "24 Hours of Le Mans",
+   "seriesLabel": "WEC",
+   "winner": "Toyota No. 7",
+   "winnerDetail": "Kobayashi, Conway, de Vries",
+   "winningTime": "381 laps",
+   "numberImage": "number-7-wec",
+   "listTitle": "Top five",
+   "finishers": [
+    {
+     "position": 1,
+     "name": "No. 7 Toyota",
+     "team": "Kobayashi, Conway, de Vries",
+     "gapSeconds": 0
+    },
+    {
+     "position": 2,
+     "name": "No. 20 BMW",
+     "team": "Frijns, Rast, van der Linde",
+     "gapSeconds": 10.913
+    },
+    {
+     "position": 3,
+     "name": "No. 8 Toyota",
+     "team": "Buemi, Hartley, Hirakawa",
+     "gapSeconds": 20.417
+    },
+    {
+     "position": 4,
+     "name": "No. 12 Cadillac",
+     "team": "Deletraz, Stevens, Nato",
+     "gapSeconds": 32.381
+    },
+    {
+     "position": 5,
+     "name": "No. 51 Ferrari",
+     "team": "Pier Guidi, Calado, Giovinazzi",
+     "gapSeconds": 142.423
+    }
+   ],
+   "didNotFinish": null
+  },
+  {
+   "id": "monaco",
+   "series": "F1",
+   "group": "June 7",
+   "date": "June 7",
+   "tileTitle": "Monaco",
+   "tileWinner": "Antonelli",
+   "tileDetail": "Mercedes",
+   "tileMargin": "+6.3s",
+   "title": "Monaco Grand Prix",
+   "seriesLabel": "Formula 1",
+   "winner": "Antonelli",
+   "winnerDetail": "Mercedes, by 6.3 seconds",
+   "winningTime": "2:23:31.243",
+   "numberImage": "number-12",
+   "listTitle": "Classification",
+   "finishers": [
+    {
+     "position": 1,
+     "name": "Antonelli",
+     "team": "Mercedes",
+     "gapSeconds": 0
+    },
+    {
+     "position": 2,
+     "name": "Hamilton",
+     "team": "Ferrari",
+     "gapSeconds": 6.271
+    },
+    {
+     "position": 3,
+     "name": "Hadjar",
+     "team": "Red Bull",
+     "gapSeconds": 23.394
+    },
+    {
+     "position": 4,
+     "name": "Piastri",
+     "team": "McLaren",
+     "gapSeconds": 24.261
+    },
+    {
+     "position": 5,
+     "name": "Lawson",
+     "team": "Racing Bulls",
+     "gapSeconds": 26.553
+    },
+    {
+     "position": 6,
+     "name": "Lindblad",
+     "team": "Racing Bulls",
+     "gapSeconds": 29.01
+    },
+    {
+     "position": 7,
+     "name": "Gasly",
+     "team": "Alpine",
+     "gapSeconds": 30.369
+    },
+    {
+     "position": 8,
+     "name": "Albon",
+     "team": "Williams",
+     "gapSeconds": 33.413
+    },
+    {
+     "position": 9,
+     "name": "Ocon",
+     "team": "Haas",
+     "gapSeconds": 37.41
+    },
+    {
+     "position": 10,
+     "name": "Alonso",
+     "team": "Aston Martin",
+     "gapSeconds": 41.899
+    },
+    {
+     "position": 11,
+     "name": "Bortoleto",
+     "team": "Audi",
+     "gapSeconds": 42.748
+    },
+    {
+     "position": 12,
+     "name": "Russell",
+     "team": "Mercedes",
+     "gapSeconds": 43.353
+    },
+    {
+     "position": 13,
+     "name": "Hulkenberg",
+     "team": "Audi",
+     "gapSeconds": 44.102
+    },
+    {
+     "position": 14,
+     "name": "Colapinto",
+     "team": "Alpine",
+     "gapSeconds": 48.964
+    },
+    {
+     "position": 15,
+     "name": "Perez",
+     "team": "Cadillac",
+     "gapSeconds": 49.153
+    }
+   ],
+   "didNotFinish": "Sainz, Leclerc, Stroll, Norris, Bearman, Bottas, Verstappen"
+  },
+  {
+   "id": "gate",
+   "series": "INDYCAR",
+   "group": "June 7",
+   "date": "June 7",
+   "tileTitle": "Gateway",
+   "tileWinner": "Newgarden",
+   "tileDetail": "Team Penske",
+   "tileMargin": "+0.7s",
+   "title": "Gateway",
+   "seriesLabel": "IndyCar",
+   "winner": "Newgarden",
+   "winnerDetail": "Team Penske, by 0.7 seconds",
+   "winningTime": "2:25:26.767",
+   "numberImage": "number-2",
+   "listTitle": "Top five",
+   "finishers": [
+    {
+     "position": 1,
+     "name": "Newgarden",
+     "team": "Team Penske",
+     "gapSeconds": 0
+    },
+    {
+     "position": 2,
+     "name": "Ericsson",
+     "team": "Andretti Global",
+     "gapSeconds": 0.661
+    },
+    {
+     "position": 3,
+     "name": "Rasmussen",
+     "team": "ECR",
+     "gapSeconds": null
+    },
+    {
+     "position": 4,
+     "name": "VeeKay",
+     "team": "Juncos Hollinger Racing",
+     "gapSeconds": null
+    },
+    {
+     "position": 5,
+     "name": "McLaughlin",
+     "team": "Team Penske",
+     "gapSeconds": null
+    }
+   ],
+   "didNotFinish": null
+  },
+  {
+   "id": "detroit",
+   "series": "IMSA",
+   "group": "May",
+   "date": "May 30",
+   "tileTitle": "Detroit",
+   "tileWinner": "Cadillac",
+   "tileDetail": "82 laps",
+   "tileMargin": "+6.0s",
+   "title": "Detroit",
+   "seriesLabel": "IMSA",
+   "winner": "Cadillac No. 31",
+   "winnerDetail": "Aitken and Bamber, by 6 seconds",
+   "winningTime": "82 laps",
+   "numberImage": "number-31",
+   "listTitle": "Top five",
+   "finishers": [
+    {
+     "position": 1,
+     "name": "No. 31 Cadillac",
+     "team": "Aitken, Bamber",
+     "gapSeconds": 0
+    },
+    {
+     "position": 2,
+     "name": "No. 25 BMW",
+     "team": "Eng, Wittmann",
+     "gapSeconds": null
+    },
+    {
+     "position": 3,
+     "name": "No. 10 Cadillac",
+     "team": "Taylor, Albuquerque",
+     "gapSeconds": null
+    },
+    {
+     "position": 4,
+     "name": "No. 93 Acura",
+     "team": "van der Zande, Yelloly",
+     "gapSeconds": null
+    },
+    {
+     "position": 5,
+     "name": "No. 7 Porsche",
+     "team": "Nasr, Andlauer",
+     "gapSeconds": null
+    }
+   ],
+   "didNotFinish": null
+  },
+  {
+   "id": "canada",
+   "series": "F1",
+   "group": "May",
+   "date": "May 24",
+   "tileTitle": "Canada",
+   "tileWinner": "Antonelli",
+   "tileDetail": "Mercedes",
+   "tileMargin": "+10.8s",
+   "title": "Canadian Grand Prix",
+   "seriesLabel": "Formula 1",
+   "winner": "Antonelli",
+   "winnerDetail": "Mercedes, by 10.8 seconds",
+   "winningTime": "1:28:15.758",
+   "numberImage": "number-12",
+   "listTitle": "Top four",
+   "finishers": [
+    {
+     "position": 1,
+     "name": "Antonelli",
+     "team": "Mercedes",
+     "gapSeconds": 0
+    },
+    {
+     "position": 2,
+     "name": "Hamilton",
+     "team": "Ferrari",
+     "gapSeconds": 10.768
+    },
+    {
+     "position": 3,
+     "name": "Verstappen",
+     "team": "Red Bull",
+     "gapSeconds": 11.276
+    },
+    {
+     "position": 4,
+     "name": "Leclerc",
+     "team": "Ferrari",
+     "gapSeconds": 44.151
+    }
+   ],
+   "didNotFinish": null
+  }
+ ]
+}

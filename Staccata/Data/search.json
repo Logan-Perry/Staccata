@@ -1,0 +1,141 @@
+{
+ "placeholder": "Races, drivers, circuits",
+ "recentSample": [
+  "Silverstone",
+  "Hamilton",
+  "Spa"
+ ],
+ "items": [
+  {
+   "title": "Austrian Grand Prix",
+   "subtitle": "Live now, Formula 1",
+   "image": "circuit-austria",
+   "opens": "liveRace:f1-2026-austria"
+  },
+  {
+   "title": "24 Hours of Spa",
+   "subtitle": "Live now, GT World Challenge",
+   "image": "circuit-spa",
+   "opens": "liveRace:gtwc-2026-spa-24h"
+  },
+  {
+   "title": "6 Hours of The Glen",
+   "subtitle": "Today at 12:10 PM, IMSA",
+   "image": "circuit-glen",
+   "opens": "race:imsa-2026-watkins-glen"
+  },
+  {
+   "title": "British Grand Prix",
+   "subtitle": "Sunday, July 5, Formula 1",
+   "image": "circuit-silverstone",
+   "opens": "race:f1-2026-britain"
+  },
+  {
+   "title": "Kimi Antonelli",
+   "subtitle": "Mercedes, Formula 1",
+   "image": "number-12",
+   "opens": "standings:F1"
+  },
+  {
+   "title": "Lewis Hamilton",
+   "subtitle": "Ferrari, Formula 1",
+   "image": "number-44",
+   "opens": "standings:F1"
+  },
+  {
+   "title": "Christian Lundgaard",
+   "subtitle": "Arrow McLaren, IndyCar",
+   "image": "number-7-indycar",
+   "opens": "standings:INDYCAR"
+  },
+  {
+   "title": "Josef Newgarden",
+   "subtitle": "Team Penske, IndyCar",
+   "image": "number-2",
+   "opens": "standings:INDYCAR"
+  },
+  {
+   "title": "Interlagos",
+   "subtitle": "São Paulo, Brazil",
+   "image": "circuit-interlagos",
+   "opens": "race:wec-2026-sao-paulo"
+  },
+  {
+   "title": "Monza",
+   "subtitle": "Monza, Italy",
+   "image": "circuit-monza",
+   "opens": "schedule"
+  },
+  {
+   "title": "Suzuka",
+   "subtitle": "Suzuka, Japan",
+   "image": "circuit-suzuka",
+   "opens": "schedule"
+  },
+  {
+   "title": "Indianapolis",
+   "subtitle": "Road course, Indiana",
+   "image": "circuit-indy",
+   "opens": "schedule"
+  }
+ ],
+ "seriesTiles": [
+  {
+   "series": "F1",
+   "label": "Formula 1",
+   "image": "circuit-barcelona",
+   "opens": "standings:F1",
+   "wide": false
+  },
+  {
+   "series": "WEC",
+   "label": "WEC",
+   "image": "circuit-interlagos",
+   "opens": "schedule",
+   "wide": false
+  },
+  {
+   "series": "IMSA",
+   "label": "IMSA",
+   "image": "circuit-glen",
+   "opens": "race:imsa-2026-watkins-glen",
+   "wide": false
+  },
+  {
+   "series": "INDYCAR",
+   "label": "IndyCar",
+   "image": "circuit-indy",
+   "opens": "standings:INDYCAR",
+   "wide": false
+  },
+  {
+   "series": "GTWC",
+   "label": "GT World Challenge",
+   "image": "circuit-spa",
+   "opens": "liveRace:gtwc-2026-spa-24h",
+   "wide": true
+  }
+ ],
+ "circuits": [
+  {
+   "title": "Red Bull Ring",
+   "image": "circuit-austria",
+   "opens": "liveRace:f1-2026-austria"
+  },
+  {
+   "title": "Silverstone",
+   "image": "circuit-silverstone",
+   "opens": "race:f1-2026-britain"
+  },
+  {
+   "title": "Suzuka",
+   "image": "circuit-suzuka",
+   "opens": "schedule"
+  },
+  {
+   "title": "Monza",
+   "image": "circuit-monza",
+   "opens": "schedule"
+  }
+ ]
+}

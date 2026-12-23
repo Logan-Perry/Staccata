@@ -15,19 +15,28 @@ nonisolated enum RaceRepositoryError: Error {
     case missingResource(String)
 }
 
-/// Loads sessions from the JSON file bundled with the app.
+/// Loads sessions from the JSON files bundled with the app and merges them.
 nonisolated struct BundledJSONRaceRepository: RaceRepository {
     var resourceName = "staccata_races_2026"
+    var extraResourceName = "sessions-to-add"
 
     func sessions(in interval: DateInterval) async throws -> [RaceSession] {
-        guard let url = Bundle.main.url(forResource: resourceName, withExtension: "json") else {
-            throw RaceRepositoryError.missingResource(resourceName)
-        }
-        let data = try Data(contentsOf: url)
-        let schedule = try Self.makeDecoder().decode(RaceScheduleFile.self, from: data)
-        return schedule.events
+        let schedule: RaceScheduleFile = try BundledJSON.load(resourceName)
+        let extra: ExtraSessionsFile = try BundledJSON.load(extraResourceName)
+        let known = Set(schedule.events.map(\.id))
+        return (schedule.events + extra.events.filter { !known.contains($0.id) })
             .filter { interval.contains($0.start) }
             .sorted { $0.start < $1.start }
+    }
+}
+
+/// Reads and decodes a JSON file from the app bundle.
+nonisolated enum BundledJSON {
+    static func load<Value: Decodable>(_ name: String) throws -> Value {
+        guard let url = Bundle.main.url(forResource: name, withExtension: "json") else {
+            throw RaceRepositoryError.missingResource(name)
+        }
+        return try makeDecoder().decode(Value.self, from: Data(contentsOf: url))
     }
 
     /// Decodes `startET` strings like "2026-06-07T09:00:00-04:00".

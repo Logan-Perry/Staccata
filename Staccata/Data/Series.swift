@@ -1,0 +1,22 @@
+//
+//  Series.swift
+//  Staccata
+//
+
+import Foundation
+
+/// The five racing series the app covers. Raw values match the IDs in the data files.
+nonisolated enum Series: String, Codable, CaseIterable, Hashable, Identifiable, Sendable {
+    case f1 = "F1"
+    case wec = "WEC"
+    case imsa = "IMSA"
+    case indycar = "INDYCAR"
+    case gtwc = "GTWC"
+
+    var id: String { rawValue }
+
+    var label: String { SeriesDisplayNames.shortName(for: rawValue) }
+
+    /// The order used for the marks under a date.
+    static let markOrder: [Series] = [.f1, .gtwc, .imsa, .wec, .indycar]
+}

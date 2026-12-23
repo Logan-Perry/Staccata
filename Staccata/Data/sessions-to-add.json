@@ -1,0 +1,82 @@
+{
+ "note": "Extra sessions the new screens show. Same shape as the events in staccata_races_2026.json, plus a label. Add cases to SessionKind for them. In the design the qualifying label for The Glen reads 3:35 PM, and the project file says 3:40 PM: keep the project file.",
+ "events": [
+  {
+   "id": "f1-2026-austria-p1",
+   "weekendId": "f1-2026-austria",
+   "series": "F1",
+   "name": "Austrian Grand Prix",
+   "session": "practice1",
+   "label": "Practice 1",
+   "startET": "2026-06-26T07:30:00-04:00",
+   "timeConfirmed": true,
+   "trackId": null
+  },
+  {
+   "id": "f1-2026-austria-p2",
+   "weekendId": "f1-2026-austria",
+   "series": "F1",
+   "name": "Austrian Grand Prix",
+   "session": "practice2",
+   "label": "Practice 2",
+   "startET": "2026-06-26T11:00:00-04:00",
+   "timeConfirmed": true,
+   "trackId": null
+  },
+  {
+   "id": "imsa-2026-watkins-glen-p1",
+   "weekendId": "imsa-2026-watkins-glen",
+   "series": "IMSA",
+   "name": "Six Hours of The Glen",
+   "session": "practice1",
+   "label": "Practice 1",
+   "startET": "2026-06-26T11:25:00-04:00",
+   "timeConfirmed": true,
+   "trackId": null
+  },
+  {
+   "id": "imsa-2026-watkins-glen-p2",
+   "weekendId": "imsa-2026-watkins-glen",
+   "series": "IMSA",
+   "name": "Six Hours of The Glen",
+   "session": "practice2",
+   "label": "Practice 2",
+   "startET": "2026-06-27T10:05:00-04:00",
+   "timeConfirmed": true,
+   "trackId": null
+  },
+  {
+   "id": "f1-2026-britain-p1",
+   "weekendId": "f1-2026-britain",
+   "series": "F1",
+   "name": "British Grand Prix",
+   "session": "practice",
+   "label": "Practice",
+   "startET": "2026-07-03T07:30:00-04:00",
+   "timeConfirmed": true,
+   "trackId": null
+  },
+  {
+   "id": "f1-2026-britain-sq",
+   "weekendId": "f1-2026-britain",
+   "series": "F1",
+   "name": "British Grand Prix",
+   "session": "sprintQualifying",
+   "label": "Sprint Qualifying",
+   "startET": "2026-07-03T11:30:00-04:00",
+   "timeConfirmed": true,
+   "trackId": null
+  },
+  {
+   "id": "f1-2026-britain-sprint",
+   "weekendId": "f1-2026-britain",
+   "series": "F1",
+   "name": "British Grand Prix",
+   "session": "sprint",
+   "label": "Sprint",
+   "startET": "2026-07-04T07:00:00-04:00",
+   "timeConfirmed": true,
+   "trackId": null
+  }
+ ]
+}

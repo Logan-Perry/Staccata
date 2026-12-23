@@ -1,0 +1,101 @@
+{
+ "note": "Real points after the round named in after.",
+ "standings": [
+  {
+   "series": "F1",
+   "after": "After Barcelona",
+   "rows": [
+    {
+     "position": 1,
+     "name": "Antonelli",
+     "team": "Mercedes",
+     "points": 156
+    },
+    {
+     "position": 2,
+     "name": "Hamilton",
+     "team": "Ferrari",
+     "points": 115
+    },
+    {
+     "position": 3,
+     "name": "Russell",
+     "team": "Mercedes",
+     "points": 106
+    },
+    {
+     "position": 4,
+     "name": "Leclerc",
+     "team": "Ferrari",
+     "points": 75
+    },
+    {
+     "position": 5,
+     "name": "Norris",
+     "team": "McLaren",
+     "points": 73
+    },
+    {
+     "position": 6,
+     "name": "Piastri",
+     "team": "McLaren",
+     "points": 68
+    },
+    {
+     "position": 7,
+     "name": "Verstappen",
+     "team": "Red Bull",
+     "points": 55
+    }
+   ]
+  },
+  {
+   "series": "INDYCAR",
+   "after": "After Road America",
+   "rows": [
+    {
+     "position": 1,
+     "name": "Palou",
+     "team": "Chip Ganassi Racing",
+     "points": 374
+    },
+    {
+     "position": 2,
+     "name": "Malukas",
+     "team": "Team Penske",
+     "points": 314
+    },
+    {
+     "position": 3,
+     "name": "Kirkwood",
+     "team": "Andretti Global",
+     "points": 313
+    },
+    {
+     "position": 4,
+     "name": "Lundgaard",
+     "team": "Arrow McLaren",
+     "points": 297
+    },
+    {
+     "position": 5,
+     "name": "O'Ward",
+     "team": "Arrow McLaren",
+     "points": 257
+    },
+    {
+     "position": 6,
+     "name": "Rosenqvist",
+     "team": "Meyer Shank Racing",
+     "points": 248
+    },
+    {
+     "position": 7,
+     "name": "McLaughlin",
+     "team": "Team Penske",
+     "points": 248
+    }
+   ]
+  }
+ ]
+}

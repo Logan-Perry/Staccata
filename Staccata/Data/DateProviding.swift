@@ -10,15 +10,20 @@ nonisolated protocol DateProviding: Sendable {
     var now: Date { get }
 }
 
-/// Pins "now" to a fixed moment. Defaults to Sunday, June 7, 2026 at 12:00 PM Eastern.
+/// Pins "now" to a fixed moment. Defaults to Sunday, June 28, 2026 at 9:41 AM Eastern.
 nonisolated struct FixedDateProvider: DateProviding {
-    /// June 7, 2026, 12:00 PM EDT (16:00 UTC).
-    static let defaultDate: Date = {
+    /// June 28, 2026, 9:41 AM EDT (13:41 UTC). A race day with two live races.
+    static let defaultDate = date(month: 6, day: 28, hour: 9, minute: 41)
+
+    /// June 30, 2026, 9:41 AM EDT. A day without races, for previews.
+    static let quietDate = date(month: 6, day: 30, hour: 9, minute: 41)
+
+    private static func date(month: Int, day: Int, hour: Int, minute: Int) -> Date {
         var calendar = Calendar(identifier: .gregorian)
         calendar.timeZone = .eastern
-        let components = DateComponents(year: 2026, month: 6, day: 7, hour: 12)
-        return calendar.date(from: components) ?? Date(timeIntervalSince1970: 1_780_848_000)
-    }()
+        let components = DateComponents(year: 2026, month: month, day: day, hour: hour, minute: minute)
+        return calendar.date(from: components) ?? Date(timeIntervalSince1970: 1_782_654_060)
+    }
 
     let now: Date
 

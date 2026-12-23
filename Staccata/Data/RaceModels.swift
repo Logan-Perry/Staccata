@@ -13,11 +13,28 @@ nonisolated struct RaceSeries: Codable, Hashable, Identifiable, Sendable {
 
 /// The kind of on-track session.
 nonisolated enum SessionKind: String, Codable, Hashable, Sendable {
-    case race
+    case practice
+    case practice1
+    case practice2
+    case sprintQualifying
+    case sprint
     case qualifying
+    case race
+
+    var label: String {
+        switch self {
+        case .practice: "Practice"
+        case .practice1: "Practice 1"
+        case .practice2: "Practice 2"
+        case .sprintQualifying: "Sprint qualifying"
+        case .sprint: "Sprint"
+        case .qualifying: "Qualifying"
+        case .race: "Race"
+        }
+    }
 }
 
-/// A single scheduled session (a race or a qualifying session).
+/// A single scheduled session, from practice to the race.
 nonisolated struct RaceSession: Codable, Hashable, Identifiable, Sendable {
     let id: String
     let weekendId: String
@@ -38,15 +55,7 @@ nonisolated struct RaceSession: Codable, Hashable, Identifiable, Sendable {
         case start = "startET"
     }
 
-    /// The short series name, plus "• Qualifying" for qualifying sessions.
-    /// For example "Formula 1 • Qualifying" or "WEC".
-    var subtitle: String {
-        let series = SeriesDisplayNames.shortName(for: seriesID)
-        switch kind {
-        case .race: return series
-        case .qualifying: return "\(series) • Qualifying"
-        }
-    }
+    var series: Series? { Series(rawValue: seriesID) }
 }
 
 /// The shape of the bundled schedule file.
@@ -57,6 +66,11 @@ nonisolated struct RaceScheduleFile: Codable, Sendable {
     let events: [RaceSession]
 }
 
+/// The shape of the file with extra practice and sprint sessions.
+nonisolated struct ExtraSessionsFile: Codable, Sendable {
+    let events: [RaceSession]
+}
+
 /// Short display names for each series. Edit these to change how series are labeled in the app.
 nonisolated enum SeriesDisplayNames {
     static let short: [String: String] = [
@@ -64,7 +78,7 @@ nonisolated enum SeriesDisplayNames {
         "WEC": "WEC",
         "IMSA": "IMSA",
         "INDYCAR": "IndyCar",
-        "GTWC": "GTWC"
+        "GTWC": "GT World Challenge"
     ]
 
     static func shortName(for seriesID: String) -> String {

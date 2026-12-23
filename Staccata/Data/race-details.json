@@ -1,0 +1,99 @@
+{
+ "note": "Only races with an entry here show the matching sections. Weather is a sample. The rest is real 2026 information.",
+ "details": [
+  {
+   "weekendId": "imsa-2026-watkins-glen",
+   "weather": {
+    "headline": "Rain is likely before the finish",
+    "summary": "Dry until 4 PM, then showers move in",
+    "hours": [
+     "12",
+     "1",
+     "2",
+     "3",
+     "4",
+     "5",
+     "6 PM"
+    ],
+    "temperatureF": [
+     78,
+     80,
+     81,
+     82,
+     80,
+     75,
+     72
+    ],
+    "rainPercent": [
+     0,
+     5,
+     5,
+     10,
+     35,
+     60,
+     65
+    ],
+    "scaleLow": 70,
+    "scaleHigh": 84,
+    "wind": "Wind 9 mph from the west",
+    "source": "Apple Weather"
+   },
+   "facts": [
+    [
+     "3.4 mi",
+     "Lap length"
+    ],
+    [
+     "11",
+     "Corners"
+    ],
+    [
+     "54",
+     "Cars"
+    ]
+   ],
+   "watch": [
+    {
+     "icon": "stopwatch",
+     "title": "Jack Aitken starts first",
+     "detail": "No. 31 Cadillac, 1:31.284 in qualifying"
+    },
+    {
+     "icon": "trophy",
+     "title": "Acura won here last year",
+     "detail": "Tom Blomqvist and Colin Braun, No. 60"
+    }
+   ]
+  },
+  {
+   "weekendId": "f1-2026-britain",
+   "weather": null,
+   "facts": [
+    [
+     "5.891 km",
+     "Lap length"
+    ],
+    [
+     "18",
+     "Corners"
+    ],
+    [
+     "52",
+     "Laps"
+    ]
+   ],
+   "watch": [
+    {
+     "icon": "trophy",
+     "title": "Lando Norris won here last year",
+     "detail": "His first home victory, in the rain"
+    },
+    {
+     "icon": "stopwatch",
+     "title": "This is a sprint weekend",
+     "detail": "Points are on offer on Saturday too"
+    }
+   ]
+  }
+ ]
+}

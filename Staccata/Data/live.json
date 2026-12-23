@@ -1,0 +1,238 @@
+{
+ "note": "Invented sample of two live races. Replace with a live feed later.",
+ "races": [
+  {
+   "weekendId": "f1-2026-austria",
+   "badge": "Live",
+   "seriesLabel": "Formula 1",
+   "mode": "laps",
+   "lap": 32,
+   "totalLaps": 71,
+   "lapSeconds": 68.5,
+   "leaderFraction": 0.78,
+   "threeLetterLeader": "RUS",
+   "cars": [
+    {
+     "name": "Russell",
+     "team": "Mercedes",
+     "gap": 0,
+     "gapChangePerLap": 0,
+     "startTyre": "M",
+     "stopLap": 21,
+     "secondTyre": "H",
+     "lastLap": "1:09.1",
+     "bestLap": "1:08.7"
+    },
+    {
+     "name": "Antonelli",
+     "team": "Mercedes",
+     "gap": 2.1,
+     "gapChangePerLap": 0.04,
+     "startTyre": "M",
+     "stopLap": 23,
+     "secondTyre": "H",
+     "lastLap": "1:09.0",
+     "bestLap": "1:08.6"
+    },
+    {
+     "name": "Hamilton",
+     "team": "Ferrari",
+     "gap": 5.8,
+     "gapChangePerLap": -0.05,
+     "startTyre": "M",
+     "stopLap": 26,
+     "secondTyre": "H",
+     "lastLap": "1:08.9",
+     "bestLap": "1:08.5"
+    },
+    {
+     "name": "Verstappen",
+     "team": "Red Bull",
+     "gap": 9.4,
+     "gapChangePerLap": 0.1,
+     "startTyre": "H",
+     "stopLap": null,
+     "secondTyre": null,
+     "lastLap": "1:09.5",
+     "bestLap": "1:09.0"
+    },
+    {
+     "name": "Leclerc",
+     "team": "Ferrari",
+     "gap": 12.7,
+     "gapChangePerLap": 0.12,
+     "startTyre": "M",
+     "stopLap": 19,
+     "secondTyre": "H",
+     "lastLap": "1:09.6",
+     "bestLap": "1:08.9"
+    },
+    {
+     "name": "Norris",
+     "team": "McLaren",
+     "gap": 13.6,
+     "gapChangePerLap": -0.13,
+     "startTyre": "M",
+     "stopLap": 25,
+     "secondTyre": "H",
+     "lastLap": "1:08.9",
+     "bestLap": "1:08.6"
+    },
+    {
+     "name": "Piastri",
+     "team": "McLaren",
+     "gap": 18.2,
+     "gapChangePerLap": 0.05,
+     "startTyre": "M",
+     "stopLap": 22,
+     "secondTyre": "H",
+     "lastLap": "1:09.3",
+     "bestLap": "1:08.9"
+    },
+    {
+     "name": "Hadjar",
+     "team": "Red Bull",
+     "gap": 24.9,
+     "gapChangePerLap": 0.1,
+     "startTyre": "M",
+     "stopLap": 18,
+     "secondTyre": "H",
+     "lastLap": "1:09.8",
+     "bestLap": "1:09.3"
+    },
+    {
+     "name": "Lawson",
+     "team": "Racing Bulls",
+     "gap": 31.5,
+     "gapChangePerLap": 0.15,
+     "startTyre": "H",
+     "stopLap": null,
+     "secondTyre": null,
+     "lastLap": "1:10.0",
+     "bestLap": "1:09.6"
+    },
+    {
+     "name": "Gasly",
+     "team": "Alpine",
+     "gap": 36.0,
+     "gapChangePerLap": 0.1,
+     "startTyre": "M",
+     "stopLap": 20,
+     "secondTyre": "H",
+     "lastLap": "1:10.1",
+     "bestLap": "1:09.7"
+    }
+   ],
+   "updates": [
+    {
+     "when": "Lap 31",
+     "title": "Norris is closing on Leclerc",
+     "detail": "The gap is under a second. They are racing for fifth."
+    },
+    {
+     "when": "Lap 26",
+     "title": "Hamilton makes his stop",
+     "detail": "He switches to hards and comes out third."
+    },
+    {
+     "when": "Lap 23",
+     "title": "Antonelli stops from second",
+     "detail": "Mercedes covers Ferrari and keeps the position."
+    },
+    {
+     "when": "Lap 21",
+     "title": "Russell pits from the lead",
+     "detail": "A clean stop. He rejoins ahead of Hadjar."
+    },
+    {
+     "when": "Lap 1",
+     "title": "Lights out at the Red Bull Ring",
+     "detail": "Russell holds the lead into turn one."
+    }
+   ]
+  },
+  {
+   "weekendId": "gtwc-2026-spa-24h",
+   "badge": "Live",
+   "seriesLabel": "GT World Challenge",
+   "mode": "time",
+   "minutesLeft": 49,
+   "durationHours": 24,
+   "finishLabel": "Finish 10:30 AM",
+   "lapSeconds": 138,
+   "leaderFraction": 0.78,
+   "cars": [
+    {
+     "name": "Lionspeed GP",
+     "team": "Porsche",
+     "gap": 0,
+     "gapChangePerLap": 0
+    },
+    {
+     "name": "AF Corse",
+     "team": "Ferrari",
+     "gap": 11.6,
+     "gapChangePerLap": 0.4
+    },
+    {
+     "name": "Team WRT",
+     "team": "BMW",
+     "gap": 14.9,
+     "gapChangePerLap": -0.3
+    },
+    {
+     "name": "Garage 59",
+     "team": "McLaren",
+     "gap": 38.2,
+     "gapChangePerLap": 0.3
+    },
+    {
+     "name": "Verstappen Racing",
+     "team": "Mercedes-AMG",
+     "gap": 52.7,
+     "gapChangePerLap": -0.2
+    },
+    {
+     "name": "Rutronik Racing",
+     "team": "Lamborghini",
+     "gap": 61.0,
+     "gapChangePerLap": 0.5
+    },
+    {
+     "name": "GetSpeed",
+     "team": "Mercedes-AMG",
+     "gap": 88.4,
+     "gapChangePerLap": 0.2
+    },
+    {
+     "name": "Grasser Racing",
+     "team": "Lamborghini",
+     "gap": 97.3,
+     "gapChangePerLap": 0.6
+    }
+   ],
+   "updates": [
+    {
+     "when": "9:32 AM",
+     "title": "Porsche makes its final stop",
+     "detail": "Lionspeed fuels to the end and keeps the lead."
+    },
+    {
+     "when": "9:18 AM",
+     "title": "BMW is the fastest car on track",
+     "detail": "Team WRT is taking three tenths a lap out of Ferrari."
+    },
+    {
+     "when": "7:40 AM",
+     "title": "Safety car ends",
+     "detail": "The top three restart within fifteen seconds."
+    },
+    {
+     "when": "5:05 AM",
+     "title": "Sunrise at Spa",
+     "detail": "Lap times drop as the track warms up."
+    }
+   ]
+  }
+ ]
+}
