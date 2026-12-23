@@ -6,9 +6,10 @@
 import SwiftUI
 
 /// A month of race weekends as bars, with the chosen day's races underneath.
-struct ScheduleMonthView: View {
+struct ScheduleMonthView<Switch: View>: View {
     @Binding var day: Date
     @Binding var month: Date
+    @ViewBuilder let viewSwitch: Switch
     @State private var movesForward = true
     @Environment(AppModel.self) private var app
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
@@ -24,7 +25,9 @@ struct ScheduleMonthView: View {
                         removal: .move(edge: movesForward ? .leading : .trailing)
                     ))
                     .contentShape(Rectangle())
-                    .simultaneousGesture(swipe)
+                    .gesture(HorizontalPan(onEnd: { distance in
+                        if abs(distance) > 60 { move(distance < 0 ? 1 : -1) }
+                    }))
                     .accessibilityAction(named: "Next month") { move(1) }
                     .accessibilityAction(named: "Previous month") { move(-1) }
                 DayRaces(day: day)
@@ -32,6 +35,8 @@ struct ScheduleMonthView: View {
             .padding(.bottom, 24)
             .pageBackground()
         }
+        .tabBarExpandsAtTop()
+        .pageHeader(RaceTime.month(month)) { viewSwitch }
     }
 
     private var weekdayNames: some View {
@@ -46,18 +51,9 @@ struct ScheduleMonthView: View {
         }
         .dynamicTypeSize(...DynamicTypeSize.xLarge)
         .padding(.horizontal, 12)
-        .padding(.top, 4)
+        .padding(.top, 4 + PageHeader.drop)
         .padding(.bottom, 4)
         .accessibilityHidden(true)
-    }
-
-    private var swipe: some Gesture {
-        DragGesture(minimumDistance: 30)
-            .onEnded { value in
-                guard abs(value.translation.width) > 60,
-                      abs(value.translation.width) > abs(value.translation.height) * 1.5 else { return }
-                move(value.translation.width < 0 ? 1 : -1)
-            }
     }
 
     private func move(_ months: Int) {

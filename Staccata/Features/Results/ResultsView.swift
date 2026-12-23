@@ -13,14 +13,12 @@ struct ResultsView: View {
         @Bindable var shell = app.shell
         ScrollView {
             VStack(alignment: .leading, spacing: 0) {
-                Picker("Show", selection: $shell.resultsSection) {
-                    Text("Races").tag(ResultsSection.races)
-                    Text("Standings").tag(ResultsSection.standings)
-                }
-                .pickerStyle(.segmented)
-                .controlSize(.large)
+                SegmentBar(
+                    segments: [(ResultsSection.races, "Races"), (.standings, "Standings")],
+                    selection: $shell.resultsSection
+                )
                 .padding(.horizontal, Theme.margin)
-                .padding(.top, 6)
+                .padding(.top, 6 + PageHeader.drop)
 
                 switch shell.resultsSection {
                 case .races:
@@ -39,18 +37,14 @@ struct ResultsView: View {
             .padding(.bottom, 24)
             .pageBackground()
         }
-        .background(Color(.appBackground))
-        .navigationTitle("Results")
-        .toolbarTitleDisplayMode(.inlineLarge)
-        .toolbar {
-            ToolbarItem(placement: .topBarTrailing) {
-                switch shell.resultsSection {
-                case .races: privacyButton
-                case .standings: seriesMenu
-                }
+        .tabBarExpandsAtTop()
+        .pageHeader("Results") {
+            switch shell.resultsSection {
+            case .races: privacyButton
+            case .standings: seriesMenu
             }
         }
-        .sensoryFeedback(.selection, trigger: shell.resultsSection)
+        .background(Color(.appBackground))
         .sensoryFeedback(.selection, trigger: shell.standingsSeries)
     }
 
@@ -66,8 +60,12 @@ struct ResultsView: View {
         } label: {
             Image(systemName: isHiding ? "eye.slash" : "eye")
                 .fontWeight(.semibold)
+                .font(.body.weight(.semibold))
                 .foregroundStyle(isHiding ? Color(.brandAccent) : Color(.ink))
+                .frame(width: 44, height: 44)
+                .contentShape(Circle())
         }
+        .headerGlass()
         .accessibilityLabel(isHiding ? "Show all results" : "Hide results until I tap them")
     }
 
@@ -88,7 +86,11 @@ struct ResultsView: View {
                 }
                 .font(.subheadline.weight(.semibold))
                 .foregroundStyle(Color(.ink))
+                .padding(.horizontal, 16)
+                .frame(height: 44)
+                .contentShape(Capsule())
             }
+            .headerGlass(in: Capsule())
             .accessibilityLabel("Series, \(shown.series.label)")
         }
     }
@@ -352,7 +354,7 @@ private struct StandingsSection: View {
                 .cardBackground(radius: 30)
             }
             .padding(.horizontal, Theme.margin)
-            .padding(.top, 13)
+            .padding(.top, 16)
         }
     }
 }

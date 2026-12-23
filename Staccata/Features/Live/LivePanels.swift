@@ -19,12 +19,7 @@ struct LivePanels: View {
     var body: some View {
         let isHidden = app.privacy.hides(privacyID)
         VStack(alignment: .leading, spacing: 0) {
-            Picker("Show", selection: $panel) {
-                ForEach(panels, id: \.self) { Text($0.rawValue).tag($0) }
-            }
-            .pickerStyle(.segmented)
-            .controlSize(.large)
-            .sensoryFeedback(.selection, trigger: panel)
+            SegmentBar(segments: panels.map { ($0, $0.rawValue) }, selection: $panel)
             .padding(.horizontal, Theme.margin)
             .padding(.top, 18)
 
@@ -35,7 +30,7 @@ struct LivePanels: View {
                 case .updates: RaceUpdates(updates: live.race.updates)
                 }
             }
-            .padding(.top, 10)
+            .padding(.top, 14)
             .blur(radius: isHidden ? 18 : 0)
             .allowsHitTesting(!isHidden)
             .accessibilityHidden(isHidden)

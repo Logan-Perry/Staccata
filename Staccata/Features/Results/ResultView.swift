@@ -46,6 +46,7 @@ struct ResultView: View {
             .padding(.bottom, 24)
             .pageBackground()
         }
+        .tabBarExpandsAtTop()
         .background(Color(.appBackground))
         .scrolledTitle(result.tileTitle, subtitle: isHidden ? result.date : "\(result.tileWinner) won")
         .toolbar {

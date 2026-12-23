@@ -27,23 +27,15 @@ struct ScheduleView: View {
         Group {
             switch mode {
             case .day:
-                ScheduleDayView(day: Binding(get: { day }, set: { chosenDay = $0 }))
+                ScheduleDayView(day: Binding(get: { day }, set: { chosenDay = $0 })) { viewSwitch }
             case .month:
                 ScheduleMonthView(
                     day: Binding(get: { day }, set: { chosenDay = $0 }),
                     month: Binding(get: { month }, set: { shownMonth = $0 })
-                )
+                ) { viewSwitch }
             }
         }
         .background(Color(.appBackground))
-        .navigationTitle(RaceTime.month(mode == .day ? day : month))
-        .toolbarTitleDisplayMode(.inlineLarge)
-        .toolbar {
-            ToolbarItemGroup(placement: .topBarTrailing) {
-                switchButton(.day, symbol: "rectangle.grid.1x2", label: "Day view")
-                switchButton(.month, symbol: "calendar", label: "Month view")
-            }
-        }
         .sensoryFeedback(.selection, trigger: day)
         .sensoryFeedback(.selection, trigger: mode)
         .onChange(of: app.shell.scheduleResets) {
@@ -52,16 +44,28 @@ struct ScheduleView: View {
         }
     }
 
+    /// Day and month in one glass group.
+    private var viewSwitch: some View {
+        HStack(spacing: 0) {
+            switchButton(.day, symbol: "rectangle.grid.1x2", label: "Day view")
+            switchButton(.month, symbol: "calendar", label: "Month view")
+        }
+        .padding(.horizontal, 2)
+        .headerGlass(in: Capsule())
+    }
+
     private func switchButton(_ target: Mode, symbol: String, label: String) -> some View {
         Button {
             shownMonth = nil
             mode = target
         } label: {
             Image(systemName: symbol)
-                .fontWeight(.semibold)
+                .font(.body.weight(.semibold))
                 .foregroundStyle(Color(.ink))
                 .frame(width: 38, height: 38)
                 .background(Color(.ink).opacity(mode == target ? 0.13 : 0), in: .circle)
+                .frame(width: 44, height: 44)
+                .contentShape(Rectangle())
         }
         .accessibilityLabel(label)
         .accessibilityAddTraits(mode == target ? .isSelected : [])

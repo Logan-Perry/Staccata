@@ -44,10 +44,9 @@ struct NewsView: View {
             .padding(.bottom, 24)
             .pageBackground()
         }
+        .tabBarExpandsAtTop()
+        .pageHeader("News") { ProfileButton() }
         .background(Color(.appBackground))
-        .navigationTitle("News")
-        .toolbarTitleDisplayMode(.inlineLarge)
-        .toolbar { ProfileToolbarItem() }
         .sensoryFeedback(.selection, trigger: series)
     }
 
@@ -63,7 +62,7 @@ struct NewsView: View {
         }
         .contentMargins(.horizontal, Theme.margin, for: .scrollContent)
         .scrollIndicators(.hidden)
-        .padding(.top, 5)
+        .padding(.top, 5 + PageHeader.drop)
     }
 
     private func filterButton(_ item: NewsFilter) -> some View {

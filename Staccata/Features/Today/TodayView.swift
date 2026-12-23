@@ -45,17 +45,7 @@ struct TodayView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 0) {
-                // The system shrinks a large title that has a subtitle, so the date is part of the page.
-                hero.overlay(alignment: .topLeading) {
-                    Text(RaceTime.fullDay(now))
-                        .font(.subheadline.weight(.medium))
-                        .foregroundStyle(Color(.inkSecondary))
-                        // It sits right under the system title, which also stops growing.
-                        .dynamicTypeSize(...DynamicTypeSize.accessibility1)
-                        // The same margin the system gives the title, which differs by screen size.
-                        .scenePadding(.leading)
-                        .offset(y: -13)
-                }
+                hero
                 if isRaceDay {
                     SectionHeading(title: "Your \(RaceTime.weekday(now))")
                     TodayTimelineCard(races: todaysRaces, now: now)
@@ -78,9 +68,7 @@ struct TodayView: View {
             .pageBackground()
         }
         .background(Color(.appBackground))
-        .navigationTitle("Today")
-        .toolbarTitleDisplayMode(.inlineLarge)
-        .toolbar { ProfileToolbarItem() }
+        .pageHeader("Today", subtitle: RaceTime.fullDay(now)) { ProfileButton() }
     }
 
     @ViewBuilder
@@ -89,24 +77,6 @@ struct TodayView: View {
             LiveHero(weekend: weekend, live: live)
         } else if let nextRace {
             NextRaceHero(weekend: nextRace)
-        }
-    }
-}
-
-/// The round button that opens Settings, on Today and News.
-struct ProfileToolbarItem: ToolbarContent {
-    @Environment(AppModel.self) private var app
-
-    var body: some ToolbarContent {
-        ToolbarItem(placement: .topBarTrailing) {
-            Button {
-                app.shell.showsSettings = true
-            } label: {
-                Text(app.settings.initial)
-                    .font(.headline)
-                    .foregroundStyle(Color(.ink))
-            }
-            .accessibilityLabel("Your profile and settings")
         }
     }
 }
@@ -122,8 +92,7 @@ private struct LiveHero: View {
         Button {
             app.open(weekend)
         } label: {
-            // The panel covers the lowest part of the circuit.
-            VStack(spacing: -69) {
+            VStack(spacing: 0) {
                 if let image = weekend.circuitImage {
                     CircuitWithCars(
                         imageName: image,
@@ -137,8 +106,10 @@ private struct LiveHero: View {
                         label: "\(weekend.venueShort ?? weekend.title), \(live.cars.count) cars on track"
                     )
                     .padding(.horizontal, -Theme.circuitBleed)
+                    .padding(.top, -app.library.heroTrim(forImage: image).top)
+                    .padding(.bottom, -app.library.heroTrim(forImage: image).bottom)
                 } else {
-                    CircuitHero(name: nil, series: weekend.series).padding(.bottom, 90)
+                    CircuitHero(name: nil, series: weekend.series).padding(.vertical, 24)
                 }
                 panel
             }
@@ -218,9 +189,11 @@ private struct NextRaceHero: View {
         Button {
             app.open(weekend)
         } label: {
-            VStack(spacing: weekend.circuitImage == nil ? 24 : -45) {
+            let trim = app.library.heroTrim(forImage: weekend.circuitImage)
+            VStack(spacing: weekend.circuitImage == nil ? 24 : 0) {
                 CircuitHero(name: weekend.circuitImage, series: weekend.series)
-                    .padding(.top, weekend.circuitImage == nil ? 40 : 0)
+                    .padding(.top, weekend.circuitImage == nil ? 40 : -trim.top)
+                    .padding(.bottom, -trim.bottom)
                 TimelineView(.everyMinute) { _ in panel }
             }
         }

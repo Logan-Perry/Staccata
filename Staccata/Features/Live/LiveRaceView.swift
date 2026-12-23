@@ -38,7 +38,7 @@ struct LiveRaceView: View {
                 header.zIndex(1)
                 circuit(live)
                     // The circuit tucks in under the text.
-                    .padding(.top, weekend.circuitImage == nil ? 16 : -49)
+                    .padding(.top, weekend.circuitImage == nil ? 16 : -app.library.headerOverlap(forImage: weekend.circuitImage, preferred: 49))
                 if app.plan.isPro {
                     progress(live).padding(.top, weekend.circuitImage == nil ? 24 : -28)
                     watchRow.padding(.top, 17)
@@ -158,18 +158,24 @@ struct RaceShareLink: View {
     var body: some View {
         Group {
             if let url {
-                ShareLink(item: url, subject: Text(title), message: Text(title)) { icon }
+                ShareLink(item: url, subject: Text(title), message: Text(title)) { ShareIcon() }
             } else {
-                ShareLink(item: title) { icon }
+                ShareLink(item: title) { ShareIcon() }
             }
         }
         .accessibilityLabel(label)
     }
+}
 
-    private var icon: some View {
+/// The share symbol, centered by eye. On its own it sits low, because its box weighs more than its arrow.
+struct ShareIcon: View {
+    var color = Color(.ink)
+
+    var body: some View {
         Image(systemName: "square.and.arrow.up")
             .fontWeight(.semibold)
-            .foregroundStyle(Color(.ink))
+            .foregroundStyle(color)
+            .offset(y: -1.5)
     }
 }
 

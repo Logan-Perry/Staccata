@@ -12,8 +12,8 @@ struct RaceView: View {
 
     private var detail: RaceDetail? { app.library.detail(for: weekend.id) }
 
-    /// Some drawings sit high in their picture. Those move up, and so does the text under them.
-    private var isHighDrawing: Bool {
+    /// Some drawings sit low in their picture. Those move up, and so does the text under them.
+    private var isLowDrawing: Bool {
         let top = app.library.path(forImage: weekend.circuitImage).map(\.y).min() ?? 0
         return top > 0.28
     }
@@ -25,8 +25,8 @@ struct RaceView: View {
                     .zIndex(1)
                 if weekend.circuitImage != nil {
                     CircuitHero(name: weekend.circuitImage, series: weekend.series)
-                        .padding(.top, isHighDrawing ? -85 : -73)
-                        .padding(.bottom, isHighDrawing ? -34 : -10)
+                        .padding(.top, -app.library.headerOverlap(forImage: weekend.circuitImage, preferred: isLowDrawing ? 85 : 73))
+                        .padding(.bottom, isLowDrawing ? -34 : -10)
                 } else {
                     CircuitHero(name: nil, series: weekend.series).padding(.vertical, 24)
                 }
@@ -58,6 +58,7 @@ struct RaceView: View {
             .padding(.bottom, 24)
             .pageBackground()
         }
+        .tabBarExpandsAtTop()
         .background(Color(.appBackground))
         .scrolledTitle(weekend.shortTitle, subtitle: scrolledSubtitle)
         .toolbar {

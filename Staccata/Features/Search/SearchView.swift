@@ -32,13 +32,13 @@ struct SearchView: View {
                     }
                 }
             }
+            .padding(.top, PageHeader.drop)
             .padding(.bottom, 24)
             .pageBackground()
         }
         .background(Color(.appBackground))
         .scrollDismissesKeyboard(.immediately)
-        .navigationTitle("Search")
-        .toolbarTitleDisplayMode(.inlineLarge)
+        .pageHeader("Search") { EmptyView() }
         .searchable(text: $text, prompt: Text(app.library.search?.placeholder ?? ""))
         // Keeps the title in place while the keyboard is up.
         .searchPresentationToolbarBehavior(.avoidHidingContent)

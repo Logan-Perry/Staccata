@@ -6,8 +6,9 @@
 import SwiftUI
 
 /// The week strip with one day under it: a timeline for today, cards for any other day.
-struct ScheduleDayView: View {
+struct ScheduleDayView<Switch: View>: View {
     @Binding var day: Date
+    @ViewBuilder let viewSwitch: Switch
     @State private var scroll = ScrollPosition(edge: .top)
     @Environment(AppModel.self) private var app
 
@@ -32,13 +33,14 @@ struct ScheduleDayView: View {
                     .padding(.top, 10)
                 }
             }
+            // The week rests a little lower while the page is at its top.
+            .padding(.top, PageHeader.drop)
             .padding(.bottom, 24)
             .pageBackground()
         }
         .scrollPosition($scroll)
-        .safeAreaBar(edge: .top, spacing: 0) {
-            WeekStrip(day: $day)
-        }
+        .tabBarExpandsAtTop()
+        .pageHeader(RaceTime.month(day)) { viewSwitch } pinned: { WeekStrip(day: $day) }
         .onChange(of: day, initial: true) { showNow() }
     }
 

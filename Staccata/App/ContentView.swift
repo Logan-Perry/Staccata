@@ -36,7 +36,8 @@ struct ContentView: View {
             }
         }
         .tint(Color(.ink))
-        .tabBarMinimizeBehavior(.onScrollDown)
+        // The tab bar only shrinks to make room for the live bar beside it.
+        .tabBarMinimizeBehavior(app.showsLiveBar ? .onScrollDown : .never)
         .tabViewBottomAccessory(isEnabled: app.showsLiveBar) { LiveBar() }
         .tabViewSearchActivation(.searchTabSelection)
         .sheet(isPresented: $shell.showsSettings) { SettingsView() }

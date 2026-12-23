@@ -48,6 +48,7 @@ struct ArticleView: View {
         }
         .scrollEdgeEffectStyle(.hard, for: .top)
         .scrollEdgeEffectHidden(isOverHero, for: .top)
+        .tabBarExpandsAtTop()
         .background(Color(.appBackground))
         .onScrollGeometryChange(for: Bool.self) {
             $0.contentOffset.y + $0.contentInsets.top < 396
@@ -67,9 +68,7 @@ struct ArticleView: View {
                 }
                 .accessibilityLabel(isSaved ? "Saved" : "Save this story")
                 ShareLink(item: article.title) {
-                    Image(systemName: "square.and.arrow.up")
-                        .fontWeight(.semibold)
-                        .foregroundStyle(symbolColor)
+                    ShareIcon(color: symbolColor)
                 }
                 .accessibilityLabel("Share this story")
             }
