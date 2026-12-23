@@ -89,8 +89,9 @@ private struct LiveHero: View {
     @Environment(AppModel.self) private var app
 
     var body: some View {
+        let track = weekend.trackKey(in: "today")
         Button {
-            app.open(weekend)
+            app.open(weekend, from: track)
         } label: {
             VStack(spacing: 0) {
                 if let image = weekend.circuitImage {
@@ -103,7 +104,8 @@ private struct LiveHero: View {
                         start: app.live.carStart,
                         big: 22,
                         small: 9,
-                        label: "\(weekend.venueShort ?? weekend.title), \(live.cars.count) cars on track"
+                        label: "\(weekend.venueShort ?? weekend.title), \(live.cars.count) cars on track",
+                        trackKey: track
                     )
                     .padding(.horizontal, -Theme.circuitBleed)
                     .padding(.top, -app.library.heroTrim(forImage: image).top)
@@ -154,7 +156,7 @@ private struct LiveHero: View {
     }
 
     private func row(_ car: LiveCar, position: Int) -> some View {
-        let isHidden = app.privacy.isHiding
+        let isHidden = app.privacy.hidesLive
         let gap = position == 1 ? "Leader" : GapText.gap(car.gap)
         return HStack(spacing: 0) {
             Text("\(position)")
@@ -186,12 +188,13 @@ private struct NextRaceHero: View {
     @Environment(AppModel.self) private var app
 
     var body: some View {
+        let track = weekend.trackKey(in: "today")
         Button {
-            app.open(weekend)
+            app.open(weekend, from: track)
         } label: {
             let trim = app.library.heroTrim(forImage: weekend.circuitImage)
             VStack(spacing: weekend.circuitImage == nil ? 24 : 0) {
-                CircuitHero(name: weekend.circuitImage, series: weekend.series)
+                CircuitHero(name: weekend.circuitImage, series: weekend.series, trackKey: track)
                     .padding(.top, weekend.circuitImage == nil ? 40 : -trim.top)
                     .padding(.bottom, -trim.bottom)
                 TimelineView(.everyMinute) { _ in panel }
@@ -303,7 +306,12 @@ private struct PosterRow: View {
         ScrollView(.horizontal) {
             HStack(spacing: 12) {
                 ForEach(races) { weekend in
-                    Button { app.open(weekend) } label: { RacePoster(weekend: weekend) }
+                    let track = weekend.trackKey(in: "poster")
+                    Button {
+                        app.open(weekend, from: track)
+                    } label: {
+                        RacePoster(weekend: weekend, trackKey: track)
+                    }
                         .buttonStyle(.pressable)
                 }
             }

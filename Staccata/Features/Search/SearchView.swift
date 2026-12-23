@@ -8,16 +8,12 @@ import SwiftUI
 /// The Search tab. Results appear from the first letter.
 struct SearchView: View {
     @State private var text = ""
+    @FocusState private var isFocused: Bool
     @Environment(AppModel.self) private var app
 
     private var query: String { text.trimmingCharacters(in: .whitespaces) }
 
-    private var results: [SearchItem] {
-        (app.library.search?.items ?? []).filter { item in
-            app.isShown(item.opens)
-                && (item.title.localizedStandardContains(query) || item.subtitle.localizedStandardContains(query))
-        }
-    }
+    private var results: [SearchItem] { app.searchResults(for: query) }
 
     var body: some View {
         ScrollView {
@@ -38,11 +34,10 @@ struct SearchView: View {
         }
         .background(Color(.appBackground))
         .scrollDismissesKeyboard(.immediately)
-        .pageHeader("Search") { EmptyView() }
-        .searchable(text: $text, prompt: Text(app.library.search?.placeholder ?? ""))
-        // Keeps the title in place while the keyboard is up.
-        .searchPresentationToolbarBehavior(.avoidHidingContent)
-        .autocorrectionDisabled()
+        .pageHeader("Search") { EmptyView() } pinned: {
+            SearchField(text: $text, prompt: app.library.search?.placeholder ?? "", isFocused: $isFocused)
+        }
+        .onChange(of: app.shell.searchFocuses) { isFocused = true }
     }
 
     private func resultList(_ content: SearchFile) -> some View {
@@ -50,14 +45,11 @@ struct SearchView: View {
             ForEach(results) { item in
                 Button {
                     app.recentSearches.add(query, sample: content.recentSample)
-                    app.open(item.opens, image: item.image)
+                    app.open(item.opens, image: item.image, from: "search-\(item.id)")
                 } label: {
                     HStack(spacing: 12) {
-                        Image(item.image)
-                            .resizable()
-                            .aspectRatio(4 / 3, contentMode: .fit)
+                        TrackPicture(name: item.image, key: "search-\(item.id)")
                             .frame(width: 66)
-                            .accessibilityHidden(true)
                         VStack(alignment: .leading, spacing: 1) {
                             Text(item.title)
                                 .font(.headline)
@@ -85,6 +77,28 @@ struct SearchView: View {
 }
 
 extension AppModel {
+    /// The items picked for search, followed by every other race weekend that matches. Races still to come
+    /// are listed before finished ones.
+    func searchResults(for query: String) -> [SearchItem] {
+        let picked = (library.search?.items ?? []).filter { item in
+            guard isShown(item.opens) else { return false }
+            if case .weekend(let id) = item.opens, let weekend = library.weekend(id), weekend.matches(query) { return true }
+            return item.title.localizedStandardContains(query) || item.subtitle.localizedStandardContains(query)
+        }
+        let listed = Set(picked.map(\.opens))
+        let found = weekends.filter { $0.matches(query) && !listed.contains(.weekend(id: $0.id)) }
+        let ordered = found.filter { $0.raceEnd > now } + found.filter { $0.raceEnd <= now }
+        return picked + ordered.map { weekend in
+            let day = isLive(weekend) ? "Live now" : RaceTime.fullDay(weekend.raceStart)
+            return SearchItem(
+                title: weekend.title,
+                subtitle: "\(day), \(weekend.series.label)",
+                image: weekend.circuitImage ?? "",
+                opens: .weekend(id: weekend.id)
+            )
+        }
+    }
+
     /// Search leaves out races and standings of series that are turned off.
     func isShown(_ destination: SearchDestination) -> Bool {
         switch destination {
@@ -92,6 +106,61 @@ extension AppModel {
         case .standings(let series): settings.follows(series)
         case .schedule: true
         }
+    }
+}
+
+private extension RaceWeekend {
+    /// By the name of the race, the track, the place or the series.
+    func matches(_ query: String) -> Bool {
+        [title, shortTitle, venueShort, place, series.label].contains { $0?.localizedStandardContains(query) == true }
+    }
+}
+
+// MARK: - Search field
+
+/// Looks and works like the system's field, which needs the navigation bar that the page header replaces.
+private struct SearchField: View {
+    @Binding var text: String
+    let prompt: String
+    @FocusState.Binding var isFocused: Bool
+
+    var body: some View {
+        HStack(spacing: 8) {
+            Image(systemName: "magnifyingglass")
+                .foregroundStyle(Color(.inkSecondary))
+                .accessibilityHidden(true)
+            TextField("Search", text: $text, prompt: Text(prompt).foregroundStyle(Color(.inkSecondary)))
+                .foregroundStyle(Color(.ink))
+                .focused($isFocused)
+                .submitLabel(.search)
+                .autocorrectionDisabled()
+                .accessibilityAddTraits(.isSearchField)
+            if !text.isEmpty {
+                Button {
+                    text = ""
+                    isFocused = true
+                } label: {
+                    Image(systemName: "xmark.circle.fill")
+                        .foregroundStyle(Color(.inkSecondary))
+                        .frame(width: 44, height: 44)
+                        .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .padding(.trailing, -14)
+                .accessibilityLabel("Clear text")
+            }
+        }
+        .font(.body)
+        .dynamicTypeSize(...DynamicTypeSize.accessibility1)
+        .padding(.horizontal, 14)
+        .frame(minHeight: 44)
+        .contentShape(Capsule())
+        // The whole field can be tapped, not just the line of text.
+        .onTapGesture { isFocused = true }
+        .glassEffect(.regular.interactive(), in: .capsule)
+        .padding(.horizontal, Theme.margin)
+        .padding(.top, 2)
+        .padding(.bottom, 8)
     }
 }
 
@@ -165,7 +234,7 @@ private struct SearchStart: View {
 
     private func tile(_ tile: SeriesTile) -> some View {
         Button {
-            app.open(tile.opens, image: tile.image)
+            app.open(tile.opens, image: tile.image, from: "tile-\(tile.id)")
         } label: {
             Text(tile.label)
                 .font(.headline)
@@ -174,7 +243,7 @@ private struct SearchStart: View {
                 .padding(.top, 13)
                 .frame(maxWidth: .infinity, minHeight: 118, alignment: .topLeading)
                 .background(alignment: .bottomTrailing) {
-                    CircuitPicture(name: tile.image, series: tile.series, width: tile.wide ? 148 : 128)
+                    CircuitPicture(name: tile.image, series: tile.series, width: tile.wide ? 148 : 128, trackKey: "tile-\(tile.id)")
                         .offset(x: tile.wide ? -10 : 6, y: tile.wide ? 0 : 7)
                 }
                 .seriesCard(tile.series, radius: 28)
@@ -184,16 +253,13 @@ private struct SearchStart: View {
 
     private func circuit(_ circuit: CircuitCard) -> some View {
         Button {
-            app.open(circuit.opens, image: circuit.image)
+            app.open(circuit.opens, image: circuit.image, from: "circuit-\(circuit.id)")
         } label: {
             VStack(alignment: .leading, spacing: 8) {
-                Image(circuit.image)
-                    .resizable()
-                    .aspectRatio(4 / 3, contentMode: .fit)
+                TrackPicture(name: circuit.image, key: "circuit-\(circuit.id)")
                     .frame(width: 124)
                     .frame(width: 132, height: 112)
                     .cardBackground(radius: 26)
-                    .accessibilityHidden(true)
                 Text(circuit.title)
                     .font(.subheadline.weight(.semibold))
                     .foregroundStyle(Color(.ink))

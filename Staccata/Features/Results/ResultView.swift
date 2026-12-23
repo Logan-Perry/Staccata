@@ -4,29 +4,39 @@
 //
 
 import SwiftUI
+import UIKit
 
 /// One finished race: the winner, the gaps at the flag and the finishing order.
+///
+/// The first time, all of it waits behind a button. Then the winner's number drops in and lands.
 struct ResultView: View {
     let result: RaceResult
     @Environment(AppModel.self) private var app
 
-    private var isHidden: Bool { app.privacy.hides(result.id) }
+    private enum Stage: Equatable {
+        /// The number is falling, then the winner's name comes in, then the rest of the page.
+        case hidden, falling, landed, complete
+    }
+
+    @State private var reveal: Stage = .complete
+    @State private var landings = 0
+    @State private var impact = UIImpactFeedbackGenerator(style: .heavy)
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+    private var stage: Stage { app.privacy.hides(result.id) ? .hidden : reveal }
 
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 0) {
                 MarkHeader(series: result.series, line: "\(result.seriesLabel), \(result.date)", title: result.title)
                     .zIndex(1)
-                Image(result.numberImage)
-                    .resizable()
-                    .aspectRatio(4 / 3, contentMode: .fit)
-                    .blur(radius: isHidden ? 34 : 0)
-                    .opacity(isHidden ? 0.6 : 1)
-                    .accessibilityHidden(true)
+                number
                     .padding(.top, -39)
+                    // Falls in front of the title.
+                    .zIndex(2)
                 winner
                     .padding(.top, -3)
-                if !isHidden {
+                if stage == .landed || stage == .complete {
                     Group {
                         if let gaps = result.knownGaps { FlagCard(result: result, gaps: gaps).padding(.top, 20) }
                         SectionHeading(title: result.listTitle, top: 28)
@@ -40,7 +50,8 @@ struct ResultView: View {
                                 .padding(.horizontal, Theme.textMargin)
                         }
                     }
-                    .transition(.opacity)
+                    .opacity(stage == .complete ? 1 : 0)
+                    .accessibilityHidden(stage != .complete)
                 }
             }
             .padding(.bottom, 24)
@@ -48,14 +59,64 @@ struct ResultView: View {
         }
         .tabBarExpandsAtTop()
         .background(Color(.appBackground))
-        .scrolledTitle(result.tileTitle, subtitle: isHidden ? result.date : "\(result.tileWinner) won")
+        .scrolledTitle(result.tileTitle, subtitle: stage != .complete ? result.date : "\(result.tileWinner) won")
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
                 RaceShareLink(title: result.title, url: nil, label: "Share this result")
             }
         }
-        .sensoryFeedback(.impact(weight: .light), trigger: isHidden) { _, isHidden in
-            !isHidden && app.privacy.isHiding
+    }
+
+    // MARK: The reveal
+
+    /// A glow where the number will be, and the number itself, which starts out large and close.
+    /// The glow is the same for every winner, because even a very blurred number can be read.
+    private var number: some View {
+        let isHidden = stage == .hidden
+        return ZStack {
+            EllipticalGradient(
+                colors: [result.series.color.opacity(0.5), result.series.color.opacity(0.18), .clear],
+                endRadiusFraction: 0.44
+            )
+            .opacity(stage == .landed || stage == .complete ? 0 : 1)
+            picture
+                // Not quite zero, so the picture is loaded before it has to move.
+                .animation(.easeOut(duration: 0.12)) { $0.opacity(isHidden ? 0.001 : 1) }
+                .scaleEffect(isHidden && !reduceMotion ? 2.3 : 1)
+                .keyframeAnimator(initialValue: 1.0, trigger: landings) { content, scale in
+                    content.scaleEffect(scale)
+                } keyframes: { _ in
+                    // Gives a little under its own weight.
+                    CubicKeyframe(reduceMotion ? 1 : 0.94, duration: 0.06)
+                    SpringKeyframe(1, duration: 0.4, spring: .init(response: 0.28, dampingRatio: 0.55))
+                }
+        }
+        .accessibilityHidden(true)
+    }
+
+    private var picture: some View {
+        Image(result.numberImage)
+            .resizable()
+            .aspectRatio(4 / 3, contentMode: .fit)
+    }
+
+    private func revealResult() {
+        impact.prepare()
+        let fall = reduceMotion ? 0.2 : 0.3
+        // Speeds up all the way down, so it stops hard.
+        withAnimation(reduceMotion ? .easeOut(duration: fall) : .easeIn(duration: fall)) {
+            reveal = .falling
+            app.privacy.reveal(result.id)
+        }
+        Task {
+            // An animation's own completion comes too late to feel like the hit.
+            try? await Task.sleep(for: .seconds(fall))
+            impact.impactOccurred(intensity: 0.9)
+            landings += 1
+            withAnimation(.spring(response: 0.4, dampingFraction: 0.85)) { reveal = .landed }
+            AccessibilityNotification.Announcement("Winner, \(result.winner), \(result.winnerDetail)").post()
+            try? await Task.sleep(for: .seconds(0.3))
+            withAnimation(.easeOut(duration: 0.45)) { reveal = .complete }
         }
     }
 
@@ -64,25 +125,40 @@ struct ResultView: View {
             Text("Winner")
                 .font(.subheadline)
                 .foregroundStyle(Color(.inkSecondary))
-            if isHidden {
-                Button {
-                    withAnimation(.easeInOut(duration: 0.35)) { app.privacy.reveal(result.id) }
-                } label: {
-                    ShowPill(isOnPage: true)
+            ZStack(alignment: .topLeading) {
+                // Keeps the space while hidden, so nothing moves when the name comes in.
+                winnerName.hidden()
+                switch stage {
+                case .hidden:
+                    Button(action: revealResult) {
+                        MainButtonLabel(title: "Reveal Result", systemImage: "eye", isDone: false)
+                    }
+                    .buttonStyle(.pressable)
+                    // As wide as the cards, which stick out further than the text.
+                    .padding(.horizontal, Theme.margin - Theme.textMargin)
+                    .padding(.top, 10)
+                    .transition(.opacity.animation(.easeOut(duration: 0.12)))
+                    .accessibilityHint("Shows who won \(result.title)")
+                case .falling:
+                    EmptyView()
+                case .landed, .complete:
+                    winnerName
+                        .transition(reduceMotion ? .opacity : .opacity.combined(with: .offset(y: 14)))
                 }
-                .buttonStyle(.pressable)
-                .padding(.top, 4)
-                .accessibilityLabel("\(result.tileTitle), result hidden. Show")
-            } else {
-                HeroText(result.winner)
-                    .foregroundStyle(Color(.ink))
-                Text(result.winnerDetail)
-                    .font(.body)
-                    .foregroundStyle(Color(.inkSecondary))
             }
         }
         .padding(.horizontal, Theme.textMargin)
-        .accessibilityElement(children: isHidden ? .contain : .combine)
+        .accessibilityElement(children: stage == .hidden ? .contain : .combine)
+    }
+
+    private var winnerName: some View {
+        VStack(alignment: .leading, spacing: 0) {
+            HeroText(result.winner)
+                .foregroundStyle(Color(.ink))
+            Text(result.winnerDetail)
+                .font(.body)
+                .foregroundStyle(Color(.inkSecondary))
+        }
     }
 }
 

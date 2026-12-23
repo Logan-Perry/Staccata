@@ -23,7 +23,7 @@ struct LiveBar: View {
                         Text(weekend.title)
                             .font(.subheadline.weight(.semibold))
                             .foregroundStyle(Color(.ink))
-                        Text(isInline ? live.progress : live.summary(hidingLeader: app.privacy.isHiding))
+                        Text(isInline ? live.progress : live.summary(hidingLeader: app.privacy.hidesLive))
                             .font(.footnote)
                             .monospacedDigit()
                             .foregroundStyle(Color(.inkSecondary))

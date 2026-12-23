@@ -16,9 +16,16 @@ nonisolated enum SessionKind: String, Codable, Hashable, Sendable {
     case practice
     case practice1
     case practice2
+    case practice3
+    case practice4
+    case finalPractice
+    case nightPractice
     case sprintQualifying
     case sprint
     case qualifying
+    case hyperpole
+    case superpole
+    case warmup
     case race
 
     var label: String {
@@ -26,9 +33,16 @@ nonisolated enum SessionKind: String, Codable, Hashable, Sendable {
         case .practice: "Practice"
         case .practice1: "Practice 1"
         case .practice2: "Practice 2"
+        case .practice3: "Practice 3"
+        case .practice4: "Practice 4"
+        case .finalPractice: "Final practice"
+        case .nightPractice: "Night practice"
         case .sprintQualifying: "Sprint qualifying"
         case .sprint: "Sprint"
         case .qualifying: "Qualifying"
+        case .hyperpole: "Hyperpole"
+        case .superpole: "Superpole"
+        case .warmup: "Warm-up"
         case .race: "Race"
         }
     }
@@ -43,6 +57,8 @@ nonisolated struct RaceSession: Codable, Hashable, Identifiable, Sendable {
     let name: String
     let kind: SessionKind
     let start: Date
+    /// `nil` when the finish time was not published.
+    let end: Date?
     /// `false` when the date is right but the time is still an estimate.
     let timeConfirmed: Bool
     /// The track outline asset. `nil` until tracks are added.
@@ -53,6 +69,7 @@ nonisolated struct RaceSession: Codable, Hashable, Identifiable, Sendable {
         case seriesID = "series"
         case kind = "session"
         case start = "startET"
+        case end = "endET"
     }
 
     var series: Series? { Series(rawValue: seriesID) }

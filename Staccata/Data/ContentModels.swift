@@ -73,22 +73,24 @@ nonisolated struct SessionEntry: Identifiable, Hashable, Sendable {
 
 extension RaceWeekend {
     nonisolated var entries: [SessionEntry] {
-        let raceCount = sessions.filter { $0.kind == .race }.count
-        var raceNumber = 0
-        return sessions.flatMap { session -> [SessionEntry] in
-            guard session.kind == .race else {
-                return [SessionEntry(id: session.id, weekend: self, label: session.kind.label, time: session.start, isRace: false)]
-            }
-            raceNumber += 1
+        sessions.flatMap { session -> [SessionEntry] in
             if session.id == race?.id, runsOvernight {
                 return [
                     SessionEntry(id: session.id, weekend: self, label: "Start", time: session.start, isRace: true),
                     SessionEntry(id: session.id + "-finish", weekend: self, label: "Finish", time: raceEnd, isRace: true)
                 ]
             }
-            let label = raceCount > 1 ? "Race \(raceNumber)" : session.kind.label
-            return [SessionEntry(id: session.id, weekend: self, label: label, time: session.start, isRace: true)]
+            return [SessionEntry(
+                id: session.id, weekend: self, label: label(for: session), time: session.start, isRace: session.kind == .race
+            )]
         }
+    }
+
+    /// "Qualifying", or "Qualifying 2" when a weekend has more than one of a kind.
+    nonisolated func label(for session: RaceSession) -> String {
+        let same = sessions.filter { $0.kind == session.kind }
+        guard same.count > 1, let index = same.firstIndex(of: session) else { return session.kind.label }
+        return "\(session.kind.label) \(index + 1)"
     }
 }
 

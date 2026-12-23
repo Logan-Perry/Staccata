@@ -5,16 +5,20 @@
 
 import SwiftUI
 
-/// The week strip with one day under it: a timeline for today, cards for any other day.
+/// The week strip with the chosen day under it, hour by hour.
 struct ScheduleDayView<Switch: View>: View {
     @Binding var day: Date
     @ViewBuilder let viewSwitch: Switch
     @State private var scroll = ScrollPosition(edge: .top)
     @Environment(AppModel.self) private var app
+    @Environment(\.dynamicTypeSize) private var typeSize
+
+    /// Blocks are as tall as their time, so the largest text gets cards instead. Today keeps its now line.
+    private var showsCards: Bool { typeSize.isAccessibilitySize && !isToday }
 
     var body: some View {
         let entries = app.entries(on: day)
-        let blocks = isToday ? app.timelineBlocks(on: day) : []
+        let blocks = showsCards ? [] : app.timelineBlocks(on: day)
         ScrollView {
             Group {
                 if !blocks.isEmpty {
@@ -48,8 +52,10 @@ struct ScheduleDayView<Switch: View>: View {
 
     /// Late in the day the now line starts below the screen, so scroll it into view.
     private func showNow() {
-        let nowY = (RaceTime.hour(of: app.now, on: day) - 8) * DayTimeline.hourHeight
-        scroll.scrollTo(y: isToday ? max(0, nowY - 240) : 0)
+        guard isToday else { return scroll.scrollTo(y: 0) }
+        let firstHour = DayTimeline.firstHour(of: app.timelineBlocks(on: day), on: day, isToday: true)
+        let nowY = (RaceTime.hour(of: app.now, on: day) - Double(firstHour)) * DayTimeline.hourHeight
+        scroll.scrollTo(y: max(0, nowY - 240))
     }
 }
 
@@ -150,10 +156,10 @@ private struct SessionCard: View {
 
     var body: some View {
         Button {
-            app.open(entry)
+            app.open(entry, from: track)
         } label: {
             HStack(spacing: 0) {
-                CircuitPicture(name: entry.weekend.circuitImage, series: entry.weekend.series, width: 76)
+                CircuitPicture(name: entry.weekend.circuitImage, series: entry.weekend.series, width: 76, trackKey: track)
                     .padding(.trailing, 12)
                 VStack(alignment: .leading, spacing: 2) {
                     Text(entry.weekend.title)
@@ -177,6 +183,8 @@ private struct SessionCard: View {
         .buttonStyle(.pressable)
         .accessibilityLabel("\(entry.weekend.title), \(entry.label), \(RaceTime.time(entry.time))")
     }
+
+    private var track: String? { entry.weekend.trackKey(in: "day-\(entry.id)") }
 
     private var time: some View {
         Text(RaceTime.time(entry.time))

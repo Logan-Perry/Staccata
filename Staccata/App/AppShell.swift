@@ -33,6 +33,8 @@ final class AppShell {
     var standingsSeries: Series = .f1
     /// Goes up when the Schedule tab is tapped while it is already at its root.
     private(set) var scheduleResets = 0
+    /// Goes up when the Search tab is tapped while it is already at its root, to start typing.
+    private(set) var searchFocuses = 0
 
     var currentRoute: Route? { paths[tab]?.last }
 
@@ -40,11 +42,21 @@ final class AppShell {
         if newTab == tab, newTab == .schedule, paths[newTab, default: []].isEmpty {
             scheduleResets += 1
         }
+        if newTab == tab, newTab == .search, paths[newTab, default: []].isEmpty {
+            searchFocuses += 1
+        }
         tab = newTab
     }
 
-    func push(_ route: Route) {
+    /// The track that was tapped to open a page, for every page that came from one.
+    private var trackSources: [String: String] = [:]
+
+    func trackSource(of route: Route, in tab: AppTab) -> String? { trackSources["\(tab)-\(route)"] }
+
+    /// `track` is the key of the tapped picture, so the page can grow out of it.
+    func push(_ route: Route, from track: String? = nil) {
         guard currentRoute != route else { return }
+        trackSources["\(tab)-\(route)"] = track
         paths[tab, default: []].append(route)
     }
 

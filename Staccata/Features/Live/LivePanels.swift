@@ -17,7 +17,7 @@ struct LivePanels: View {
     private var privacyID: String { "live-\(weekend.id)" }
 
     var body: some View {
-        let isHidden = app.privacy.hides(privacyID)
+        let isHidden = app.privacy.hidesLive(privacyID)
         VStack(alignment: .leading, spacing: 0) {
             SegmentBar(segments: panels.map { ($0, $0.rawValue) }, selection: $panel)
             .padding(.horizontal, Theme.margin)
@@ -48,8 +48,9 @@ struct LivePanels: View {
     }
 }
 
-/// Shows one hidden result.
+/// Marks something that is hidden and can be shown.
 struct ShowPill: View {
+    var title = "Show"
     /// The see-through black works on colored cards. On the page itself it needs more contrast.
     var isOnPage = false
     @Environment(\.colorScheme) private var colorScheme
@@ -62,7 +63,7 @@ struct ShowPill: View {
     var body: some View {
         HStack(spacing: 7) {
             Image(systemName: "eye")
-            Text("Show")
+            Text(title)
         }
         .font(.subheadline.weight(.semibold))
         .foregroundStyle(.white)

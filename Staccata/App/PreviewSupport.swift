@@ -17,7 +17,9 @@ extension AppModel {
         let suite = "preview"
         let defaults = UserDefaults(suiteName: suite) ?? .standard
         defaults.removePersistentDomain(forName: suite)
-        return AppModel(dependencies: dependencies, defaults: defaults)
+        let app = AppModel(dependencies: dependencies, defaults: defaults)
+        app.privacy.isHiding = false
+        return app
     }
 }
 

@@ -191,10 +191,10 @@ private struct RaceLinkCard: View {
 
     var body: some View {
         Button {
-            app.open(weekend)
+            app.open(weekend, from: weekend.trackKey(in: "article"))
         } label: {
             HStack(spacing: 12) {
-                CircuitPicture(name: weekend.circuitImage, series: weekend.series, width: 80)
+                CircuitPicture(name: weekend.circuitImage, series: weekend.series, width: 80, trackKey: weekend.trackKey(in: "article"))
                 VStack(alignment: .leading, spacing: 1) {
                     Text(weekend.title)
                         .font(.headline)

@@ -859,6 +859,44 @@
      "detail": "That is Sunday morning in Japan"
     }
    ]
+  },
+  {
+   "weekendId": "f1-2026-austria",
+   "weather": null,
+   "facts": [
+    [
+     "4.326 km",
+     "Lap length"
+    ],
+    [
+     "10",
+     "Corners"
+    ],
+    [
+     "71",
+     "Laps"
+    ]
+   ],
+   "watch": []
+  },
+  {
+   "weekendId": "gtwc-2026-spa-24h",
+   "weather": null,
+   "facts": [
+    [
+     "7.004 km",
+     "Lap length"
+    ],
+    [
+     "19",
+     "Corners"
+    ],
+    [
+     "24 hours",
+     "Race length"
+    ]
+   ],
+   "watch": []
   }
  ]
 }

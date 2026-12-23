@@ -11,7 +11,7 @@
    "venueShort": "Monaco",
    "firstDay": "2026-06-05",
    "lastDay": "2026-06-07",
-   "raceEndET": null,
+   "raceEndET": "2026-06-07T10:45:00-04:00",
    "watchName": "Apple TV",
    "watchURL": "https://tv.apple.com"
   },
@@ -25,7 +25,7 @@
    "venueShort": "Gateway",
    "firstDay": "2026-06-06",
    "lastDay": "2026-06-07",
-   "raceEndET": null,
+   "raceEndET": "2026-06-07T23:30:00-04:00",
    "watchName": "FOX",
    "watchURL": "https://www.fox.com"
   },
@@ -39,7 +39,7 @@
    "venueShort": "Barcelona",
    "firstDay": "2026-06-12",
    "lastDay": "2026-06-14",
-   "raceEndET": null,
+   "raceEndET": "2026-06-14T10:30:00-04:00",
    "watchName": "Apple TV",
    "watchURL": "https://tv.apple.com"
   },
@@ -67,7 +67,7 @@
    "venueShort": "Road America",
    "firstDay": "2026-06-19",
    "lastDay": "2026-06-21",
-   "raceEndET": null,
+   "raceEndET": "2026-06-21T16:15:00-04:00",
    "watchName": "FOX",
    "watchURL": "https://www.fox.com"
   },
@@ -123,7 +123,7 @@
    "venueShort": "Silverstone",
    "firstDay": "2026-07-03",
    "lastDay": "2026-07-05",
-   "raceEndET": null,
+   "raceEndET": "2026-07-05T11:30:00-04:00",
    "watchName": "Apple TV",
    "watchURL": "https://tv.apple.com"
   },
@@ -151,7 +151,7 @@
    "venueShort": "Mosport",
    "firstDay": "2026-07-10",
    "lastDay": "2026-07-12",
-   "raceEndET": "2026-07-12T16:40:00-04:00",
+   "raceEndET": "2026-07-12T16:45:00-04:00",
    "watchName": "Peacock",
    "watchURL": "https://www.peacocktv.com"
   },
@@ -457,7 +457,7 @@
    "circuitImage": "circuit-fuji-blue",
    "place": "Oyama, Japan",
    "venueShort": "Fuji",
-   "firstDay": "2026-09-25",
+   "firstDay": "2026-09-24",
    "lastDay": "2026-09-27",
    "raceEndET": "2026-09-27T04:00:00-04:00",
    "watchName": "HBO Max",

@@ -36,15 +36,17 @@ struct LiveRaceView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 0) {
                 header.zIndex(1)
-                circuit(live)
+                TrackIntro(weekend: weekend, dimsTrack: !app.plan.isPro, bottomTuck: weekend.circuitImage == nil ? -24 : 28) {
+                    circuit(live)
+                }
                     // The circuit tucks in under the text.
                     .padding(.top, weekend.circuitImage == nil ? 16 : -app.library.headerOverlap(forImage: weekend.circuitImage, preferred: 49))
                 if app.plan.isPro {
-                    progress(live).padding(.top, weekend.circuitImage == nil ? 24 : -28)
+                    progress(live)
                     watchRow.padding(.top, 17)
                     LivePanels(weekend: weekend, live: live, panel: $panel, openDriver: $openDriver)
                 } else {
-                    watchRow.padding(.top, weekend.circuitImage == nil ? 24 : -29)
+                    watchRow
                     FreePlanCard(live: live).padding(.top, 12)
                 }
             }

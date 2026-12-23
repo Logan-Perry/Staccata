@@ -16,6 +16,8 @@ enum Theme {
 
     static let spring = Animation.spring(response: 0.45, dampingFraction: 0.86)
     static let press = Animation.spring(response: 0.28, dampingFraction: 0.8)
+    /// Quicker than letting go, so a card answers the finger at once.
+    static let pressDown = Animation.spring(response: 0.16, dampingFraction: 0.9)
 }
 
 extension Series {
@@ -159,23 +161,4 @@ struct HeroText: View {
             .lineLimit(1)
             .minimumScaleFactor(0.5)
     }
-}
-
-// MARK: - Buttons
-
-/// Shrinks a custom button or card slightly while it is pressed.
-struct PressableButtonStyle: ButtonStyle {
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
-
-    func makeBody(configuration: Configuration) -> some View {
-        configuration.label
-            .contentShape(Rectangle())
-            .scaleEffect(configuration.isPressed && !reduceMotion ? 0.97 : 1)
-            .opacity(configuration.isPressed && reduceMotion ? 0.7 : 1)
-            .animation(reduceMotion ? nil : Theme.press, value: configuration.isPressed)
-    }
-}
-
-extension ButtonStyle where Self == PressableButtonStyle {
-    static var pressable: PressableButtonStyle { PressableButtonStyle() }
 }

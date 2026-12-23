@@ -135,6 +135,7 @@ struct MainButtonLabel: View {
 /// A race card in the sideways "Coming up" row.
 struct RacePoster: View {
     let weekend: RaceWeekend
+    var trackKey: String?
 
     var body: some View {
         VStack(alignment: .leading, spacing: 2) {
@@ -159,7 +160,7 @@ struct RacePoster: View {
         .background {
             Group {
                 if let image = weekend.circuitImage {
-                    CircuitPicture(name: image, series: weekend.series, width: 255)
+                    CircuitPicture(name: image, series: weekend.series, width: 255, trackKey: trackKey)
                 } else {
                     SeriesMark(series: weekend.series, size: 72, color: weekend.series.onColor)
                 }

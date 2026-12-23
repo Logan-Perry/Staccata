@@ -53,26 +53,42 @@ final class AppSettings {
 }
 
 /// Keeps results out of sight for people who have not watched yet.
+///
+/// Finished races start out hidden. Live races are only hidden once the person has asked for it,
+/// because opening one usually means wanting to see it.
 @Observable
 final class ResultsPrivacy {
     private let defaults: UserDefaults
     private static let key = "results.hidden"
+    private static let revealedKey = "results.revealed"
 
     var isHiding: Bool {
         didSet {
             defaults.set(isHiding, forKey: Self.key)
+            hasChosen = true
             if isHiding { revealed = [] }
         }
     }
-    /// Results shown one by one. Not saved.
-    private var revealed: Set<String> = []
+    private var hasChosen: Bool
+    /// Results shown one by one. Saved, so each race is only revealed once.
+    private var revealed: Set<String> {
+        didSet { defaults.set(revealed.sorted(), forKey: Self.revealedKey) }
+    }
 
     init(defaults: UserDefaults = .standard) {
         self.defaults = defaults
-        isHiding = defaults.bool(forKey: Self.key)
+        let choice = defaults.object(forKey: Self.key) as? Bool
+        isHiding = choice ?? true
+        hasChosen = choice != nil
+        revealed = Set(defaults.stringArray(forKey: Self.revealedKey) ?? [])
     }
 
     func hides(_ id: String) -> Bool { isHiding && !revealed.contains(id) }
+
+    /// Whether the order of races that are on now is hidden.
+    var hidesLive: Bool { isHiding && hasChosen }
+
+    func hidesLive(_ id: String) -> Bool { hidesLive && !revealed.contains(id) }
 
     func reveal(_ id: String) { revealed.insert(id) }
 }
@@ -82,6 +98,26 @@ final class ResultsPrivacy {
 final class Plan {
     /// Starts as `true` so the demo shows live timing.
     var isPro = true
+}
+
+/// Races whose track has been drawn once. After that the page opens without it.
+@Observable
+final class DrawnTracks {
+    private let defaults: UserDefaults
+    private static let key = "tracks.drawn"
+    private var ids: Set<String>
+
+    init(defaults: UserDefaults = .standard) {
+        self.defaults = defaults
+        ids = Set(defaults.stringArray(forKey: Self.key) ?? [])
+    }
+
+    func contains(_ weekendID: String) -> Bool { ids.contains(weekendID) }
+
+    func insert(_ weekendID: String) {
+        ids.insert(weekendID)
+        defaults.set(ids.sorted(), forKey: Self.key)
+    }
 }
 
 /// Recent searches, newest first.

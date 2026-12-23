@@ -17,6 +17,7 @@ final class AppModel {
     let privacy: ResultsPrivacy
     let reminders: Reminders
     let recentSearches: RecentSearches
+    let drawnTracks: DrawnTracks
 
     init(dependencies: AppDependencies = .live, defaults: UserDefaults = .standard) {
         library = RaceLibrary(dependencies: dependencies)
@@ -24,6 +25,7 @@ final class AppModel {
         privacy = ResultsPrivacy(defaults: defaults)
         reminders = Reminders(defaults: defaults)
         recentSearches = RecentSearches(defaults: defaults)
+        drawnTracks = DrawnTracks(defaults: defaults)
     }
 
     var now: Date { library.now }
@@ -92,18 +94,18 @@ final class AppModel {
         return .race(weekendID: weekend.id)
     }
 
-    func open(_ weekend: RaceWeekend) { shell.push(route(for: weekend)) }
+    func open(_ weekend: RaceWeekend, from track: String? = nil) { shell.push(route(for: weekend), from: track) }
 
-    func open(_ destination: SearchDestination, image: String?) {
+    func open(_ destination: SearchDestination, image: String?, from track: String? = nil) {
         switch destination {
         case .weekend(let id):
-            if let weekend = library.weekend(id) { open(weekend) } else { shell.showSchedule() }
+            if let weekend = library.weekend(id) { open(weekend, from: track) } else { shell.showSchedule() }
         case .standings(let series):
             shell.showStandings(series)
         case .schedule:
             // A circuit with a race still to come opens that race instead.
             let next = library.weekends.first { $0.circuitImage != nil && $0.circuitImage == image && $0.raceEnd > now }
-            if let next { open(next) } else { shell.showSchedule() }
+            if let next { open(next, from: track) } else { shell.showSchedule() }
         }
     }
 }

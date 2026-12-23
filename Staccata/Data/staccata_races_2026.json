@@ -32,8 +32,9 @@
       "name": "Monaco Grand Prix",
       "session": "qualifying",
       "startET": "2026-06-06T10:00:00-04:00",
-      "timeConfirmed": false,
-      "trackId": null
+      "timeConfirmed": true,
+      "trackId": null,
+      "endET": "2026-06-06T11:00:00-04:00"
     },
     {
       "id": "indycar-2026-gateway-qualifying",
@@ -41,9 +42,10 @@
       "series": "INDYCAR",
       "name": "Bommarito Automotive Group 500",
       "session": "qualifying",
-      "startET": "2026-06-06T15:00:00-04:00",
-      "timeConfirmed": false,
-      "trackId": null
+      "startET": "2026-06-06T16:30:00-04:00",
+      "timeConfirmed": true,
+      "trackId": null,
+      "endET": "2026-06-06T17:35:00-04:00"
     },
     {
       "id": "f1-2026-monaco-race",
@@ -71,9 +73,10 @@
       "series": "WEC",
       "name": "24 Hours of Le Mans",
       "session": "qualifying",
-      "startET": "2026-06-11T15:40:00-04:00",
-      "timeConfirmed": false,
-      "trackId": null
+      "startET": "2026-06-10T12:45:00-04:00",
+      "timeConfirmed": true,
+      "trackId": null,
+      "endET": "2026-06-10T14:00:00-04:00"
     },
     {
       "id": "f1-2026-barcelona-qualifying",
@@ -82,8 +85,9 @@
       "name": "Barcelona-Catalunya Grand Prix",
       "session": "qualifying",
       "startET": "2026-06-13T10:00:00-04:00",
-      "timeConfirmed": false,
-      "trackId": null
+      "timeConfirmed": true,
+      "trackId": null,
+      "endET": "2026-06-13T11:00:00-04:00"
     },
     {
       "id": "wec-2026-le-mans-race",
@@ -111,8 +115,8 @@
       "series": "INDYCAR",
       "name": "XPEL Grand Prix at Road America",
       "session": "qualifying",
-      "startET": "2026-06-20T15:30:00-04:00",
-      "timeConfirmed": false,
+      "startET": "2026-06-20T14:00:00-04:00",
+      "timeConfirmed": true,
       "trackId": null
     },
     {
@@ -131,9 +135,10 @@
       "series": "GTWC",
       "name": "CrowdStrike 24 Hours of Spa",
       "session": "qualifying",
-      "startET": "2026-06-26T09:05:00-04:00",
+      "startET": "2026-06-25T13:45:00-04:00",
       "timeConfirmed": true,
-      "trackId": null
+      "trackId": null,
+      "endET": "2026-06-25T15:20:00-04:00"
     },
     {
       "id": "f1-2026-austria-qualifying",
@@ -142,8 +147,9 @@
       "name": "Austrian Grand Prix",
       "session": "qualifying",
       "startET": "2026-06-27T10:00:00-04:00",
-      "timeConfirmed": false,
-      "trackId": null
+      "timeConfirmed": true,
+      "trackId": null,
+      "endET": "2026-06-27T11:00:00-04:00"
     },
     {
       "id": "gtwc-2026-spa-24h-race",
@@ -192,8 +198,9 @@
       "name": "British Grand Prix",
       "session": "qualifying",
       "startET": "2026-07-04T11:00:00-04:00",
-      "timeConfirmed": false,
-      "trackId": null
+      "timeConfirmed": true,
+      "trackId": null,
+      "endET": "2026-07-04T12:00:00-04:00"
     },
     {
       "id": "indycar-2026-mid-ohio-qualifying",
@@ -202,7 +209,7 @@
       "name": "Honda Indy 200 at Mid-Ohio",
       "session": "qualifying",
       "startET": "2026-07-04T14:30:00-04:00",
-      "timeConfirmed": false,
+      "timeConfirmed": true,
       "trackId": null
     },
     {
@@ -226,16 +233,6 @@
       "trackId": null
     },
     {
-      "id": "imsa-2026-ctmp-qualifying",
-      "weekendId": "imsa-2026-ctmp",
-      "series": "IMSA",
-      "name": "Chevrolet Grand Prix",
-      "session": "qualifying",
-      "startET": "2026-07-11T13:00:00-04:00",
-      "timeConfirmed": false,
-      "trackId": null
-    },
-    {
       "id": "wec-2026-sao-paulo-qualifying",
       "weekendId": "wec-2026-sao-paulo",
       "series": "WEC",
@@ -243,7 +240,19 @@
       "session": "qualifying",
       "startET": "2026-07-11T13:30:00-04:00",
       "timeConfirmed": true,
-      "trackId": null
+      "trackId": null,
+      "endET": "2026-07-11T14:40:00-04:00"
+    },
+    {
+      "id": "imsa-2026-ctmp-qualifying",
+      "weekendId": "imsa-2026-ctmp",
+      "series": "IMSA",
+      "name": "Chevrolet Grand Prix",
+      "session": "qualifying",
+      "startET": "2026-07-11T16:00:00-04:00",
+      "timeConfirmed": true,
+      "trackId": null,
+      "endET": "2026-07-11T17:05:00-04:00"
     },
     {
       "id": "wec-2026-sao-paulo-race",
@@ -272,18 +281,9 @@
       "name": "Belgian Grand Prix",
       "session": "qualifying",
       "startET": "2026-07-18T10:00:00-04:00",
-      "timeConfirmed": false,
-      "trackId": null
-    },
-    {
-      "id": "indycar-2026-nashville-qualifying",
-      "weekendId": "indycar-2026-nashville",
-      "series": "INDYCAR",
-      "name": "Music City Grand Prix",
-      "session": "qualifying",
-      "startET": "2026-07-18T14:00:00-04:00",
-      "timeConfirmed": false,
-      "trackId": null
+      "timeConfirmed": true,
+      "trackId": null,
+      "endET": "2026-07-18T11:00:00-04:00"
     },
     {
       "id": "gtwc-2026-misano-race-1",
@@ -292,6 +292,17 @@
       "name": "Misano – Race 1",
       "session": "race",
       "startET": "2026-07-18T14:30:00-04:00",
+      "timeConfirmed": true,
+      "trackId": null,
+      "endET": "2026-07-18T15:30:00-04:00"
+    },
+    {
+      "id": "indycar-2026-nashville-qualifying",
+      "weekendId": "indycar-2026-nashville",
+      "series": "INDYCAR",
+      "name": "Music City Grand Prix",
+      "session": "qualifying",
+      "startET": "2026-07-18T15:00:00-04:00",
       "timeConfirmed": true,
       "trackId": null
     },
@@ -303,7 +314,8 @@
       "session": "race",
       "startET": "2026-07-19T08:30:00-04:00",
       "timeConfirmed": true,
-      "trackId": null
+      "trackId": null,
+      "endET": "2026-07-19T09:30:00-04:00"
     },
     {
       "id": "f1-2026-belgium-race",
@@ -332,8 +344,9 @@
       "name": "Hungarian Grand Prix",
       "session": "qualifying",
       "startET": "2026-07-25T10:00:00-04:00",
-      "timeConfirmed": false,
-      "trackId": null
+      "timeConfirmed": true,
+      "trackId": null,
+      "endET": "2026-07-25T11:00:00-04:00"
     },
     {
       "id": "f1-2026-hungary-race",
@@ -346,16 +359,6 @@
       "trackId": null
     },
     {
-      "id": "imsa-2026-road-america-qualifying",
-      "weekendId": "imsa-2026-road-america",
-      "series": "IMSA",
-      "name": "Motul SportsCar Endurance Grand Prix",
-      "session": "qualifying",
-      "startET": "2026-08-01T14:00:00-04:00",
-      "timeConfirmed": false,
-      "trackId": null
-    },
-    {
       "id": "gtwc-2026-magny-cours-race-1",
       "weekendId": "gtwc-2026-magny-cours",
       "series": "GTWC",
@@ -363,7 +366,19 @@
       "session": "race",
       "startET": "2026-08-01T15:05:00-04:00",
       "timeConfirmed": true,
-      "trackId": null
+      "trackId": null,
+      "endET": "2026-08-01T16:05:00-04:00"
+    },
+    {
+      "id": "imsa-2026-road-america-qualifying",
+      "weekendId": "imsa-2026-road-america",
+      "series": "IMSA",
+      "name": "Motul SportsCar Endurance Grand Prix",
+      "session": "qualifying",
+      "startET": "2026-08-01T16:25:00-04:00",
+      "timeConfirmed": true,
+      "trackId": null,
+      "endET": "2026-08-01T17:40:00-04:00"
     },
     {
       "id": "gtwc-2026-magny-cours-race-2",
@@ -373,7 +388,8 @@
       "session": "race",
       "startET": "2026-08-02T09:30:00-04:00",
       "timeConfirmed": true,
-      "trackId": null
+      "trackId": null,
+      "endET": "2026-08-02T10:30:00-04:00"
     },
     {
       "id": "imsa-2026-road-america-race",
@@ -391,8 +407,8 @@
       "series": "INDYCAR",
       "name": "Grand Prix of Portland",
       "session": "qualifying",
-      "startET": "2026-08-08T18:00:00-04:00",
-      "timeConfirmed": false,
+      "startET": "2026-08-08T19:00:00-04:00",
+      "timeConfirmed": true,
       "trackId": null
     },
     {
@@ -411,8 +427,8 @@
       "series": "INDYCAR",
       "name": "Indy at Markham",
       "session": "qualifying",
-      "startET": "2026-08-15T15:00:00-04:00",
-      "timeConfirmed": false,
+      "startET": "2026-08-15T14:25:00-04:00",
+      "timeConfirmed": true,
       "trackId": null
     },
     {
@@ -433,7 +449,8 @@
       "session": "qualifying",
       "startET": "2026-08-22T10:00:00-04:00",
       "timeConfirmed": true,
-      "trackId": null
+      "trackId": null,
+      "endET": "2026-08-22T11:00:00-04:00"
     },
     {
       "id": "imsa-2026-vir-qualifying",
@@ -441,9 +458,10 @@
       "series": "IMSA",
       "name": "Michelin GT Challenge at VIR",
       "session": "qualifying",
-      "startET": "2026-08-22T16:45:00-04:00",
+      "startET": "2026-08-22T16:50:00-04:00",
       "timeConfirmed": true,
-      "trackId": null
+      "trackId": null,
+      "endET": "2026-08-22T17:25:00-04:00"
     },
     {
       "id": "indycar-2026-washington-dc-qualifying",
@@ -453,7 +471,8 @@
       "session": "qualifying",
       "startET": "2026-08-22T17:00:00-04:00",
       "timeConfirmed": true,
-      "trackId": null
+      "trackId": null,
+      "endET": "2026-08-22T18:30:00-04:00"
     },
     {
       "id": "f1-2026-netherlands-race",
@@ -491,18 +510,8 @@
       "series": "INDYCAR",
       "name": "Milwaukee Mile 250",
       "session": "qualifying",
-      "startET": "2026-08-28T15:00:00-04:00",
-      "timeConfirmed": false,
-      "trackId": null
-    },
-    {
-      "id": "gtwc-2026-nurburgring-qualifying",
-      "weekendId": "gtwc-2026-nurburgring",
-      "series": "GTWC",
-      "name": "3 Hours of Nürburgring",
-      "session": "qualifying",
-      "startET": "2026-08-29T10:00:00-04:00",
-      "timeConfirmed": false,
+      "startET": "2026-08-29T11:00:00-04:00",
+      "timeConfirmed": true,
       "trackId": null
     },
     {
@@ -513,7 +522,19 @@
       "session": "race",
       "startET": "2026-08-29T14:30:00-04:00",
       "timeConfirmed": true,
-      "trackId": null
+      "trackId": null,
+      "endET": "2026-08-29T16:30:00-04:00"
+    },
+    {
+      "id": "gtwc-2026-nurburgring-qualifying",
+      "weekendId": "gtwc-2026-nurburgring",
+      "series": "GTWC",
+      "name": "3 Hours of Nürburgring",
+      "session": "qualifying",
+      "startET": "2026-08-30T03:45:00-04:00",
+      "timeConfirmed": true,
+      "trackId": null,
+      "endET": "2026-08-30T04:55:00-04:00"
     },
     {
       "id": "gtwc-2026-nurburgring-race",
@@ -522,8 +543,9 @@
       "name": "3 Hours of Nürburgring",
       "session": "race",
       "startET": "2026-08-30T09:00:00-04:00",
-      "timeConfirmed": false,
-      "trackId": null
+      "timeConfirmed": true,
+      "trackId": null,
+      "endET": "2026-08-30T12:00:00-04:00"
     },
     {
       "id": "indycar-2026-milwaukee-race-2",
@@ -543,7 +565,8 @@
       "session": "qualifying",
       "startET": "2026-09-05T10:00:00-04:00",
       "timeConfirmed": true,
-      "trackId": null
+      "trackId": null,
+      "endET": "2026-09-05T11:00:00-04:00"
     },
     {
       "id": "wec-2026-cota-qualifying",
@@ -553,7 +576,8 @@
       "session": "qualifying",
       "startET": "2026-09-05T16:00:00-04:00",
       "timeConfirmed": true,
-      "trackId": null
+      "trackId": null,
+      "endET": "2026-09-05T17:10:00-04:00"
     },
     {
       "id": "indycar-2026-laguna-seca-qualifying",
@@ -561,8 +585,8 @@
       "series": "INDYCAR",
       "name": "Grand Prix of Monterey",
       "session": "qualifying",
-      "startET": "2026-09-05T18:00:00-04:00",
-      "timeConfirmed": false,
+      "startET": "2026-09-05T16:30:00-04:00",
+      "timeConfirmed": true,
       "trackId": null
     },
     {
@@ -603,7 +627,8 @@
       "session": "qualifying",
       "startET": "2026-09-12T10:00:00-04:00",
       "timeConfirmed": true,
-      "trackId": null
+      "trackId": null,
+      "endET": "2026-09-12T11:00:00-04:00"
     },
     {
       "id": "f1-2026-spain-madrid-race",
@@ -621,9 +646,10 @@
       "series": "GTWC",
       "name": "Zandvoort – Race 1",
       "session": "race",
-      "startET": "2026-09-19T10:45:00-04:00",
-      "timeConfirmed": false,
-      "trackId": null
+      "startET": "2026-09-19T08:45:00-04:00",
+      "timeConfirmed": true,
+      "trackId": null,
+      "endET": "2026-09-19T09:45:00-04:00"
     },
     {
       "id": "imsa-2026-indianapolis-qualifying",
@@ -631,9 +657,10 @@
       "series": "IMSA",
       "name": "Battle on the Bricks",
       "session": "qualifying",
-      "startET": "2026-09-19T16:45:00-04:00",
-      "timeConfirmed": false,
-      "trackId": null
+      "startET": "2026-09-19T17:05:00-04:00",
+      "timeConfirmed": true,
+      "trackId": null,
+      "endET": "2026-09-19T18:20:00-04:00"
     },
     {
       "id": "gtwc-2026-zandvoort-race-2",
@@ -642,8 +669,9 @@
       "name": "Zandvoort – Race 2",
       "session": "race",
       "startET": "2026-09-20T08:15:00-04:00",
-      "timeConfirmed": false,
-      "trackId": null
+      "timeConfirmed": true,
+      "trackId": null,
+      "endET": "2026-09-20T09:15:00-04:00"
     },
     {
       "id": "imsa-2026-indianapolis-race",
@@ -663,7 +691,8 @@
       "session": "qualifying",
       "startET": "2026-09-25T08:00:00-04:00",
       "timeConfirmed": true,
-      "trackId": null
+      "trackId": null,
+      "endET": "2026-09-25T09:00:00-04:00"
     },
     {
       "id": "wec-2026-fuji-qualifying",
@@ -671,9 +700,10 @@
       "series": "WEC",
       "name": "6 Hours of Fuji",
       "session": "qualifying",
-      "startET": "2026-09-26T01:40:00-04:00",
-      "timeConfirmed": false,
-      "trackId": null
+      "startET": "2026-09-26T01:00:00-04:00",
+      "timeConfirmed": true,
+      "trackId": null,
+      "endET": "2026-09-26T02:10:00-04:00"
     },
     {
       "id": "f1-2026-azerbaijan-race",

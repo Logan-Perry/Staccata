@@ -68,14 +68,13 @@ struct CircuitPicture: View {
     let series: Series
     let width: CGFloat
     var fallbackRadius: CGFloat = 14
+    /// Set when a page can grow out of this picture.
+    var trackKey: String?
 
     var body: some View {
         if let name {
-            Image(name)
-                .resizable()
-                .aspectRatio(4 / 3, contentMode: .fit)
+            TrackPicture(name: name, key: trackKey)
                 .frame(width: width)
-                .accessibilityHidden(true)
         } else {
             FallbackCircuit(series: series, radius: fallbackRadius)
                 .frame(width: width, height: width * 0.75)
@@ -87,14 +86,14 @@ struct CircuitPicture: View {
 struct CircuitHero: View {
     let name: String?
     let series: Series
+    /// Set when a page can grow out of this picture.
+    var trackKey: String?
+    @Environment(\.pageTrackKey) private var pageTrackKey
 
     var body: some View {
         if let name {
-            Image(name)
-                .resizable()
-                .aspectRatio(4 / 3, contentMode: .fit)
+            TrackPicture(name: name, key: trackKey ?? pageTrackKey)
                 .padding(.horizontal, -Theme.circuitBleed)
-                .accessibilityHidden(true)
         } else {
             FallbackCircuit(series: series, radius: 32)
                 .frame(width: 220, height: 150)

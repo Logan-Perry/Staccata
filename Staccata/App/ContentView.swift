@@ -6,6 +6,7 @@
 //
 
 import SwiftUI
+import UIKit
 
 struct ContentView: View {
     @State private var app: AppModel
@@ -39,16 +40,34 @@ struct ContentView: View {
         // The tab bar only shrinks to make room for the live bar beside it.
         .tabBarMinimizeBehavior(app.showsLiveBar ? .onScrollDown : .never)
         .tabViewBottomAccessory(isEnabled: app.showsLiveBar) { LiveBar() }
-        .tabViewSearchActivation(.searchTabSelection)
         .sheet(isPresented: $shell.showsSettings) { SettingsView() }
         .fullScreenCover(isPresented: $shell.showsPro) { ProView() }
         .environment(app)
         .task {
             if app.library.phase != .loaded { await app.load() }
+            warmUpRacePage()
         }
         .task(id: scenePhase) {
             if scenePhase == .active { await app.live.run() }
         }
+    }
+}
+
+extension ContentView {
+    /// The first race page of a session takes much longer to build than the ones after it. Building one
+    /// out of sight while the app starts means the first tapped card opens at once too.
+    private func warmUpRacePage() {
+        guard let weekend = app.weekends.first(where: { $0.raceStart > app.now && $0.circuitImage != nil }),
+              let scene = UIApplication.shared.connectedScenes.compactMap({ $0 as? UIWindowScene }).first
+        else { return }
+        let page = UIHostingController(rootView: NavigationStack { RaceView(weekend: weekend) }.environment(app))
+        // Never shown. A page is only built once it is in a window.
+        let window = UIWindow(windowScene: scene)
+        window.rootViewController = page
+        page.view.frame = window.bounds
+        page.view.setNeedsLayout()
+        page.view.layoutIfNeeded()
+        _ = page.sizeThatFits(in: window.bounds.size)
     }
 }
 
@@ -75,9 +94,19 @@ private struct TabStack<Root: View>: View {
     private func destination(_ route: Route) -> some View {
         switch route {
         case .liveRace(let id):
-            if let weekend = app.library.weekend(id) { LiveRaceView(weekend: weekend) } else { MissingPage() }
+            if let weekend = app.library.weekend(id) {
+                LiveRaceView(weekend: weekend)
+                    .trackZoom(from: app.shell.trackSource(of: route, in: tab), page: "page-\(tab)-\(id)")
+            } else {
+                MissingPage()
+            }
         case .race(let id):
-            if let weekend = app.library.weekend(id) { RaceView(weekend: weekend) } else { MissingPage() }
+            if let weekend = app.library.weekend(id) {
+                RaceView(weekend: weekend)
+                    .trackZoom(from: app.shell.trackSource(of: route, in: tab), page: "page-\(tab)-\(id)")
+            } else {
+                MissingPage()
+            }
         case .result(let id):
             if let result = app.library.result(id) { ResultView(result: result) } else { MissingPage() }
         case .article:

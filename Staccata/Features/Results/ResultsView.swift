@@ -66,7 +66,7 @@ struct ResultsView: View {
                 .contentShape(Circle())
         }
         .headerGlass()
-        .accessibilityLabel(isHiding ? "Show all results" : "Hide results until I tap them")
+        .accessibilityLabel(isHiding ? "Show all results" : "Hide results until I reveal them")
     }
 
     @ViewBuilder
@@ -159,7 +159,7 @@ private struct RaceResults: View {
     }
 }
 
-/// Opens a result. While results are hidden, the first tap only shows this one.
+/// Opens a result. A hidden one is revealed on its own page.
 private struct ResultButton<Card: View>: View {
     let result: RaceResult
     @ViewBuilder let card: (Bool) -> Card
@@ -168,25 +168,23 @@ private struct ResultButton<Card: View>: View {
     var body: some View {
         let isHidden = app.privacy.hides(result.id)
         Button {
-            if isHidden {
-                withAnimation(.easeInOut(duration: 0.35)) { app.privacy.reveal(result.id) }
-            } else {
-                app.shell.push(.result(id: result.id))
-            }
+            app.shell.push(.result(id: result.id))
         } label: {
             card(isHidden)
         }
         .buttonStyle(.pressable)
-        .sensoryFeedback(.impact(weight: .light), trigger: isHidden) { _, isHidden in
-            !isHidden && app.privacy.isHiding
-        }
         .accessibilityLabel(
             isHidden
                 ? "\(result.tileTitle), result hidden"
                 : "\(result.tileTitle), \(result.tileWinner) won, \(result.tileDetail), \(result.tileMargin)"
         )
-        .accessibilityHint(isHidden ? "Shows the result" : "Opens the result")
+        .accessibilityHint(isHidden ? "Opens the race, where you can reveal the result" : "Opens the result")
     }
+}
+
+private extension RaceResult {
+    /// Blurred in place of every hidden winner, so the length of the name gives nothing away.
+    static let hiddenName = "Unknown"
 }
 
 private struct LeadCard: View {
@@ -203,7 +201,7 @@ private struct LeadCard: View {
         VStack(alignment: .leading, spacing: 0) {
             Text(result.tileTitle)
                 .font(.subheadline.weight(.medium))
-            HeroText(result.tileWinner)
+            HeroText(isHidden ? RaceResult.hiddenName : result.tileWinner)
                 .blur(radius: isHidden ? 18 : 0)
                 .padding(.trailing, showsNumber ? 130 : 0)
             Group {
@@ -236,7 +234,7 @@ private struct LeadCard: View {
             }
         }
         .overlay(alignment: .bottomLeading) {
-            if isHidden { ShowPill().padding(16).transition(.opacity) }
+            if isHidden { ShowPill(title: "Reveal").padding(16).transition(.opacity) }
         }
         .seriesCard(result.series, radius: 32)
     }
@@ -281,7 +279,7 @@ private struct ResultTile: View {
             Text(result.tileTitle)
                 .font(.subheadline.weight(.medium))
                 .lineLimit(1)
-            Text(result.tileWinner)
+            Text(isHidden ? RaceResult.hiddenName : result.tileWinner)
                 .font(.title.bold())
                 .lineLimit(1)
                 .minimumScaleFactor(0.6)
@@ -309,7 +307,7 @@ private struct ResultTile: View {
             }
         }
         .overlay(alignment: .bottomLeading) {
-            if isHidden { ShowPill().padding(.leading, 16).padding(.bottom, 8).transition(.opacity) }
+            if isHidden { ShowPill(title: "Reveal").padding(.leading, 16).padding(.bottom, 8).transition(.opacity) }
         }
         .seriesCard(result.series, radius: 28)
     }

@@ -24,9 +24,10 @@ struct RaceView: View {
                 MarkHeader(series: weekend.series, line: weekend.series.label, title: weekend.title, place: weekend.place)
                     .zIndex(1)
                 if weekend.circuitImage != nil {
-                    CircuitHero(name: weekend.circuitImage, series: weekend.series)
-                        .padding(.top, -app.library.headerOverlap(forImage: weekend.circuitImage, preferred: isLowDrawing ? 85 : 73))
-                        .padding(.bottom, isLowDrawing ? -34 : -10)
+                    TrackIntro(weekend: weekend, dimsTrack: true, bottomTuck: isLowDrawing ? 34 : 10) {
+                        CircuitHero(name: weekend.circuitImage, series: weekend.series)
+                    }
+                    .padding(.top, -app.library.headerOverlap(forImage: weekend.circuitImage, preferred: isLowDrawing ? 85 : 73))
                 } else {
                     CircuitHero(name: nil, series: weekend.series).padding(.vertical, 24)
                 }

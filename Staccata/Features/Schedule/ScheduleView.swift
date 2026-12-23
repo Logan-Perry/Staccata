@@ -87,11 +87,11 @@ extension AppModel {
     }
 
     /// A race opens the live race, its result or its page. Other sessions open the race page.
-    func open(_ entry: SessionEntry) {
+    func open(_ entry: SessionEntry, from track: String? = nil) {
         if entry.isRace {
-            open(entry.weekend)
+            open(entry.weekend, from: track)
         } else {
-            shell.push(.race(weekendID: entry.weekend.id))
+            shell.push(.race(weekendID: entry.weekend.id), from: track)
         }
     }
 

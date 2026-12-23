@@ -224,7 +224,8 @@ private struct DayRaces: View {
             }
             ForEach(entries) { entry in
                 if entry != entries.first { Hairline().padding(.leading, 74) }
-                Button { app.open(entry) } label: { DayRaceRow(entry: entry) }
+                let track = entry.weekend.trackKey(in: "month-\(entry.id)")
+                Button { app.open(entry, from: track) } label: { DayRaceRow(entry: entry, trackKey: track) }
                     .buttonStyle(.pressable)
             }
         }
@@ -234,6 +235,7 @@ private struct DayRaces: View {
 
 private struct DayRaceRow: View {
     let entry: SessionEntry
+    let trackKey: String?
     @Environment(AppModel.self) private var app
     @Environment(\.dynamicTypeSize) private var typeSize
 
@@ -251,7 +253,7 @@ private struct DayRaceRow: View {
 
     var body: some View {
         HStack(spacing: 8) {
-            CircuitPicture(name: entry.weekend.circuitImage, series: entry.weekend.series, width: 66)
+            CircuitPicture(name: entry.weekend.circuitImage, series: entry.weekend.series, width: 66, trackKey: trackKey)
             VStack(alignment: .leading, spacing: 1) {
                 Text(entry.weekend.title)
                     .font(.headline)
