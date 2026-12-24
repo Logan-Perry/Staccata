@@ -13,6 +13,10 @@ struct HorizontalPan: UIGestureRecognizerRepresentable {
     var onMove: (CGPoint) -> Void = { _ in }
     /// Called with the distance moved when the finger lifts.
     var onEnd: (CGFloat) -> Void = { _ in }
+    /// Called with the distance moved so far, for pages that follow the finger.
+    var onDrag: (CGFloat) -> Void = { _ in }
+    /// Called with the distance and the speed when the finger lifts, or with zeros when the drag is called off.
+    var onRelease: (CGFloat, CGFloat) -> Void = { _, _ in }
 
     func makeCoordinator(converter: CoordinateSpaceConverter) -> Coordinator { Coordinator() }
 
@@ -25,8 +29,15 @@ struct HorizontalPan: UIGestureRecognizerRepresentable {
 
     func handleUIGestureRecognizerAction(_ recognizer: UIPanGestureRecognizer, context: Context) {
         switch recognizer.state {
-        case .began, .changed: onMove(context.converter.localLocation)
-        case .ended: onEnd(recognizer.translation(in: recognizer.view).x)
+        case .began, .changed:
+            onMove(context.converter.localLocation)
+            onDrag(recognizer.translation(in: recognizer.view).x)
+        case .ended:
+            let distance = recognizer.translation(in: recognizer.view).x
+            onEnd(distance)
+            onRelease(distance, recognizer.velocity(in: recognizer.view).x)
+        case .cancelled, .failed:
+            onRelease(0, 0)
         default: break
         }
     }

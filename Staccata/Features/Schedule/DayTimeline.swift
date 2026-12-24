@@ -21,14 +21,14 @@ struct TimelineBlock: Identifiable, Hashable {
     var columns = 1
 
     /// Very short sessions are drawn taller than their time, so they take up a little more of the day.
-    var visibleEnd: Date {
-        max(end, start.addingTimeInterval((DayTimeline.shortestBlock + 3) / DayTimeline.hourHeight * 3600))
+    func visibleEnd(in scale: DayScale) -> Date {
+        max(end, start.addingTimeInterval((DayScale.shortestBlock + 3) / scale.hourHeight * 3600))
     }
 }
 
 extension AppModel {
     /// Races and sessions on a day, with overlapping ones placed side by side.
-    func timelineBlocks(on day: Date) -> [TimelineBlock] {
+    func timelineBlocks(on day: Date, scale: DayScale) -> [TimelineBlock] {
         let midnight = RaceTime.startOfDay(day)
         let nextMidnight = RaceTime.adding(days: 1, to: midnight)
         let blocks = weekends.flatMap { weekend in
@@ -66,106 +66,144 @@ extension AppModel {
                 closeGroup()
                 groupEnd = .distantPast
             }
-            let taken = Set(group.filter { $0.visibleEnd > block.start }.map(\.column))
+            let taken = Set(group.filter { $0.visibleEnd(in: scale) > block.start }.map(\.column))
             block.column = (0...group.count).first { !taken.contains($0) } ?? 0
             group.append(block)
-            groupEnd = max(groupEnd, block.visibleEnd)
+            groupEnd = max(groupEnd, block.visibleEnd(in: scale))
         }
         closeGroup()
         return placed
     }
 }
 
-/// One day, hour by hour. Today also has a line at the current time.
-struct DayTimeline: View {
-    static let hourHeight: CGFloat = 70
+/// Where things are on a day that runs from midnight to midnight.
+struct DayScale: Equatable {
+    static let range: ClosedRange<CGFloat> = 44...220
+    static let standard: CGFloat = 70
     static let shortestBlock: CGFloat = 44
-    /// How much room a long empty part of the day keeps.
-    private static let foldHeight: CGFloat = 64
     private static let firstLine: CGFloat = 14
-    private static let left: CGFloat = 58
-    private static let gap: CGFloat = 6
+
+    /// Pinching changes this.
+    var hourHeight = Self.standard
+
+    /// Room for both midnight lines and their labels.
+    var height: CGFloat { y(24) + 16 }
+
+    func y(_ hour: Double) -> CGFloat { hour * hourHeight + Self.firstLine }
+
+    func hour(atY y: CGFloat) -> Double { (y - Self.firstLine) / hourHeight }
+
+    /// The top and bottom of a block. Races that go past midnight run off the edge of the day.
+    func span(of block: TimelineBlock, on day: Date) -> ClosedRange<CGFloat> {
+        let start = RaceTime.hour(of: block.start, on: day), end = RaceTime.hour(of: block.end, on: day)
+        let top = start < 0 ? 0 : y(start)
+        return top...max(top + Self.shortestBlock, end > 24 ? height : y(end) - 3)
+    }
+}
+
+/// The hours of a day with its sessions. Swiping sideways brings in the day before or after: the hours
+/// stay where they are, and the sessions follow the finger.
+struct DayTimeline: View {
+    static let left: CGFloat = 58
 
     let day: Date
     let now: Date
-    let blocks: [TimelineBlock]
-    @Environment(AppModel.self) private var app
+    let scale: DayScale
+    let isPinching: Bool
+    /// Called as soon as a swipe is let go, with the day that is sliding in.
+    let onSwipe: (Date) -> Void
+    /// Called when the new day has come to rest.
+    let onSettle: () -> Void
 
-    private var isToday: Bool { RaceTime.isSameDay(day, now) }
+    @State private var drag: CGFloat = 0
+    @State private var isSwiping = false
+    @State private var swipes = 0
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
-    private var firstHour: Int { Self.firstHour(of: blocks, on: day, isToday: isToday) }
-
-    /// Today starts at 8 AM, or earlier when a session does. Other days start with their first session,
-    /// so it is always on screen.
-    static func firstHour(of blocks: [TimelineBlock], on day: Date, isToday: Bool) -> Int {
-        var hours = blocks.map { block -> Double in
-            let start = RaceTime.hour(of: block.start, on: day)
-            // A race from the day before shows its last hours.
-            return start >= 0 ? start : min(8, max(0, RaceTime.hour(of: block.end, on: day) - (isToday ? 2 : 3)))
-        }
-        if isToday { hours.append(8) }
-        return Int((hours.min() ?? 8).rounded(.down))
-    }
-
-    /// One line after the last session.
-    private var lastHour: Int {
-        let end = blocks.map { min(24, hour($0.end)) }.max() ?? 18
-        return min(24, max(firstHour + 2, Int(end.rounded(.down)) + 1))
-    }
-
-    /// Parts of the day with nothing on for at least four whole hours. They are folded up, or the next
-    /// session would be far below the screen. Today stays whole for the now line.
-    private var folds: [Range<Int>] {
-        guard !isToday else { return [] }
-        var folds: [Range<Int>] = []
-        var free = Double(firstHour)
-        for block in blocks.sorted(by: { $0.start < $1.start }) {
-            let from = Int(free.rounded(.up)), to = Int(hour(block.start).rounded(.down))
-            if to - from >= 4 { folds.append(from..<to) }
-            free = max(free, hour(block.visibleEnd))
-        }
-        return folds
+    /// The neighbors are only there while they can be seen.
+    private var days: [Date] {
+        (isSwiping ? [-1, 0, 1] : [0]).map { RaceTime.adding(days: $0, to: day) }
     }
 
     var body: some View {
         GeometryReader { proxy in
             let width = proxy.size.width
             ZStack(alignment: .topLeading) {
-                hourLines
-                foldLabels
-                ForEach(blocks) { block in
-                    button(block, width: width - Self.left - Theme.margin)
+                HourLines(scale: scale, hiddenHour: RaceTime.isSameDay(day, now) ? RaceTime.hour(of: now, on: day) : nil)
+                ZStack(alignment: .topLeading) {
+                    ForEach(days, id: \.self) { shown in
+                        DayBlocks(day: shown, now: now, scale: scale, width: width - Self.left - Theme.margin)
+                            .offset(x: Self.left + position(of: shown, width: width))
+                            // Lets go of a block that was touched by one of the two fingers.
+                            .disabled(isPinching)
+                            .accessibilityHidden(shown != day)
+                    }
                 }
-                if isToday { nowLine }
+                .frame(width: width, height: scale.height, alignment: .topLeading)
+                // Sessions slide away behind the hours.
+                .clipShape(AfterHours())
+                ForEach(days.filter { RaceTime.isSameDay($0, now) }, id: \.self) { today in
+                    NowLine(now: now)
+                        .offset(x: position(of: today, width: width), y: scale.y(RaceTime.hour(of: now, on: today)) - 11)
+                }
             }
+            .contentShape(Rectangle())
+            .gesture(HorizontalPan(
+                onDrag: { distance in
+                    guard !isPinching else { return }
+                    isSwiping = true
+                    drag = reduceMotion ? 0 : distance
+                },
+                onRelease: { distance, speed in release(distance: distance, speed: speed, width: width) }
+            ))
         }
-        .frame(height: y(Double(lastHour)) + 16)
-    }
-
-    private func hour(_ date: Date) -> Double { RaceTime.hour(of: date, on: day) }
-
-    private func y(_ hour: Double) -> CGFloat {
-        var y = (hour - Double(firstHour)) * Self.hourHeight + Self.firstLine
-        for fold in folds where hour > Double(fold.lowerBound) {
-            let share = min(1, (hour - Double(fold.lowerBound)) / Double(fold.count))
-            y -= share * (CGFloat(fold.count) * Self.hourHeight - Self.foldHeight)
-        }
-        return y
-    }
-
-    private var foldLabels: some View {
-        ForEach(folds, id: \.lowerBound) { fold in
-            Text("Nothing until \(Self.label(fold.upperBound))")
-                .font(.footnote.weight(.medium))
-                .foregroundStyle(Color(.inkSecondary))
-                .dynamicTypeSize(...DynamicTypeSize.xLarge)
-                .frame(height: Self.foldHeight)
-                .offset(x: Self.left + 4, y: y(Double(fold.lowerBound)))
+        .frame(height: scale.height)
+        .onChange(of: isPinching) { _, isPinching in
+            if isPinching { release(distance: 0, speed: 0, width: 1) }
         }
     }
 
-    private var hourLines: some View {
-        ForEach((firstHour...lastHour).filter { hour in !folds.contains { $0.dropFirst().contains(hour) } }, id: \.self) { hour in
+    private func position(of shown: Date, width: CGFloat) -> CGFloat {
+        CGFloat(RaceTime.days(from: day, to: shown)) * width + drag
+    }
+
+    private func release(distance: CGFloat, speed: CGFloat, width: CGFloat) {
+        guard isSwiping else { return }
+        // Where the finger was heading, so a short flick is enough.
+        let goal = distance + speed * 0.2
+        let step = abs(goal) > width / 2 && goal * distance > 0 ? (goal < 0 ? 1 : -1) : 0
+        if step != 0 {
+            // The new day takes over at once. Moving the drag by a page keeps everything where it is.
+            onSwipe(RaceTime.adding(days: step, to: day))
+            if !reduceMotion { drag += CGFloat(step) * width }
+        }
+        swipes += 1
+        let swipe = swipes
+        withAnimation(reduceMotion ? nil : .spring(response: 0.34, dampingFraction: 0.92)) {
+            drag = 0
+        } completion: {
+            // Another swipe may have started in the meantime.
+            guard swipe == swipes, drag == 0 else { return }
+            isSwiping = false
+            if step != 0 { onSettle() }
+        }
+    }
+}
+
+/// Everything to the right of the hours.
+private struct AfterHours: Shape {
+    func path(in rect: CGRect) -> Path {
+        Path(CGRect(x: DayTimeline.left - 3, y: rect.minY, width: rect.width, height: rect.height))
+    }
+}
+
+private struct HourLines: View {
+    let scale: DayScale
+    /// The time pill covers the label closest to it.
+    let hiddenHour: Double?
+
+    var body: some View {
+        ForEach(0...24, id: \.self) { hour in
             HStack(spacing: 10) {
                 Text(Self.label(hour))
                     .font(.caption.weight(.medium))
@@ -173,16 +211,19 @@ struct DayTimeline: View {
                     .lineLimit(1)
                     .minimumScaleFactor(0.6)
                     .frame(width: 48, alignment: .trailing)
-                    // The time pill covers this label.
-                    .opacity(isToday && abs(y(Double(hour)) - y(self.hour(now))) < 24 ? 0 : 1)
+                    .opacity(isCovered(hour) ? 0 : 1)
                 Hairline()
             }
             .dynamicTypeSize(...DynamicTypeSize.xLarge)
             .frame(height: 16)
             .padding(.trailing, Theme.margin)
-            .offset(y: y(Double(hour)) - 8)
+            .offset(y: scale.y(Double(hour)) - 8)
         }
         .accessibilityHidden(true)
+    }
+
+    private func isCovered(_ hour: Int) -> Bool {
+        hiddenHour.map { abs(scale.y(Double(hour)) - scale.y($0)) < 24 } ?? false
     }
 
     private static func label(_ hour: Int) -> String {
@@ -193,14 +234,33 @@ struct DayTimeline: View {
         default: "\(hour - 12) PM"
         }
     }
+}
 
-    private func button(_ block: TimelineBlock, width: CGFloat) -> some View {
+/// The sessions of one day.
+private struct DayBlocks: View {
+    private static let gap: CGFloat = 6
+
+    let day: Date
+    let now: Date
+    let scale: DayScale
+    let width: CGFloat
+    @Environment(AppModel.self) private var app
+
+    var body: some View {
+        ZStack(alignment: .topLeading) {
+            ForEach(app.timelineBlocks(on: day, scale: scale)) { button($0) }
+        }
+        .frame(width: width, height: scale.height, alignment: .topLeading)
+    }
+
+    private func button(_ block: TimelineBlock) -> some View {
         let columns = CGFloat(block.columns)
         let blockWidth = (width - Self.gap * (columns - 1)) / columns
-        let beganEarlier = hour(block.start) < Double(firstHour)
-        let top = beganEarlier ? 0 : y(hour(block.start))
-        let height = max(Self.shortestBlock, y(min(24, hour(block.end))) - 3 - top)
-        let track = BlockLabel.showsPicture(block, height: height) ? block.weekend.trackKey(in: "timeline-\(block.id)") : nil
+        let span = scale.span(of: block, on: day)
+        let height = span.upperBound - span.lowerBound
+        // A race that goes past midnight is on two days, each with its own picture.
+        let place = "timeline-\(block.id)-\(RaceTime.dayNumber(day))"
+        let track = BlockLabel.showsPicture(block, height: height) ? block.weekend.trackKey(in: place) : nil
         return Button {
             if block.isRace {
                 app.open(block.weekend, from: track)
@@ -210,14 +270,20 @@ struct DayTimeline: View {
         } label: {
             BlockLabel(
                 block: block, day: day, width: blockWidth, height: height,
-                runsOffTop: beganEarlier, runsOffBottom: hour(block.end) > 24, now: now, trackKey: track
+                runsOffTop: RaceTime.hour(of: block.start, on: day) < 0,
+                runsOffBottom: RaceTime.hour(of: block.end, on: day) > 24,
+                now: now, trackKey: track
             )
         }
         .buttonStyle(.pressable)
-        .offset(x: Self.left + CGFloat(block.column) * (blockWidth + Self.gap), y: top)
+        .offset(x: CGFloat(block.column) * (blockWidth + Self.gap), y: span.lowerBound)
     }
+}
 
-    private var nowLine: some View {
+private struct NowLine: View {
+    let now: Date
+
+    var body: some View {
         HStack(spacing: 0) {
             Text(RaceTime.clock(now))
                 .font(.system(size: 13, weight: .bold))
@@ -231,7 +297,6 @@ struct DayTimeline: View {
                 .frame(height: 2)
                 .background(Color(.appBackground).opacity(0.5).padding(.vertical, -1))
         }
-        .offset(y: y(hour(now)) - 11)
         .allowsHitTesting(false)
         .accessibilityElement()
         .accessibilityLabel("Now, \(RaceTime.time(now))")
@@ -309,25 +374,37 @@ private struct BlockLabel: View {
     }
 
     private var tallText: some View {
-        VStack(alignment: .leading, spacing: 2) {
-            Text(isWide ? weekend.title : weekend.shortTitle)
-                .font(isWide ? .title2.bold() : .headline)
-                .lineLimit(height > 150 ? 2 : 1)
-                .minimumScaleFactor(0.7)
-            if isWide {
-                Text(subtitle)
-                    .font(.subheadline.weight(.medium))
-                    .lineLimit(1)
+        VStack(alignment: .leading, spacing: 0) {
+            VStack(alignment: .leading, spacing: 2) {
+                Text(isWide ? weekend.title : weekend.shortTitle)
+                    .font(isWide ? .title2.bold() : .headline)
+                    .lineLimit(height > 150 ? 2 : 1)
                     .minimumScaleFactor(0.7)
+                if isWide {
+                    Text(subtitle)
+                        .font(.subheadline.weight(.medium))
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.7)
+                }
+            }
+            // Stays in sight while a long block scrolls by, until it reaches the status.
+            .visualEffect { [height] content, geometry in
+                let hidden = geometry.bounds(of: .scrollView)?.minY ?? 0
+                let room = height - geometry.size.height - 64
+                return content.offset(y: min(max(0, hidden + 12), max(0, room)))
             }
             Spacer(minLength: 0)
             HStack(spacing: 7) {
                 if live != nil { PulsingDot(color: weekend.series.onColor, size: 7) }
-                Text(status)
-                    .font(.subheadline.weight(.semibold))
-                    .monospacedDigit()
-                    .lineLimit(1)
-                    .minimumScaleFactor(0.7)
+                ViewThatFits(in: .horizontal) {
+                    Text(status)
+                    // A narrow session has no room for its time, but it is on the timeline anyway.
+                    if !block.isRace { Text(block.label) }
+                    Text(status).font(.footnote.weight(.semibold)).minimumScaleFactor(0.7)
+                }
+                .font(.subheadline.weight(.semibold))
+                .monospacedDigit()
+                .lineLimit(1)
             }
         }
         // A block is as tall as its time span, so text stops growing before it spills out.
@@ -346,6 +423,16 @@ private struct BlockLabel: View {
     private var picture: some View {
         if let image = weekend.circuitImage, Self.showsPicture(block, height: height) {
             CircuitPicture(name: image, series: weekend.series, width: isWide ? width + 4 : width - 3, trackKey: trackKey)
+                // In the middle of the block, or as close to it as fits on the screen.
+                .visualEffect { [height] content, geometry in
+                    let screen = geometry.bounds(of: .scrollView) ?? CGRect(origin: .zero, size: geometry.size)
+                    let margin = (height - geometry.size.height) / 2
+                    let fromBottom = min(0, screen.maxY - 150 - geometry.size.height)
+                    let shift = min(max(max(screen.minY + 60, fromBottom), -margin + 70), max(0, margin - 40))
+                    // Makes way for the name at the end of a block, where both no longer fit.
+                    let overlap = max(-margin, screen.minY) + 60 - shift - max(0, 60 - margin)
+                    return content.offset(y: shift).opacity(1 - min(max(overlap / 50, 0), 1))
+                }
         }
     }
 

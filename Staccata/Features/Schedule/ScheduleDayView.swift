@@ -5,11 +5,18 @@
 
 import SwiftUI
 
-/// The week strip with the chosen day under it, hour by hour.
+/// The week strip with the chosen day under it, from midnight to midnight.
 struct ScheduleDayView<Switch: View>: View {
     @Binding var day: Date
     @ViewBuilder let viewSwitch: Switch
     @State private var scroll = ScrollPosition(edge: .top)
+    @State private var scale = DayScale(hourHeight: savedHourHeight)
+    @State private var pinch: Pinch?
+    /// How far a pinch has moved the day. The page takes this over as its scroll position afterwards.
+    @State private var pinchShift: CGFloat = 0
+    /// The page keeps its height during a pinch, so it cannot scroll by itself.
+    @State private var heldHeight: CGFloat?
+    @State private var view = Viewport()
     @Environment(AppModel.self) private var app
     @Environment(\.dynamicTypeSize) private var typeSize
 
@@ -18,45 +25,199 @@ struct ScheduleDayView<Switch: View>: View {
 
     var body: some View {
         let entries = app.entries(on: day)
-        let blocks = showsCards ? [] : app.timelineBlocks(on: day)
         ScrollView {
             Group {
-                if !blocks.isEmpty {
-                    DayTimeline(day: day, now: app.now, blocks: blocks)
-                } else if entries.isEmpty {
-                    Text("No sessions today")
-                        .font(.body)
-                        .foregroundStyle(Color(.inkSecondary))
-                        .frame(maxWidth: .infinity)
-                        .padding(.top, 60)
-                } else {
+                if showsCards {
                     VStack(spacing: 10) {
                         ForEach(entries) { SessionCard(entry: $0) }
                     }
                     .padding(.horizontal, Theme.margin)
                     .padding(.top, 10)
+                    .frame(maxWidth: .infinity, minHeight: 400, alignment: .top)
+                    .contentShape(Rectangle())
+                    .gesture(HorizontalPan(onEnd: { distance in
+                        if abs(distance) > 60 { move(distance < 0 ? 1 : -1) }
+                    }))
+                } else {
+                    DayTimeline(
+                        day: day, now: app.now, scale: scale, isPinching: pinch != nil,
+                        onSwipe: { newDay in
+                            view.swipedTo = newDay
+                            day = newDay
+                        },
+                        onSettle: showSessionsIfHidden
+                    )
+                    .offset(y: pinchShift)
+                    .frame(height: heldHeight ?? scale.height, alignment: .top)
+                    .contentShape(Rectangle())
+                    .gesture(VerticalPinch(onStart: startPinch, onChange: updatePinch, onEnd: endPinch))
+                    .accessibilityZoomAction { action in
+                        let middle = view.place.height / 2
+                        let hour = scale.hour(atY: view.place.top + middle - PageHeader.drop)
+                        heldHeight = scale.height
+                        stretch(to: scale.hourHeight * (action.direction == .zoomIn ? 1.4 : 1 / 1.4), keeping: hour, at: middle)
+                        settle()
+                    }
                 }
             }
             // The week rests a little lower while the page is at its top.
             .padding(.top, PageHeader.drop)
-            .padding(.bottom, 24)
+            .padding(.bottom, bottomSpace)
             .pageBackground()
         }
         .scrollPosition($scroll)
+        // Two fingers would also scroll the page.
+        .scrollDisabled(pinch != nil)
+        .onScrollGeometryChange(for: Viewport.Place.self) { geometry in
+            Viewport.Place(
+                top: geometry.contentOffset.y + geometry.contentInsets.top,
+                // Already without the bars.
+                height: geometry.containerSize.height
+            )
+        } action: { _, place in
+            view.place = place
+        }
+        .overlay {
+            if hasNoSessions {
+                Text("No sessions")
+                    .font(.body.weight(.medium))
+                    .foregroundStyle(Color(.inkSecondary))
+                    .padding(.horizontal, 18)
+                    .padding(.vertical, 10)
+                    .background(Color(.appBackground), in: .capsule)
+                    .allowsHitTesting(false)
+                    .transition(.opacity)
+            }
+        }
+        .animation(.easeOut(duration: 0.2), value: hasNoSessions)
+        .accessibilityAction(named: "Next day") { move(1) }
+        .accessibilityAction(named: "Previous day") { move(-1) }
         .tabBarExpandsAtTop()
         .pageHeader(RaceTime.month(day)) { viewSwitch } pinned: { WeekStrip(day: $day) }
-        .onChange(of: day, initial: true) { showNow() }
+        .onChange(of: day, initial: true) {
+            // Swiping keeps the time of day that is on screen.
+            if view.swipedTo == day { view.swipedTo = nil } else { scroll.scrollTo(y: restingPlace) }
+        }
     }
 
     private var isToday: Bool { RaceTime.isSameDay(day, app.now) }
 
-    /// Late in the day the now line starts below the screen, so scroll it into view.
-    private func showNow() {
-        guard isToday else { return scroll.scrollTo(y: 0) }
-        let firstHour = DayTimeline.firstHour(of: app.timelineBlocks(on: day), on: day, isToday: true)
-        let nowY = (RaceTime.hour(of: app.now, on: day) - Double(firstHour)) * DayTimeline.hourHeight
-        scroll.scrollTo(y: max(0, nowY - 240))
+    /// Keeps the last midnight clear of the live bar.
+    private var bottomSpace: CGFloat { app.showsLiveBar ? 24 + Self.liveBarHeight : 24 }
+    private static var liveBarHeight: CGFloat { 56 }
+
+    private var hasNoSessions: Bool { app.timelineBlocks(on: day, scale: scale).isEmpty }
+
+    private func move(_ days: Int) { day = RaceTime.adding(days: days, to: day) }
+
+    // MARK: Scrolling
+
+    /// Today opens at the current time, other days at their first session.
+    private var restingPlace: CGFloat {
+        if showsCards { return 0 }
+        if isToday { return max(0, scale.y(RaceTime.hour(of: app.now, on: day)) - 240) }
+        let first = app.timelineBlocks(on: day, scale: scale).map { scale.span(of: $0, on: day).lowerBound }.min()
+        return max(0, (first ?? scale.y(8)) - 30)
     }
+
+    /// After a swipe, all sessions of the new day can be above or below the screen.
+    private func showSessionsIfHidden() {
+        let spans = app.timelineBlocks(on: day, scale: scale).map { scale.span(of: $0, on: day) }
+        let top = view.place.top, bottom = top + view.place.height
+        guard !spans.isEmpty, !spans.contains(where: { $0.upperBound > top + 30 && $0.lowerBound < bottom - 30 }) else { return }
+        withAnimation(.smooth(duration: 0.45)) { scroll.scrollTo(y: restingPlace) }
+    }
+
+    // MARK: Pinching
+
+    /// What was between the fingers when the pinch began.
+    private struct Pinch {
+        let hourHeight: CGFloat
+        let hour: Double
+        /// How far below the top of the page it was, and where the fingers were.
+        let distance: CGFloat
+        let screenY: CGFloat
+        /// How far the page was scrolled past what `lowestTop` allows.
+        let extra: CGFloat
+    }
+
+    /// Kept for the next time the app opens.
+    private static var savedHourHeight: CGFloat {
+        get {
+            let saved = UserDefaults.standard.double(forKey: "schedule.hourHeight")
+            return DayScale.range.contains(saved) ? saved : DayScale.standard
+        }
+        set { UserDefaults.standard.set(Double(newValue), forKey: "schedule.hourHeight") }
+    }
+
+    private func startPinch(_ touch: VerticalPinch.Touch) {
+        // A new pinch can begin before the last one has settled.
+        if pinchShift != 0 { scrollInsteadOfShift(to: view.place.top - pinchShift) }
+        heldHeight = scale.height
+        pinch = Pinch(
+            hourHeight: scale.hourHeight,
+            hour: scale.hour(atY: touch.localY),
+            distance: touch.localY + PageHeader.drop - view.place.top,
+            screenY: touch.screenY,
+            extra: max(0, view.place.top - lowestTop)
+        )
+    }
+
+    private func updatePinch(_ touch: VerticalPinch.Touch) {
+        guard let pinch else { return }
+        stretch(to: pinch.hourHeight * touch.scale, keeping: pinch.hour, at: pinch.distance + touch.screenY - pinch.screenY)
+    }
+
+    private func endPinch() {
+        pinch = nil
+        settle()
+    }
+
+    /// Stretches the day around one time, which stays at the same place on the screen.
+    private func stretch(to hourHeight: CGFloat, keeping hour: Double, at distance: CGFloat) {
+        scale.hourHeight = min(max(hourHeight, DayScale.range.lowerBound), DayScale.range.upperBound)
+        let top = min(max(0, scale.y(hour) + PageHeader.drop - distance), lowestTop + (pinch?.extra ?? 0))
+        pinchShift = view.place.top - top
+    }
+
+    /// How far down the page can surely scroll. The end depends on the size of the tab bar, so this leaves out
+    /// the height of the live bar. Going further would snap back when the pinch ends.
+    private var lowestTop: CGFloat {
+        let slack = app.showsLiveBar ? Self.liveBarHeight : 0
+        return max(0, scale.height + PageHeader.drop + bottomSpace - view.place.height - slack)
+    }
+
+    /// Turns the shift of a pinch into scrolling, which looks the same.
+    private func settle() {
+        Self.savedHourHeight = scale.hourHeight
+        let top = view.place.top - pinchShift
+        let grows = scale.height >= heldHeight ?? 0
+        // A longer day needs its height before the page can scroll that far. A shorter one keeps its old
+        // height until the page has scrolled, or the page would be pushed up.
+        if grows { heldHeight = nil } else { scrollInsteadOfShift(to: top) }
+        Task {
+            try? await Task.sleep(for: .seconds(0.05))
+            guard pinch == nil else { return }
+            if grows { scrollInsteadOfShift(to: top) } else { heldHeight = nil }
+        }
+    }
+
+    private func scrollInsteadOfShift(to top: CGFloat) {
+        pinchShift = 0
+        scroll.scrollTo(y: top)
+    }
+}
+
+/// What the page shows right now. Not observed, because it changes with every step of a scroll.
+private final class Viewport {
+    struct Place: Equatable {
+        var top: CGFloat = 0
+        var height: CGFloat = 600
+    }
+
+    var place = Place()
+    /// The day that is coming in with a swipe.
+    var swipedTo: Date?
 }
 
 // MARK: - Week strip
