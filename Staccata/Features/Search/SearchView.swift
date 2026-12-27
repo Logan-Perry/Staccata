@@ -28,7 +28,6 @@ struct SearchView: View {
                     }
                 }
             }
-            .padding(.top, PageHeader.drop)
             .padding(.bottom, 24)
             .pageBackground()
         }
@@ -212,7 +211,7 @@ private struct SearchStart: View {
 
     private func title(_ text: String) -> some View {
         Text(text)
-            .font(.title3.bold())
+            .font(.title2.bold())
             .foregroundStyle(Color(.ink))
             .accessibilityAddTraits(.isHeader)
             .padding(.horizontal, Theme.textMargin)
@@ -234,19 +233,19 @@ private struct SearchStart: View {
 
     private func tile(_ tile: SeriesTile) -> some View {
         Button {
-            app.open(tile.opens, image: tile.image, from: "tile-\(tile.id)")
+            app.open(tile.opens, image: tile.image)
         } label: {
             Text(tile.label)
                 .font(.headline)
-                .foregroundStyle(tile.series.onColor)
-                .padding(.horizontal, 16)
-                .padding(.top, 13)
-                .frame(maxWidth: .infinity, minHeight: 118, alignment: .topLeading)
+                .foregroundStyle(Color(.ink))
+                .padding(.horizontal, 18)
+                .padding(.top, 15)
+                .frame(maxWidth: .infinity, minHeight: 112, alignment: .topLeading)
                 .background(alignment: .bottomTrailing) {
-                    CircuitPicture(name: tile.image, series: tile.series, width: tile.wide ? 148 : 128, trackKey: "tile-\(tile.id)")
-                        .offset(x: tile.wide ? -10 : 6, y: tile.wide ? 0 : 7)
+                    PaintedHelmet(paint: tile.series.helmet).frame(width: 118).offset(x: 2, y: 4)
                 }
-                .seriesCard(tile.series, radius: 28)
+                .clipShape(RoundedRectangle.card(28))
+                .cardBackground(radius: 28)
         }
         .buttonStyle(.pressable)
     }

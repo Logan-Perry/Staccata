@@ -54,4 +54,17 @@ struct NewsTests {
         }
         #expect(story.marks.map(\.number) == numbers)
     }
+
+    /// On the upright picture the corners are on the track, in the same order of the lap.
+    @MainActor @Test func marksMoveToTheUprightPicture() async throws {
+        let app = AppModel.preview()
+        await app.load()
+        let story = try #require(app.library.news?.lead)
+        let flat = app.library.path(forImage: story.circuitImage), upright = app.library.heroPath(forImage: story.circuitImage)
+        #expect(flat.count == upright.count)
+        let marks = app.library.heroMarks(story.marks, circuit: story.circuitImage)
+        #expect(marks.map(\.number) == story.marks.map(\.number))
+        let places = marks.compactMap { mark in upright.firstIndex { $0.x == mark.x && $0.y == mark.y } }
+        #expect(places.count == marks.count)
+    }
 }

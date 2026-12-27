@@ -76,12 +76,6 @@ extension View {
         modifier(CardBackground(shape: shape))
     }
 
-    /// A card filled with a series color.
-    func seriesCard(_ series: Series, radius: CGFloat) -> some View {
-        background(series.color)
-            .clipShape(RoundedRectangle.card(radius))
-    }
-
     /// Runs an animation only when Reduce Motion is off.
     func motion<Value: Equatable>(_ animation: Animation, value: Value) -> some View {
         modifier(MotionModifier(animation: animation, value: value))

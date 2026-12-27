@@ -37,7 +37,7 @@ struct MarkedTrack: View {
 extension AppModel {
     /// "The track in Austria, with corners 1, 3 and 4 marked"
     func spokenTrack(of article: Article) -> String {
-        let place = library.weekends.first { $0.circuitImage == article.circuitImage }?.spokenName
+        let place = placeName(ofCircuit: article.circuitImage)
         let track = place.map { "The track in \($0)" } ?? "The track"
         guard !article.marks.isEmpty else { return track }
         let numbers = article.marks.map { "\($0.number)" }
