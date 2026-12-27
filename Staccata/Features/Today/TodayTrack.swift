@@ -30,9 +30,9 @@ struct TodayTrackImage {
     private static let sideways: Set<String> = ["circuit-glen"]
 
     /// `nil` when the race has no track picture.
-    init?(_ weekend: RaceWeekend, library: RaceLibrary) {
+    init?(_ weekend: RaceWeekend, library: RaceLibrary, isAlwaysUpright: Bool = false) {
         guard let image = weekend.circuitImage else { return nil }
-        isSideways = Self.sideways.contains(image)
+        isSideways = !isAlwaysUpright && Self.sideways.contains(image)
         name = isSideways ? image : image.replacingOccurrences(of: "circuit-", with: "hero-")
         path = isSideways ? library.path(forImage: image) : library.heroPath(forImage: image)
         size = isSideways ? CGSize(width: 400, height: 300) : CGSize(width: 402, height: 420)
@@ -98,6 +98,11 @@ extension HeroPicture {
 struct HeroTrack: View {
     let weekend: RaceWeekend
     let layout: HeroPicture
+    /// The picture that `layout` was made for. `nil` for the one on Today.
+    var track: TodayTrackImage?
+    var big: CGFloat = 24
+    var showsCars = true
+    var selected: String?
     @Environment(AppModel.self) private var app
 
     var body: some View {
@@ -113,9 +118,9 @@ struct HeroTrack: View {
 
     @ViewBuilder
     private var picture: some View {
-        if let track = TodayTrackImage(weekend, library: app.library) {
+        if let track = track ?? TodayTrackImage(weekend, library: app.library) {
             let aspect = track.size.width / track.size.height
-            if app.isLive(weekend), let live = app.live.snapshot(weekend.id) {
+            if showsCars, app.isLive(weekend), let live = app.live.snapshot(weekend.id) {
                 CircuitWithCars(
                     imageName: track.name,
                     path: track.path,
@@ -123,7 +128,8 @@ struct HeroTrack: View {
                     lapSeconds: live.race.lapSeconds,
                     leaderFraction: live.race.leaderFraction,
                     start: app.live.carStart,
-                    big: 24,
+                    selected: selected,
+                    big: big,
                     small: 10,
                     label: "",
                     aspect: aspect

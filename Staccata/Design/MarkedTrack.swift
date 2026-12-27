@@ -24,7 +24,7 @@ struct MarkedTrack: View {
                     PositionBall(position: mark.number)
                         // Part of the picture, so the balls do not grow with the text.
                         .dynamicTypeSize(.large)
-                        .scaleEffect(26 / 25)
+                        .scaleEffect(26 / 28)
                         .position(x: mark.x * Self.size.width, y: mark.y * Self.size.height)
                 }
                 .accessibilityHidden(true)

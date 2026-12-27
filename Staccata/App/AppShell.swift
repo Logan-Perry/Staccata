@@ -3,6 +3,7 @@
 //  Staccata
 //
 
+import CoreGraphics
 import Observation
 
 enum AppTab: Hashable, CaseIterable {
@@ -30,6 +31,9 @@ final class AppShell {
     var showsPro = false
     /// Whether the live bar sits beside the shrunken tab bar now, instead of on top of the full one.
     var isTabBarSmall = false
+    /// Whether the race cards on Today have scrolled away. Until then they already show what is live.
+    var isTodayScrolled = false
+    static let liveBarStart: CGFloat = 330
 
     var resultsSection: ResultsSection = .races
     var standingsSeries: Series = .f1

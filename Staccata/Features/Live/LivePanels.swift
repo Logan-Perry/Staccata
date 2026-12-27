@@ -5,7 +5,7 @@
 
 import SwiftUI
 
-/// Order, Strategy and Updates under the circuit.
+/// Leaderboard, Strategy and Updates on the panel of a live race.
 struct LivePanels: View {
     let weekend: RaceWeekend
     let live: LiveSnapshot
@@ -21,17 +21,18 @@ struct LivePanels: View {
         VStack(alignment: .leading, spacing: 0) {
             SegmentBar(segments: panels.map { ($0, $0.rawValue) }, selection: $panel)
             .padding(.horizontal, Theme.margin)
-            .padding(.top, 18)
+            .padding(.top, 16)
 
             Group {
                 switch panel {
-                case .order: RunningOrder(live: live, openDriver: $openDriver)
+                case .order: RunningOrder(live: live, isHidden: isHidden, openDriver: $openDriver)
                 case .strategy: TyreStints(live: live)
                 case .updates: RaceUpdates(updates: live.race.updates)
                 }
             }
-            .padding(.top, 14)
-            .blur(radius: isHidden ? 18 : 0)
+            .padding(.top, panel == .order ? 8 : 14)
+            // The leaderboard blurs its own names and gaps, and keeps its rows.
+            .blur(radius: isHidden && panel != .order ? 18 : 0)
             .allowsHitTesting(!isHidden)
             .accessibilityHidden(isHidden)
             .overlay(alignment: .top) {
@@ -75,7 +76,7 @@ struct ShowPill: View {
     }
 }
 
-private struct PanelTitle: View {
+private struct ListTitle: View {
     let text: String
 
     var body: some View {
@@ -86,171 +87,100 @@ private struct PanelTitle: View {
     }
 }
 
-// MARK: - Order
+// MARK: - Leaderboard
 
 private struct RunningOrder: View {
     let live: LiveSnapshot
+    let isHidden: Bool
     @Binding var openDriver: String?
-    @State private var showsGapAhead = false
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 8) {
-            SplitRow {
-                PanelTitle(text: "Running order")
-            } trailing: {
-                Button {
-                    showsGapAhead.toggle()
-                } label: {
-                    HStack(spacing: 6) {
-                        Text(showsGapAhead ? "To Car Ahead" : "To Leader")
-                        Image(systemName: "arrow.left.arrow.right").imageScale(.small)
-                    }
-                    .font(.subheadline.weight(.medium))
-                    .foregroundStyle(Color(.brandAccent))
-                    .frame(minHeight: 44)
-                    .contentShape(Rectangle())
-                }
-                .buttonStyle(.plain)
-                .sensoryFeedback(.selection, trigger: showsGapAhead)
-                .accessibilityLabel("Change how gaps are shown")
-                .accessibilityValue(showsGapAhead ? "To Car Ahead" : "To Leader")
-            }
-            .padding(.horizontal, Theme.textMargin)
-
-            VStack(spacing: 0) {
-                ForEach(Array(live.cars.enumerated()), id: \.element.id) { index, car in
-                    let isOpen = openDriver == car.name
-                    let followsOpen = index > 0 && openDriver == live.cars[index - 1].name
-                    OrderRow(
-                        car: car,
-                        position: index + 1,
-                        gap: gapText(index),
-                        spokenGap: spokenGap(index),
-                        lap: live.isLaps ? live.lap : nil,
-                        isOpen: isOpen,
-                        showsLine: index > 0 && !isOpen && !followsOpen
-                    ) {
-                        openDriver = isOpen ? nil : car.name
-                    }
+        VStack(spacing: 0) {
+            ForEach(Array(live.cars.enumerated()), id: \.element.id) { index, car in
+                OrderRow(
+                    car: car,
+                    position: index + 1,
+                    lap: live.isLaps ? live.lap : nil,
+                    isOpen: openDriver == car.name && !isHidden,
+                    isHidden: isHidden
+                ) {
+                    openDriver = openDriver == car.name ? nil : car.name
                 }
             }
-            .animation(reduceMotion ? nil : Theme.spring, value: live.cars.map(\.name))
-            .animation(reduceMotion ? nil : Theme.spring, value: openDriver)
-            .padding(4)
-            .cardBackground(radius: 28)
-            .padding(.horizontal, Theme.margin)
         }
-    }
-
-    private func gap(_ index: Int) -> Double {
-        let gap = live.cars[index].gap
-        return showsGapAhead ? gap - live.cars[index - 1].gap : gap
-    }
-
-    private func gapText(_ index: Int) -> String {
-        index == 0 ? "Leader" : GapText.gap(gap(index))
-    }
-
-    private func spokenGap(_ index: Int) -> String {
-        guard index > 0 else { return "leader" }
-        let seconds = (gap(index) * 10).rounded() / 10
-        return "\(seconds.formatted()) seconds behind \(showsGapAhead ? "the car ahead" : "the leader")"
+        .animation(reduceMotion ? nil : Theme.spring, value: live.cars.map(\.name))
+        .animation(reduceMotion ? nil : Theme.spring, value: openDriver)
+        .padding(.horizontal, Theme.textMargin)
     }
 }
 
 private struct OrderRow: View {
     let car: LiveCar
     let position: Int
-    let gap: String
-    let spokenGap: String
     /// `nil` in a time race, where rows do not open and have no tyres.
     let lap: Int?
     let isOpen: Bool
-    let showsLine: Bool
+    let isHidden: Bool
     let action: () -> Void
     @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
-        if let lap {
-            Button(action: action) { content(lap: lap) }
-                .buttonStyle(.pressable)
-                .accessibilityLabel(spokenText(lap: lap))
-                .accessibilityAddTraits(isOpen ? .isSelected : [])
-                .accessibilityHint(isOpen ? "Closes lap times" : "Shows lap times")
-        } else {
-            content(lap: nil)
-                .accessibilityElement(children: .ignore)
-                .accessibilityLabel(spokenText(lap: nil))
-        }
-    }
-
-    private func content(lap: Int?) -> some View {
-        VStack(alignment: .leading, spacing: 9) {
-            HStack(spacing: 0) {
-                Text("\(position)")
-                    .font(.title3.weight(.semibold))
-                    .monospacedDigit()
-                    .contentTransition(.numericText())
-                    .padding(.trailing, 8)
-                    .frame(minWidth: 40, alignment: .leading)
-                VStack(alignment: .leading, spacing: 2) {
-                    Text(car.name).font(.headline)
-                    Text(car.team)
-                        .font(.footnote)
-                        .foregroundStyle(Color(.inkSecondary))
-                    if typeSize.isAccessibilitySize { gapLabel }
-                }
-                Spacer(minLength: 8)
-                if !typeSize.isAccessibilitySize { gapLabel }
-                if let lap, let tyre = car.tyre(onLap: lap) {
-                    TyreBadge(tyre: tyre).padding(.leading, 14)
+        if let lap, !isHidden {
+            Button(action: action) {
+                VStack(alignment: .leading, spacing: 4) {
+                    row
+                    if isOpen { stats(lap: lap) }
                 }
             }
-            if isOpen, let lap { stats(lap: lap) }
-        }
-        .foregroundStyle(Color(.ink))
-        .padding(.leading, 16)
-        .padding(.trailing, 14)
-        .padding(.vertical, isOpen ? 12 : 4)
-        .frame(maxWidth: .infinity, minHeight: isOpen ? 124 : 60, alignment: .leading)
-        .background(isOpen ? Color(.surfaceFill) : .clear, in: RoundedRectangle.card(24))
-        .overlay(alignment: .top) {
-            if showsLine { Hairline().padding(.leading, 56).padding(.trailing, 14) }
+            .buttonStyle(.pressable)
+            .accessibilityLabel(spokenText(lap: lap))
+            .accessibilityAddTraits(isOpen ? .isSelected : [])
+            .accessibilityHint(isOpen ? "Closes lap times" : "Shows lap times")
+        } else {
+            row
         }
     }
 
-    private var gapLabel: some View {
-        Text(gap)
-            .font(.body.weight(.medium))
-            .monospacedDigit()
+    private var row: some View {
+        ListRow(
+            name: car.name, detail: car.team, tyre: lap.flatMap { car.tyre(onLap: $0) },
+            value: position == 1 ? "Leader" : GapText.gap(car.gap),
+            showsLine: position > 1, isHidden: isHidden, spoken: spokenText(lap: lap)
+        ) {
+            PositionBall(position: position)
+        }
     }
 
     private func stats(lap: Int) -> some View {
-        let layout = typeSize.isAccessibilitySize ? AnyLayout(VStackLayout(alignment: .leading, spacing: 8)) : AnyLayout(HStackLayout(spacing: 0))
+        let isLarge = typeSize.isAccessibilitySize
+        let layout = isLarge ? AnyLayout(VStackLayout(alignment: .leading, spacing: 8)) : AnyLayout(HStackLayout(spacing: 0))
         return layout {
             stat(car.lastLap ?? "", "Last lap")
             stat(car.bestLap ?? "", "Best lap")
-            stat("\(car.tyreAge(onLap: lap)) laps", "Tyre age")
+            stat("\(car.tyreAge(onLap: lap)) laps", "Tire age")
         }
-        .padding(.leading, typeSize.isAccessibilitySize ? 0 : 40)
+        .padding(.leading, isLarge ? 0 : 42)
+        .padding(.bottom, 14)
         .transition(.opacity)
     }
 
     private func stat(_ value: String, _ label: String) -> some View {
         VStack(alignment: .leading, spacing: 1) {
-            Text(value).font(.headline).monospacedDigit()
-            Text(label).font(.footnote).foregroundStyle(Color(.inkSecondary))
+            Text(value).font(.headline).monospacedDigit().foregroundStyle(Color(.ink))
+            Text(label).font(.subheadline).foregroundStyle(Color(.inkSecondary))
         }
         .frame(maxWidth: .infinity, alignment: .leading)
     }
 
     private func spokenText(lap: Int?) -> String {
-        var text = "Position \(position), \(car.name), \(car.team), \(spokenGap)"
+        if isHidden { return "Position \(position), hidden" }
+        let gap = position == 1 ? "leader" : "\(((car.gap * 10).rounded() / 10).formatted()) seconds behind the leader"
+        var text = "Position \(position), \(car.name), \(car.team), \(gap)"
         guard let lap else { return text }
-        if let tyre = car.tyre(onLap: lap) { text += ", on \(tyre.name) tyres" }
+        if let tyre = car.tyre(onLap: lap) { text += ", on \(tyre.name) tires" }
         if isOpen {
-            text += ". Last lap \(car.lastLap ?? "unknown"), best lap \(car.bestLap ?? "unknown"), tyre age \(car.tyreAge(onLap: lap)) laps"
+            text += ". Last lap \(car.lastLap ?? "unknown"), best lap \(car.bestLap ?? "unknown"), tire age \(car.tyreAge(onLap: lap)) laps"
         }
         return text
     }
@@ -274,8 +204,8 @@ private struct TyreStints: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
             ViewThatFits(in: .horizontal) {
-                HStack { PanelTitle(text: "Tyre stints"); Spacer(); key }
-                VStack(alignment: .leading, spacing: 8) { PanelTitle(text: "Tyre stints"); key }
+                HStack { ListTitle(text: "Tyre stints"); Spacer(); key }
+                VStack(alignment: .leading, spacing: 8) { ListTitle(text: "Tyre stints"); key }
             }
             .frame(minHeight: 44)
             .padding(.horizontal, Theme.textMargin)
@@ -388,7 +318,7 @@ private struct RaceUpdates: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 5) {
-            PanelTitle(text: "What happened")
+            ListTitle(text: "What happened")
                 .frame(minHeight: 44)
                 .padding(.horizontal, Theme.textMargin)
             VStack(alignment: .leading, spacing: 0) {

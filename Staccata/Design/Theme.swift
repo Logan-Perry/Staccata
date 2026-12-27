@@ -52,39 +52,24 @@ extension RoundedRectangle {
     }
 }
 
-// MARK: - Card, shadow and rim
-
-private struct CardShadow: ViewModifier {
-    @Environment(\.colorScheme) private var colorScheme
-
-    func body(content: Content) -> some View {
-        let shade = Color(red: 40 / 255, green: 28 / 255, blue: 16 / 255)
-        content
-            .shadow(color: shade.opacity(colorScheme == .dark ? 0 : 0.04), radius: 1, y: 1)
-            .shadow(color: shade.opacity(colorScheme == .dark ? 0 : 0.05), radius: 10, y: 6)
-    }
-}
+// MARK: - Cards
 
 private struct CardBackground<S: InsettableShape>: ViewModifier {
     let shape: S
     @Environment(\.colorScheme) private var colorScheme
 
     func body(content: Content) -> some View {
+        let shade = Color(red: 20 / 255, green: 20 / 255, blue: 30 / 255)
         content.background {
             shape
                 .fill(Color(.card))
-                .modifier(CardShadow())
-                .overlay {
-                    if colorScheme == .dark {
-                        shape.strokeBorder(.white.opacity(0.06), lineWidth: 0.5)
-                    }
-                }
+                .shadow(color: shade.opacity(colorScheme == .dark ? 0 : 0.05), radius: 9, y: 6)
         }
     }
 }
 
 extension View {
-    /// The solid card used for content.
+    /// The solid card used for content. One flat color, with a soft shadow in light mode only.
     func cardBackground(radius: CGFloat) -> some View {
         modifier(CardBackground(shape: RoundedRectangle.card(radius)))
     }
@@ -93,42 +78,10 @@ extension View {
         modifier(CardBackground(shape: shape))
     }
 
-    /// The translucent panel that overlaps a circuit picture.
-    func materialPanel(radius: CGFloat) -> some View {
-        background {
-            RoundedRectangle.card(radius)
-                .fill(.regularMaterial)
-                .modifier(CardShadow())
-        }
-    }
-
-    /// A light edge for colored cards and filled buttons.
-    func lightRim(in shape: some InsettableShape) -> some View {
-        overlay {
-            shape
-                .strokeBorder(
-                    LinearGradient(
-                        stops: [
-                            .init(color: .white.opacity(0.55), location: 0),
-                            .init(color: .white.opacity(0.10), location: 0.30),
-                            .init(color: .white.opacity(0), location: 0.50),
-                            .init(color: .white.opacity(0.10), location: 0.72),
-                            .init(color: .white.opacity(0.55), location: 1)
-                        ],
-                        startPoint: .topLeading,
-                        endPoint: .bottomTrailing
-                    ),
-                    lineWidth: 1.2
-                )
-                .allowsHitTesting(false)
-        }
-    }
-
     /// A card filled with a series color.
     func seriesCard(_ series: Series, radius: CGFloat) -> some View {
         background(series.color)
             .clipShape(RoundedRectangle.card(radius))
-            .lightRim(in: RoundedRectangle.card(radius))
     }
 
     /// Runs an animation only when Reduce Motion is off.

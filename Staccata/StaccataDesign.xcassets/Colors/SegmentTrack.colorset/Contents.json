@@ -1,38 +1,78 @@
 {
- "colors": [
-  {
-   "idiom": "universal",
-   "color": {
-    "color-space": "srgb",
-    "components": {
-     "red": "0.4549",
-     "green": "0.4000",
-     "blue": "0.3451",
-     "alpha": "0.130"
-    }
-   }
-  },
-  {
-   "idiom": "universal",
-   "appearances": [
+  "colors": [
     {
-     "appearance": "luminosity",
-     "value": "dark"
+      "idiom": "universal",
+      "color": {
+        "color-space": "srgb",
+        "components": {
+          "red": "0.4314",
+          "green": "0.4314",
+          "blue": "0.4902",
+          "alpha": "0.140"
+        }
+      }
+    },
+    {
+      "idiom": "universal",
+      "appearances": [
+        {
+          "appearance": "luminosity",
+          "value": "dark"
+        }
+      ],
+      "color": {
+        "color-space": "srgb",
+        "components": {
+          "red": "1.0000",
+          "green": "1.0000",
+          "blue": "1.0000",
+          "alpha": "0.130"
+        }
+      }
+    },
+    {
+      "idiom": "universal",
+      "appearances": [
+        {
+          "appearance": "contrast",
+          "value": "high"
+        }
+      ],
+      "color": {
+        "color-space": "srgb",
+        "components": {
+          "red": "0.3137",
+          "green": "0.3137",
+          "blue": "0.3608",
+          "alpha": "0.240"
+        }
+      }
+    },
+    {
+      "idiom": "universal",
+      "appearances": [
+        {
+          "appearance": "luminosity",
+          "value": "dark"
+        },
+        {
+          "appearance": "contrast",
+          "value": "high"
+        }
+      ],
+      "color": {
+        "color-space": "srgb",
+        "components": {
+          "red": "1.0000",
+          "green": "1.0000",
+          "blue": "1.0000",
+          "alpha": "0.240"
+        }
+      }
     }
-   ],
-   "color": {
-    "color-space": "srgb",
-    "components": {
-     "red": "0.0980",
-     "green": "0.0941",
-     "blue": "0.0863",
-     "alpha": "1.000"
-    }
-   }
+  ],
+  "info": {
+    "author": "xcode",
+    "version": 1
   }
- ],
- "info": {
-  "author": "xcode",
-  "version": 1
- }
 }

@@ -195,6 +195,9 @@ struct TodayView: View {
             geometry.contentOffset.y + geometry.contentInsets.top
         } action: { _, y in
             scroll.update(y)
+            // Only a real change should update the bars.
+            let isPast = y > AppShell.liveBarStart
+            if app.shell.isTodayScrolled != isPast { app.shell.isTodayScrolled = isPast }
         }
         // Only here for the system's soft edge. The bar itself is above the page, so it stays sharp.
         .safeAreaBar(edge: .top, spacing: 0) {

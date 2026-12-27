@@ -103,13 +103,12 @@ struct WatchRow: View {
     }
 }
 
-/// The filled red button. At most one per screen.
+/// The filled button, black in light mode and white in dark mode. At most one on screen at a time.
 struct MainButtonLabel: View {
     let title: String
     var systemImage: String?
     /// Turns the button gray, with a checkmark that draws itself in place of the picture.
     var isDone = false
-    var height: CGFloat = 54
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
@@ -120,7 +119,7 @@ struct MainButtonLabel: View {
                         .opacity(isDone ? 0 : 1)
                         .scaleEffect(isDone && !reduceMotion ? 0.6 : 1)
                     Image(systemName: "checkmark")
-                        // Slow enough to still be drawing once the red has faded.
+                        // Slow enough to still be drawing once the fill has faded.
                         .symbolEffect(.drawOn, options: .speed(0.55), isActive: !isDone && !reduceMotion)
                         // There at once to be drawn, and gone quickly.
                         .animation(isDone && !reduceMotion ? nil : .easeOut(duration: 0.12)) { $0.opacity(isDone ? 1 : 0) }
@@ -129,10 +128,9 @@ struct MainButtonLabel: View {
             Text(title).contentTransition(.opacity)
         }
         .font(.headline)
-        .foregroundStyle(isDone ? Color(.ink) : .white)
-        .frame(maxWidth: .infinity, minHeight: height)
-        .background(isDone ? Color(.surfaceFill) : Color(.brandRed), in: .capsule)
-        .overlay { Color.clear.lightRim(in: Capsule()).opacity(isDone ? 0 : 1) }
+        .foregroundStyle(isDone ? Color(.ink) : Color(.onMainButton))
+        .frame(maxWidth: .infinity, minHeight: 54)
+        .background(isDone ? Color(.surfaceFill) : Color(.mainButton), in: .capsule)
         .animation(.easeOut(duration: 0.25), value: isDone)
     }
 }

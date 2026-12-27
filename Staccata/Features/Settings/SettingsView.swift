@@ -225,7 +225,6 @@ private struct ProCard: View {
         }
         .background(.black)
         .clipShape(RoundedRectangle.card(28))
-        .lightRim(in: RoundedRectangle.card(28))
         .accessibilityElement(children: .combine)
     }
 }
@@ -272,7 +271,7 @@ private struct SettingLabel: View {
                 .foregroundStyle(.white)
                 .dynamicTypeSize(...DynamicTypeSize.large)
                 .frame(width: 30, height: 30)
-                .background(Color(red: 74 / 255, green: 68 / 255, blue: 62 / 255), in: RoundedRectangle.card(9))
+                .background(Color(red: 68 / 255, green: 68 / 255, blue: 73 / 255), in: RoundedRectangle.card(9))
                 .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 1) {
                 Text(title).font(.body.weight(.medium))

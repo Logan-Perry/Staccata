@@ -8,7 +8,7 @@ import SwiftUI
 /// A race that is on now, counted in laps or in time.
 struct LiveRaceView: View {
     enum Panel: String, CaseIterable {
-        case order = "Order"
+        case order = "Leaderboard"
         case strategy = "Strategy"
         case updates = "Updates"
     }
@@ -33,100 +33,32 @@ struct LiveRaceView: View {
     }
 
     private func page(_ live: LiveSnapshot) -> some View {
-        ScrollView {
-            VStack(alignment: .leading, spacing: 0) {
-                header.zIndex(1)
-                TrackIntro(weekend: weekend, dimsTrack: !app.plan.isPro, bottomTuck: weekend.circuitImage == nil ? -24 : 28) {
-                    circuit(live)
-                }
-                    // The circuit tucks in under the text.
-                    .padding(.top, weekend.circuitImage == nil ? 16 : -app.library.headerOverlap(forImage: weekend.circuitImage, preferred: 49))
+        PanelPage(
+            title: PanelTitle(
+                title: weekend.spokenName, subtitle: weekend.title,
+                value: live.progressValue, valueDetail: live.progressRest, spokenValue: live.spokenProgress
+            ),
+            half: 520
+        ) {
+            TrackScene(
+                weekend: weekend, showsCars: app.plan.isPro, selected: openDriver,
+                label: app.plan.isPro
+                    ? "\(weekend.venueShort ?? weekend.title), \(live.cars.count) cars on track"
+                    : "Track, \(weekend.venueShort ?? weekend.title)"
+            )
+        } buttons: {
+            if app.plan.isPro { AlertsButton(weekendID: weekend.id) }
+            RaceShareLink(title: weekend.title, url: weekend.watch?.url)
+        } content: {
+            VStack(spacing: 0) {
                 if app.plan.isPro {
-                    progress(live)
-                    watchRow.padding(.top, 17)
                     LivePanels(weekend: weekend, live: live, panel: $panel, openDriver: $openDriver)
                 } else {
-                    watchRow
-                    FreePlanCard(live: live).padding(.top, 12)
+                    FreePlanCard(live: live).padding(.top, 16)
                 }
-            }
-            .padding(.bottom, 24)
-            .pageBackground()
-        }
-        .background(Color(.appBackground))
-        .scrolledTitle(weekend.shortTitle, subtitle: live.progress)
-        .toolbar {
-            ToolbarItemGroup(placement: .topBarTrailing) {
-                if app.plan.isPro { AlertsButton(weekendID: weekend.id) }
-                RaceShareLink(title: weekend.title, url: weekend.watch?.url)
+                if let watch = weekend.watch { WatchRow(link: watch).padding(.top, 20) }
             }
         }
-    }
-
-    private var header: some View {
-        VStack(alignment: .leading, spacing: 0) {
-            HStack(spacing: 9) {
-                LiveBadge()
-                Text(weekend.series.label)
-                    .font(.subheadline.weight(.medium))
-                    .foregroundStyle(Color(.inkSecondary))
-            }
-            Text(weekend.title)
-                .font(.largeTitle.bold())
-                .foregroundStyle(Color(.ink))
-                .accessibilityAddTraits(.isHeader)
-                .padding(.top, 7)
-            if let place = weekend.place {
-                Text(place)
-                    .font(.body)
-                    .foregroundStyle(Color(.inkSecondary))
-                    .padding(.top, 1)
-            }
-        }
-        .padding(.horizontal, Theme.textMargin)
-        .padding(.top, 4)
-    }
-
-    @ViewBuilder
-    private func circuit(_ live: LiveSnapshot) -> some View {
-        if app.plan.isPro, let image = weekend.circuitImage {
-            CircuitWithCars(
-                imageName: image,
-                path: app.library.path(forImage: image),
-                cars: live.cars,
-                lapSeconds: live.race.lapSeconds,
-                leaderFraction: live.race.leaderFraction,
-                start: app.live.carStart,
-                selected: openDriver,
-                label: "\(weekend.venueShort ?? weekend.title), \(live.cars.count) cars on track"
-            )
-            .padding(.horizontal, -Theme.circuitBleed)
-        } else {
-            CircuitHero(name: weekend.circuitImage, series: weekend.series)
-        }
-    }
-
-    private func progress(_ live: LiveSnapshot) -> some View {
-        VStack(spacing: 10) {
-            SplitRow(alignment: .firstTextBaseline) {
-                Text(live.progress)
-                    .font(.headline)
-                    .foregroundStyle(Color(.ink))
-            } trailing: {
-                Text(live.remaining)
-                    .font(.subheadline.weight(.medium))
-                    .foregroundStyle(Color(.inkSecondary))
-            }
-            .monospacedDigit()
-            ProgressTicks(done: live.ticksDone, total: live.tickCount, size: .page, label: live.progress)
-                .accessibilityHidden(true)
-        }
-        .padding(.horizontal, Theme.textMargin)
-    }
-
-    @ViewBuilder
-    private var watchRow: some View {
-        if let watch = weekend.watch { WatchRow(link: watch) }
     }
 }
 
@@ -190,9 +122,9 @@ private struct FreePlanCard: View {
     @Environment(AppModel.self) private var app
 
     private var pitch: String {
-        guard live.isLaps else { return "Positions, gaps and tyres for the \(live.minutesLeft) minutes still to come." }
+        guard live.isLaps else { return "Positions, gaps and tires for the \(live.minutesLeft) minutes still to come." }
         let laps = max(0, live.totalLaps - live.lap)
-        return "Positions, gaps and tyres for the \(laps) laps still to come."
+        return "Positions, gaps and tires for the \(laps) laps still to come."
     }
 
     var body: some View {
@@ -219,7 +151,7 @@ private struct FreePlanCard: View {
                 Button {
                     app.shell.showsPro = true
                 } label: {
-                    MainButtonLabel(title: "Try Pro Free", height: 50)
+                    MainButtonLabel(title: "Try Pro Free")
                 }
                 .buttonStyle(.pressable)
                 .frame(maxWidth: buttonWidth)

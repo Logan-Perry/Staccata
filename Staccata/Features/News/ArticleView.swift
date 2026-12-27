@@ -78,7 +78,6 @@ struct ArticleView: View {
         }
         .scrollEdgeEffectStyle(.soft, for: .top)
         .scrollPosition($position)
-        .tabBarExpandsAtTop()
     }
 
     private var header: some View {

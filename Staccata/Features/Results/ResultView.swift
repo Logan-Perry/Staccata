@@ -92,7 +92,6 @@ struct ResultView: View {
         }
         .scrollEdgeEffectStyle(.soft, for: .top)
         .scrollPosition($position)
-        .tabBarExpandsAtTop()
     }
 
     private var header: some View {
@@ -211,7 +210,7 @@ struct ResultView: View {
 
     private var revealButton: some View {
         Button(action: revealResult) {
-            MainButtonLabel(title: "Reveal Result", systemImage: "eye", height: 50)
+            MainButtonLabel(title: "Reveal Result", systemImage: "eye")
         }
         .buttonStyle(.pressable)
         .padding(.horizontal, Theme.margin)

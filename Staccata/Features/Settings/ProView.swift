@@ -23,8 +23,8 @@ struct ProView: View {
         _billing = State(initialValue: billing)
     }
 
-    /// Second lines, #B8B0A8.
-    fileprivate static let quiet = Color(red: 184 / 255, green: 176 / 255, blue: 168 / 255)
+    /// Second lines, the dark `InkSecondary`.
+    fileprivate static let quiet = Color(red: 161 / 255, green: 161 / 255, blue: 168 / 255)
 
     var body: some View {
         GeometryReader { proxy in
@@ -140,12 +140,7 @@ struct ProView: View {
                 app.plan.isPro = true
                 dismiss()
             } label: {
-                Text("Start 7-Day Free Trial")
-                    .font(.headline)
-                    .foregroundStyle(Color(red: 20 / 255, green: 17 / 255, blue: 14 / 255))
-                    .frame(maxWidth: .infinity, minHeight: 56)
-                    .background(.white, in: .capsule)
-                    .lightRim(in: Capsule())
+                MainButtonLabel(title: "Start 7-Day Free Trial")
             }
             .buttonStyle(.pressable)
             .padding(.top, 12)

@@ -25,6 +25,15 @@ struct LiveSnapshot: Identifiable {
     /// "Lap 32" or "49 min left".
     var shortProgress: String { isLaps ? "Lap \(lap)" : "\(minutesLeft) min left" }
 
+    /// The two halves of "Lap 32 of 71" or "49 min to go", for places that put them under each other.
+    var progressValue: String { isLaps ? "Lap \(lap)" : "\(minutesLeft) min" }
+    var progressRest: String { isLaps ? "of \(totalLaps)" : "to go" }
+
+    /// "lap 32 of 71" or "49 minutes to go".
+    var spokenProgress: String {
+        isLaps ? "lap \(lap) of \(totalLaps)" : "\(minutesLeft) \(minutesLeft == 1 ? "minute" : "minutes") to go"
+    }
+
     /// "39 to go", "Final lap" or "Finish 10:30 AM".
     var remaining: String {
         guard isLaps else { return race.finishLabel ?? "" }
@@ -38,12 +47,6 @@ struct LiveSnapshot: Identifiable {
         guard !isLaps else { return lap }
         let elapsed = (race.durationHours ?? 0) * 60 - minutesLeft
         return Int((Double(elapsed) / 20).rounded(.up))
-    }
-
-    /// "Russell leads, lap 32 of 71", without the leader while results are hidden.
-    func summary(hidingLeader: Bool) -> String {
-        guard !hidingLeader, let leader else { return progress }
-        return "\(leader.name) leads, \(isLaps ? progress.lowercased() : progress)"
     }
 }
 

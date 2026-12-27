@@ -5,7 +5,7 @@
 
 import SwiftUI
 
-/// A segmented control in the warm colors of the cards. The system's own is a cool gray that cannot be changed.
+/// A segmented control in the colors of the cards. The system's own gray cannot be changed.
 /// Tap a segment, or drag along the bar.
 struct SegmentBar<Value: Hashable>: View {
     let segments: [(value: Value, title: String)]
@@ -24,7 +24,7 @@ struct SegmentBar<Value: Hashable>: View {
                 let isSelected = segment.value == selection
                 // Not a button, because that would take the selection back at the end of a drag.
                 Text(segment.title)
-                    .font(.subheadline.weight(isSelected ? .semibold : .medium))
+                    .font(.subheadline.weight(.semibold))
                     .foregroundStyle(Color(.ink))
                     .lineLimit(1)
                     .minimumScaleFactor(0.7)
@@ -49,11 +49,8 @@ struct SegmentBar<Value: Hashable>: View {
             }
         }
         .padding(Self.inset)
-        .frame(height: 44)
+        .frame(height: 40)
         .background(Color(.segmentTrack), in: .capsule)
-        .overlay {
-            if colorScheme == .dark { Capsule().strokeBorder(.white.opacity(0.06), lineWidth: 0.5) }
-        }
         .modifier(DragToSelect(count: segments.count) { selection = segments[$0].value })
         .sensoryFeedback(.selection, trigger: selection)
         .accessibilityElement(children: .contain)

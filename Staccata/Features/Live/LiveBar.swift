@@ -5,7 +5,8 @@
 
 import SwiftUI
 
-/// The strip above the tab bar while a race is live.
+/// The strip above the tab bar, or beside the small one, with every race that is live. It never says who leads,
+/// so it is safe for people who hide results.
 struct LiveBar: View {
     @Environment(AppModel.self) private var app
     @Environment(\.tabViewBottomAccessoryPlacement) private var placement
@@ -13,35 +14,86 @@ struct LiveBar: View {
     private var isInline: Bool { placement == .inline }
 
     var body: some View {
-        if let weekend = app.liveWeekends.first, let live = app.live.snapshot(weekend.id) {
-            Button {
-                app.shell.push(.liveRace(weekendID: weekend.id))
-            } label: {
-                HStack(spacing: isInline ? 8 : 14) {
-                    CircuitPicture(name: weekend.circuitImage, series: weekend.series, width: isInline ? 40 : 58, fallbackRadius: 10)
-                    VStack(alignment: .leading, spacing: 0) {
-                        Text(weekend.title)
-                            .font(.subheadline.weight(.semibold))
-                            .foregroundStyle(Color(.ink))
-                        Text(isInline ? live.progress : live.summary(hidingLeader: app.privacy.hidesLive))
-                            .font(.footnote)
-                            .monospacedDigit()
-                            .foregroundStyle(Color(.inkSecondary))
-                    }
-                    .lineLimit(1)
-                    Spacer(minLength: 4)
-                    if !isInline { LiveDot().padding(.trailing, 4) }
-                }
-                .padding(.horizontal, isInline ? 10 : 12)
-                .frame(maxHeight: .infinity)
-                .contentShape(Rectangle())
+        let races = LiveBarRaces(app.liveWeekends)
+        HStack(spacing: 0) {
+            Chip(text: "LIVE", isLive: true, height: 22)
+                .padding(.leading, isInline ? 10 : 14)
+                .accessibilityHidden(true)
+            ForEach(races.shown) { weekend in
+                if weekend != races.shown.first { divider }
+                if let live = app.live.snapshot(weekend.id) { part(weekend, live) }
             }
-            .buttonStyle(.plain)
-            // The system gives this strip a fixed height.
-            .dynamicTypeSize(...DynamicTypeSize.xLarge)
-            .accessibilityElement(children: .combine)
-            .accessibilityHint("Opens the live race")
-            .onChange(of: isInline, initial: true) { app.shell.isTabBarSmall = isInline }
+            if races.more > 0 {
+                divider
+                moreButton(races.more)
+            }
         }
+        .frame(maxHeight: .infinity)
+        // The system gives this strip a fixed height, so larger text shows in the middle of the screen on a long press.
+        .dynamicTypeSize(...DynamicTypeSize.xLarge)
+        .onChange(of: isInline, initial: true) { app.shell.isTabBarSmall = isInline }
+    }
+
+    private var divider: some View {
+        Rectangle().fill(Color(.hairline)).frame(width: 1).accessibilityHidden(true)
+    }
+
+    private func part(_ weekend: RaceWeekend, _ live: LiveSnapshot) -> some View {
+        Button {
+            app.shell.push(.liveRace(weekendID: weekend.id))
+        } label: {
+            HStack(spacing: 8) {
+                if !isInline {
+                    CircuitPicture(name: weekend.circuitImage, series: weekend.series, width: 44, fallbackRadius: 8)
+                }
+                VStack(alignment: .leading, spacing: 0) {
+                    Text(weekend.spokenName)
+                        .font(.subheadline.weight(.semibold))
+                        .foregroundStyle(Color(.ink))
+                    Text(live.progressValue)
+                        .font(.footnote)
+                        .monospacedDigit()
+                        .foregroundStyle(Color(.inkSecondary))
+                }
+                .lineLimit(1)
+                .minimumScaleFactor(0.7)
+            }
+            .padding(.leading, isInline ? 14 : 12)
+            .padding(.trailing, 8)
+            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel("\(weekend.spokenName) is live, \(live.spokenProgress)")
+        .accessibilityHint("Opens the live race")
+        .accessibilityShowsLargeContentViewer { Text("\(weekend.spokenName), \(live.progressValue)") }
+    }
+
+    private func moreButton(_ count: Int) -> some View {
+        Button {
+            app.shell.showSchedule()
+        } label: {
+            Text("+\(count)")
+                .font(.subheadline.weight(.semibold))
+                .foregroundStyle(Color(.ink))
+                .padding(.horizontal, 14)
+                .frame(minWidth: 44, maxHeight: .infinity)
+                .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel("\(count) more live \(count == 1 ? "race" : "races")")
+        .accessibilityHint("Opens the weekend")
+        .accessibilityShowsLargeContentViewer { Text("+\(count)") }
+    }
+}
+
+/// Two races fit in the bar. With more, the last part says how many are left.
+struct LiveBarRaces {
+    let shown: [RaceWeekend]
+    let more: Int
+
+    init(_ live: [RaceWeekend]) {
+        shown = Array(live.prefix(2))
+        more = max(0, live.count - 2)
     }
 }

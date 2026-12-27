@@ -83,13 +83,14 @@ final class AppModel {
         }
     }
 
-    /// Hidden on Today's root, on live races, in Search, and when nothing is live.
+    /// On every tab while a race is live, except Search. On Today only once the race cards have scrolled away,
+    /// and never on a page that was opened.
     var showsLiveBar: Bool {
-        guard !liveWeekends.isEmpty, shell.tab != .search else { return false }
-        switch shell.currentRoute {
-        case .liveRace: return false
-        case nil: return shell.tab != .today
-        case .race, .result, .article: return true
+        guard !liveWeekends.isEmpty, shell.currentRoute == nil else { return false }
+        switch shell.tab {
+        case .schedule, .results, .news: return true
+        case .today: return shell.isTodayScrolled
+        case .search: return false
         }
     }
 

@@ -70,10 +70,10 @@ extension View {
     /// Lets a pushed page grow out of the tapped track, and shrink back into it when it closes.
     /// Without a source the page slides in as usual.
     @ViewBuilder
-    func trackZoom(from source: String?, page: String) -> some View {
+    func trackZoom(from source: String?, page: String, isPanel: Bool = false) -> some View {
         if let source {
             environment(\.pageTrackKey, page)
-                .background { TrackZoomInstaller(source: source, page: page).frame(width: 0, height: 0) }
+                .background { TrackZoomInstaller(source: source, page: page, isPanel: isPanel).frame(width: 0, height: 0) }
         } else {
             self
         }
@@ -84,13 +84,15 @@ extension View {
 private struct TrackZoomInstaller: UIViewControllerRepresentable {
     let source: String
     let page: String
+    let isPanel: Bool
 
-    func makeUIViewController(context: Context) -> Controller { Controller(source: source, page: page) }
+    func makeUIViewController(context: Context) -> Controller { Controller(source: source, page: page, isPanel: isPanel) }
     func updateUIViewController(_ controller: Controller, context: Context) {}
 
     final class Controller: UIViewController {
         private let source: String
         private let page: String
+        private let isPanel: Bool
         private var hasOpened = false
         private var nextTap: Task<Void, Never>?
 
@@ -98,9 +100,10 @@ private struct TrackZoomInstaller: UIViewControllerRepresentable {
         /// once its spring has fully come to rest.
         private static let dropTime: TimeInterval = 0.23
 
-        init(source: String, page: String) {
+        init(source: String, page: String, isPanel: Bool) {
             self.source = source
             self.page = page
+            self.isPanel = isPanel
             super.init(nibName: nil, bundle: nil)
             view.isUserInteractionEnabled = false
         }
@@ -163,6 +166,10 @@ private struct TrackZoomInstaller: UIViewControllerRepresentable {
         private func install(on controller: UIViewController) {
             let pushed = page(of: controller)
             let options = UIViewController.Transition.ZoomOptions()
+            // Pulling down moves the panel on these pages, so only a swipe to the side goes back.
+            if isPanel {
+                options.interactiveDismissShouldBegin = { $0.willBegin && abs($0.velocity.dx) > abs($0.velocity.dy) }
+            }
             options.alignmentRectProvider = { [page] context in
                 let host: UIView = context.zoomedViewController.view
                 guard let track = TrackViews.shared[page] else { return nil }

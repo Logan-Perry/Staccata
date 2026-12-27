@@ -5,36 +5,26 @@
 
 import SwiftUI
 
-/// A still dot that marks something live.
-struct LiveDot: View {
-    var color = Color(.brandAccent)
-    var size: CGFloat = 9
+/// A small label such as "LIVE" or "TODAY".
+struct Chip: View {
+    let text: String
+    var isLive = false
+    var height: CGFloat = 26
+    @ScaledMetric(relativeTo: .footnote) private var scale = 1.0
+
+    /// The one filled red chip in the app.
+    static var live: Chip { Chip(text: "LIVE", isLive: true) }
 
     var body: some View {
-        Circle()
-            .fill(color)
-            .frame(width: size, height: size)
-            .accessibilityHidden(true)
-    }
-}
-
-/// The one filled red badge in the app.
-struct LiveBadge: View {
-    @ScaledMetric(relativeTo: .footnote) private var height = 26.0
-
-    var body: some View {
-        HStack(spacing: 6) {
-            LiveDot(color: .white, size: 7)
-            Text("Live")
-                .font(.footnote.weight(.semibold))
-                .foregroundStyle(.white)
-        }
-        .padding(.leading, 9)
-        .padding(.trailing, 11)
-        .frame(height: height)
-        .background(Color(.brandRed), in: .capsule)
-        .fixedSize()
-        .accessibilityElement(children: .combine)
+        Text(text)
+            .font(.footnote.bold())
+            .foregroundStyle(isLive ? .white : Color(.ink))
+            .padding(.horizontal, 9)
+            .frame(height: height * scale)
+            .background(isLive ? Color(.brandRed) : Color(.surfaceFill), in: RoundedRectangle.card(8))
+            .fixedSize()
+            // VoiceOver would spell out capitals.
+            .accessibilityLabel(text.capitalized)
     }
 }
 
@@ -78,23 +68,22 @@ struct ProgressTicks: View {
     }
 }
 
-/// The tyre a car is on.
+/// The letter of the tyre a car is on, in a small white square.
 struct TyreBadge: View {
     let tyre: Tyre
+    @ScaledMetric(relativeTo: .caption) private var height = 18.0
 
     var body: some View {
-        ZStack {
-            Circle().fill(Color(.tyreBadge))
-            Circle()
-                .stroke(tyre.color, lineWidth: 2.2)
-                .frame(width: 19.6, height: 19.6)
-            Text(tyre.rawValue)
-                .font(.system(size: 11, weight: .bold))
-                .foregroundStyle(.white)
-        }
-        .frame(width: 26, height: 26)
-        .accessibilityElement()
-        .accessibilityLabel("On \(tyre.name) tyres")
+        Text(tyre.rawValue)
+            .font(.caption.bold())
+            // Dark on white in dark mode too, like the position.
+            .foregroundStyle(Color(.ink))
+            .frame(width: height * 20 / 18, height: height)
+            .background(.white, in: RoundedRectangle.card(5))
+            .overlay { RoundedRectangle.card(5).strokeBorder(Color(.hairline), lineWidth: 1) }
+            .environment(\.colorScheme, .light)
+            .accessibilityElement()
+            .accessibilityLabel("On \(tyre.name) tires")
     }
 }
 
@@ -114,8 +103,7 @@ extension Tyre {
 private struct LiveComponentSamples: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 28) {
-            LiveBadge()
-            LiveDot()
+            HStack { Chip.live; Chip(text: "TODAY") }
             ProgressTicks(done: 32, total: 71, size: .today, label: "Lap 32 of 71")
             ProgressTicks(done: 70, total: 72, size: .page, label: "49 min left")
             HStack { TyreBadge(tyre: .medium); TyreBadge(tyre: .hard); TyreBadge(tyre: .soft) }

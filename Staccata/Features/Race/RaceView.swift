@@ -62,7 +62,6 @@ struct RaceView: View {
             .padding(.bottom, 24)
             .pageBackground()
         }
-        .tabBarExpandsAtTop()
         .background(Color(.appBackground))
         .scrolledTitle(weekend.shortTitle, subtitle: scrolledSubtitle)
         .toolbar {

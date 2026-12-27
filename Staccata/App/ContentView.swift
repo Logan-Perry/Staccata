@@ -89,7 +89,7 @@ private struct TabStack<Root: View>: View {
         )) {
             LoadingGate { root }
                 .navigationDestination(for: Route.self) { route in
-                    destination(route)
+                    destination(route).toolbarVisibility(.hidden, for: .tabBar)
                 }
         }
         .tint(Color(.brandAccent))
@@ -101,7 +101,7 @@ private struct TabStack<Root: View>: View {
         case .liveRace(let id):
             if let weekend = app.library.weekend(id) {
                 LiveRaceView(weekend: weekend)
-                    .trackZoom(from: app.shell.trackSource(of: route, in: tab), page: "page-\(tab)-\(id)")
+                    .trackZoom(from: app.shell.trackSource(of: route, in: tab), page: "page-\(tab)-\(id)", isPanel: true)
             } else {
                 MissingPage()
             }
