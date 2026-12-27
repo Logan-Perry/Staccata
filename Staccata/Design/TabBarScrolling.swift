@@ -48,7 +48,7 @@ private struct TabBarExpandsAtTop: ViewModifier {
 }
 
 /// Changes the tab bar through UIKit, where the change can be animated.
-private enum TabBarOpener {
+enum TabBarOpener {
     /// Changing the direction the bar shrinks in opens it with the system's own animation. The usual
     /// direction goes back right after, so the next swipe shrinks it again.
     static func open() {

@@ -37,6 +37,7 @@ final class AppShell {
     /// Whether the race cards on Today have scrolled away. Until then they already show what is live.
     var isTodayScrolled = false
     static let liveBarStart: CGFloat = 330
+    static let liveBarEnd: CGFloat = 290
 
     var resultsSection: ResultsSection = .races
     var standingsSeries: Series = .f1

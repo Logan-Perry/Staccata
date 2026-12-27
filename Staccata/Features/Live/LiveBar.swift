@@ -8,6 +8,7 @@ import SwiftUI
 /// The strip above the tab bar, or beside the small one, with every race that is live. It never says who leads,
 /// so it is safe for people who hide results.
 struct LiveBar: View {
+    let motion: LiveBarMotion
     @Environment(AppModel.self) private var app
     @Environment(\.tabViewBottomAccessoryPlacement) private var placement
 
@@ -31,6 +32,7 @@ struct LiveBar: View {
         .frame(maxHeight: .infinity)
         // The system gives this strip a fixed height, so larger text shows in the middle of the screen on a long press.
         .dynamicTypeSize(...DynamicTypeSize.xLarge)
+        .background { LiveBarAnchor(motion: motion).accessibilityHidden(true) }
         .onChange(of: isInline, initial: true) { app.shell.isTabBarSmall = isInline }
     }
 
@@ -45,6 +47,11 @@ struct LiveBar: View {
             HStack(spacing: 8) {
                 if !isInline {
                     CircuitPicture(name: weekend.circuitImage, series: weekend.series, width: 44, fallbackRadius: 8)
+                        // Comes in once the name has moved aside, and is gone before it moves back.
+                        .transition(.asymmetric(
+                            insertion: .opacity.animation(.easeOut(duration: 0.2).delay(0.2)),
+                            removal: .opacity.animation(.linear(duration: 0.05))
+                        ))
                 }
                 VStack(alignment: .leading, spacing: 0) {
                     Text(weekend.spokenName)

@@ -75,10 +75,12 @@ struct TodayView: View {
             .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { width = $0 }
             .pageBackground()
         }
-        .onScrollGeometryChange(for: Bool.self) { geometry in
-            geometry.contentOffset.y + geometry.contentInsets.top > AppShell.liveBarStart
+        .onScrollGeometryChange(for: Bool?.self) { geometry in
+            let y = geometry.contentOffset.y + geometry.contentInsets.top
+            // In between nothing changes, so the live bar does not flicker under a finger that rests at the edge.
+            return y > AppShell.liveBarStart ? true : y < AppShell.liveBarEnd ? false : nil
         } action: { _, isPast in
-            app.shell.isTodayScrolled = isPast
+            if let isPast, isPast != app.shell.isTodayScrolled { app.shell.isTodayScrolled = isPast }
         }
         .scrollPosition($position)
         .tabBarExpandsAtTop()
