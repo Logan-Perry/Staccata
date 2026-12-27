@@ -8,12 +8,14 @@ import SwiftUI
 /// The top of every tab: a large title that gives way to a small centered one as soon as the page scrolls.
 ///
 /// The system's large title stays in the bar until its section has scrolled away, and its buttons cannot
-/// be moved. So the tabs have their own bar, of the same size, where the title and the button sit a little
-/// lower and stay centered to each other.
+/// be moved. So the tabs have their own bar, of the same size, where the title and the button stay centered
+/// to each other.
 enum PageHeader {
     /// How far the title and the button rest below the usual place in the bar, to stay clear of the
     /// status bar. Scrolling takes up this distance first, and then the title collapses.
-    static let drop: CGFloat = 12
+    static let drop: CGFloat = 0
+    /// The title collapses once the page has moved this far.
+    static let collapse: CGFloat = 12
     /// The size of the system's bar, and how far down its buttons are centered.
     static let barHeight: CGFloat = 54
     static let buttonCenter: CGFloat = 22
@@ -30,7 +32,7 @@ private struct PageHeaderModifier<Trailing: View, Pinned: View>: ViewModifier {
     @State private var scrolled: CGFloat = 0
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
-    private var isCollapsed: Bool { scrolled >= PageHeader.drop }
+    private var isCollapsed: Bool { scrolled >= PageHeader.collapse }
     /// How far below the usual place the button and the pinned part are now. Pulling the page down leaves them in place.
     private var remainingDrop: CGFloat { PageHeader.drop - min(max(scrolled, 0), PageHeader.drop) }
     /// The space above the capitals makes two lines together look lower than they are.
@@ -43,7 +45,7 @@ private struct PageHeaderModifier<Trailing: View, Pinned: View>: ViewModifier {
     func body(content: Content) -> some View {
         content
             .onScrollGeometryChange(for: CGFloat.self) { geometry in
-                min(geometry.contentOffset.y + geometry.contentInsets.top, PageHeader.drop)
+                min(geometry.contentOffset.y + geometry.contentInsets.top, PageHeader.collapse)
             } action: { _, distance in
                 scrolled = distance
             }
@@ -81,7 +83,7 @@ private struct PageHeaderModifier<Trailing: View, Pinned: View>: ViewModifier {
         .lineLimit(1)
         // The bar has a fixed height, so the title stops growing like the system's does.
         .dynamicTypeSize(...DynamicTypeSize.accessibility1)
-        .scenePadding(.leading)
+        .padding(.leading, Theme.textMargin)
         .scaleEffect(isCollapsed && !reduceMotion ? 0.85 : 1, anchor: .topLeading)
         .blur(radius: isCollapsed && !reduceMotion ? 6 : 0)
         .opacity(isCollapsed ? 0 : 1)

@@ -6,6 +6,38 @@
 import Foundation
 import Observation
 
+/// The parts of Today that can be put in another order.
+nonisolated enum HomeSection: String, CaseIterable, Identifiable, Sendable {
+    case raceCards, whatMatters, byTheHour, comingUp, worthReading
+
+    var id: String { rawValue }
+
+    var title: String {
+        switch self {
+        case .raceCards: "Race cards"
+        case .whatMatters: "What matters now"
+        case .byTheHour: "Today by the hour"
+        case .comingUp: "Coming up"
+        case .worthReading: "Worth reading"
+        }
+    }
+
+    /// Today is about the race cards, so those stay.
+    var canBeRemoved: Bool { self != .raceCards }
+}
+
+nonisolated enum HelmetColor: String, CaseIterable, Codable, Identifiable, Sendable {
+    case black, red, gold, green, blue, purple, white
+
+    var id: String { rawValue }
+}
+
+/// The two colors of a helmet. The same color twice is a plain one.
+nonisolated struct HelmetPaint: Codable, Equatable, Sendable {
+    var body = HelmetColor.black
+    var stripe = HelmetColor.red
+}
+
 /// What the person has chosen in Settings.
 @Observable
 final class AppSettings {
@@ -22,7 +54,13 @@ final class AppSettings {
     var liveActivities: Bool { didSet { defaults.set(liveActivities, forKey: Key.liveActivities) } }
     var addToCalendar: Bool { didSet { defaults.set(addToCalendar, forKey: Key.addToCalendar) } }
 
+    /// The parts of Today, in the order the person chose. The ones that were removed are left out.
+    var homeSections: [HomeSection] {
+        didSet { defaults.set(homeSections.map(\.rawValue), forKey: Key.homeSections) }
+    }
+
     private enum Key {
+        static let homeSections = "settings.homeSections"
         static let followed = "settings.followedSeries"
         static let raceStarts = "settings.raceStartAlerts"
         static let liveActivities = "settings.liveActivities"
@@ -36,6 +74,8 @@ final class AppSettings {
         raceStartAlerts = defaults.object(forKey: Key.raceStarts) as? Bool ?? true
         liveActivities = defaults.object(forKey: Key.liveActivities) as? Bool ?? true
         addToCalendar = defaults.object(forKey: Key.addToCalendar) as? Bool ?? false
+        let sections = defaults.stringArray(forKey: Key.homeSections)?.compactMap(HomeSection.init(rawValue:))
+        homeSections = sections.map { $0.contains(.raceCards) ? $0 : [.raceCards] + $0 } ?? HomeSection.allCases
     }
 
     func follows(_ series: Series) -> Bool { followed.contains(series) }

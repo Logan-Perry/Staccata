@@ -15,6 +15,8 @@ struct ListRow<Leading: View>: View {
     var tyre: Tyre?
     var value: String?
     var valueDetail: String?
+    /// Only for a value that can be tapped.
+    var valueColor: Color?
     /// The line between this row and the one above it. Off for the first row.
     let showsLine: Bool
     /// Blurs the row, with other words under the blur. So not even the length of a name gives it away.
@@ -26,10 +28,11 @@ struct ListRow<Leading: View>: View {
     @ScaledMetric(relativeTo: .headline) private var columnScale = 1.0
     @Environment(\.dynamicTypeSize) private var typeSize
 
+    private var hasLeading: Bool { Leading.self != EmptyView.self }
     private var hasSecondLine: Bool { detail != nil || valueDetail != nil }
     /// The hairline starts here too, so it lines up with the name.
     /// It stops growing at some point, because names need the space more than numbers do.
-    private var column: CGFloat { (hasSecondLine ? 42 : 40) * min(columnScale, 1.65) }
+    private var column: CGFloat { hasLeading ? (hasSecondLine ? 42 : 40) * min(columnScale, 1.65) : 0 }
 
     private var spokenText: String {
         if let spoken { return spoken }
@@ -88,7 +91,7 @@ struct ListRow<Leading: View>: View {
                 Text(isHidden ? "Hidden" : value)
                     .font(hasSecondLine ? .headline : .body)
                     .monospacedDigit()
-                    .foregroundStyle(hasSecondLine ? Color(.ink) : Color(.inkSecondary))
+                    .foregroundStyle(valueColor ?? (hasSecondLine ? Color(.ink) : Color(.inkSecondary)))
             }
             if let valueDetail {
                 Text(isHidden ? "Hidden" : valueDetail)
@@ -96,6 +99,18 @@ struct ListRow<Leading: View>: View {
                     .foregroundStyle(Color(.inkSecondary))
             }
         }
+    }
+}
+
+extension ListRow where Leading == EmptyView {
+    /// A row without anything at its left. The hairline starts at the edge then, like the name.
+    init(
+        name: String, detail: String? = nil, value: String? = nil, valueDetail: String? = nil,
+        showsLine: Bool, spoken: String? = nil
+    ) {
+        self.init(
+            name: name, detail: detail, value: value, valueDetail: valueDetail, showsLine: showsLine, spoken: spoken
+        ) { EmptyView() }
     }
 }
 

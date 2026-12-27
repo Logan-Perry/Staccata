@@ -94,6 +94,16 @@ struct PanelTitle {
     var valueDetail: String?
     /// What VoiceOver says for the number.
     var spokenValue: String?
+    var style = Style.name
+
+    enum Style {
+        /// The name of a race or a person, on one line.
+        case name
+        /// A headline, as long as it needs to be.
+        case headline
+        /// A sentence that is the title of the page.
+        case page
+    }
 }
 
 /// A page with a scene and a panel that can be pulled up over it.
@@ -250,6 +260,7 @@ private struct PanelHeader: View {
         VStack(spacing: 0) {
             Grabber(layout: layout, scroll: scroll, move: move)
             PanelTitleView(title: title)
+                .padding(.top, 6)
                 .padding(.horizontal, Theme.textMargin)
                 .frame(maxWidth: 500)
         }
@@ -291,10 +302,18 @@ private struct Grabber: View {
     }
 }
 
-private struct PanelTitleView: View {
+/// A big title with a number at its right, on a panel and on the race cards of Today.
+struct PanelTitleView: View {
     let title: PanelTitle
-    @ScaledMetric(relativeTo: .largeTitle) private var size = 44.0
+    private let valueFont: Font
+    @ScaledMetric private var size: CGFloat
     @Environment(\.dynamicTypeSize) private var typeSize
+
+    init(title: PanelTitle, size: CGFloat = 44, valueFont: Font = .title.bold()) {
+        self.title = title
+        self.valueFont = valueFont
+        _size = ScaledMetric(wrappedValue: size, relativeTo: .largeTitle)
+    }
 
     var body: some View {
         Group {
@@ -320,16 +339,24 @@ private struct PanelTitleView: View {
                 }
             }
         }
-        .padding(.top, 6)
     }
 
     private var name: some View {
-        Text(title.title)
-            .font(.system(size: size, weight: .bold))
-            .foregroundStyle(Color(.ink))
-            .lineLimit(1)
-            .minimumScaleFactor(0.4)
-            .accessibilityAddTraits(.isHeader)
+        Group {
+            switch title.style {
+            case .name:
+                Text(title.title)
+                    .font(.system(size: size, weight: .bold))
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.4)
+            case .headline:
+                Balanced { Text(title.title).font(.title.bold()) }.padding(.top, 8)
+            case .page:
+                Text(title.title).font(.largeTitle.bold()).padding(.top, 8)
+            }
+        }
+        .foregroundStyle(Color(.ink))
+        .accessibilityAddTraits(.isHeader)
     }
 
     private var subtitle: some View {
@@ -340,7 +367,7 @@ private struct PanelTitleView: View {
     private var value: some View {
         if let value = title.value {
             Text(value)
-                .font(.title.bold())
+                .font(valueFont)
                 .monospacedDigit()
                 .foregroundStyle(Color(.ink))
                 .lineLimit(1)
@@ -403,14 +430,13 @@ struct TrackScene: View {
     let weekend: RaceWeekend
     var showsCars = true
     var selected: String?
+    var height: CGFloat = 270
     let label: String
-    @Environment(AppModel.self) private var app
 
     var body: some View {
-        let track = TodayTrackImage(weekend, library: app.library, isAlwaysUpright: true)
         HeroTrack(
-            weekend: weekend, layout: HeroPicture(track: track, height: 270, maxWidth: 330), track: track,
-            big: 26, showsCars: showsCars, selected: selected
+            circuit: weekend.circuitImage, series: weekend.series, height: height, maxWidth: 330,
+            weekend: showsCars ? weekend : nil, selected: selected
         )
         .accessibilityElement()
         .accessibilityLabel(label)

@@ -66,7 +66,8 @@ struct FallbackCircuit: View {
 struct CircuitPicture: View {
     let name: String?
     let series: Series
-    let width: CGFloat
+    /// `nil` takes the width it is offered.
+    let width: CGFloat?
     var fallbackRadius: CGFloat = 14
     /// Set when a page can grow out of this picture.
     var trackKey: String?
@@ -77,7 +78,8 @@ struct CircuitPicture: View {
                 .frame(width: width)
         } else {
             FallbackCircuit(series: series, radius: fallbackRadius)
-                .frame(width: width, height: width * 0.75)
+                .aspectRatio(4 / 3, contentMode: .fit)
+                .frame(width: width)
         }
     }
 }
