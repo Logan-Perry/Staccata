@@ -302,11 +302,6 @@ nonisolated struct RaceResult: Decodable, Hashable, Identifiable, Sendable {
     /// "June", from "June 7".
     var month: String { date.components(separatedBy: " ").first ?? date }
 
-    /// "Jun 7"
-    var shortDate: String {
-        ([String(month.prefix(3))] + date.components(separatedBy: " ").dropFirst()).joined(separator: " ")
-    }
-
     /// The winning time to one decimal, "2:23:31.2", or the distance as it is, "381 laps".
     var shortWinningTime: String {
         var parts = winningTime.components(separatedBy: ":")

@@ -47,16 +47,6 @@ struct TyreBadge: View {
     }
 }
 
-extension Tyre {
-    var color: Color {
-        switch self {
-        case .hard: Color(.tyreHard)
-        case .medium: Color(.tyreMedium)
-        case .soft: Color(.tyreSoft)
-        }
-    }
-}
-
 #Preview("Live pieces, light") { LiveComponentSamples() }
 #Preview("Live pieces, dark") { LiveComponentSamples().preferredColorScheme(.dark) }
 
