@@ -16,13 +16,14 @@ import UIKit
 final class LiveBarMotion {
     /// Whether the tab bar has the live bar now. Stays on while it sinks away.
     private(set) var isShown = false
+    /// Whether the tab bar still unfolds after the live bar has gone. It would jump open if it was not allowed
+    /// to be small any more.
+    private(set) var isOpening = false
 
     @ObservationIgnored private var isWanted = false
     /// The view with the bar's glass.
     @ObservationIgnored private weak var bar: UIView?
     private static let key = "live-bar"
-    /// How long the tab bar takes to look open.
-    private static let openTime = 0.3
 
     func set(_ isWanted: Bool, animated: Bool, isInline: Bool) {
         self.isWanted = isWanted
@@ -30,7 +31,7 @@ final class LiveBarMotion {
             // Coming back while it still sinks away. Otherwise it comes in as soon as it has its place.
             if isShown, let bar { rise(bar) } else { isShown = true }
         } else if isShown {
-            if !animated || bar == nil { remove() } else if isInline { openThenSink() } else { sink() }
+            if animated { leave(isInline: isInline) } else { remove() }
         }
     }
 
@@ -38,16 +39,6 @@ final class LiveBarMotion {
     fileprivate func enter(_ bar: UIView) {
         self.bar = bar
         rise(bar)
-    }
-
-    /// Beside a small tab bar there is nothing to sink into, and taking the bar out would make the tab bar jump
-    /// to its full size. So the tab bar unfolds first, which carries the live bar up, and takes it in on the way.
-    private func openThenSink() {
-        TabBarOpener.open()
-        Task {
-            try? await Task.sleep(for: .seconds(Self.openTime))
-            if !isWanted, isShown { sink() }
-        }
     }
 
     private func remove() {
@@ -87,27 +78,30 @@ final class LiveBarMotion {
         bar.layer.add(group, forKey: Self.key)
     }
 
-    private func sink() {
+    /// Above a full tab bar it sinks back into it. Beside a small one it plays its entrance backwards: it shrinks
+    /// away in its place, and then the tab bar unfolds.
+    private func leave(isInline: Bool) {
         guard let bar else { return remove() }
+        let duration = isInline ? 0.18 : 0.3
         let now = current(bar)
         let move = CABasicAnimation(keyPath: "transform")
         move.fromValue = now?.transform ?? CATransform3DIdentity
         move.toValue = hidden(bar)
-        move.duration = 0.3
+        move.duration = duration
         // Sets off gently and gathers speed, like something that drops away.
         move.timingFunction = CAMediaTimingFunction(controlPoints: 0.45, 0, 0.75, 0.6)
 
         let fade = CABasicAnimation(keyPath: "opacity")
         fade.fromValue = now?.opacity ?? 1
         fade.toValue = 0
-        // Stays solid at first, so it is seen to move and does not turn into a ghost over the page.
-        fade.beginTime = 0.1
-        fade.duration = 0.2
+        // Stays solid at first when it sinks, so it is seen to move and does not turn into a ghost over the page.
+        fade.beginTime = isInline ? 0 : 0.1
+        fade.duration = duration - fade.beginTime
         fade.fillMode = .both
 
         let group = CAAnimationGroup()
         group.animations = [move, fade]
-        group.duration = 0.3
+        group.duration = duration
         // Stays gone until the bar is really taken out.
         group.fillMode = .forwards
         group.isRemovedOnCompletion = false
@@ -115,10 +109,22 @@ final class LiveBarMotion {
         CATransaction.setCompletionBlock { [weak self] in
             // Also called when the bar comes back halfway.
             guard let self, !isWanted, isShown else { return }
+            if isInline { open() }
             isShown = false
         }
         bar.layer.add(group, forKey: Self.key)
         CATransaction.commit()
+    }
+
+    /// Unfolds the tab bar once the live bar is out of it, or it would carry the live bar along.
+    private func open() {
+        isOpening = true
+        Task {
+            try? await Task.sleep(for: .seconds(0.02))
+            TabBarOpener.open()
+            try? await Task.sleep(for: .seconds(0.6))
+            isOpening = false
+        }
     }
 
     /// Where the bar is on the screen while it moves, so a new animation goes on from there.
