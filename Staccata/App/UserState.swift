@@ -145,26 +145,6 @@ final class Plan {
     var isPro = true
 }
 
-/// Races whose track has been drawn once. After that the page opens without it.
-@Observable
-final class DrawnTracks {
-    private let defaults: UserDefaults
-    private static let key = "tracks.drawn"
-    private var ids: Set<String>
-
-    init(defaults: UserDefaults = .standard) {
-        self.defaults = defaults
-        ids = Set(defaults.stringArray(forKey: Self.key) ?? [])
-    }
-
-    func contains(_ weekendID: String) -> Bool { ids.contains(weekendID) }
-
-    func insert(_ weekendID: String) {
-        ids.insert(weekendID)
-        defaults.set(ids.sorted(), forKey: Self.key)
-    }
-}
-
 /// Recent searches, newest first.
 @Observable
 final class RecentSearches {

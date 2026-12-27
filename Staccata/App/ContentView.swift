@@ -108,7 +108,7 @@ private struct TabStack<Root: View>: View {
         case .race(let id):
             if let weekend = app.library.weekend(id) {
                 RaceView(weekend: weekend)
-                    .trackZoom(from: app.shell.trackSource(of: route, in: tab), page: "page-\(tab)-\(id)")
+                    .trackZoom(from: app.shell.trackSource(of: route, in: tab), page: "page-\(tab)-\(id)", isPanel: true)
             } else {
                 MissingPage()
             }

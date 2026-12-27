@@ -8,8 +8,7 @@ import SwiftUI
 /// A race that is on now, counted in laps or in time.
 struct LiveRaceView: View {
     enum Panel: String, CaseIterable {
-        case order = "Leaderboard"
-        case strategy = "Strategy"
+        case leaderboard = "Leaderboard"
         case updates = "Updates"
     }
 
@@ -18,11 +17,13 @@ struct LiveRaceView: View {
     @State private var openDriver: String?
     @Environment(AppModel.self) private var app
 
-    init(weekend: RaceWeekend, panel: Panel = .order, openDriver: String? = nil) {
+    init(weekend: RaceWeekend, panel: Panel = .leaderboard, openDriver: String? = nil) {
         self.weekend = weekend
         _panel = State(initialValue: panel)
         _openDriver = State(initialValue: openDriver)
     }
+
+    private var isPro: Bool { app.plan.isPro }
 
     var body: some View {
         if let live = app.live.snapshot(weekend.id) {
@@ -33,31 +34,59 @@ struct LiveRaceView: View {
     }
 
     private func page(_ live: LiveSnapshot) -> some View {
-        PanelPage(
-            title: PanelTitle(
-                title: weekend.spokenName, subtitle: weekend.title,
-                value: live.progressValue, valueDetail: live.progressRest, spokenValue: live.spokenProgress
-            ),
-            half: 520
-        ) {
+        let isHidden = app.privacy.hidesLive(weekend.livePrivacyID)
+        let track = weekend.venueShort ?? weekend.title
+        return PanelPage(title: app.todayRace(weekend).title, half: 520) {
             TrackScene(
-                weekend: weekend, showsCars: app.plan.isPro, selected: openDriver,
-                label: app.plan.isPro
-                    ? "\(weekend.venueShort ?? weekend.title), \(live.cars.count) cars on track"
-                    : "Track, \(weekend.venueShort ?? weekend.title)"
+                weekend: weekend, showsCars: isPro, selected: isHidden ? nil : openDriver,
+                label: isPro ? "\(track), \(live.cars.count) cars on track" : "Track, \(track)"
             )
         } buttons: {
-            if app.plan.isPro { AlertsButton(weekendID: weekend.id) }
+            if isPro { AlertsButton(weekendID: weekend.id) }
             RaceShareLink(title: weekend.title, url: weekend.watch?.url)
         } content: {
-            VStack(spacing: 0) {
-                if app.plan.isPro {
-                    LivePanels(weekend: weekend, live: live, panel: $panel, openDriver: $openDriver)
-                } else {
-                    FreePlanCard(live: live).padding(.top, 16)
+            VStack(alignment: .leading, spacing: 0) {
+                SegmentBar(segments: Panel.allCases.map { ($0, $0.rawValue) }, selection: $panel)
+                    .padding(.horizontal, Theme.margin)
+                    .padding(.top, 16)
+                    .padding(.bottom, 8)
+                order(live, isHidden: isHidden)
+                    .animation(.easeInOut(duration: 0.35), value: isHidden)
+                    .sensoryFeedback(.impact(weight: .light), trigger: isHidden) { _, isHidden in !isHidden }
+                if let watch = weekend.watch {
+                    // One filled button at a time: showing the order or trying Pro comes first.
+                    WatchButton(link: watch, isMain: isPro && !isHidden).padding(.top, 14)
                 }
-                if let watch = weekend.watch { WatchRow(link: watch).padding(.top, 20) }
+                if !isHidden, let note = app.todayRace(weekend).note {
+                    NoteCard(note: note, onPanel: true).padding(.top, 12)
+                }
+                let facts = live.rightNow(weather: app.library.detail(for: weekend.id)?.weather)
+                if isPro, !isHidden, !facts.isEmpty {
+                    SectionHeading(title: "Right now")
+                    FactGrid(facts: facts)
+                }
             }
+        }
+    }
+
+    @ViewBuilder
+    private func order(_ live: LiveSnapshot, isHidden: Bool) -> some View {
+        if panel == .leaderboard, !isPro {
+            FreePlanCard(live: live).padding(.top, 8)
+        } else if panel == .leaderboard {
+            LiveLeaderboard(live: live, isHidden: isHidden, openDriver: $openDriver)
+        } else if isHidden {
+            EmptyNote(text: "Updates can give away the order.").padding(.top, -28).padding(.bottom, 28)
+        } else {
+            MomentList(moments: live.race.updates.map { Moment(when: $0.when, title: $0.title, detail: $0.detail) })
+        }
+        if isHidden, isPro || panel == .updates {
+            Button { app.privacy.reveal(weekend.livePrivacyID) } label: {
+                MainButtonLabel(title: "Show the Order", systemImage: "eye")
+            }
+            .buttonStyle(.pressable)
+            .padding(.horizontal, Theme.margin)
+            .padding(.top, 8)
         }
     }
 }
@@ -73,11 +102,9 @@ private struct AlertsButton: View {
         Button {
             app.reminders.toggleLiveAlerts(weekendID)
         } label: {
-            Image(systemName: "bell")
+            Image(systemName: isOn ? "bell.fill" : "bell")
                 .fontWeight(.semibold)
-                .foregroundStyle(isOn ? .white : Color(.ink))
-                .frame(width: isOn ? 38 : nil, height: isOn ? 38 : nil)
-                .background(isOn ? Color(.brandAccent) : .clear, in: .circle)
+                .foregroundStyle(Color(.ink))
         }
         .sensoryFeedback(.success, trigger: isOn) { _, isOn in isOn }
         .accessibilityLabel(isOn ? "Alerts on" : "Alert me about this race")
@@ -160,8 +187,8 @@ private struct FreePlanCard: View {
             .padding(.vertical, 24)
             .frame(maxWidth: .infinity, minHeight: 296)
             .background { MadeUpRows().blur(radius: 9).opacity(0.55).accessibilityHidden(true) }
-            .clipShape(RoundedRectangle.card(30))
-            .cardBackground(radius: 30)
+            .clipShape(RoundedRectangle.card(34))
+            .panelCard()
 
             Text("Race results stay free.")
                 .font(.footnote)

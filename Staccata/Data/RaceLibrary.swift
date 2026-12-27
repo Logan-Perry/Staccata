@@ -79,25 +79,6 @@ final class RaceLibrary {
         return heroPaths[name.replacingOccurrences(of: "circuit-", with: "")] ?? []
     }
 
-    /// How far a circuit picture can move up under the page header before the track touches the text,
-    /// which fills about the left half of the width.
-    func headerOverlap(forImage name: String?, preferred: CGFloat) -> CGFloat {
-        let pictureHeight: CGFloat = 315
-        let halfTrack: CGFloat = 14
-        guard let top = path(forImage: name).filter({ $0.x < 0.5 }).map(\.y).min() else { return preferred }
-        return max(0, min(preferred, top * pictureHeight - halfTrack))
-    }
-
-    /// The empty space above and below the track in its picture that Today can close up, so the track sits
-    /// under the date and the card starts just below it without covering it.
-    func heroTrim(forImage name: String?) -> (top: CGFloat, bottom: CGFloat) {
-        let pictureHeight: CGFloat = 315
-        let ys = path(forImage: name).map(\.y)
-        guard let top = ys.min(), let bottom = ys.max() else { return (0, 0) }
-        // Above: the date, a gap and half a car. Below: the side of the track, its shadow and a gap.
-        return (max(0, top * pictureHeight - 44), max(0, (1 - bottom) * pictureHeight - 34))
-    }
-
     /// Joins the schedule with the display details. Weekends without details use the session's own name.
     private static func join(sessions: [RaceSession], details: [WeekendDetail]) -> [RaceWeekend] {
         let detailByID = Dictionary(details.map { ($0.weekendId, $0) }, uniquingKeysWith: { first, _ in first })

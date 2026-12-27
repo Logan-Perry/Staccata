@@ -84,26 +84,6 @@ struct CircuitPicture: View {
     }
 }
 
-/// The circuit as the hero of a page, running a little off both sides of the screen.
-struct CircuitHero: View {
-    let name: String?
-    let series: Series
-    /// Set when a page can grow out of this picture.
-    var trackKey: String?
-    @Environment(\.pageTrackKey) private var pageTrackKey
-
-    var body: some View {
-        if let name {
-            TrackPicture(name: name, key: trackKey ?? pageTrackKey)
-                .padding(.horizontal, -Theme.circuitBleed)
-        } else {
-            FallbackCircuit(series: series, radius: 32)
-                .frame(width: 220, height: 150)
-                .frame(maxWidth: .infinity)
-        }
-    }
-}
-
 #Preview("Marks, light") { SeriesMarkSamples() }
 #Preview("Marks, dark") { SeriesMarkSamples().preferredColorScheme(.dark) }
 

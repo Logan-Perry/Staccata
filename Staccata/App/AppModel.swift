@@ -17,7 +17,6 @@ final class AppModel {
     let privacy: ResultsPrivacy
     let reminders: Reminders
     let recentSearches: RecentSearches
-    let drawnTracks: DrawnTracks
 
     init(dependencies: AppDependencies = .live, defaults: UserDefaults = .standard) {
         library = RaceLibrary(dependencies: dependencies)
@@ -25,7 +24,6 @@ final class AppModel {
         privacy = ResultsPrivacy(defaults: defaults)
         reminders = Reminders(defaults: defaults)
         recentSearches = RecentSearches(defaults: defaults)
-        drawnTracks = DrawnTracks(defaults: defaults)
     }
 
     var now: Date { library.now }

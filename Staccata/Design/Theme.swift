@@ -11,8 +11,6 @@ enum Theme {
     static let margin: CGFloat = 16
     /// Headings and loose text start this far from the screen edge.
     static let textMargin: CGFloat = 20
-    /// Circuit pictures run this far off each side of the screen.
-    static let circuitBleed: CGFloat = 9
 
     static let spring = Animation.spring(response: 0.45, dampingFraction: 0.86)
     static let press = Animation.spring(response: 0.28, dampingFraction: 0.8)
@@ -31,7 +29,7 @@ extension Series {
         }
     }
 
-    /// The progress bars on Today, which need more contrast than a filled card.
+    /// Small marks on a page, which need more contrast than a filled card.
     var tickColor: Color {
         switch self {
         case .f1: Color(.brandAccent)
@@ -109,20 +107,5 @@ struct Hairline: View {
             .fill(color)
             .frame(height: 0.5)
             .accessibilityHidden(true)
-    }
-}
-
-/// The large hero text for winners and start times.
-struct HeroText: View {
-    let text: String
-    @ScaledMetric(relativeTo: .largeTitle) private var size = 40.0
-
-    init(_ text: String) { self.text = text }
-
-    var body: some View {
-        Text(text)
-            .font(.system(size: size, weight: .bold))
-            .lineLimit(1)
-            .minimumScaleFactor(0.5)
     }
 }

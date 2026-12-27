@@ -73,33 +73,91 @@ struct Chevron: View {
     }
 }
 
-/// "Watch on Apple TV". Opens outside the app.
-struct WatchRow: View {
+/// "Watch on Apple TV". Opens outside the app. Gray when another button on the page matters more.
+struct WatchButton: View {
     let link: WatchLink
+    let isMain: Bool
     @Environment(\.openURL) private var openURL
 
     var body: some View {
-        Button {
-            openURL(link.url)
-        } label: {
-            HStack(spacing: 12) {
-                Image(systemName: "tv")
-                    .symbolRenderingMode(.monochrome)
-                    .font(.body.weight(.semibold))
-                    .frame(minWidth: 23)
-                Text("Watch on \(link.name)")
-                    .font(.headline)
-                Spacer(minLength: 8)
-                Chevron()
+        Button { openURL(link.url) } label: {
+            if isMain {
+                MainButtonLabel(title: "Watch on \(link.name)", systemImage: "tv")
+            } else {
+                HStack(spacing: 10) {
+                    Image(systemName: "tv").symbolRenderingMode(.monochrome)
+                    Text("Watch on \(link.name)")
+                }
+                .font(.headline)
+                .foregroundStyle(Color(.ink))
+                .frame(maxWidth: .infinity, minHeight: 54)
+                .background(Color(.surfaceFill), in: .capsule)
             }
-            .foregroundStyle(Color(.ink))
-            .padding(.horizontal, 18)
-            .frame(maxWidth: .infinity, minHeight: 56)
-            .cardBackground(radius: 28)
         }
         .buttonStyle(.pressable)
         .accessibilityAddTraits(.isLink)
         .padding(.horizontal, Theme.margin)
+    }
+}
+
+/// "All 10 cars" under a list, which opens the rest in place.
+struct ShowAllButton: View {
+    let title: String
+    let isOpen: Bool
+    let action: () -> Void
+
+    var body: some View {
+        Button(action: action) {
+            HStack(spacing: 8) {
+                Text(isOpen ? "Show Less" : title)
+                Image(systemName: "chevron.right")
+                    .font(.subheadline.weight(.semibold))
+                    .rotationEffect(.degrees(isOpen ? -90 : 0))
+            }
+            .font(.headline)
+            .foregroundStyle(Color(.ink))
+            .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .sensoryFeedback(.selection, trigger: isOpen)
+        .accessibilityLabel(title)
+        .accessibilityValue(isOpen ? "Open" : "Closed")
+    }
+}
+
+/// Something that happened in a race.
+struct Moment: Hashable {
+    /// "Lap 43", "Start" or "4 AM".
+    let when: String
+    let title: String
+    let detail: String
+}
+
+/// What happened, as a plain list: the title, the lap at the right, and the rest under it.
+struct MomentList: View {
+    let moments: [Moment]
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 0) {
+            ForEach(Array(moments.enumerated()), id: \.offset) { index, moment in
+                if index > 0 { Hairline() }
+                VStack(alignment: .leading, spacing: 3) {
+                    SplitRow(alignment: .firstTextBaseline) {
+                        Text(moment.title).font(.headline).foregroundStyle(Color(.ink))
+                    } trailing: {
+                        Text(moment.when).font(.subheadline).foregroundStyle(Color(.inkSecondary)).layoutPriority(1)
+                    }
+                    Text(moment.detail).font(.subheadline).foregroundStyle(Color(.inkSecondary))
+                }
+                .fixedSize(horizontal: false, vertical: true)
+                .padding(.vertical, 13)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .accessibilityElement(children: .ignore)
+                .accessibilityLabel("\(moment.when). \(moment.title). \(moment.detail)")
+            }
+        }
+        .padding(.horizontal, Theme.textMargin)
     }
 }
 
@@ -116,6 +174,7 @@ struct MainButtonLabel: View {
             if let systemImage {
                 ZStack {
                     Image(systemName: systemImage)
+                        .symbolRenderingMode(.monochrome)
                         .opacity(isDone ? 0 : 1)
                         .scaleEffect(isDone && !reduceMotion ? 0.6 : 1)
                     Image(systemName: "checkmark")
@@ -135,48 +194,7 @@ struct MainButtonLabel: View {
     }
 }
 
-// MARK: - Scrolled title
-
-private struct ScrolledTitle: ViewModifier {
-    let title: String
-    let subtitle: String
-    let threshold: CGFloat
-    @State private var isShown = false
-
-    func body(content: Content) -> some View {
-        content
-            .onScrollGeometryChange(for: Bool.self) { geometry in
-                geometry.contentOffset.y + geometry.contentInsets.top > threshold
-            } action: { _, isPast in
-                withAnimation(.easeInOut(duration: 0.2)) { isShown = isPast }
-            }
-            .toolbar {
-                ToolbarItem(placement: .principal) {
-                    VStack(spacing: 0) {
-                        Text(title)
-                            .font(.headline)
-                            .foregroundStyle(Color(.ink))
-                        Text(subtitle)
-                            .font(.footnote.weight(.medium))
-                            .monospacedDigit()
-                            .foregroundStyle(Color(.inkSecondary))
-                    }
-                    .lineLimit(1)
-                    .opacity(isShown ? 1 : 0)
-                    .accessibilityHidden(!isShown)
-                    .accessibilityElement(children: .combine)
-                }
-            }
-            .navigationBarTitleDisplayMode(.inline)
-    }
-}
-
 extension View {
-    /// Fades in a small title with a second line once the page title has scrolled away.
-    func scrolledTitle(_ title: String, subtitle: String, after threshold: CGFloat = 300) -> some View {
-        modifier(ScrolledTitle(title: title, subtitle: subtitle, threshold: threshold))
-    }
-
     /// The page background, with the content held to a readable width on iPad.
     func pageBackground() -> some View {
         frame(maxWidth: 500)
@@ -193,7 +211,7 @@ private struct SharedRowSamples: View {
         VStack(spacing: 16) {
             SectionHeading(title: "Coming up", actionTitle: "See Schedule")
             if let url = URL(string: "https://tv.apple.com") {
-                WatchRow(link: WatchLink(name: "Apple TV", url: url))
+                WatchButton(link: WatchLink(name: "Apple TV", url: url), isMain: false)
             }
             MainButtonLabel(title: "Remind Me", systemImage: "bell").padding(.horizontal)
             MainButtonLabel(title: "Reminder Set", systemImage: "bell", isDone: true).padding(.horizontal)
