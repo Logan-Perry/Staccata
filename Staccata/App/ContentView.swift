@@ -22,7 +22,7 @@ struct ContentView: View {
     }
 
     var body: some View {
-        @Bindable var shell = app.shell
+        let shell = app.shell
 
         TabView(selection: Binding(get: { shell.tab }, set: { shell.select($0) })) {
             Tab("Today", systemImage: "stopwatch.fill", value: AppTab.today) {
@@ -45,8 +45,9 @@ struct ContentView: View {
         // The tab bar only shrinks to make room for the live bar beside it.
         .tabBarMinimizeBehavior(app.showsLiveBar ? .onScrollDown : .never)
         .tabViewBottomAccessory(isEnabled: app.showsLiveBar) { LiveBar() }
-        .sheet(isPresented: $shell.showsSettings) { SettingsView() }
-        .fullScreenCover(isPresented: $shell.showsPro) { ProView() }
+        .overlay {
+            if !app.settings.hasStarted { FirstLaunchView().transition(.opacity) }
+        }
         .environment(app)
         .task {
             if app.library.phase != .loaded { await app.load() }
@@ -116,6 +117,12 @@ private struct TabStack<Root: View>: View {
             if let result = app.library.result(id) { ResultView(result: result) } else { MissingPage() }
         case .weekend(let id):
             WeekendView(week: id)
+        case .profile:
+            SettingsView()
+        case .pro:
+            ProView()
+        case .info(let page):
+            InfoPageView(page: page)
         case .article:
             if let article = app.library.news?.lead { ArticleView(article: article) } else { MissingPage() }
         }

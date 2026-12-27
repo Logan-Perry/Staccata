@@ -31,6 +31,14 @@ nonisolated struct PanelLayout: Equatable {
         down = lowest - self.half < 80 ? self.half : lowest
     }
 
+    /// A panel that stays where it is. Its content only scrolls when it does not fit.
+    init(fixedAt top: CGFloat) {
+        up = top
+        half = top
+        down = top
+        travel = top
+    }
+
     /// How far the page is scrolled in each place.
     func offset(_ place: Place) -> CGFloat {
         switch place {
@@ -74,6 +82,9 @@ private final class PanelScroll {
     var y: CGFloat
     /// Where a tap sends the panel. The system asks for a stop then too, not only when a finger lifts.
     @ObservationIgnored var goal: CGFloat?
+    /// Whether the panel has been moved. Until then it stays half open: while a page comes in, its size changes
+    /// a few times, and the system asks for a new stop each time, sometimes from a place that is not real.
+    @ObservationIgnored var hasMoved = false
     init(y: CGFloat) { self.y = y }
 }
 
@@ -87,6 +98,10 @@ private struct PanelStops: ScrollTargetBehavior {
     let scroll: PanelScroll
 
     func updateTarget(_ target: inout ScrollTarget, context: TargetContext) {
+        guard scroll.hasMoved else {
+            target.rect.origin.y = layout.offset(.half)
+            return
+        }
         target.rect.origin.y = scroll.goal ?? layout.stop(proposed: target.rect.minY, current: scroll.y)
     }
 }
@@ -119,6 +134,11 @@ struct PanelPage<Scene: View, Buttons: View, Content: View>: View {
     let title: PanelTitle
     /// Where the panel starts, on a screen that is 874 high.
     let half: CGFloat
+    /// Off for a panel that cannot be moved. That one has no grabber either.
+    var isMovable = true
+    /// The scene keeps this much space at the top for the buttons and the mountains.
+    var sceneTop: CGFloat = 190
+    var showsClose = true
     @ViewBuilder let scene: Scene
     @ViewBuilder let buttons: Buttons
     @ViewBuilder let content: Content
@@ -127,7 +147,7 @@ struct PanelPage<Scene: View, Buttons: View, Content: View>: View {
     var body: some View {
         GeometryReader { proxy in
             PanelBody(
-                title: title, half: half,
+                title: title, half: half, isMovable: isMovable, sceneTop: sceneTop,
                 height: proxy.size.height + proxy.safeAreaInsets.top + proxy.safeAreaInsets.bottom,
                 width: proxy.size.width,
                 // The navigation bar is part of the safe area, but the panel starts beside it.
@@ -142,11 +162,13 @@ struct PanelPage<Scene: View, Buttons: View, Content: View>: View {
         .toolbar(removing: .title)
         .navigationBarBackButtonHidden()
         .toolbar {
-            ToolbarItem(placement: .topBarLeading) {
-                Button { dismiss() } label: {
-                    Image(systemName: "xmark").fontWeight(.semibold).foregroundStyle(Color(.ink))
+            if showsClose {
+                ToolbarItem(placement: .topBarLeading) {
+                    Button { dismiss() } label: {
+                        Image(systemName: "xmark").fontWeight(.semibold).foregroundStyle(Color(.ink))
+                    }
+                    .accessibilityLabel("Close")
                 }
-                .accessibilityLabel("Close")
             }
             ToolbarItemGroup(placement: .topBarTrailing) { buttons }
         }
@@ -157,6 +179,8 @@ struct PanelPage<Scene: View, Buttons: View, Content: View>: View {
 private struct PanelBody<Scene: View, Content: View>: View {
     let title: PanelTitle
     let half: CGFloat
+    let isMovable: Bool
+    let sceneTop: CGFloat
     let height: CGFloat
     let width: CGFloat
     let safeTop: CGFloat
@@ -166,27 +190,38 @@ private struct PanelBody<Scene: View, Content: View>: View {
     @State private var scroll: PanelScroll
     @State private var position: ScrollPosition
     @State private var headerHeight: CGFloat = 100
-    /// Whether the panel has been moved. Until then it is kept in its first place, because the page gets its
-    /// real height, and the header its own, only after the scroll position is set.
-    @State private var hasMoved = false
     @State private var nudges = 0
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.dynamicTypeSize) private var typeSize
 
-    init(title: PanelTitle, half: CGFloat, height: CGFloat, width: CGFloat, safeTop: CGFloat, scene: Scene, content: Content) {
+    init(
+        title: PanelTitle, half: CGFloat, isMovable: Bool, sceneTop: CGFloat,
+        height: CGFloat, width: CGFloat, safeTop: CGFloat, scene: Scene, content: Content
+    ) {
         self.title = title
         self.half = half
+        self.isMovable = isMovable
+        self.sceneTop = sceneTop
         self.height = height
         self.width = width
         self.safeTop = safeTop
         self.scene = scene
         self.content = content
-        let layout = PanelLayout(height: height, safeTop: safeTop, half: half, headerHeight: 100)
+        let layout = isMovable
+            ? PanelLayout(height: height, safeTop: safeTop, half: half, headerHeight: 100) : Self.fixed(half, height)
         _scroll = State(initialValue: PanelScroll(y: layout.offset(.half)))
         _position = State(initialValue: ScrollPosition(y: layout.offset(.half)))
     }
 
     private var layout: PanelLayout {
-        PanelLayout(height: height, safeTop: safeTop, half: half, headerHeight: headerHeight)
+        isMovable ? PanelLayout(height: height, safeTop: safeTop, half: half, headerHeight: headerHeight) : Self.fixed(fixedTop, height)
+    }
+
+    /// With large text the panel needs more of the screen.
+    private var fixedTop: CGFloat { typeSize.isAccessibilitySize ? 220 : half }
+
+    private static func fixed(_ top: CGFloat, _ height: CGFloat) -> PanelLayout {
+        PanelLayout(fixedAt: top * height / PanelLayout.designHeight)
     }
 
     var body: some View {
@@ -207,7 +242,7 @@ private struct PanelBody<Scene: View, Content: View>: View {
                         }
                         .mask { BelowHeader(top: headerHeight).padding(.bottom, -height) }
                 } header: {
-                    PanelHeader(title: title, layout: layout, scroll: scroll, move: move)
+                    PanelHeader(title: title, layout: layout, scroll: scroll, move: isMovable ? move : nil)
                         .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { headerHeight = $0 }
                 }
             }
@@ -216,6 +251,7 @@ private struct PanelBody<Scene: View, Content: View>: View {
         }
         .contentMargins(.top, layout.up, for: .scrollContent)
         .scrollIndicators(.hidden)
+        .scrollBounceBehavior(isMovable ? .automatic : .basedOnSize)
         .scrollPosition($position)
         .scrollTargetBehavior(PanelStops(layout: layout, scroll: scroll))
         .onScrollGeometryChange(for: CGFloat.self) { $0.contentOffset.y + $0.contentInsets.top } action: { _, y in
@@ -225,22 +261,22 @@ private struct PanelBody<Scene: View, Content: View>: View {
             let y = geometry.contentOffset.y + geometry.contentInsets.top
             return Settling(isOff: abs(y - layout.offset(.half)) > 1, contentHeight: geometry.contentSize.height)
         } action: { _, new in
-            guard new.isOff, !hasMoved else { return }
+            guard new.isOff, !scroll.hasMoved else { return }
             nudges += 1
             // A little different every time, because setting the same position again does nothing.
             position.scrollTo(y: layout.offset(.half) + (nudges.isMultiple(of: 2) ? 0 : 0.1))
         }
         .onScrollPhaseChange { _, phase in
             if phase != .animating { scroll.goal = nil }
-            if phase == .interacting || phase == .animating { hasMoved = true }
+            if phase == .interacting || phase == .animating { scroll.hasMoved = true }
         }
         .scrollEdgeEffectHidden(true, for: .all)
-        .background { SceneBackdrop(layout: layout, scroll: scroll, width: width, scene: scene) }
+        .background { SceneBackdrop(layout: layout, scroll: scroll, width: width, top: sceneTop, scene: scene) }
     }
 
     private func move(to place: PanelLayout.Place) {
         scroll.goal = layout.offset(place)
-        hasMoved = true
+        scroll.hasMoved = true
         withAnimation(reduceMotion ? .easeInOut(duration: 0.25) : Theme.spring) {
             position.scrollTo(y: layout.offset(place))
         }
@@ -273,14 +309,15 @@ private struct PanelHeader: View {
     let title: PanelTitle
     let layout: PanelLayout
     let scroll: PanelScroll
-    let move: (PanelLayout.Place) -> Void
+    /// `nil` for a panel that stays where it is.
+    let move: ((PanelLayout.Place) -> Void)?
     @Environment(\.colorScheme) private var colorScheme
 
     private static let shape = UnevenRoundedRectangle(topLeadingRadius: 38, topTrailingRadius: 38, style: .continuous)
 
     var body: some View {
         VStack(spacing: 0) {
-            Grabber(layout: layout, scroll: scroll, move: move)
+            if let move { Grabber(layout: layout, scroll: scroll, move: move) }
             PanelTitleView(title: title)
                 .padding(.top, 6)
                 .padding(.horizontal, Theme.textMargin)
@@ -297,7 +334,7 @@ private struct PanelHeader: View {
                 .mask { Rectangle().padding(.top, -90) }
         }
         .contentShape(Self.shape)
-        .onTapGesture { move(layout.place(at: scroll.y) == .up ? .half : .up) }
+        .onTapGesture { move?(layout.place(at: scroll.y) == .up ? .half : .up) }
     }
 }
 
@@ -381,8 +418,11 @@ struct PanelTitleView: View {
         .accessibilityAddTraits(.isHeader)
     }
 
+    @ViewBuilder
     private var subtitle: some View {
-        Text(title.subtitle).font(.body).foregroundStyle(Color(.inkSecondary))
+        if !title.subtitle.isEmpty {
+            Text(title.subtitle).font(.body).foregroundStyle(Color(.inkSecondary))
+        }
     }
 
     @ViewBuilder
@@ -418,26 +458,24 @@ private struct SceneBackdrop<Scene: View>: View {
     let layout: PanelLayout
     let scroll: PanelScroll
     let width: CGFloat
+    let top: CGFloat
     let scene: Scene
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
-
-    /// The scene keeps this much space at the top for the buttons and the mountains.
-    private static var top: CGFloat { 190 }
 
     var body: some View {
         let raised = reduceMotion ? 0 : layout.raised(at: scroll.y)
         let lowered = reduceMotion ? 0 : layout.lowered(at: scroll.y)
         ZStack(alignment: .top) {
             Color(.sceneFloor)
-            Color(.appBackground).frame(height: Self.top)
+            Color(.appBackground).frame(height: 190)
             Image("scene-mountains")
                 .resizable()
                 .aspectRatio(contentMode: .fit)
                 .frame(width: width)
                 .accessibilityHidden(true)
             scene
-                .frame(width: width, height: max(0, layout.half - Self.top))
-                .padding(.top, Self.top)
+                .frame(width: width, height: max(0, layout.half - top))
+                .padding(.top, top)
         }
         .scaleEffect(1 + 0.07 * raised + 0.10 * lowered, anchor: .top)
         .offset(y: -60 * raised)

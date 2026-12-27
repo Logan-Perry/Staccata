@@ -18,6 +18,9 @@ nonisolated enum Route: Hashable, Sendable {
     case article(id: String)
     /// By the Monday before it.
     case weekend(Date)
+    case profile
+    case pro
+    case info(InfoPage)
 }
 
 enum ResultsSection: Hashable {
@@ -29,8 +32,6 @@ enum ResultsSection: Hashable {
 final class AppShell {
     private(set) var tab: AppTab = .today
     var paths: [AppTab: [Route]] = [:]
-    var showsSettings = false
-    var showsPro = false
     /// Whether the live bar sits beside the shrunken tab bar now, instead of on top of the full one.
     var isTabBarSmall = false
     /// Whether the race cards on Today have scrolled away. Until then they already show what is live.

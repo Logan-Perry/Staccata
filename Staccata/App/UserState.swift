@@ -45,7 +45,6 @@ final class AppSettings {
 
     /// Stands in for a real profile.
     let name = "Logan"
-    var initial: String { String(name.prefix(1)) }
 
     private(set) var followed: Set<Series> {
         didSet { defaults.set(followed.map(\.rawValue).sorted(), forKey: Key.followed) }
@@ -59,7 +58,16 @@ final class AppSettings {
         didSet { defaults.set(homeSections.map(\.rawValue), forKey: Key.homeSections) }
     }
 
+    /// The person's own helmet, instead of a picture.
+    var helmet: HelmetPaint {
+        didSet { defaults.set(try? JSONEncoder().encode(helmet), forKey: Key.helmet) }
+    }
+    /// Whether the first launch, where the helmet gets painted, is over.
+    var hasStarted: Bool { didSet { defaults.set(hasStarted, forKey: Key.hasStarted) } }
+
     private enum Key {
+        static let helmet = "settings.helmet"
+        static let hasStarted = "settings.hasStarted"
         static let homeSections = "settings.homeSections"
         static let followed = "settings.followedSeries"
         static let raceStarts = "settings.raceStartAlerts"
@@ -74,6 +82,8 @@ final class AppSettings {
         raceStartAlerts = defaults.object(forKey: Key.raceStarts) as? Bool ?? true
         liveActivities = defaults.object(forKey: Key.liveActivities) as? Bool ?? true
         addToCalendar = defaults.object(forKey: Key.addToCalendar) as? Bool ?? false
+        helmet = defaults.data(forKey: Key.helmet).flatMap { try? JSONDecoder().decode(HelmetPaint.self, from: $0) } ?? HelmetPaint()
+        hasStarted = defaults.bool(forKey: Key.hasStarted)
         let sections = defaults.stringArray(forKey: Key.homeSections)?.compactMap(HomeSection.init(rawValue:))
         homeSections = sections.map { $0.contains(.raceCards) ? $0 : [.raceCards] + $0 } ?? HomeSection.allCases
     }

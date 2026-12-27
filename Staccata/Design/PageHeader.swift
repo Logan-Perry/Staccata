@@ -148,21 +148,17 @@ extension View {
     }
 }
 
-/// The round button that opens Settings, on Today and News.
+/// The round button with your helmet that opens your profile, on Today and News.
 struct ProfileButton: View {
     @Environment(AppModel.self) private var app
 
     var body: some View {
         Button {
-            app.shell.showsSettings = true
+            app.shell.push(.profile)
         } label: {
-            Text(app.settings.initial)
-                .font(.headline)
-                .foregroundStyle(Color(.ink))
-                .frame(width: 44, height: 44)
-                .contentShape(Circle())
+            ButtonHelmet(paint: app.settings.helmet).contentShape(Circle())
         }
         .headerGlass()
-        .accessibilityLabel("Your profile and settings")
+        .accessibilityLabel("Your profile")
     }
 }

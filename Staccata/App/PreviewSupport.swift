@@ -19,6 +19,7 @@ extension AppModel {
         defaults.removePersistentDomain(forName: suite)
         let app = AppModel(dependencies: dependencies, defaults: defaults)
         app.privacy.isHiding = false
+        app.settings.hasStarted = true
         return app
     }
 }

@@ -176,7 +176,7 @@ private struct FreePlanCard: View {
                     .frame(maxWidth: pitchWidth)
                     .padding(.top, 4)
                 Button {
-                    app.shell.showsPro = true
+                    app.shell.push(.pro)
                 } label: {
                     MainButtonLabel(title: "Try Pro Free")
                 }

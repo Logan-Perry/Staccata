@@ -5,54 +5,65 @@
 
 import SwiftUI
 
-/// The sheet behind the round "L" button.
+/// Your profile: the helmet you painted, what you follow, and the settings.
 struct SettingsView: View {
-    @State private var showsPro = false
     @State private var showsPurchaseNote = false
     @State private var isRefused = false
     @Environment(AppModel.self) private var app
-    @Environment(\.dismiss) private var dismiss
     @Environment(\.openURL) private var openURL
 
+    private var remindedRaces: [RaceWeekend] {
+        app.library.weekends.filter { app.reminders.weekends.contains($0.id) && $0.raceEnd > app.now }
+    }
+
+    private var savedStory: Article? {
+        app.library.news.map(\.lead).flatMap { app.reminders.savedStories.contains($0.id) ? $0 : nil }
+    }
+
     var body: some View {
-        NavigationStack {
-            ScrollView {
-                VStack(alignment: .leading, spacing: 0) {
-                    ProfileCard()
-                    Button { showsPro = true } label: { ProCard(isPro: app.plan.isPro) }
-                        .buttonStyle(.pressable)
-                        .padding(.top, 12)
-                    seriesGroup
-                    raceDayGroup
-                    purchasesGroup
-                    aboutGroup
-                    version
-                }
-                .padding(.horizontal, Theme.margin)
-                .padding(.top, 12)
-                .padding(.bottom, 32)
-                .frame(maxWidth: 500)
-                .frame(maxWidth: .infinity)
-            }
-            .background(Color(.sheetBackground))
-            .navigationTitle("Settings")
-            .navigationBarTitleDisplayMode(.inline)
-            .toolbar {
-                ToolbarItem(placement: .topBarLeading) {
-                    Button { dismiss() } label: {
-                        Image(systemName: "xmark")
-                            .fontWeight(.semibold)
-                            .foregroundStyle(Color(.ink))
+        let count = app.settings.followed.count
+        PanelPage(
+            title: PanelTitle(title: app.settings.name, subtitle: count == 1 ? "Following 1 series" : "Following \(count) series"),
+            half: 500
+        ) {
+            YourHelmet()
+        } buttons: {
+            EmptyView()
+        } content: {
+            VStack(alignment: .leading, spacing: 0) {
+                HelmetPicker().padding(.top, 16)
+                section("My series") {
+                    ForEach(Series.allCases) { series in
+                        if series != Series.allCases.first { Hairline().padding(.leading, 40) }
+                        SeriesSwitch(series: series).font(.headline).frame(minHeight: 55)
                     }
-                    .accessibilityLabel("Close")
                 }
+                section("Race day") { raceDay }
+                if !remindedRaces.isEmpty {
+                    section("Reminders") {
+                        ForEach(remindedRaces) { weekend in
+                            if weekend != remindedRaces.first { Hairline().padding(.leading, 80) }
+                            reminder(weekend)
+                        }
+                    }
+                }
+                if let savedStory {
+                    section("Saved stories") {
+                        Button { app.shell.push(.article(id: savedStory.id)) } label: {
+                            ListRow(name: savedStory.title, detail: savedStory.byline, showsLine: false).contentShape(Rectangle())
+                        }
+                        .buttonStyle(.pressable)
+                    }
+                }
+                Button { app.shell.push(.pro) } label: { ProCard(isPro: app.plan.isPro) }
+                    .buttonStyle(.pressable)
+                    .padding(.horizontal, Theme.margin)
+                    .padding(.top, 34)
+                section("About") { about }
+                version
             }
-            .navigationDestination(for: InfoPage.self) { InfoPageView(page: $0) }
+            .foregroundStyle(Color(.ink))
         }
-        .tint(Color(.brandAccent))
-        .presentationDetents([.large])
-        .presentationDragIndicator(.hidden)
-        .fullScreenCover(isPresented: $showsPro) { ProView() }
         .purchaseNote(isPresented: $showsPurchaseNote)
         .alert("Notifications Are Off", isPresented: $isRefused) {
             Button("Settings") {
@@ -64,76 +75,73 @@ struct SettingsView: View {
         }
     }
 
-    // MARK: Groups
+    // MARK: Sections
 
-    private var seriesGroup: some View {
-        SettingsGroup(title: "My series", footer: "Only these appear in Today, Schedule, Results and News.") {
-            ForEach(Series.allCases) { series in
-                if series != Series.allCases.first { Hairline().padding(.leading, 42) }
-                Toggle(isOn: Binding(
-                    get: { app.settings.follows(series) },
-                    set: { isOn in
-                        app.settings.setFollowing(series, isOn)
-                        Task { await app.syncRaceStarts() }
-                    }
-                )) {
-                    HStack(spacing: 13) {
-                        SeriesMark(series: series, size: 14, color: series.onColor)
-                            .frame(width: 30, height: 30)
-                            .background(series.color, in: RoundedRectangle.card(9))
-                        Text(series.label).font(.body.weight(.medium))
-                    }
-                }
-                .frame(minHeight: 53.5)
-                .disabled(app.settings.follows(series) && !app.settings.canTurnOff(series))
-            }
+    private func section(_ title: String, @ViewBuilder content: () -> some View) -> some View {
+        VStack(alignment: .leading, spacing: 0) {
+            SectionHeading(title: title, bottom: 4)
+            VStack(alignment: .leading, spacing: 0, content: content).padding(.horizontal, Theme.textMargin)
         }
     }
 
-    private var raceDayGroup: some View {
+    @ViewBuilder
+    private var raceDay: some View {
         @Bindable var settings = app.settings
-        return SettingsGroup(title: "Race day") {
-            Toggle(isOn: Binding(get: { settings.raceStartAlerts }, set: setRaceStarts)) {
-                SettingLabel(symbol: "bell", title: "Race Starts", detail: "15 minutes before")
-            }
-            .frame(minHeight: 59.5)
-            Hairline().padding(.leading, 42)
-            Toggle(isOn: $settings.liveActivities) {
-                SettingLabel(symbol: "stopwatch", title: "Live Activities", detail: "Lock Screen and Dynamic Island")
-            }
-            .frame(minHeight: 59.5)
-            Hairline().padding(.leading, 42)
-            Toggle(isOn: $settings.addToCalendar) {
-                SettingLabel(symbol: "calendar", title: "Add Races to Calendar")
-            }
-            .frame(minHeight: 59.5)
-        }
+        @Bindable var privacy = app.privacy
+        SwitchRow(
+            title: "Race starts", detail: "15 minutes before",
+            isOn: Binding(get: { settings.raceStartAlerts }, set: setRaceStarts)
+        )
+        Hairline()
+        SwitchRow(title: "Live Activities", detail: "Lock Screen and Dynamic Island", isOn: $settings.liveActivities)
+        Hairline()
+        SwitchRow(title: "Add races to Calendar", isOn: $settings.addToCalendar)
+        Hairline()
+        SwitchRow(title: "Hide results", detail: "Until you choose to see them", isOn: $privacy.isHiding)
     }
 
-    private var purchasesGroup: some View {
-        SettingsGroup(title: "Purchases") {
-            row("Manage Subscription") { showsPurchaseNote = true }
+    private func reminder(_ weekend: RaceWeekend) -> some View {
+        Button { app.open(weekend) } label: {
+            HStack(spacing: 8) {
+                CircuitPicture(name: weekend.circuitImage, series: weekend.series, width: 72)
+                ListRow(
+                    name: weekend.title, detail: "\(RaceTime.fullDay(weekend.raceStart)), \(RaceTime.shortTime(weekend.raceStart))",
+                    showsLine: false
+                )
+            }
+            .padding(.vertical, 5)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.pressable)
+        .accessibilityHint("Opens the race")
+    }
+
+    @ViewBuilder
+    private var about: some View {
+        aboutRow("Manage subscription") { showsPurchaseNote = true }
+        Hairline()
+        aboutRow("Restore purchases") { showsPurchaseNote = true }
+        Hairline()
+        aboutRow("Send feedback") {
+            if let url = URL(string: "mailto:?subject=Staccata%20feedback") { openURL(url) }
+        }
+        ForEach(InfoPage.allCases) { page in
             Hairline()
-            row("Restore Purchases") { showsPurchaseNote = true }
+            aboutRow(page.title) { app.shell.push(.info(page)) }
         }
     }
 
-    private var aboutGroup: some View {
-        SettingsGroup(title: "About") {
-            row("Send Feedback") {
-                if let url = URL(string: "mailto:?subject=Staccata%20feedback") { openURL(url) }
+    private func aboutRow(_ title: String, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            HStack {
+                Text(title).font(.headline)
+                Spacer(minLength: 8)
+                Chevron()
             }
-            ForEach(InfoPage.allCases) { page in
-                Hairline()
-                NavigationLink(value: page) { SettingRow(title: page.title) }
-                    .buttonStyle(.pressable)
-            }
+            .frame(minHeight: 49)
+            .contentShape(Rectangle())
         }
-    }
-
-    private func row(_ title: String, action: @escaping () -> Void) -> some View {
-        Button(action: action) { SettingRow(title: title) }
-            .buttonStyle(.pressable)
+        .buttonStyle(.pressable)
     }
 
     private var version: some View {
@@ -141,8 +149,8 @@ struct SettingsView: View {
         return Text("Staccata \(number)")
             .font(.footnote)
             .foregroundStyle(Color(.inkSecondary))
-            .padding(.leading, 4)
-            .padding(.top, 9)
+            .padding(.horizontal, Theme.textMargin)
+            .padding(.top, 12)
             #if DEBUG
             // Switches between Pro and the free plan while testing.
             .onLongPressGesture { app.plan.isPro.toggle() }
@@ -164,140 +172,39 @@ struct SettingsView: View {
 
 // MARK: - Pieces
 
-private struct ProfileCard: View {
-    @Environment(AppModel.self) private var app
+private struct SwitchRow: View {
+    let title: String
+    var detail: String?
+    @Binding var isOn: Bool
 
     var body: some View {
-        let count = app.settings.followed.count
-        HStack(spacing: 14) {
-            Text(app.settings.initial)
-                .font(.title2.weight(.semibold))
-                .foregroundStyle(.white)
-                .dynamicTypeSize(...DynamicTypeSize.large)
-                .frame(width: 56, height: 56)
-                .background(Color(.brandRed), in: .circle)
-                .accessibilityHidden(true)
+        Toggle(isOn: $isOn) {
             VStack(alignment: .leading, spacing: 1) {
-                Text(app.settings.name)
-                    .font(.title3.weight(.semibold))
-                    .foregroundStyle(Color(.ink))
-                Text(count == 1 ? "Following 1 series" : "Following \(count) series")
-                    .font(.subheadline)
-                    .foregroundStyle(Color(.inkSecondary))
+                Text(title).font(.headline)
+                if let detail { Text(detail).font(.subheadline).foregroundStyle(Color(.inkSecondary)) }
             }
-            Spacer(minLength: 0)
         }
-        .padding(.horizontal, 16)
-        .padding(.vertical, 14)
-        .background(Color(.sheetGroup), in: RoundedRectangle.card(28))
-        .accessibilityElement(children: .combine)
+        .tint(Color(.brandRed))
+        .frame(minHeight: 60)
     }
 }
 
 private struct ProCard: View {
     let isPro: Bool
-    @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 4) {
-            Text("Staccata Pro").font(.title3.bold())
-            Text("Live timing in every series")
-                .font(.subheadline)
-                .opacity(0.85)
-            Text(isPro ? "You have Pro" : "Try it free for 7 days")
-                .font(.subheadline.weight(.semibold))
-                .foregroundStyle(Color(red: 1, green: 138 / 255, blue: 92 / 255))
+        VStack(alignment: .leading, spacing: 7) {
+            Text("Staccata Pro").font(.title2.bold()).foregroundStyle(Color(.ink))
+            Text("Live timing in every series. \(isPro ? "You have Pro." : "Try it free for 7 days.")")
+                .font(.body)
+                .foregroundStyle(Color(.inkSecondary))
         }
         .multilineTextAlignment(.leading)
-        .foregroundStyle(.white)
-        .padding(.leading, 18)
-        .padding(.trailing, typeSize.isAccessibilitySize ? 18 : 150)
-        .padding(.vertical, 14)
-        .frame(maxWidth: .infinity, minHeight: 104, alignment: .leading)
-        .background(alignment: .topTrailing) {
-            if !typeSize.isAccessibilitySize {
-                Image("brake")
-                    .resizable()
-                    .frame(width: 236, height: 236)
-                    .offset(x: 44, y: -96)
-                    .accessibilityHidden(true)
-            }
-        }
-        .background(.black)
-        .clipShape(RoundedRectangle.card(28))
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(.horizontal, 20)
+        .padding(.vertical, 18)
+        .panelCard()
         .accessibilityElement(children: .combine)
-    }
-}
-
-private struct SettingsGroup<Content: View>: View {
-    let title: String
-    var footer: String?
-    @ViewBuilder let content: Content
-
-    var body: some View {
-        VStack(alignment: .leading, spacing: 0) {
-            Text(title)
-                .font(.headline)
-                .foregroundStyle(Color(.ink))
-                .accessibilityAddTraits(.isHeader)
-                .padding(.leading, 4)
-                .padding(.top, 26)
-                .padding(.bottom, 9)
-            VStack(spacing: 0) { content }
-                .foregroundStyle(Color(.ink))
-                .tint(Color(.brandRed))
-                .padding(.horizontal, 16)
-                .background(Color(.sheetGroup), in: RoundedRectangle.card(28))
-            if let footer {
-                Text(footer)
-                    .font(.footnote)
-                    .foregroundStyle(Color(.inkSecondary))
-                    .padding(.horizontal, 4)
-                    .padding(.top, 8)
-            }
-        }
-    }
-}
-
-private struct SettingLabel: View {
-    let symbol: String
-    let title: String
-    var detail: String?
-
-    var body: some View {
-        HStack(spacing: 13) {
-            Image(systemName: symbol)
-                .font(.subheadline.weight(.semibold))
-                .foregroundStyle(.white)
-                .dynamicTypeSize(...DynamicTypeSize.large)
-                .frame(width: 30, height: 30)
-                .background(Color(red: 68 / 255, green: 68 / 255, blue: 73 / 255), in: RoundedRectangle.card(9))
-                .accessibilityHidden(true)
-            VStack(alignment: .leading, spacing: 1) {
-                Text(title).font(.body.weight(.medium))
-                if let detail {
-                    Text(detail)
-                        .font(.footnote)
-                        .foregroundStyle(Color(.inkSecondary))
-                }
-            }
-        }
-    }
-}
-
-private struct SettingRow: View {
-    let title: String
-
-    var body: some View {
-        HStack {
-            Text(title)
-                .font(.body.weight(.medium))
-                .foregroundStyle(Color(.ink))
-            Spacer(minLength: 8)
-            Chevron()
-        }
-        .frame(minHeight: 51.5)
-        .contentShape(Rectangle())
     }
 }
 
@@ -312,16 +219,16 @@ extension View {
 
 // MARK: - Info pages
 
-enum InfoPage: String, CaseIterable, Identifiable, Hashable {
+nonisolated enum InfoPage: String, Sendable, CaseIterable, Identifiable, Hashable {
     case dataSources, terms, privacy
 
     var id: Self { self }
 
     var title: String {
         switch self {
-        case .dataSources: "Data Sources"
-        case .terms: "Terms of Use"
-        case .privacy: "Privacy Policy"
+        case .dataSources: "Data sources"
+        case .terms: "Terms of use"
+        case .privacy: "Privacy policy"
         }
     }
 }
@@ -367,8 +274,8 @@ struct InfoPageView: View {
 }
 
 #if DEBUG
-#Preview("Settings, light") { SettingsView().loadedPreview() }
-#Preview("Settings, dark") { SettingsView().loadedPreview().preferredColorScheme(.dark) }
-#Preview("Free plan") { SettingsView().loadedPreview { $0.plan.isPro = false } }
-#Preview("Largest text") { SettingsView().loadedPreview().dynamicTypeSize(.accessibility5) }
+#Preview("Profile, light") { PreviewApp(route: .profile) }
+#Preview("Profile, dark") { PreviewApp(route: .profile).preferredColorScheme(.dark) }
+#Preview("Free plan") { PreviewApp(route: .profile) { $0.plan.isPro = false } }
+#Preview("Largest text") { PreviewApp(route: .profile).dynamicTypeSize(.accessibility5) }
 #endif
