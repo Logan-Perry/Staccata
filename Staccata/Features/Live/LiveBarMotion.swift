@@ -60,6 +60,8 @@ final class LiveBarMotion {
     /// Where the bar comes from: lower, smaller, and out of sight.
     private func hidden(_ bar: UIView) -> CATransform3D {
         guard !UIAccessibility.isReduceMotionEnabled else { return CATransform3DIdentity }
+        // Beside a small tab bar it grows in its own place, because there is only the edge of the screen below it.
+        if let bars = bar.superview, bar.bounds.width < bars.bounds.width * 0.7 { return CATransform3DMakeScale(0.7, 0.7, 1) }
         return CATransform3DScale(CATransform3DMakeTranslation(0, bar.bounds.height * 0.75, 0), 0.84, 0.84, 1)
     }
 

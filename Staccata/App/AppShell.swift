@@ -36,6 +36,8 @@ final class AppShell {
     var isTabBarSmall = false
     /// Whether the race cards on Today have scrolled away. Until then they already show what is live.
     var isTodayScrolled = false
+    /// A slow swipe on Today keeps the tab bar at its full size.
+    var isSwipingSlowly = false
     static let liveBarStart: CGFloat = 330
     static let liveBarEnd: CGFloat = 290
 

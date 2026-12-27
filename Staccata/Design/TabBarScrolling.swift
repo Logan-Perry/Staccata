@@ -30,9 +30,12 @@ private struct TabBarExpandsAtTop: ViewModifier {
                 isNearTop = isNear
                 openIfNeeded()
             }
-            .onScrollPhaseChange { old, new in
+            .onScrollPhaseChange { old, new, context in
                 isDragging = new == .interacting || new == .tracking
-                if old == .interacting { openIfNeeded() }
+                // A flick that starts at the top is on its way down when the finger lifts, and the bar just got small
+                // for it. If the page stops near the top after all, the bar opens then.
+                let goesDown = new == .decelerating && (context.velocity?.dy ?? 0) > 0
+                if old == .interacting && !goesDown || new == .idle { openIfNeeded() }
             }
             // A page can take the place of one that was scrolled down, such as the month in Schedule.
             .onAppear {

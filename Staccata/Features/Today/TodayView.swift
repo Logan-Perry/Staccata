@@ -75,13 +75,7 @@ struct TodayView: View {
             .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { width = $0 }
             .pageBackground()
         }
-        .onScrollGeometryChange(for: Bool?.self) { geometry in
-            let y = geometry.contentOffset.y + geometry.contentInsets.top
-            // In between nothing changes, so the live bar does not flicker under a finger that rests at the edge.
-            return y > AppShell.liveBarStart ? true : y < AppShell.liveBarEnd ? false : nil
-        } action: { _, isPast in
-            if let isPast, isPast != app.shell.isTodayScrolled { app.shell.isTodayScrolled = isPast }
-        }
+        .modifier(LiveBarOnScroll())
         .scrollPosition($position)
         .tabBarExpandsAtTop()
         .pageHeader("Your \(RaceTime.weekday(now))") { ProfileButton() }
@@ -160,6 +154,67 @@ struct TodayView: View {
             selectedID = weekend.id
             position.scrollTo(edge: .top)
         }
+    }
+}
+
+/// Decides when Today shows the live bar. Swiping fast brings it in at once, together with the small tab bar.
+/// Otherwise it comes once the race cards, which already show what is live, have scrolled away.
+private struct LiveBarOnScroll: ViewModifier {
+    @State private var swipe = Swipe()
+    @Environment(AppModel.self) private var app
+
+    /// Not observed, because it changes on every frame.
+    private final class Swipe {
+        var y: CGFloat = 0
+        var start: (y: CGFloat, time: TimeInterval)?
+        /// Whether the live bar came in early. Then it stays until the page is back near its top.
+        var wasFast = false
+    }
+
+    /// In points per second. Reading along is well below it, and a flick well above.
+    private static let fast: CGFloat = 900
+    /// A finger has to move this far before its speed says something. The system shrinks the tab bar soon after.
+    private static let enough: CGFloat = 6
+    private static let nearTop: CGFloat = 60
+
+    func body(content: Content) -> some View {
+        content
+            .onScrollGeometryChange(for: CGFloat.self) { geometry in
+                geometry.contentOffset.y + geometry.contentInsets.top
+            } action: { old, y in
+                swipe.y = y
+                measure()
+                if y > AppShell.liveBarStart {
+                    show(true)
+                } else if swipe.wasFast ? y < Self.nearTop && y < old : y < AppShell.liveBarEnd {
+                    // Between the start and the end nothing changes, so the bar does not flicker under a resting finger.
+                    show(false)
+                }
+            }
+            .onScrollPhaseChange { _, phase in
+                swipe.start = phase == .interacting ? (swipe.y, CACurrentMediaTime()) : nil
+                guard phase == .idle else { return }
+                if swipe.y < Self.nearTop { show(false) }
+                // Ready for the next swipe, which may be a fast one.
+                if app.shell.isSwipingSlowly { app.shell.isSwipingSlowly = false }
+            }
+    }
+
+    private func measure() {
+        guard let start = swipe.start, !app.shell.isTodayScrolled, swipe.y - start.y >= Self.enough else { return }
+        swipe.start = nil
+        let speed = (swipe.y - start.y) / max(CACurrentMediaTime() - start.time, 1 / 120)
+        if speed >= Self.fast {
+            swipe.wasFast = true
+            show(true)
+        } else {
+            app.shell.isSwipingSlowly = true
+        }
+    }
+
+    private func show(_ isShown: Bool) {
+        if !isShown { swipe.wasFast = false }
+        if app.shell.isTodayScrolled != isShown { app.shell.isTodayScrolled = isShown }
     }
 }
 

@@ -44,7 +44,7 @@ struct ContentView: View {
         }
         .tint(Color(.ink))
         // The tab bar only shrinks to make room for the live bar beside it.
-        .tabBarMinimizeBehavior(liveBar.isShown ? .onScrollDown : .never)
+        .tabBarMinimizeBehavior(liveBar.isShown || app.awaitsFastSwipe ? .onScrollDown : .never)
         .tabViewBottomAccessory(isEnabled: liveBar.isShown) { LiveBar(motion: liveBar) }
         .onChange(of: app.showsLiveBar, initial: true) { _, shows in
             // The whole tab bar leaves with a page that opens, so the live bar just goes with it.

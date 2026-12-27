@@ -92,6 +92,12 @@ final class AppModel {
         }
     }
 
+    /// Before the live bar shows on Today, a fast swipe already makes the tab bar small and brings the live bar in
+    /// with it. The system only allows that when it is set before the finger goes down.
+    var awaitsFastSwipe: Bool {
+        !liveWeekends.isEmpty && shell.tab == .today && shell.currentRoute == nil && !shell.isSwipingSlowly
+    }
+
     // MARK: Opening things
 
     /// The live race if it is on now, the result if there is one, otherwise the race page.
