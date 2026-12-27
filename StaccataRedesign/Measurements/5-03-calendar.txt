@@ -1,0 +1,167 @@
+SHAPES
+x	y	width	height	corner radius	fill
+138	11	126	37	19	rgb(0, 0, 0)
+342	60	44	44	22	rgba(255, 255, 255, 0.46)
+16	68	206	44	22	rgba(255, 255, 255, 0.46)
+16	112	370	316	30	rgba(255, 255, 255, 0.9)
+16	156	370	290	34	Card
+333	324	32	32	16	Ink
+16	520	370	276	34	Card
+21	728	360	52	26	rgba(255, 255, 255, 0.62)
+35	743	40	22	7	rgb(221, 31, 8)
+21	790	288	62	31	rgba(255, 255, 255, 0.46)
+319	790	62	62	31	rgba(255, 255, 255, 0.46)
+95	794	70	54	27	rgba(90, 76, 62, 0.13)
+16	806	370	276	34	Card
+16	1092	370	290	34	Card
+16	1392	370	301	34	Card
+16	1767	370	276	34	Card
+16	2053	370	301	34	Card
+16	2364	370	301	34	Card
+16	2675	370	290	34	Card
+16	2975	370	276	34	Card
+16	3325	370	290	34	Card
+16	3625	370	301	34	Card
+16	3936	370	276	34	Card
+16	4222	370	276	34	Card
+
+TEXT
+x	y	width	height	size weight	color	text
+20	64	78	41	34 700	Ink	June
+82	72	99	19	15 600	Ink	This weekend
+82	91	45	16	13 400	InkSecondary	3 races
+20	118	99	20	17 400	BrandAccent	Earlier Races
+36	130	102	24	20 650	Ink	June 2026
+39	166	27	16	13 400	InkSecondary	Mon
+91	166	22	16	13 400	InkSecondary	Tue
+138	166	27	16	13 400	InkSecondary	Wed
+189	166	24	16	13 400	InkSecondary	Thu
+243	166	15	16	13 400	InkSecondary	Fri
+290	166	20	16	13 400	InkSecondary	Sat
+338	166	23	16	13 400	InkSecondary	Sun
+36	176	129	24	20 600	Ink	This weekend
+205	178	143	19	15 400	InkSecondary	2 at once until 10:30
+47	192	11	20	17 400	InkSecondary	1
+97	192	11	20	17 400	InkSecondary	2
+146	192	11	20	17 400	InkSecondary	3
+195	192	11	20	17 400	InkSecondary	4
+245	192	11	20	17 400	InkSecondary	5
+294	192	11	20	17 400	InkSecondary	6
+344	192	11	20	17 650	Ink	7
+47	238	11	20	17 400	InkSecondary	8
+97	238	11	20	17 400	InkSecondary	9
+141	238	22	20	17 400	InkSecondary	10
+190	238	22	20	17 400	InkSecondary	11
+239	238	22	20	17 400	InkSecondary	12
+289	238	22	20	17 650	Ink	13
+338	238	22	20	17 650	Ink	14
+42	284	22	20	17 400	InkSecondary	15
+91	284	22	20	17 400	InkSecondary	16
+141	284	22	20	17 400	InkSecondary	17
+190	284	22	20	17 400	InkSecondary	18
+239	284	22	20	17 400	InkSecondary	19
+289	284	22	20	17 400	InkSecondary	20
+338	284	22	20	17 650	Ink	21
+76	319	56	20	17 600	Ink	Austria
+278	319	88	20	17 400	InkSecondary	Live, lap 32
+42	330	22	20	17 400	InkSecondary	22
+91	330	22	20	17 400	InkSecondary	23
+141	330	22	20	17 400	InkSecondary	24
+190	330	22	20	17 400	InkSecondary	25
+239	330	22	20	17 400	InkSecondary	26
+289	330	22	20	17 650	Ink	27
+338	330	22	20	17 650	AppBackground	28
+76	363	30	20	17 600	Ink	Spa
+277	363	89	20	17 400	InkSecondary	Ends 10:30
+42	376	22	20	17 400	InkSecondary	29
+91	376	22	20	17 400	InkSecondary	30
+76	407	71	20	17 600	Ink	The Glen
+290	407	76	20	17 400	InkSecondary	12:10 PM
+20	483	44	26	22 700	Ink	July
+36	540	119	24	20 600	Ink	Next Sunday
+306	542	42	19	15 400	InkSecondary	July 5
+76	713	50	20	17 600	Ink	Britain
+314	713	52	20	17 400	InkSecondary	10 AM
+141	736	51	19	15 600	Ink	Austria
+289	736	27	19	15 600	Ink	Spa
+41	746	28	15	12 700	Card	LIVE
+141	755	42	16	13 400	InkSecondary	Lap 32
+289	755	42	16	13 400	InkSecondary	49 min
+76	757	77	20	17 600	Ink	Mid-Ohio
+290	757	76	20	17 400	InkSecondary	12:30 PM
+36	826	69	24	20 600	Ink	July 12
+44	827	32	14	11 550	Ink	Today
+105	827	51	14	11 650	Ink	Schedule
+181	827	39	14	11 550	Ink	Results
+255	827	30	14	11 550	Ink	News
+207	828	141	19	15 400	InkSecondary	2 at once from 2 PM
+76	999	78	20	17 600	Ink	São Paulo
+289	999	77	20	17 400	InkSecondary	10:30 AM
+76	1043	109	20	17 600	Ink	Canadian Tire
+326	1043	40	20	17 400	InkSecondary	2 PM
+36	1112	69	24	20 600	Ink	July 19
+207	1114	141	19	15 400	InkSecondary	2 at once from 9 AM
+76	1255	58	20	17 600	Ink	Misano
+300	1255	67	20	17 400	InkSecondary	8:30 AM
+76	1299	64	20	17 600	Ink	Belgium
+325	1299	41	20	17 400	InkSecondary	9 AM
+76	1343	72	20	17 600	Ink	Nashville
+287	1343	79	20	17 400	InkSecondary	Mon 3 PM
+36	1412	69	24	20 600	Ink	July 26
+296	1414	52	19	15 400	InkSecondary	Sunday
+76	1654	68	20	17 600	Ink	Hungary
+325	1654	41	20	17 400	InkSecondary	9 AM
+20	1730	75	26	22 700	Ink	August
+36	1787	84	24	20 600	Ink	August 2
+296	1789	52	19	15 400	InkSecondary	Sunday
+76	1960	112	20	17 600	Ink	Magny-Cours
+300	1960	67	20	17 400	InkSecondary	9:30 AM
+76	2004	110	20	17 600	Ink	Road America
+289	2004	77	20	17 400	InkSecondary	11:40 AM
+36	2073	84	24	20 600	Ink	August 9
+296	2075	52	19	15 400	InkSecondary	Sunday
+76	2315	66	20	17 600	Ink	Portland
+326	2315	40	20	17 400	InkSecondary	4 PM
+36	2384	97	24	20 600	Ink	August 16
+296	2386	52	19	15 400	InkSecondary	Sunday
+76	2626	75	20	17 600	Ink	Markham
+324	2626	42	20	17 400	InkSecondary	Noon
+36	2695	97	24	20 600	Ink	August 23
+207	2697	141	19	15 400	InkSecondary	2 at once from 1 PM
+76	2838	97	20	17 600	Ink	Netherlands
+325	2838	41	20	17 400	InkSecondary	9 AM
+76	2882	60	20	17 600	Ink	Virginia
+290	2882	76	20	17 400	InkSecondary	12:10 PM
+76	2926	94	20	17 600	Ink	Washington
+326	2926	40	20	17 400	InkSecondary	1 PM
+36	2995	97	24	20 600	Ink	August 30
+296	2997	52	19	15 400	InkSecondary	Sunday
+76	3168	96	20	17 600	Ink	Nürburgring
+325	3168	41	20	17 400	InkSecondary	9 AM
+76	3212	85	20	17 600	Ink	Milwaukee
+326	3212	40	20	17 400	InkSecondary	1 PM
+20	3288	114	26	22 700	Ink	September
+36	3345	120	24	20 600	Ink	September 6
+211	3347	137	19	15 400	InkSecondary	2 at once from 2:30
+76	3488	33	20	17 600	Ink	Italy
+325	3488	41	20	17 400	InkSecondary	9 AM
+76	3532	51	20	17 600	Ink	Austin
+326	3532	40	20	17 400	InkSecondary	2 PM
+76	3576	102	20	17 600	Ink	Laguna Seca
+300	3576	66	20	17 400	InkSecondary	2:30 PM
+36	3645	132	24	20 600	Ink	September 13
+296	3647	52	19	15 400	InkSecondary	Sunday
+76	3887	56	20	17 600	Ink	Madrid
+325	3887	41	20	17 400	InkSecondary	9 AM
+36	3956	132	24	20 600	Ink	September 20
+296	3958	52	19	15 400	InkSecondary	Sunday
+76	4129	82	20	17 600	Ink	Zandvoort
+300	4129	67	20	17 400	InkSecondary	8:15 AM
+76	4173	95	20	17 600	Ink	Indianapolis
+300	4173	66	20	17 400	InkSecondary	3:10 PM
+36	4242	132	24	20 600	Ink	September 26
+287	4244	61	19	15 400	InkSecondary	Saturday
+76	4415	84	20	17 600	Ink	Azerbaijan
+325	4415	41	20	17 400	InkSecondary	7 AM
+76	4459	27	20	17 600	Ink	Fuji
+315	4459	51	20	17 400	InkSecondary	10 PM

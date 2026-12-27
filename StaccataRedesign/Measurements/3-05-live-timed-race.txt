@@ -1,0 +1,64 @@
+SHAPES
+x	y	width	height	corner radius	fill
+138	11	126	37	19	rgb(0, 0, 0)
+16	60	44	44	22	rgba(255, 255, 255, 0.46)
+294	60	92	44	22	rgba(255, 255, 255, 0.46)
+98	343	26	26	26	Card
+130	397	26	26	26	Card
+106	402	26	26	26	Card
+0	496	402	874	38	Card
+16	610	370	40	20	SurfaceFill
+19	613	182	34	17	Card
+20	675	28	28	14	Card
+20	737	28	28	14	Card
+20	799	28	28	14	Card
+16	906	370	54	27	Ink
+16	972	370	139	34	AppBackground
+16	1177	180	140	26	AppBackground
+206	1177	180	140	26	AppBackground
+16	1327	180	140	26	AppBackground
+206	1327	180	140	26	AppBackground
+
+TEXT
+x	y	width	height	size weight	color	text
+106	346	10	19	15 700	rgb(20, 17, 14)	1
+138	400	10	19	15 700	rgb(20, 17, 14)	2
+114	405	10	19	15 700	rgb(20, 17, 14)	3
+20	513	78	54	44 650	Ink	Spa
+293	530	90	34	28 650	Ink	49 min
+20	567	126	20	17 400	InkSecondary	24 Hours of Spa
+343	567	39	20	17 400	InkSecondary	to go
+65	620	91	19	15 600	Ink	Leaderboard
+262	620	59	19	15 600	Ink	Updates
+62	670	109	20	17 600	Ink	Lionspeed GP
+327	670	55	20	17 600	Ink	Leader
+29	679	10	19	15 600	rgb(20, 17, 14)	1
+62	691	57	19	15 400	InkSecondary	Porsche
+318	691	64	19	15 400	InkSecondary	In control
+62	732	73	20	17 600	Ink	AF Corse
+327	732	56	20	17 600	Ink	+11.6s
+29	741	10	19	15 600	rgb(20, 17, 14)	2
+62	753	45	19	15 400	InkSecondary	Ferrari
+275	753	107	19	15 400	InkSecondary	Under pressure
+62	794	86	20	17 600	Ink	Team WRT
+327	794	56	20	17 600	Ink	+14.9s
+29	803	10	19	15 600	rgb(20, 17, 14)	3
+62	815	38	19	15 400	InkSecondary	BMW
+314	815	68	19	15 400	InkSecondary	Closing in
+20	858	73	20	17 600	Ink	All 8 cars
+143	923	147	20	17 600	Card	Watch on YouTube
+36	990	248	24	20 600	Ink	BMW can still catch Ferrari
+36	1023	313	68	17 400	InkSecondary	Team WRT is 3.3 seconds behind Ferrari and three tenths quicker each lap. That is enough b
+20	1138	103	26	22 650	Ink	Right now
+57	1191	92	19	15 400	InkSecondary	Leader’s tires
+247	1191	111	19	15 400	InkSecondary	Leader’s last lap
+32	1230	125	34	28 650	Ink	8 laps old
+222	1230	83	34	28 650	Ink	2:18.4
+32	1283	69	19	15 400	InkSecondary	Plenty left
+222	1283	106	19	15 400	InkSecondary	Its normal pace
+57	1341	95	19	15 400	InkSecondary	Track surface
+247	1341	30	19	15 400	InkSecondary	Rain
+32	1380	62	34	28 650	Ink	81°F
+222	1380	62	34	28 650	Ink	20%
+32	1433	93	19	15 400	InkSecondary	About normal
+222	1433	54	19	15 400	InkSecondary	Unlikely

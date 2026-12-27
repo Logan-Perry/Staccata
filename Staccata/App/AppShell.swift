@@ -28,6 +28,8 @@ final class AppShell {
     var paths: [AppTab: [Route]] = [:]
     var showsSettings = false
     var showsPro = false
+    /// Whether the live bar sits beside the shrunken tab bar now, instead of on top of the full one.
+    var isTabBarSmall = false
 
     var resultsSection: ResultsSection = .races
     var standingsSeries: Series = .f1

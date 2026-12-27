@@ -395,7 +395,7 @@ private struct BlockLabel: View {
             }
             Spacer(minLength: 0)
             HStack(spacing: 7) {
-                if live != nil { PulsingDot(color: weekend.series.onColor, size: 7) }
+                if live != nil { LiveDot(color: weekend.series.onColor, size: 7) }
                 ViewThatFits(in: .horizontal) {
                     Text(status)
                     // A narrow session has no room for its time, but it is on the timeline anyway.

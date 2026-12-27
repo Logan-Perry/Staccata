@@ -1,0 +1,24 @@
+SHAPES
+x	y	width	height	corner radius	fill
+138	11	126	37	19	rgb(0, 0, 0)
+316	60	70	44	22	rgba(255, 255, 255, 0.46)
+0	532	402	342	38	Card
+16	649	370	40	20	SurfaceFill
+19	652	182	34	17	Card
+24	709	28	28	14	rgb(29, 28, 30)
+78	709	28	28	14	rgb(225, 35, 15)
+133	709	28	28	14	rgb(242, 165, 21)
+187	709	28	28	14	rgb(19, 161, 132)
+241	709	28	28	14	rgb(31, 111, 224)
+296	709	28	28	14	rgb(138, 79, 224)
+350	709	28	28	14	rgb(241, 240, 238)
+16	771	370	54	27	Ink
+
+TEXT
+x	y	width	height	size weight	color	text
+334	72	34	20	17 600	Ink	Skip
+20	558	274	41	34 700	Ink	Paint your helmet
+20	607	312	20	17 400	InkSecondary	Pick a color for the helmet and the stripe.
+85	659	50	19	15 600	Ink	Helmet
+271	659	42	19	15 600	Ink	Stripe
+165	788	71	20	17 600	Card	Continue

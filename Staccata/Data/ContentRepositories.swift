@@ -16,6 +16,8 @@ nonisolated protocol WeekendRepository: Sendable {
 nonisolated protocol LiveRaceRepository: Sendable {
     func liveRaces() async throws -> [LiveRace]
     func circuitPaths() async throws -> [String: [CGPoint]]
+    /// The same for the upright pictures on Today.
+    func heroPaths() async throws -> [String: [CGPoint]]
     /// The credits that have to be shown with the circuit pictures.
     func credits() async throws -> Credits
 }
@@ -55,6 +57,11 @@ nonisolated struct BundledJSONLiveRaceRepository: LiveRaceRepository {
 
     func circuitPaths() async throws -> [String: [CGPoint]] {
         let file: CircuitPathsFile = try BundledJSON.load("circuit-paths")
+        return file.circuits
+    }
+
+    func heroPaths() async throws -> [String: [CGPoint]] {
+        let file: CircuitPathsFile = try BundledJSON.load("hero-paths")
         return file.circuits
     }
 

@@ -1,0 +1,72 @@
+SHAPES
+x	y	width	height	corner radius	fill
+138	11	126	37	19	rgb(0, 0, 0)
+16	60	44	44	22	rgba(255, 255, 255, 0.46)
+0	500	402	874	38	Card
+16	618	370	40	20	SurfaceFill
+19	621	182	34	17	Card
+24	676	28	28	14	rgb(29, 28, 30)
+78	676	28	28	14	rgb(225, 35, 15)
+133	676	28	28	14	rgb(242, 165, 21)
+187	676	28	28	14	rgb(19, 161, 132)
+241	676	28	28	14	rgb(31, 111, 224)
+296	676	28	28	14	rgb(138, 79, 224)
+350	676	28	28	14	rgb(241, 240, 238)
+318	773	64	28	14	rgb(221, 31, 8)
+342	775	38	24	12	Card
+318	829	64	28	14	rgb(221, 31, 8)
+342	831	38	24	12	Card
+318	885	64	28	14	rgb(221, 31, 8)
+342	887	38	24	12	Card
+318	941	64	28	14	rgb(221, 31, 8)
+342	943	38	24	12	Card
+318	997	64	28	14	rgb(221, 31, 8)
+342	999	38	24	12	Card
+318	1114	64	28	14	rgb(221, 31, 8)
+342	1116	38	24	12	Card
+318	1176	64	28	14	rgb(221, 31, 8)
+342	1178	38	24	12	Card
+318	1235	64	28	14	rgba(110, 110, 125, 0.28)
+320	1237	38	24	12	Card
+318	1294	64	28	14	rgba(110, 110, 125, 0.28)
+320	1296	38	24	12	Card
+16	1680	370	116	34	AppBackground
+
+TEXT
+x	y	width	height	size weight	color	text
+20	517	125	54	44 650	Ink	Logan
+20	571	138	20	17 400	InkSecondary	Following 5 series
+85	628	50	19	15 600	Ink	Helmet
+271	628	42	19	15 600	Ink	Stripe
+20	729	101	26	22 650	Ink	My series
+62	777	79	20	17 600	Ink	Formula 1
+62	833	39	20	17 600	Ink	WEC
+62	889	42	20	17 600	Ink	IMSA
+62	945	62	20	17 600	Ink	IndyCar
+62	1001	157	20	17 600	Ink	GT World Challenge
+20	1065	95	26	22 650	Ink	Race day
+20	1108	88	20	17 600	Ink	Race starts
+20	1129	126	19	15 400	InkSecondary	15 minutes before
+20	1170	109	20	17 600	Ink	Live Activities
+20	1191	225	19	15 400	InkSecondary	Lock Screen and Dynamic Island
+20	1239	175	20	17 600	Ink	Add races to Calendar
+20	1288	94	20	17 600	Ink	Hide results
+20	1309	200	19	15 400	InkSecondary	Until you choose to see them
+20	1365	111	26	22 650	Ink	Reminders
+100	1413	137	20	17 600	Ink	British Grand Prix
+100	1434	156	19	15 400	InkSecondary	Sunday, July 5, 10 AM
+100	1485	126	20	17 600	Ink	Honda Indy 200
+100	1506	178	19	15 400	InkSecondary	Sunday, July 5, 12:30 PM
+20	1567	140	26	22 650	Ink	Saved stories
+20	1610	272	20	17 600	Ink	Why Austria is all about the brakes
+20	1631	142	19	15 400	InkSecondary	Staccata, 3 min read
+36	1699	131	26	22 650	Ink	Staccata Pro
+36	1732	318	44	17 400	InkSecondary	Live timing in every series. Try it free for 7 days.
+20	1823	63	26	22 650	Ink	About
+20	1870	166	20	17 600	Ink	Manage subscription
+20	1920	147	20	17 600	Ink	Restore purchases
+20	1970	119	20	17 600	Ink	Send feedback
+20	2020	103	20	17 600	Ink	Data sources
+20	2070	103	20	17 600	Ink	Terms of use
+20	2120	110	20	17 600	Ink	Privacy policy
+20	2169	77	16	13 400	InkSecondary	Staccata 2.0

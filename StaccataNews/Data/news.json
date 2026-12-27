@@ -1,0 +1,164 @@
+{
+ "filters": [
+  {
+   "id": "F1",
+   "label": "Formula 1"
+  },
+  {
+   "id": "WEC",
+   "label": "WEC"
+  },
+  {
+   "id": "GTWC",
+   "label": "GT World"
+  },
+  {
+   "id": "IMSA",
+   "label": "IMSA"
+  },
+  {
+   "id": "INDYCAR",
+   "label": "IndyCar"
+  }
+ ],
+ "lead": {
+  "id": "austria-brakes",
+  "title": "Why Austria is all about the brakes",
+  "byline": "Staccata, 3 min read",
+  "shortByline": "Staccata, 3 min read",
+  "circuitImage": "circuit-austria",
+  "marks": [
+   {
+    "number": 1,
+    "x": 0.4293,
+    "y": 0.737
+   },
+   {
+    "number": 3,
+    "x": 0.0952,
+    "y": 0.2454
+   },
+   {
+    "number": 4,
+    "x": 0.6104,
+    "y": 0.2924
+   }
+  ],
+  "barTitle": "Austria’s brakes",
+  "barDetail": "3 min read",
+  "intro": "Ten corners, 4.326 km, a little over a minute a lap. The Red Bull Ring looks simple until you see where the time goes.",
+  "body": [
+   {
+    "p": "The first half of the lap climbs a hill in short, hard bursts. Full throttle, a big stop for turn one. Full throttle, a bigger stop for turn three. Then once more for turn four."
+   },
+   {
+    "p": "Carbon brakes only work when they are hot, and here they get all of that heat in about half a minute. Then the second half of the lap barely uses them, so they cool down again before the next climb."
+   },
+   {
+    "h": "Three stops to watch"
+   },
+   {
+    "card": [
+     {
+      "number": 1,
+      "title": "Uphill and fast",
+      "detail": "The car behind is always tempted. Brake a metre too late and you run wide."
+     },
+     {
+      "number": 3,
+      "title": "The slowest corner",
+      "detail": "A tight right at the top of the hill, after a long climb. The best place to pass."
+     },
+     {
+      "number": 4,
+      "title": "Downhill on the way in",
+      "detail": "The front tyres go light just as you need them, so they lock easily."
+     }
+    ]
+   },
+   {
+    "h": "Why we care"
+   },
+   {
+    "p": "In Italian, a staccata is that moment of late, heavy braking into a corner. It is where this app gets its name, and few circuits ask for it as often as this one."
+   },
+   {
+    "raceLink": "f1-2026-austria"
+   }
+  ]
+ },
+ "headlines": [
+  {
+   "series": "IMSA",
+   "title": "Track repairs delay qualifying at The Glen",
+   "source": "RACER",
+   "date": "2026-06-27",
+   "circuitImage": "circuit-glen",
+   "givesAway": null,
+   "url": "https://racer.com/2026/06/27/imsa-qualifying-at-watkins-glen-delayed-for-track-repairs"
+  },
+  {
+   "series": "F1",
+   "title": "Russell beats the clock for pole in Austria",
+   "source": "ESPN",
+   "date": "2026-06-27",
+   "circuitImage": "circuit-austria",
+   "givesAway": null,
+   "url": "https://www.espn.com/f1/race/_/id/600057436"
+  },
+  {
+   "series": "IMSA",
+   "title": "Aitken and Cadillac set a record lap at The Glen",
+   "source": "NBC Sports",
+   "date": "2026-06-27",
+   "circuitImage": "circuit-glen",
+   "givesAway": null,
+   "url": "https://www.nbcsports.com/motor-sports/news/2026-imsa-watkins-glen-starting-lineup-aitken-puts-no-31-cadillac-on-pole-with-record-lap"
+  },
+  {
+   "series": "GTWC",
+   "title": "Rovera puts Ferrari on pole for the 24 Hours",
+   "source": "SRO",
+   "date": "2026-06-26",
+   "circuitImage": "circuit-spa",
+   "givesAway": null,
+   "url": "https://gt-world-challenge-europe.com/event/249/crowdstrike-24-hours-of-spa"
+  },
+  {
+   "series": "INDYCAR",
+   "title": "Lundgaard goes from last to first at Road America",
+   "source": "RACER",
+   "date": "2026-06-21",
+   "circuitImage": "circuit-road-america-purple",
+   "givesAway": "road",
+   "url": "https://racer.com/2026/06/21/lundgaard-shakes-off-adversity-to-win-at-road-america"
+  },
+  {
+   "series": "F1",
+   "title": "Hamilton gets his first win for Ferrari",
+   "source": "FIA",
+   "date": "2026-06-14",
+   "circuitImage": "circuit-barcelona",
+   "givesAway": "barca",
+   "url": "https://www.fia.com/news/f1-hamilton-claims-first-ferrari-win-ahead-russell-and-norris-antonelli-retires"
+  },
+  {
+   "series": "WEC",
+   "title": "Toyota wins Le Mans again after four years",
+   "source": "RACER",
+   "date": "2026-06-14",
+   "circuitImage": "circuit-le-mans-blue",
+   "givesAway": "lemans",
+   "url": "https://racer.com/2026/06/14/lm24-hour-24-toyota-reclaims-le-mans-glory"
+  },
+  {
+   "series": "INDYCAR",
+   "title": "Newgarden makes it six wins at Gateway",
+   "source": "RACER",
+   "date": "2026-06-07",
+   "circuitImage": "circuit-gateway-purple",
+   "givesAway": "gate",
+   "url": "https://racer.com/2026/06/07/newgarden-holds-off-ericsson-for-a-declarative-victory-at-wwtr"
+  }
+ ]
+}

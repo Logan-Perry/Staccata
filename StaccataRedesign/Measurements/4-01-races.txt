@@ -1,0 +1,140 @@
+SHAPES
+x	y	width	height	corner radius	fill
+138	11	126	37	19	rgb(0, 0, 0)
+342	60	44	44	22	rgba(255, 255, 255, 0.46)
+16	116	370	40	20	SurfaceFill
+19	119	182	34	17	Card
+16	218	370	250	34	Card
+36	336	28	28	14	Card
+36	380	28	28	14	Card
+36	424	28	28	14	Card
+16	478	370	250	34	Card
+36	596	28	28	14	Card
+36	640	28	28	14	Card
+36	684	28	28	14	Card
+21	728	360	52	26	rgba(255, 255, 255, 0.62)
+16	738	370	250	34	Card
+35	743	40	22	7	rgb(221, 31, 8)
+21	790	288	62	31	rgba(255, 255, 255, 0.46)
+319	790	62	62	31	rgba(255, 255, 255, 0.46)
+165	794	70	54	27	rgba(90, 76, 62, 0.13)
+36	856	28	28	14	Card
+36	900	28	28	14	Card
+36	944	28	28	14	Card
+16	998	370	250	34	Card
+36	1116	28	28	14	Card
+36	1160	28	28	14	Card
+36	1204	28	28	14	Card
+16	1258	370	250	34	Card
+36	1376	28	28	14	Card
+36	1420	28	28	14	Card
+36	1464	28	28	14	Card
+16	1574	370	250	34	Card
+36	1692	28	28	14	Card
+36	1736	28	28	14	Card
+36	1780	28	28	14	Card
+16	1834	370	250	34	Card
+36	1952	28	28	14	Card
+36	1996	28	28	14	Card
+36	2040	28	28	14	Card
+
+TEXT
+x	y	width	height	size weight	color	text
+20	62	116	41	34 700	Ink	Results
+172	72	58	20	17 600	Ink	Results
+88	126	43	19	15 600	Ink	Races
+256	126	71	19	15 600	Ink	Standings
+20	181	51	26	22 700	Ink	June
+36	236	130	24	20 600	Ink	Road America
+36	263	54	19	15 400	InkSecondary	IndyCar
+36	283	57	19	15 400	InkSecondary	June 21
+45	340	10	19	15 600	rgb(20, 17, 14)	1
+76	341	85	20	17 600	Ink	Lundgaard
+311	341	55	20	17 400	InkSecondary	Winner
+45	384	10	19	15 600	rgb(20, 17, 14)	2
+76	385	66	20	17 600	Ink	Malukas
+321	385	45	20	17 400	InkSecondary	+0.6s
+45	428	10	19	15 600	rgb(20, 17, 14)	3
+76	429	50	20	17 600	Ink	Power
+321	429	45	20	17 400	InkSecondary	+1.6s
+36	496	93	24	20 600	Ink	Barcelona
+36	523	69	19	15 400	InkSecondary	Formula 1
+36	543	57	19	15 400	InkSecondary	June 14
+45	600	10	19	15 600	rgb(20, 17, 14)	1
+76	601	70	20	17 600	Ink	Hamilton
+311	601	55	20	17 400	InkSecondary	Winner
+45	644	10	19	15 600	rgb(20, 17, 14)	2
+76	645	56	20	17 600	Ink	Russell
+311	645	55	20	17 400	InkSecondary	+19.6s
+45	688	10	19	15 600	rgb(20, 17, 14)	3
+76	689	48	20	17 600	Ink	Norris
+311	689	55	20	17 400	InkSecondary	+23.7s
+141	736	51	19	15 600	Ink	Austria
+289	736	27	19	15 600	Ink	Spa
+41	746	28	15	12 700	Card	LIVE
+141	755	42	16	13 400	InkSecondary	Lap 32
+289	755	42	16	13 400	InkSecondary	49 min
+36	756	79	24	20 600	Ink	Le Mans
+36	783	34	19	15 400	InkSecondary	WEC
+36	803	57	19	15 400	InkSecondary	June 14
+44	827	32	14	11 550	Ink	Today
+105	827	50	14	11 550	Ink	Schedule
+180	827	40	14	11 650	Ink	Results
+255	827	30	14	11 550	Ink	News
+45	860	10	19	15 600	rgb(20, 17, 14)	1
+76	861	99	20	17 600	Ink	No. 7 Toyota
+311	861	55	20	17 400	InkSecondary	Winner
+45	904	10	19	15 600	rgb(20, 17, 14)	2
+76	905	99	20	17 600	Ink	No. 20 BMW
+311	905	55	20	17 400	InkSecondary	+10.9s
+45	948	10	19	15 600	rgb(20, 17, 14)	3
+76	949	99	20	17 600	Ink	No. 8 Toyota
+311	949	55	20	17 400	InkSecondary	+20.4s
+36	1016	75	24	20 600	Ink	Monaco
+36	1043	69	19	15 400	InkSecondary	Formula 1
+36	1063	48	19	15 400	InkSecondary	June 7
+45	1120	10	19	15 600	rgb(20, 17, 14)	1
+76	1121	69	20	17 600	Ink	Antonelli
+311	1121	55	20	17 400	InkSecondary	Winner
+45	1164	10	19	15 600	rgb(20, 17, 14)	2
+76	1165	70	20	17 600	Ink	Hamilton
+321	1165	45	20	17 400	InkSecondary	+6.3s
+45	1208	10	19	15 600	rgb(20, 17, 14)	3
+76	1209	52	20	17 600	Ink	Hadjar
+311	1209	55	20	17 400	InkSecondary	+23.4s
+36	1276	81	24	20 600	Ink	Gateway
+36	1303	54	19	15 400	InkSecondary	IndyCar
+36	1323	48	19	15 400	InkSecondary	June 7
+45	1380	10	19	15 600	rgb(20, 17, 14)	1
+76	1381	91	20	17 600	Ink	Newgarden
+311	1381	55	20	17 400	InkSecondary	Winner
+45	1424	10	19	15 600	rgb(20, 17, 14)	2
+76	1425	68	20	17 600	Ink	Ericsson
+321	1425	45	20	17 400	InkSecondary	+0.7s
+45	1468	10	19	15 600	rgb(20, 17, 14)	3
+76	1469	91	20	17 600	Ink	Rasmussen
+321	1469	45	20	17 400	InkSecondary	+1.9s
+20	1537	45	26	22 700	Ink	May
+36	1592	62	24	20 600	Ink	Detroit
+36	1619	37	19	15 400	InkSecondary	IMSA
+36	1639	52	19	15 400	InkSecondary	May 30
+45	1696	10	19	15 600	rgb(20, 17, 14)	1
+76	1697	119	20	17 600	Ink	No. 31 Cadillac
+311	1697	55	20	17 400	InkSecondary	Winner
+45	1740	10	19	15 600	rgb(20, 17, 14)	2
+76	1741	99	20	17 600	Ink	No. 25 BMW
+321	1741	45	20	17 400	InkSecondary	+6.0s
+45	1784	10	19	15 600	rgb(20, 17, 14)	3
+76	1785	119	20	17 600	Ink	No. 10 Cadillac
+36	1852	71	24	20 600	Ink	Canada
+36	1879	69	19	15 400	InkSecondary	Formula 1
+36	1899	52	19	15 400	InkSecondary	May 24
+45	1956	10	19	15 600	rgb(20, 17, 14)	1
+76	1957	69	20	17 600	Ink	Antonelli
+311	1957	55	20	17 400	InkSecondary	Winner
+45	2000	10	19	15 600	rgb(20, 17, 14)	2
+76	2001	70	20	17 600	Ink	Hamilton
+311	2001	55	20	17 400	InkSecondary	+10.8s
+45	2044	10	19	15 600	rgb(20, 17, 14)	3
+76	2045	91	20	17 600	Ink	Verstappen
+311	2045	55	20	17 400	InkSecondary	+11.3s

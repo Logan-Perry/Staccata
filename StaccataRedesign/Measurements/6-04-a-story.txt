@@ -1,0 +1,37 @@
+SHAPES
+x	y	width	height	corner radius	fill
+138	11	126	37	19	rgb(0, 0, 0)
+16	60	44	44	22	rgba(255, 255, 255, 0.46)
+294	60	92	44	22	rgba(255, 255, 255, 0.46)
+73	215	30	30	15	Card
+255	297	30	30	15	Card
+52	414	30	30	15	Card
+0	520	402	874	38	Card
+20	1116	28	28	14	Card
+20	1200	28	28	14	Card
+20	1284	28	28	14	Card
+16	1532	370	54	27	Ink
+
+TEXT
+x	y	width	height	size weight	color	text
+83	220	10	19	15 700	rgb(20, 17, 14)	3
+265	302	10	19	15 700	rgb(20, 17, 14)	4
+62	419	10	19	15 700	rgb(20, 17, 14)	1
+20	540	225	68	28 650	Ink	Why Austria is all about the brakes
+20	611	157	20	17 400	InkSecondary	Staccata, 3 min read
+20	651	336	105	20 600	Ink	Ten corners, 4.326 km, a little over a minute a lap. The Red Bull Ring looks simple until 
+20	779	359	98	17 400	Ink	The first half of the lap climbs a hill in short, hard bursts. Full throttle, a big stop f
+20	901	357	124	17 400	Ink	Carbon brakes only work when they are hot, and here they get all of that heat in about hal
+20	1059	218	26	22 650	Ink	Three stops to watch
+62	1101	112	20	17 600	Ink	Uphill and fast
+29	1120	10	19	15 600	rgb(20, 17, 14)	1
+62	1122	291	39	15 400	InkSecondary	The car behind is always tempted. Brake a meter too late and you run wide.
+62	1185	151	20	17 600	Ink	The slowest corner
+29	1204	10	19	15 600	rgb(20, 17, 14)	3
+62	1206	300	39	15 400	InkSecondary	A tight right at the top of the hill, after a long climb. The best place to pass.
+62	1269	176	20	17 600	Ink	Downhill on the way in
+29	1288	10	19	15 600	rgb(20, 17, 14)	4
+62	1290	310	39	15 400	InkSecondary	The front tires go light just as you need them, so they lock easily.
+20	1369	135	26	22 650	Ink	Why we care
+20	1407	360	98	17 400	Ink	In Italian, a staccata is that moment of late, heavy braking into a corner. It is where th
+140	1549	122	20	17 600	Card	See Austria live

@@ -22,6 +22,8 @@ struct CircuitWithCars: View {
     let label: String
     /// Set when a page can grow out of this picture.
     var trackKey: String?
+    /// Width divided by height of the picture.
+    var aspect: CGFloat = 4 / 3
     @Environment(\.pageTrackKey) private var pageTrackKey
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
@@ -36,7 +38,7 @@ struct CircuitWithCars: View {
     private var isPaused: Bool { reduceMotion || !isOnScreen || scenePhase == .background }
 
     var body: some View {
-        TrackPicture(name: imageName, key: trackKey ?? pageTrackKey)
+        TrackPicture(name: imageName, key: trackKey ?? pageTrackKey, aspect: aspect)
             .overlay {
                 TimelineView(.animation(minimumInterval: 1 / 30, paused: isPaused)) { context in
                     Canvas { canvas, size in

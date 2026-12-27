@@ -1,0 +1,38 @@
+SHAPES
+x	y	width	height	corner radius	fill
+138	11	126	37	19	rgb(0, 0, 0)
+16	60	44	44	22	rgba(255, 255, 255, 0.46)
+138	232	26	26	26	Card
+202	237	26	26	26	Card
+237	251	26	26	26	Card
+0	392	402	482	38	Card
+20	467	44	44	22	SurfaceFill
+20	527	44	44	22	SurfaceFill
+20	587	44	44	22	SurfaceFill
+16	649	180	104	26	AppBackground
+206	649	180	104	26	AppBackground
+92	663	89	22	8	SurfaceFill
+16	765	370	54	27	Ink
+
+TEXT
+x	y	width	height	size weight	color	text
+146	235	10	19	15 700	rgb(20, 17, 14)	3
+210	240	10	19	15 700	rgb(20, 17, 14)	2
+245	254	10	19	15 700	rgb(20, 17, 14)	1
+20	412	215	41	34 650	Ink	Every lap, live
+78	469	204	20	17 600	Ink	Live timing in every series
+78	490	241	19	15 400	InkSecondary	Positions, gaps and tires, lap by lap
+78	529	210	20	17 600	Ink	Full stories, no jumping out
+78	550	213	19	15 400	InkSecondary	Read everything inside the app
+78	589	109	20	17 600	Ink	Live Activities
+78	610	207	19	15 400	InkSecondary	The race on your Lock Screen
+32	664	45	19	15 600	Ink	Yearly
+222	664	58	19	15 600	Ink	Monthly
+101	666	71	16	13 700	Ink	SAVE 50%
+32	692	74	26	22 650	Ink	$29.99
+222	692	60	26	22 650	Ink	$4.99
+32	719	102	19	15 400	InkSecondary	$2.50 a month
+222	719	128	19	15 400	InkSecondary	Billed every month
+116	782	171	20	17 600	Card	Start 7-Day Free Trial
+89	828	124	16	13 400	InkSecondary	Then $29.99 a year.
+213	828	100	16	13 400	InkSecondary	Cancel anytime.

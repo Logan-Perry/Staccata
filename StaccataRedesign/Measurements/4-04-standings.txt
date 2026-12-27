@@ -1,0 +1,74 @@
+SHAPES
+x	y	width	height	corner radius	fill
+138	11	126	37	19	rgb(0, 0, 0)
+254	60	132	44	22	rgba(255, 255, 255, 0.46)
+16	116	370	40	20	SurfaceFill
+201	119	182	34	17	Card
+16	172	370	150	34	Card
+16	332	370	442	34	Card
+36	353	28	28	14	Card
+36	415	28	28	14	Card
+36	477	28	28	14	Card
+36	539	28	28	14	Card
+36	601	28	28	14	Card
+36	663	28	28	14	Card
+36	725	28	28	14	Card
+21	728	360	52	26	rgba(255, 255, 255, 0.62)
+35	743	40	22	7	rgb(221, 31, 8)
+21	790	288	62	31	rgba(255, 255, 255, 0.46)
+319	790	62	62	31	rgba(255, 255, 255, 0.46)
+165	794	70	54	27	rgba(90, 76, 62, 0.13)
+
+TEXT
+x	y	width	height	size weight	color	text
+20	62	116	41	34 700	Ink	Results
+172	72	58	20	17 600	Ink	Results
+272	72	79	20	17 600	Ink	Formula 1
+88	126	43	19	15 600	Ink	Races
+256	126	71	19	15 600	Ink	Standings
+36	191	120	54	22 700	Ink	Antonelli leads by 41
+36	252	160	39	15 400	InkSecondary	That is more than a win is worth.
+78	348	69	20	17 600	Ink	Antonelli
+334	348	32	20	17 600	Ink	156
+45	357	10	19	15 600	rgb(20, 17, 14)	1
+78	369	69	19	15 400	InkSecondary	Mercedes
+324	369	42	19	15 400	InkSecondary	points
+78	410	70	20	17 600	Ink	Hamilton
+334	410	32	20	17 600	Ink	115
+45	419	10	19	15 600	rgb(20, 17, 14)	2
+78	431	45	19	15 400	InkSecondary	Ferrari
+296	431	70	19	15 400	InkSecondary	41 behind
+78	472	56	20	17 600	Ink	Russell
+334	472	32	20	17 600	Ink	106
+45	481	10	19	15 600	rgb(20, 17, 14)	3
+78	493	69	19	15 400	InkSecondary	Mercedes
+296	493	70	19	15 400	InkSecondary	50 behind
+78	534	58	20	17 600	Ink	Leclerc
+345	534	21	20	17 600	Ink	75
+45	543	10	19	15 600	rgb(20, 17, 14)	4
+78	555	45	19	15 400	InkSecondary	Ferrari
+296	555	70	19	15 400	InkSecondary	81 behind
+78	596	48	20	17 600	Ink	Norris
+345	596	21	20	17 600	Ink	73
+45	605	10	19	15 600	rgb(20, 17, 14)	5
+78	617	61	19	15 400	InkSecondary	McLaren
+296	617	70	19	15 400	InkSecondary	83 behind
+78	658	49	20	17 600	Ink	Piastri
+345	658	21	20	17 600	Ink	68
+45	667	10	19	15 600	rgb(20, 17, 14)	6
+78	679	61	19	15 400	InkSecondary	McLaren
+296	679	70	19	15 400	InkSecondary	88 behind
+78	720	91	20	17 600	Ink	Verstappen
+345	720	21	20	17 600	Ink	55
+45	729	10	19	15 600	rgb(20, 17, 14)	7
+141	736	51	19	15 600	Ink	Austria
+289	736	27	19	15 600	Ink	Spa
+78	741	56	19	15 400	InkSecondary	Red Bull
+286	741	80	19	15 400	InkSecondary	101 behind
+41	746	28	15	12 700	Card	LIVE
+141	755	42	16	13 400	InkSecondary	Lap 32
+289	755	42	16	13 400	InkSecondary	49 min
+44	827	32	14	11 550	Ink	Today
+105	827	50	14	11 550	Ink	Schedule
+180	827	40	14	11 650	Ink	Results
+255	827	30	14	11 550	Ink	News

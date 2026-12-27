@@ -11,8 +11,19 @@
 		87EC66A3307EE11200876B76 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 87EC669F307EE11200876B76 /* Assets.xcassets */; };
 /* End PBXBuildFile section */
 
+/* Begin PBXContainerItemProxy section */
+		87A98A2530DD627300F2C980 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 87336ACA2FB14269005702EC /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 87336AD12FB14269005702EC;
+			remoteInfo = Staccata;
+		};
+/* End PBXContainerItemProxy section */
+
 /* Begin PBXFileReference section */
 		87336AD22FB14269005702EC /* Staccata.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Staccata.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		87A98A1F30DD627300F2C980 /* StaccataTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = StaccataTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		87D51A0330F0000100D06469 /* StaccataDesign.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = StaccataDesign.xcassets; sourceTree = "<group>"; };
 		87EC669F307EE11200876B76 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 /* End PBXFileReference section */
@@ -26,6 +37,11 @@
 		8798F6AD30CB7AFF0052230D /* Data */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			path = Data;
+			sourceTree = "<group>";
+		};
+		87A98A2330DD627300F2C980 /* StaccataTests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = StaccataTests;
 			sourceTree = "<group>";
 		};
 		87D51A0130F0000100D06469 /* Design */ = {
@@ -48,12 +64,20 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		87A98A1C30DD627300F2C980 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
 		87336AC92FB14269005702EC = {
 			isa = PBXGroup;
 			children = (
+				87A98A2330DD627300F2C980 /* StaccataTests */,
 				87EC66A2307EE11200876B76 /* Staccata */,
 				87336AD32FB14269005702EC /* Products */,
 			);
@@ -63,6 +87,7 @@
 			isa = PBXGroup;
 			children = (
 				87336AD22FB14269005702EC /* Staccata.app */,
+				87A98A1F30DD627300F2C980 /* StaccataTests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -108,6 +133,29 @@
 			productReference = 87336AD22FB14269005702EC /* Staccata.app */;
 			productType = "com.apple.product-type.application";
 		};
+		87A98A1E30DD627300F2C980 /* StaccataTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 87A98A2030DD627300F2C980 /* Build configuration list for PBXNativeTarget "StaccataTests" */;
+			buildPhases = (
+				87A98A1B30DD627300F2C980 /* Sources */,
+				87A98A1C30DD627300F2C980 /* Frameworks */,
+				87A98A1D30DD627300F2C980 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				87A98A2430DD627300F2C980 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				87A98A2330DD627300F2C980 /* StaccataTests */,
+			);
+			name = StaccataTests;
+			packageProductDependencies = (
+			);
+			productName = StaccataTests;
+			productReference = 87A98A1F30DD627300F2C980 /* StaccataTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -120,6 +168,10 @@
 				TargetAttributes = {
 					87336AD12FB14269005702EC = {
 						CreatedOnToolsVersion = 26.2;
+					};
+					87A98A1E30DD627300F2C980 = {
+						CreatedOnToolsVersion = 27.3;
+						TestTargetID = 87336AD12FB14269005702EC;
 					};
 				};
 			};
@@ -138,6 +190,7 @@
 			projectRoot = "";
 			targets = (
 				87336AD12FB14269005702EC /* Staccata */,
+				87A98A1E30DD627300F2C980 /* StaccataTests */,
 			);
 		};
 /* End PBXProject section */
@@ -152,6 +205,13 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		87A98A1D30DD627300F2C980 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
@@ -162,7 +222,22 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		87A98A1B30DD627300F2C980 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		87A98A2430DD627300F2C980 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 87336AD12FB14269005702EC /* Staccata */;
+			targetProxy = 87A98A2530DD627300F2C980 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
 		87336ADB2FB1426B005702EC /* Debug */ = {
@@ -350,6 +425,54 @@
 			};
 			name = Release;
 		};
+		87A98A2130DD627300F2C980 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = BUKM2QMN39;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.2;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = Staccata.StaccataMotorsportTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Staccata.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Staccata";
+			};
+			name = Debug;
+		};
+		87A98A2230DD627300F2C980 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = BUKM2QMN39;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.2;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = Staccata.StaccataMotorsportTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Staccata.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Staccata";
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -367,6 +490,15 @@
 			buildConfigurations = (
 				87336ADE2FB1426B005702EC /* Debug */,
 				87336ADF2FB1426B005702EC /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		87A98A2030DD627300F2C980 /* Build configuration list for PBXNativeTarget "StaccataTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				87A98A2130DD627300F2C980 /* Debug */,
+				87A98A2230DD627300F2C980 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

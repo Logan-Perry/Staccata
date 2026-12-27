@@ -31,6 +31,17 @@ extension Series {
         }
     }
 
+    /// The progress bars on Today, which need more contrast than a filled card.
+    var tickColor: Color {
+        switch self {
+        case .f1: Color(.brandAccent)
+        case .wec: Color(.ticksWEC)
+        case .imsa: Color(.ticksIMSA)
+        case .indycar: Color(.ticksIndyCar)
+        case .gtwc: Color(.ticksGTWC)
+        }
+    }
+
     /// Text and marks on top of the series color.
     var onColor: Color { self == .gtwc ? Color(.onGold) : .white }
 }

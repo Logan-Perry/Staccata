@@ -9,11 +9,14 @@ import UIKit
 /// Brings the tab bar back to full size when a page is scrolled up to its top.
 ///
 /// The system only expands the bar after a firm swipe, so a slow scroll to the top leaves it small.
-/// Shrinking goes back on once the scroll has ended, because the system ignores a change made in the
-/// middle of a swipe.
+/// Everything else is left to the system, and shrinking always stays on: a flick that starts while it is
+/// off would leave the live bar on top of the full tab bar.
+///
+/// The system also decides once per swipe whether to shrink. So the bar never opens under a finger, which
+/// could still turn around, but right when it lifts, or while the page coasts to its top.
 private struct TabBarExpandsAtTop: ViewModifier {
-    @State private var isHeldOpen = false
-    @State private var isAtTop = true
+    @State private var isNearTop = true
+    @State private var isDragging = false
     @Environment(AppModel.self) private var app
 
     /// Far enough from the top that the bar is back before the page stops.
@@ -23,57 +26,35 @@ private struct TabBarExpandsAtTop: ViewModifier {
         content
             .onScrollGeometryChange(for: Bool.self) { geometry in
                 geometry.contentOffset.y + geometry.contentInsets.top < Self.distance
-            } action: { wasNearTop, isNearTop in
-                isAtTop = isNearTop
-                guard isNearTop, !wasNearTop, app.showsLiveBar else { return }
-                isHeldOpen = true
-                TabBarOpener.open()
+            } action: { _, isNear in
+                isNearTop = isNear
+                openIfNeeded()
             }
-            .onScrollPhaseChange { _, phase in
-                if phase == .idle { release() }
+            .onScrollPhaseChange { old, new in
+                isDragging = new == .interacting || new == .tracking
+                if old == .interacting { openIfNeeded() }
             }
             // A page can take the place of one that was scrolled down, such as the month in Schedule.
             .onAppear {
-                guard isAtTop, app.showsLiveBar else { return }
-                isHeldOpen = true
-                TabBarOpener.open()
-                release()
+                isDragging = false
+                openIfNeeded()
             }
-            .onDisappear { release() }
     }
 
-    private func release() {
-        guard isHeldOpen else { return }
-        isHeldOpen = false
-        TabBarOpener.release(canShrink: app.showsLiveBar)
+    private func openIfNeeded() {
+        guard isNearTop, !isDragging, app.showsLiveBar, app.shell.isTabBarSmall else { return }
+        TabBarOpener.open()
     }
 }
 
 /// Changes the tab bar through UIKit, where the change can be animated.
 private enum TabBarOpener {
-    private static var lock: Task<Void, Never>?
-
-    /// Turning shrinking off makes the bar jump to full size in one frame. Changing the direction it
-    /// shrinks in opens it with the system's own animation, so do that first and turn it off afterwards.
+    /// Changing the direction the bar shrinks in opens it with the system's own animation. The usual
+    /// direction goes back right after, so the next swipe shrinks it again.
     static func open() {
         guard let controller = tabBarController else { return }
         controller.tabBarMinimizeBehavior = .onScrollUp
-        lock?.cancel()
-        lock = Task {
-            try? await Task.sleep(for: .seconds(0.7))
-            guard !Task.isCancelled else { return }
-            controller.tabBarMinimizeBehavior = .never
-        }
-    }
-
-    static func release(canShrink: Bool) {
-        let opening = lock
-        lock = Task {
-            // Let the bar finish opening first.
-            await opening?.value
-            guard !Task.isCancelled else { return }
-            tabBarController?.tabBarMinimizeBehavior = canShrink ? .onScrollDown : .never
-        }
+        Task { controller.tabBarMinimizeBehavior = .onScrollDown }
     }
 
     private static var tabBarController: UITabBarController? {

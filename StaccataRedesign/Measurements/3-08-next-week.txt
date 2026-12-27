@@ -1,0 +1,53 @@
+SHAPES
+x	y	width	height	corner radius	fill
+138	11	126	37	19	rgb(0, 0, 0)
+16	60	44	44	22	rgba(255, 255, 255, 0.46)
+294	60	92	44	22	rgba(255, 255, 255, 0.46)
+0	498	402	874	38	Card
+16	616	370	115	34	AppBackground
+16	745	370	54	27	Ink
+16	1238	180	140	26	AppBackground
+206	1238	180	140	26	AppBackground
+16	1388	180	140	26	AppBackground
+206	1388	180	140	26	AppBackground
+16	1542	370	54	27	Ink
+
+TEXT
+x	y	width	height	size weight	color	text
+20	515	130	54	44 650	Ink	Britain
+295	532	87	34	28 650	Ink	10 AM
+20	569	133	20	17 400	InkSecondary	British Grand Prix
+313	569	69	20	17 400	InkSecondary	in 7 days
+36	634	196	24	20 600	Ink	It is a sprint weekend
+36	667	318	44	17 400	InkSecondary	There is a short race on Saturday too, and it also gives points.
+171	762	88	20	17 600	Card	Remind Me
+20	826	144	26	22 650	Ink	This weekend
+20	869	64	20	17 600	Ink	Practice
+315	879	67	20	17 600	Ink	7:30 AM
+20	890	92	19	15 400	InkSecondary	Friday, July 3
+20	932	129	20	17 600	Ink	Sprint qualifying
+304	942	78	20	17 600	Ink	11:30 AM
+20	953	92	19	15 400	InkSecondary	Friday, July 3
+20	995	86	20	17 600	Ink	Sprint race
+340	1005	42	20	17 600	Ink	7 AM
+20	1016	111	19	15 400	InkSecondary	Saturday, July 4
+20	1058	80	20	17 600	Ink	Qualifying
+329	1068	53	20	17 600	Ink	11 AM
+20	1079	111	19	15 400	InkSecondary	Saturday, July 4
+20	1121	39	20	17 600	Ink	Race
+329	1131	53	20	17 600	Ink	10 AM
+20	1142	102	19	15 400	InkSecondary	Sunday, July 5
+20	1199	110	26	22 650	Ink	The circuit
+57	1252	53	19	15 400	InkSecondary	One lap
+247	1252	56	19	15 400	InkSecondary	Corners
+32	1291	123	34	28 650	Ink	5.891 km
+222	1291	35	34	28 650	Ink	18
+32	1344	102	19	15 400	InkSecondary	A long, fast lap
+222	1344	133	19	15 400	InkSecondary	Most of them quick
+57	1402	35	19	15 400	InkSecondary	Race
+247	1402	80	19	15 400	InkSecondary	Last winner
+32	1441	95	34	28 650	Ink	52 laps
+222	1441	80	34	28 650	Ink	Norris
+32	1494	123	19	15 400	InkSecondary	About 90 minutes
+222	1494	126	19	15 400	InkSecondary	In the rain in 2025
+141	1559	152	20	17 600	Card	Watch on Apple TV

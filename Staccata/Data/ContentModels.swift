@@ -220,10 +220,51 @@ nonisolated struct Finisher: Decodable, Hashable, Identifiable, Sendable {
     let name: String
     let team: String
     let gapSeconds: Double?
+    /// "+1 lap", for cars that were not on the lead lap.
+    let gapText: String?
+    let points: Int?
+    let qualified: Int?
 
     var id: Int { position }
+
+    /// "+6.3s" or "+1 lap". `nil` for the winner, and when the gap is not known.
+    var gap: String? { position == 1 ? nil : gapSeconds.map(GapText.gap) ?? gapText }
 }
 
+/// One thing that decided the race for the winner.
+nonisolated struct Reason: Decodable, Hashable, Sendable {
+    let title: String
+    let detail: String
+}
+
+nonisolated struct ResultFact: Decodable, Hashable, Sendable {
+    let label: String
+    let value: String
+    let detail: String
+}
+
+nonisolated struct StoryMoment: Decodable, Hashable, Sendable {
+    /// "Lap 43", "Start" or "4 AM".
+    let when: String
+    let title: String
+    let detail: String
+}
+
+nonisolated struct Retirement: Decodable, Hashable, Identifiable, Sendable {
+    let name: String
+    let team: String
+    let reason: String
+    let laps: Int?
+
+    var id: String { name }
+}
+
+nonisolated struct PointsRow: Decodable, Hashable, Sendable {
+    let name: String
+    let points: Int
+}
+
+/// A finished race. Whatever is not known is `nil` or empty, and the screens leave it out.
 nonisolated struct RaceResult: Decodable, Hashable, Identifiable, Sendable {
     let id: String
     let series: Series
@@ -238,15 +279,42 @@ nonisolated struct RaceResult: Decodable, Hashable, Identifiable, Sendable {
     let winner: String
     let winnerDetail: String
     let winningTime: String
+    /// The winner's car number, so it must not be shown while the result is hidden.
     let numberImage: String
-    let listTitle: String
+    let circuitImage: String?
+    let winnerName: String
+    let winLine: String
+    let winDetail: String
+    let barTitle: String
+    let barDetail: String
+    let driversInCar: Int
+    let reasons: [Reason]
+    let facts: [ResultFact]
+    let story: [StoryMoment]
     let finishers: [Finisher]
-    let didNotFinish: String?
+    let retired: [Retirement]
+    let showAllLabel: String
+    let pointsTitle: String?
+    let pointsAfter: [PointsRow]
+    /// Where the facts came from. Not shown in the app.
+    let sources: [URL]
 
-    /// Every gap in finishing order, or `nil` when any of them is unknown.
-    var knownGaps: [Double]? {
-        let gaps = finishers.compactMap(\.gapSeconds)
-        return gaps.count == finishers.count && gaps.count > 1 ? gaps : nil
+    /// "June", from "June 7".
+    var month: String { date.components(separatedBy: " ").first ?? date }
+
+    /// "Jun 7"
+    var shortDate: String {
+        ([String(month.prefix(3))] + date.components(separatedBy: " ").dropFirst()).joined(separator: " ")
+    }
+
+    /// The winning time to one decimal, "2:23:31.2", or the distance as it is, "381 laps".
+    var shortWinningTime: String {
+        var parts = winningTime.components(separatedBy: ":")
+        guard parts.count > 1, let last = parts.last, let seconds = Double(last) else { return winningTime }
+        // Never rounds up to 60 seconds.
+        let tenths = min(599, Int((seconds * 10).rounded()))
+        parts[parts.count - 1] = "\(tenths < 100 ? "0" : "")\(tenths / 10).\(tenths % 10)"
+        return parts.joined(separator: ":")
     }
 }
 
@@ -278,8 +346,7 @@ nonisolated struct StandingsFile: Decodable, Sendable {
 // MARK: - News
 
 nonisolated struct NewsFilter: Decodable, Hashable, Identifiable, Sendable {
-    /// `nil` is the "All" filter.
-    let series: Series?
+    let series: Series
     let label: String
 
     var id: String { label }
@@ -320,12 +387,23 @@ nonisolated enum ArticleBlock: Decodable, Hashable, Sendable {
     }
 }
 
+/// A numbered corner on a track picture. `x` and `y` are fractions of its width and height, from the top left.
+nonisolated struct CornerMark: Decodable, Hashable, Sendable {
+    let number: Int
+    let x: Double
+    let y: Double
+}
+
 nonisolated struct Article: Decodable, Identifiable, Sendable {
     let id: String
     let title: String
     let byline: String
     let shortByline: String
-    let image: String
+    let circuitImage: String
+    let marks: [CornerMark]
+    /// The two lines of the small bar.
+    let barTitle: String
+    let barDetail: String
     let intro: String
     let body: [ArticleBlock]
 }
@@ -334,8 +412,11 @@ nonisolated struct Headline: Decodable, Hashable, Identifiable, Sendable {
     let series: Series
     let title: String
     let source: String
-    let when: String
-    let image: String
+    /// "2026-06-27"
+    let date: String
+    let circuitImage: String?
+    /// The ID of the result that this headline gives away.
+    let givesAway: String?
     let url: URL
 
     var id: URL { url }

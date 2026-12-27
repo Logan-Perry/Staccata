@@ -26,6 +26,9 @@ nonisolated enum RaceTime {
         plainSpaces(date.formatted(style.hour().minute()))
     }
 
+    /// "10 AM", or "12:30 PM" when it is not on the hour.
+    static func shortTime(_ date: Date) -> String { time(date).replacingOccurrences(of: ":00", with: "") }
+
     /// "9:41"
     static func clock(_ date: Date) -> String {
         time(date).replacingOccurrences(of: " AM", with: "").replacingOccurrences(of: " PM", with: "")
@@ -106,6 +109,13 @@ nonisolated enum GapText {
     /// "+13.6s", or "+1:01.0" from a minute up.
     static func gap(_ seconds: Double) -> String {
         "+" + length(seconds)
+    }
+
+    /// "6.3 seconds" or "2 min 22.4 seconds", for VoiceOver.
+    static func spoken(_ seconds: Double) -> String {
+        let minutes = Int(seconds) / 60
+        let rest = (seconds - Double(minutes * 60)).formatted(.number.precision(.fractionLength(1)))
+        return minutes == 0 ? "\(rest) seconds" : "\(minutes) min \(rest) seconds"
     }
 
     /// "49.2s", or "2:22.4" from a minute up.

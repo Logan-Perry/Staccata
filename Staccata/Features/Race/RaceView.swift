@@ -18,16 +18,19 @@ struct RaceView: View {
         return top > 0.28
     }
 
+    /// The Glen is wide and flat, and looks squeezed in without more space above and below.
+    private var trackMargin: CGFloat { weekend.circuitImage == "circuit-glen" ? 14 : 0 }
+
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 0) {
                 MarkHeader(series: weekend.series, line: weekend.series.label, title: weekend.title, place: weekend.place)
                     .zIndex(1)
                 if weekend.circuitImage != nil {
-                    TrackIntro(weekend: weekend, dimsTrack: true, bottomTuck: isLowDrawing ? 34 : 10) {
+                    TrackIntro(weekend: weekend, dimsTrack: true, bottomTuck: isLowDrawing ? 34 : 10, bottomMargin: trackMargin) {
                         CircuitHero(name: weekend.circuitImage, series: weekend.series)
                     }
-                    .padding(.top, -app.library.headerOverlap(forImage: weekend.circuitImage, preferred: isLowDrawing ? 85 : 73))
+                    .padding(.top, trackMargin - app.library.headerOverlap(forImage: weekend.circuitImage, preferred: isLowDrawing ? 85 : 73))
                 } else {
                     CircuitHero(name: nil, series: weekend.series).padding(.vertical, 24)
                 }
@@ -176,7 +179,7 @@ private struct ReminderButtons: View {
             } label: {
                 MainButtonLabel(
                     title: hasReminder ? "Reminder Set" : "Remind Me",
-                    systemImage: hasReminder ? "checkmark" : "bell",
+                    systemImage: "bell",
                     isDone: hasReminder
                 )
             }

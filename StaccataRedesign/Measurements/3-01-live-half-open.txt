@@ -1,0 +1,67 @@
+SHAPES
+x	y	width	height	corner radius	fill
+138	11	126	37	19	rgb(0, 0, 0)
+16	60	44	44	22	rgba(255, 255, 255, 0.46)
+294	60	92	44	22	rgba(255, 255, 255, 0.46)
+138	340	26	26	26	Card
+202	345	26	26	26	Card
+237	359	26	26	26	Card
+0	520	402	874	38	Card
+16	634	370	40	20	SurfaceFill
+19	637	182	34	17	Card
+20	699	28	28	14	Card
+20	761	28	28	14	Card
+20	823	28	28	14	Card
+16	930	370	54	27	Ink
+16	996	370	139	34	AppBackground
+16	1201	180	140	26	AppBackground
+206	1201	180	140	26	AppBackground
+16	1351	180	140	26	AppBackground
+206	1351	180	140	26	AppBackground
+
+TEXT
+x	y	width	height	size weight	color	text
+146	343	10	19	15 700	rgb(20, 17, 14)	3
+210	348	10	19	15 700	rgb(20, 17, 14)	2
+245	362	10	19	15 700	rgb(20, 17, 14)	1
+20	537	146	54	44 650	Ink	Austria
+293	554	89	34	28 650	Ink	Lap 32
+20	591	148	20	17 400	InkSecondary	Austrian Grand Prix
+341	591	41	20	17 400	InkSecondary	of 71
+65	644	91	19	15 600	Ink	Leaderboard
+262	644	59	19	15 600	Ink	Updates
+62	694	56	20	17 600	Ink	Russell
+327	694	55	20	17 600	Ink	Leader
+29	703	10	19	15 600	rgb(20, 17, 14)	1
+62	715	69	19	15 400	InkSecondary	Mercedes
+318	715	64	19	15 400	InkSecondary	In control
+144	717	9	15	12 700	rgb(20, 17, 14)	H
+62	756	69	20	17 600	Ink	Antonelli
+337	756	45	20	17 600	Ink	+2.1s
+29	765	10	19	15 600	rgb(20, 17, 14)	2
+62	777	69	19	15 400	InkSecondary	Mercedes
+274	777	108	19	15 400	InkSecondary	Holding second
+144	779	9	15	12 700	rgb(20, 17, 14)	H
+62	818	70	20	17 600	Ink	Hamilton
+337	818	45	20	17 600	Ink	+5.8s
+29	827	10	19	15 600	rgb(20, 17, 14)	3
+62	839	45	19	15 400	InkSecondary	Ferrari
+299	839	83	19	15 400	InkSecondary	Catching up
+120	841	9	15	12 700	rgb(20, 17, 14)	H
+20	882	84	20	17 600	Ink	All 10 cars
+141	947	152	20	17 600	Card	Watch on Apple TV
+36	1014	250	24	20 600	Ink	Norris is closing on Leclerc
+36	1047	300	68	17 400	InkSecondary	0.9 seconds back and a quarter of a second quicker each lap. He could take fifth in about 
+20	1162	103	26	22 650	Ink	Right now
+57	1215	93	19	15 400	InkSecondary	Russell’s tires
+247	1215	112	19	15 400	InkSecondary	Russell’s last lap
+32	1254	142	34	28 650	Ink	11 laps old
+222	1254	83	34	28 650	Ink	1:09.1
+32	1307	69	19	15 400	InkSecondary	Plenty left
+222	1307	112	19	15 400	InkSecondary	His normal pace
+57	1365	95	19	15 400	InkSecondary	Track surface
+247	1365	30	19	15 400	InkSecondary	Rain
+32	1404	80	34	28 650	Ink	118°F
+222	1404	45	34	28 650	Ink	5%
+32	1457	117	19	15 400	InkSecondary	Hotter than usual
+222	1457	54	19	15 400	InkSecondary	Unlikely

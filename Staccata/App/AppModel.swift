@@ -50,14 +50,22 @@ final class AppModel {
 
     var standings: [Standings] { library.standings.filter { settings.follows($0.series) } }
 
-    /// Headlines of followed series. While results are hidden, stories that name a hidden winner are left out.
-    var headlines: [Headline] {
-        let all = (library.news?.headlines ?? []).filter { settings.follows($0.series) }
-        let hidden = library.results.filter { privacy.hides($0.id) }
-        return all.filter { headline in
-            !hidden.contains { $0.series == headline.series && headline.title.contains($0.tileWinner) }
-        }
+    private var followedHeadlines: [Headline] {
+        (library.news?.headlines ?? []).filter { settings.follows($0.series) }
     }
+
+    private func givesAwayHiddenResult(_ headline: Headline) -> Bool {
+        headline.givesAway.map(privacy.hides) ?? false
+    }
+
+    /// Headlines of followed series, without the ones that give away a hidden result.
+    var headlines: [Headline] { followedHeadlines.filter { !givesAwayHiddenResult($0) } }
+
+    /// The ones that were left out.
+    var hiddenHeadlines: [Headline] { followedHeadlines.filter(givesAwayHiddenResult) }
+
+    /// What News lists. With "Show" it also has the hidden ones, in their usual place.
+    var newsHeadlines: [Headline] { privacy.showsHiddenNews ? followedHeadlines : headlines }
 
     // MARK: Live races
 

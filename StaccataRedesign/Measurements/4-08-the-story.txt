@@ -1,0 +1,87 @@
+SHAPES
+x	y	width	height	corner radius	fill
+138	11	126	37	19	rgb(0, 0, 0)
+16	60	44	44	22	rgba(255, 255, 255, 0.46)
+338	60	48	44	22	rgba(255, 255, 255, 0.46)
+0	112	402	874	38	Card
+16	226	370	40	20	SurfaceFill
+201	229	182	34	17	Card
+16	1001	370	322	34	AppBackground
+16	1389	180	140	26	AppBackground
+206	1389	180	140	26	AppBackground
+16	1539	180	140	26	AppBackground
+206	1539	180	140	26	AppBackground
+20	1754	28	28	14	Card
+20	1816	28	28	14	Card
+20	1878	28	28	14	Card
+
+TEXT
+x	y	width	height	size weight	color	text
+20	129	178	54	44 650	Ink	Antonelli
+326	146	56	34	28 650	Ink	6.3s
+20	183	215	20	17 400	InkSecondary	Won the Monaco Grand Prix
+334	183	48	20	17 400	InkSecondary	ahead
+65	236	91	19	15 600	Ink	Leaderboard
+273	236	38	19	15 600	Ink	Story
+20	289	136	20	17 600	Ink	Verstappen stalls
+349	289	33	19	15 400	InkSecondary	Start
+20	312	326	39	15 400	InkSecondary	He was second on the grid. His engine fails and he retires.
+20	380	227	20	17 600	Ink	Hamilton makes his first stop
+334	380	48	19	15 400	InkSecondary	Lap 29
+20	403	342	39	15 400	InkSecondary	He takes hard tires, then gets a 5-second penalty for speeding in the pit lane.
+20	471	254	20	17 600	Ink	Antonelli pits and keeps the lead
+334	471	48	19	15 400	InkSecondary	Lap 37
+20	494	315	19	15 400	InkSecondary	He comes out 17 seconds ahead of Hamilton.
+20	542	95	20	17 600	Ink	Norris is out
+334	542	48	19	15 400	InkSecondary	Lap 43
+20	565	223	19	15 400	InkSecondary	A battery problem ends his race.
+20	613	138	20	17 600	Ink	Stroll hits the wall
+334	613	48	19	15 400	InkSecondary	Lap 60
+20	636	325	39	15 400	InkSecondary	The first safety car wipes out Antonelli’s lead of almost 30 seconds.
+20	704	276	20	17 600	Ink	Leclerc crashes at the same corner
+334	704	48	19	15 400	InkSecondary	Lap 65
+20	727	350	19	15 400	InkSecondary	A second safety car, then a red flag to clear debris.
+20	775	126	20	17 600	Ink	Standing restart
+334	775	48	19	15 400	InkSecondary	Lap 71
+20	798	340	19	15 400	InkSecondary	Antonelli holds off Hamilton and pulls away again.
+20	846	235	20	17 600	Ink	Antonelli wins by 6.3 seconds
+341	846	41	19	15 400	InkSecondary	Finish
+20	869	314	19	15 400	InkSecondary	It is his fifth win in a row, and he led every lap.
+20	917	216	20	17 600	Ink	Gasly drops from 3rd to 7th
+348	917	34	19	15 400	InkSecondary	After
+20	940	355	39	15 400	InkSecondary	Two penalties for speeding in the pit lane hand third place to Hadjar.
+36	1018	128	26	22 650	Ink	How he won
+36	1062	157	20	17 600	Ink	Fastest in qualifying
+36	1084	262	19	15 400	InkSecondary	He started first with a lap of 1:12.051.
+36	1129	113	20	17 600	Ink	Led all 78 laps
+36	1151	308	19	15 400	InkSecondary	And set the fastest lap of the race, 1:13.481.
+36	1196	161	20	17 600	Ink	Won by 6.3 seconds
+36	1218	266	19	15 400	InkSecondary	Ahead of Lewis Hamilton in the Ferrari.
+36	1263	139	20	17 600	Ink	Five wins in a row
+36	1285	313	19	15 400	InkSecondary	And at 19, the youngest Monaco winner ever.
+20	1350	115	26	22 650	Ink	At a glance
+57	1403	33	19	15 400	InkSecondary	Laps
+247	1403	88	19	15 400	InkSecondary	Interruptions
+222	1436	135	26	22 650	Ink	2 safety cars
+32	1446	27	26	22 650	Ink	78
+222	1475	93	39	15 400	InkSecondary	1 red flag, 40 minutes
+32	1495	67	19	15 400	InkSecondary	260.3 km
+57	1553	58	19	15 400	InkSecondary	Finished
+247	1553	93	19	15 400	InkSecondary	Biggest climb
+32	1596	87	26	22 650	Ink	15 of 22
+222	1596	72	26	22 650	Ink	Alonso
+32	1645	61	19	15 400	InkSecondary	7 did not
+222	1645	124	19	15 400	InkSecondary	From 21st to 10th
+20	1706	207	26	22 650	Ink	Points after Monaco
+350	1749	32	20	17 600	Ink	156
+29	1758	10	19	15 600	rgb(20, 17, 14)	1
+62	1759	69	20	17 600	Ink	Antonelli
+340	1770	42	19	15 400	InkSecondary	points
+361	1811	21	20	17 600	Ink	90
+29	1820	10	19	15 600	rgb(20, 17, 14)	2
+62	1821	70	20	17 600	Ink	Hamilton
+312	1832	70	19	15 400	InkSecondary	66 behind
+361	1873	21	20	17 600	Ink	88
+29	1882	10	19	15 600	rgb(20, 17, 14)	3
+62	1883	56	20	17 600	Ink	Russell
+312	1894	70	19	15 400	InkSecondary	68 behind

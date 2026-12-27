@@ -5,9 +5,23 @@
 
 import SwiftUI
 
-/// The first tab. Shows the live race on a race day, and the next race on a quiet day.
+/// The first tab. The race of the day with its big track, the other races today, and what comes next.
 struct TodayView: View {
+    /// The race at the top. `nil` until one is chosen, which means the first.
+    @State private var selectedID: String?
+    @State private var scroll = TodayScroll()
+    @State private var position = ScrollPosition(edge: .top)
+    /// Measured, because both grow with the text.
+    @State private var infoHeight: CGFloat = 76
+    @State private var timelineHeight: CGFloat = 197
+    @ScaledMetric(relativeTo: .title) private var rowHeight = 34.0
     @Environment(AppModel.self) private var app
+    @Environment(\.dynamicTypeSize) private var typeSize
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+    private static let barHeight: CGFloat = 44
+    /// Between the end of the timeline and the tab bar.
+    private static let clearance: CGFloat = 13
 
     private var now: Date { app.now }
 
@@ -23,12 +37,29 @@ struct TodayView: View {
 
     private var isRaceDay: Bool { todaysRaces.contains { $0.raceEnd > now } }
 
-    private var nextRace: RaceWeekend? { app.weekends.first { $0.raceStart > now } }
+    /// The chosen race, or the next one on a quiet day.
+    private var hero: RaceWeekend? {
+        guard isRaceDay else { return app.weekends.first { $0.raceStart > now } }
+        return todaysRaces.first { $0.id == selectedID } ?? todaysRaces.first
+    }
 
-    /// The next five weekends after today.
-    private var comingUp: [RaceWeekend] {
+    /// The next two days after today that have races.
+    private var nextDays: [ComingUp.Day] {
         let tomorrow = RaceTime.adding(days: 1, to: RaceTime.startOfDay(now))
-        return Array(app.weekends.filter { $0.raceStart >= tomorrow }.prefix(5))
+        // On a quiet day the next race is already at the top.
+        let races = app.weekends.filter { $0.raceStart >= tomorrow && (isRaceDay || $0 != hero) }
+        let days = Dictionary(grouping: races) { RaceTime.startOfDay($0.raceStart) }
+        return days.keys.sorted().prefix(2).map { ComingUp.Day(date: $0, races: days[$0] ?? []) }
+    }
+
+    /// Two headlines, about the series that race today first.
+    private var headlines: [Headline] {
+        let series = todaysRaces.map(\.series)
+        let ranked = app.headlines.enumerated().sorted { a, b in
+            let ranks = [a, b].map { series.firstIndex(of: $0.element.series) ?? series.count }
+            return (ranks[0], a.offset) < (ranks[1], b.offset)
+        }
+        return ranked.prefix(2).map(\.element)
     }
 
     /// Races from the last seven days.
@@ -43,216 +74,187 @@ struct TodayView: View {
     private static func rank(_ weekend: RaceWeekend) -> Int { Series.markOrder.firstIndex(of: weekend.series) ?? 0 }
 
     var body: some View {
+        GeometryReader { proxy in
+            let layout = layout(in: proxy)
+            page(layout)
+                .overlay {
+                    if let hero, !typeSize.isAccessibilitySize {
+                        docked(hero, layout)
+                            .frame(width: layout.width)
+                            .frame(maxWidth: .infinity)
+                    }
+                }
+                .overlay(alignment: .topTrailing) {
+                    ProfileButton()
+                        // Buttons in a bar do not grow with the text.
+                        .dynamicTypeSize(...DynamicTypeSize.xxLarge)
+                        .scenePadding(.trailing)
+                }
+        }
+        .background(Color(.appBackground).ignoresSafeArea())
+        .navigationTitle("Today")
+        .navigationBarTitleDisplayMode(.inline)
+        .toolbarVisibility(.hidden, for: .navigationBar)
+        .sensoryFeedback(.selection, trigger: selectedID)
+        .onChange(of: todaysRaces.map(\.id)) { _, ids in
+            if let selectedID, !ids.contains(selectedID) { self.selectedID = nil }
+        }
+    }
+
+    private func select(_ weekend: RaceWeekend, _ layout: Layout) {
+        let old = height(of: hero, layout), new = height(of: weekend, layout)
+        guard old != new, scroll.y > layout.rowsTop + 2 * rowHeight - layout.safeTop else {
+            withAnimation(.easeOut(duration: reduceMotion ? 0.2 : 0.28)) { selectedID = weekend.id }
+            return
+        }
+        // Further down the page, the timeline stays under the finger when the track above it is lower or higher.
+        // Both change at once, because the page and the scroll position do not animate in step.
+        var transaction = Transaction()
+        transaction.disablesAnimations = true
+        withTransaction(transaction) {
+            selectedID = weekend.id
+            position.scrollTo(y: max(0, scroll.y + new - old))
+        }
+    }
+
+    private func height(of weekend: RaceWeekend?, _ layout: Layout) -> CGFloat {
+        guard let weekend else { return 0 }
+        return layout.picture(TodayTrackImage(weekend, library: app.library)).height
+    }
+
+    // MARK: Places
+
+    /// Where everything rests, measured from the top of the screen.
+    private struct Layout {
+        let width: CGFloat
+        let safeTop: CGFloat
+        let rowsTop: CGFloat
+        let rowHeight: CGFloat
+        let trackTop: CGFloat
+        let trackHeight: CGFloat
+
+        func picture(_ track: TodayTrackImage?) -> HeroPicture {
+            HeroPicture(track: track, height: trackHeight, maxWidth: width - 46)
+        }
+
+        func dock(_ picture: HeroPicture) -> HeroDock {
+            HeroDock(
+                safeTop: safeTop, centerX: width / 2, trackSize: picture.box.size,
+                trackTop: trackTop + picture.margin, timelineTop: trackTop + picture.height + 11, rowsTop: rowsTop, rowHeight: rowHeight,
+                staysOffEdge: true
+            )
+        }
+    }
+
+    private func layout(in proxy: GeometryProxy) -> Layout {
+        let safeTop = proxy.safeAreaInsets.top
+        let rowsTop = safeTop + 4 + infoHeight
+        let trackTop = rowsTop + 3 * rowHeight - 1
+        // The tab bar starts where the safe area ends.
+        let room = safeTop + proxy.size.height - Self.clearance - timelineHeight - 11 - trackTop
+        return Layout(
+            width: min(proxy.size.width, 500), safeTop: safeTop, rowsTop: rowsTop, rowHeight: rowHeight,
+            trackTop: trackTop,
+            // With large text the page is long anyway, so the track keeps its full size.
+            trackHeight: typeSize.isAccessibilitySize ? 330 : min(340, max(240, room))
+        )
+    }
+
+    // MARK: Parts
+
+    private func page(_ layout: Layout) -> some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 0) {
-                hero
+                if let hero { top(hero, layout) }
                 if isRaceDay {
-                    SectionHeading(title: "Your \(RaceTime.weekday(now))")
-                    TodayTimelineCard(races: todaysRaces, now: now)
+                    TodayTimeline(races: todaysRaces, now: now, width: layout.width, selectedID: hero?.id) { select($0, layout) }
+                        .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { timelineHeight = $0 }
                 } else if !missed.isEmpty {
-                    SectionHeading(title: "What you missed")
+                    SectionHeading(title: "What you missed", top: 0)
                     MissedCard(races: missed)
                 }
-                if !comingUp.isEmpty {
-                    SectionHeading(title: isRaceDay ? "Coming up" : "After that", actionTitle: "See Schedule") {
+                if !nextDays.isEmpty {
+                    SectionHeading(title: "Coming up", actionTitle: "See Schedule", actionWeight: .regular, top: 24) {
                         app.shell.showSchedule()
                     }
-                    PosterRow(races: comingUp)
+                    ComingUp(days: nextDays, now: now)
                 }
                 if let story = app.library.news?.lead {
-                    SectionHeading(title: "Top story", actionTitle: "All News") { app.shell.select(.news) }
-                    StoryCard(article: story)
+                    SectionHeading(title: "Worth reading", actionTitle: "All News", actionWeight: .regular, top: 36) {
+                        app.shell.select(.news)
+                    }
+                    WorthReading(lead: story, headlines: headlines)
                 }
             }
+            // The bar takes up space in the scroll view, but the page starts beside it.
+            .padding(.top, 4 - Self.barHeight)
             .padding(.bottom, 24)
             .pageBackground()
         }
-        .background(Color(.appBackground))
-        .pageHeader("Today", subtitle: RaceTime.fullDay(now)) { ProfileButton() }
-    }
-
-    @ViewBuilder
-    private var hero: some View {
-        if let weekend = app.liveWeekends.first, let live = app.live.snapshot(weekend.id) {
-            LiveHero(weekend: weekend, live: live)
-        } else if let nextRace {
-            NextRaceHero(weekend: nextRace)
+        .onScrollGeometryChange(for: CGFloat.self) { geometry in
+            geometry.contentOffset.y + geometry.contentInsets.top
+        } action: { _, y in
+            scroll.update(y)
         }
+        // Only here for the system's soft edge. The bar itself is above the page, so it stays sharp.
+        .safeAreaBar(edge: .top, spacing: 0) {
+            Color.clear.frame(height: Self.barHeight).allowsHitTesting(false)
+        }
+        .scrollPosition($position)
+        .scrollEdgeEffectStyle(.soft, for: .top)
+        .scrollEdgeEffectHidden(scroll.isAtRest, for: .top)
     }
-}
 
-// MARK: - Heroes
-
-private struct LiveHero: View {
-    let weekend: RaceWeekend
-    let live: LiveSnapshot
-    @Environment(AppModel.self) private var app
-
-    var body: some View {
-        let track = weekend.trackKey(in: "today")
-        Button {
-            app.open(weekend, from: track)
-        } label: {
+    /// The name, the rows and the place of the track.
+    private func top(_ weekend: RaceWeekend, _ layout: Layout) -> some View {
+        let isLarge = typeSize.isAccessibilitySize
+        let picture = layout.picture(TodayTrackImage(weekend, library: app.library))
+        return ZStack(alignment: .top) {
             VStack(spacing: 0) {
-                if let image = weekend.circuitImage {
-                    CircuitWithCars(
-                        imageName: image,
-                        path: app.library.path(forImage: image),
-                        cars: live.cars,
-                        lapSeconds: live.race.lapSeconds,
-                        leaderFraction: live.race.leaderFraction,
-                        start: app.live.carStart,
-                        big: 22,
-                        small: 9,
-                        label: "\(weekend.venueShort ?? weekend.title), \(live.cars.count) cars on track",
-                        trackKey: track
-                    )
-                    .padding(.horizontal, -Theme.circuitBleed)
-                    .padding(.top, -app.library.heroTrim(forImage: image).top)
-                    .padding(.bottom, -app.library.heroTrim(forImage: image).bottom)
-                } else {
-                    CircuitHero(name: nil, series: weekend.series).padding(.vertical, 24)
+                TodayHeader(
+                    weekend: weekend, rowHeight: rowHeight, dock: isLarge ? nil : layout.dock(picture),
+                    scroll: scroll, onMeasure: { infoHeight = $0 }
+                )
+                Button {
+                    app.open(weekend)
+                } label: {
+                    Group {
+                        // The track itself is drawn on top of the page, so it can stay behind when the page scrolls.
+                        if isLarge { HeroTrack(weekend: weekend, layout: picture).padding(.top, picture.margin) } else { Color.clear }
+                    }
+                    .frame(width: picture.box.width, height: picture.height, alignment: .top)
+                    .contentShape(Rectangle())
                 }
-                panel
+                .buttonStyle(.plain)
+                .accessibilityLabel("Track, \(weekend.venueShort ?? weekend.title)")
+                .accessibilityHint(app.todayRace(weekend).hint)
+                .padding(.top, isLarge ? 12 : -1)
             }
+            .id(weekend.id)
+            .transition(.raceSwitch)
         }
-        .buttonStyle(.pressable)
-        .accessibilityHint("Opens the live race")
+        .padding(.bottom, isLarge ? 28 : 11)
     }
 
-    private var panel: some View {
-        VStack(alignment: .leading, spacing: 0) {
-            SplitRow {
-                Text(weekend.title)
-                    .font(.title2.bold())
-                    .foregroundStyle(Color(.ink))
-                    .multilineTextAlignment(.leading)
-            } trailing: {
-                LiveBadge()
-            }
-            SplitRow {
-                Text(live.progress)
-            } trailing: {
-                Text(live.remaining)
-            }
-            .font(.subheadline.weight(.medium))
-            .monospacedDigit()
-            .foregroundStyle(Color(.inkSecondary))
-            .padding(.top, 12)
-            ProgressTicks(done: live.ticksDone, total: live.tickCount, size: .panel, label: live.progress)
-                .accessibilityHidden(true)
-                .padding(.top, 5)
-                .padding(.bottom, 14)
-            ForEach(Array(live.cars.prefix(3).enumerated()), id: \.element.id) { index, car in
-                Hairline()
-                row(car, position: index + 1)
-            }
+    /// The small bar, and the track that ends up in it. Touches on the track go through to the page.
+    private func docked(_ weekend: RaceWeekend, _ layout: Layout) -> some View {
+        let picture = layout.picture(TodayTrackImage(weekend, library: app.library))
+        let dock = layout.dock(picture)
+        return ZStack(alignment: .topLeading) {
+            TodayBar(weekend: weekend, dock: dock, scroll: scroll, maxWidth: layout.width - 2 * Theme.margin - 52)
+                .padding(.leading, Theme.margin)
+                .zIndex(1)
+            HeroTrack(weekend: weekend, layout: picture)
+                .modifier(HeroPlacement(dock: dock, scroll: scroll))
+                .allowsHitTesting(false)
+                .id(weekend.id)
+                .transition(.raceSwitch)
         }
-        .padding(.horizontal, 20)
-        .padding(.top, 17)
-        .padding(.bottom, 11)
-        .materialPanel(radius: 32)
-        .padding(.horizontal, Theme.margin)
-    }
-
-    private func row(_ car: LiveCar, position: Int) -> some View {
-        let isHidden = app.privacy.hidesLive
-        let gap = position == 1 ? "Leader" : GapText.gap(car.gap)
-        return HStack(spacing: 0) {
-            Text("\(position)")
-                .font(.headline)
-                .foregroundStyle(Color(.inkSecondary))
-                .padding(.trailing, 6)
-                .frame(minWidth: 26, alignment: .leading)
-            SplitRow {
-                Text(car.name)
-                    .font(.headline)
-                    .foregroundStyle(Color(.ink))
-                    .blur(radius: isHidden ? 9 : 0)
-            } trailing: {
-                Text(gap)
-                    .font(.subheadline.weight(.medium))
-                    .monospacedDigit()
-                    .foregroundStyle(Color(.inkSecondary))
-            }
-        }
-        .frame(minHeight: 42.5)
-        .accessibilityElement()
-        .accessibilityLabel(isHidden ? "Position \(position), hidden" : "Position \(position), \(car.name), \(gap)")
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
     }
 }
 
-/// The next race, for a quiet day or before the first start on a race day.
-private struct NextRaceHero: View {
-    let weekend: RaceWeekend
-    @Environment(AppModel.self) private var app
-
-    var body: some View {
-        let track = weekend.trackKey(in: "today")
-        Button {
-            app.open(weekend, from: track)
-        } label: {
-            let trim = app.library.heroTrim(forImage: weekend.circuitImage)
-            VStack(spacing: weekend.circuitImage == nil ? 24 : 0) {
-                CircuitHero(name: weekend.circuitImage, series: weekend.series, trackKey: track)
-                    .padding(.top, weekend.circuitImage == nil ? 40 : -trim.top)
-                    .padding(.bottom, -trim.bottom)
-                TimelineView(.everyMinute) { _ in panel }
-            }
-        }
-        .buttonStyle(.pressable)
-        .accessibilityElement(children: .combine)
-        .accessibilityHint("Opens the race")
-    }
-
-    private var panel: some View {
-        VStack(alignment: .leading, spacing: 0) {
-            Text("Next race, \(weekend.series.label)")
-                .font(.subheadline.weight(.medium))
-                .foregroundStyle(Color(.inkSecondary))
-            Text(weekend.title)
-                .font(.title.bold())
-                .foregroundStyle(Color(.ink))
-                .multilineTextAlignment(.leading)
-                .padding(.top, 2)
-                .padding(.bottom, 11)
-            Hairline()
-            ViewThatFits(in: .horizontal) {
-                HStack {
-                    startText
-                    Spacer()
-                    countdownText
-                }
-                VStack(alignment: .leading, spacing: 4) {
-                    startText
-                    countdownText
-                }
-            }
-            .foregroundStyle(Color(.ink))
-            .padding(.vertical, 14)
-        }
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(.horizontal, 20)
-        .padding(.top, 16)
-        .padding(.bottom, 9)
-        .materialPanel(radius: 32)
-        .padding(.horizontal, Theme.margin)
-    }
-
-    private var startText: some View {
-        Text("\(RaceTime.weekday(weekend.raceStart)), \(RaceTime.time(weekend.raceStart))")
-            .font(.body.weight(.medium))
-            .monospacedDigit()
-    }
-
-    private var countdownText: some View {
-        Text("In \(RaceTime.countdown(from: app.now, to: weekend.raceStart))")
-            .font(.headline)
-            .monospacedDigit()
-    }
-}
-
-// MARK: - Cards
+// MARK: - What you missed
 
 private struct MissedCard: View {
     let races: [RaceWeekend]
@@ -294,68 +296,6 @@ private struct MissedCard: View {
         .padding(.horizontal, 18)
         .padding(.vertical, 6)
         .cardBackground(radius: 30)
-        .padding(.horizontal, Theme.margin)
-    }
-}
-
-private struct PosterRow: View {
-    let races: [RaceWeekend]
-    @Environment(AppModel.self) private var app
-
-    var body: some View {
-        ScrollView(.horizontal) {
-            HStack(spacing: 12) {
-                ForEach(races) { weekend in
-                    let track = weekend.trackKey(in: "poster")
-                    Button {
-                        app.open(weekend, from: track)
-                    } label: {
-                        RacePoster(weekend: weekend, trackKey: track)
-                    }
-                        .buttonStyle(.pressable)
-                }
-            }
-            .scrollTargetLayout()
-        }
-        .contentMargins(.horizontal, Theme.margin, for: .scrollContent)
-        .scrollTargetBehavior(.viewAligned)
-        .scrollIndicators(.hidden)
-        .scrollClipDisabled()
-    }
-}
-
-private struct StoryCard: View {
-    let article: Article
-    @Environment(\.dynamicTypeSize) private var typeSize
-    @Environment(AppModel.self) private var app
-
-    var body: some View {
-        let layout = typeSize.isAccessibilitySize
-            ? AnyLayout(VStackLayout(alignment: .leading, spacing: 12))
-            : AnyLayout(HStackLayout(spacing: 14))
-        Button {
-            app.shell.push(.article(id: article.id))
-        } label: {
-            layout {
-                CroppedPicture(name: article.image, pictureSize: 152, offset: CGSize(width: -30, height: -28))
-                    .frame(width: 104, height: 96)
-                    .clipShape(RoundedRectangle.card(21))
-                VStack(alignment: .leading, spacing: 4) {
-                    Text(article.title)
-                        .font(.headline)
-                        .foregroundStyle(Color(.ink))
-                    Text(article.shortByline)
-                        .font(.footnote)
-                        .foregroundStyle(Color(.inkSecondary))
-                }
-                .multilineTextAlignment(.leading)
-                .frame(maxWidth: .infinity, alignment: .leading)
-            }
-            .padding(10)
-            .cardBackground(radius: 30)
-        }
-        .buttonStyle(.pressable)
-        .accessibilityElement(children: .combine)
         .padding(.horizontal, Theme.margin)
     }
 }

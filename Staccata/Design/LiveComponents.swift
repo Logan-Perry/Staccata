@@ -5,27 +5,15 @@
 
 import SwiftUI
 
-/// A dot with a ring that grows and fades every two seconds.
-struct PulsingDot: View {
+/// A still dot that marks something live.
+struct LiveDot: View {
     var color = Color(.brandAccent)
     var size: CGFloat = 9
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
         Circle()
             .fill(color)
             .frame(width: size, height: size)
-            .background {
-                if !reduceMotion {
-                    KeyframeAnimator(initialValue: 0.0, repeating: true) { progress in
-                        Circle()
-                            .fill(color.opacity(0.45 * (1 - progress)))
-                            .padding(-7 * progress)
-                    } keyframes: { _ in
-                        CubicKeyframe(1, duration: 2)
-                    }
-                }
-            }
             .accessibilityHidden(true)
     }
 }
@@ -36,7 +24,7 @@ struct LiveBadge: View {
 
     var body: some View {
         HStack(spacing: 6) {
-            PulsingDot(color: .white, size: 7)
+            LiveDot(color: .white, size: 7)
             Text("Live")
                 .font(.footnote.weight(.semibold))
                 .foregroundStyle(.white)
@@ -53,17 +41,18 @@ struct LiveBadge: View {
 /// Upright bars that show how much of the race is done.
 struct ProgressTicks: View {
     enum Size {
-        case panel, page
+        case today, page
 
-        var barWidth: CGFloat { self == .panel ? 2 : 2.4 }
-        var height: CGFloat { self == .panel ? 10 : 12 }
-        var currentHeight: CGFloat { self == .panel ? 18 : 22 }
+        var barWidth: CGFloat { self == .today ? 2 : 2.4 }
+        var height: CGFloat { self == .today ? 7 : 12 }
+        var currentHeight: CGFloat { self == .today ? 13 : 22 }
     }
 
     let done: Int
     let total: Int
     let size: Size
     let label: String
+    var color = Color(.brandAccent)
 
     var body: some View {
         Canvas { context, canvasSize in
@@ -79,7 +68,7 @@ struct ProgressTicks: View {
                 )
                 context.fill(
                     Path(roundedRect: bar, cornerRadius: size.barWidth / 2),
-                    with: .color(Color(.brandAccent).opacity(index < done ? 1 : 0.26))
+                    with: .color(color.opacity(index < done ? 1 : 0.26))
                 )
             }
         }
@@ -119,43 +108,6 @@ extension Tyre {
     }
 }
 
-/// The spread at the finish: one stick per car, placed by its gap to the winner.
-struct GapSticks: View {
-    struct Style {
-        let firstHeight: CGFloat
-        let podiumHeight: CGFloat
-        let otherHeight: CGFloat
-        let firstColor: Color
-        let podiumColor: Color
-        let otherColor: Color
-        let baseline: Color
-    }
-
-    let gaps: [Double]
-    let style: Style
-
-    var body: some View {
-        Canvas { context, size in
-            guard let largest = gaps.max(), largest > 0 else { return }
-            let baseline = CGRect(x: 0, y: size.height - 0.5, width: size.width, height: 0.5)
-            context.fill(Path(baseline), with: .color(style.baseline))
-            for (index, gap) in gaps.enumerated().reversed() {
-                let height = index == 0 ? style.firstHeight : index < 3 ? style.podiumHeight : style.otherHeight
-                let color = index == 0 ? style.firstColor : index < 3 ? style.podiumColor : style.otherColor
-                let stick = CGRect(
-                    x: gap / largest * (size.width - 3),
-                    y: size.height - 0.5 - height,
-                    width: 3,
-                    height: height
-                )
-                context.fill(Path(roundedRect: stick, cornerRadius: 1.5), with: .color(color))
-            }
-        }
-        .frame(height: style.firstHeight + 0.5)
-        .accessibilityHidden(true)
-    }
-}
-
 #Preview("Live pieces, light") { LiveComponentSamples() }
 #Preview("Live pieces, dark") { LiveComponentSamples().preferredColorScheme(.dark) }
 
@@ -163,18 +115,10 @@ private struct LiveComponentSamples: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 28) {
             LiveBadge()
-            PulsingDot()
-            ProgressTicks(done: 32, total: 71, size: .panel, label: "Lap 32 of 71")
+            LiveDot()
+            ProgressTicks(done: 32, total: 71, size: .today, label: "Lap 32 of 71")
             ProgressTicks(done: 70, total: 72, size: .page, label: "49 min left")
             HStack { TyreBadge(tyre: .medium); TyreBadge(tyre: .hard); TyreBadge(tyre: .soft) }
-            GapSticks(
-                gaps: [0, 6.3, 23.4, 24.3, 26.6, 49.2],
-                style: .init(
-                    firstHeight: 34, podiumHeight: 26, otherHeight: 16,
-                    firstColor: Color(.seriesF1), podiumColor: Color(.seriesF1),
-                    otherColor: Color(.inkTertiary), baseline: Color(.hairline)
-                )
-            )
         }
         .padding(20)
         .frame(maxWidth: .infinity, maxHeight: .infinity)

@@ -14,6 +14,8 @@ struct TrackIntro<Track: View>: View {
     let dimsTrack: Bool
     /// How far the next part of the page moves up when there are no facts to show.
     let bottomTuck: CGFloat
+    /// Extra space between the track and the line under it.
+    var bottomMargin: CGFloat = 0
     @ViewBuilder let track: Track
 
     private enum Phase: Equatable {
@@ -38,6 +40,8 @@ struct TrackIntro<Track: View>: View {
     private var facts: [RaceFact] {
         (app.library.detail(for: weekend.id)?.facts ?? []).filter { ["Lap length", "Corners"].contains($0.label) }
     }
+
+    private var showsFacts: Bool { weekend.circuitImage != nil && !facts.isEmpty }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
@@ -64,12 +68,13 @@ struct TrackIntro<Track: View>: View {
                         ))
                     }
                 }
-            if weekend.circuitImage != nil, !facts.isEmpty {
+            // The empty space in the picture is taken off the track. A line of text is too low to give that much.
+            .padding(.bottom, showsFacts ? bottomMargin - app.library.heroTrim(forImage: weekend.circuitImage).bottom : 0)
+            if showsFacts {
                 factLine
                     .opacity(current == .done ? 1 : 0)
                     .offset(y: current == .done ? 0 : 6)
-                    .padding(.top, -app.library.heroTrim(forImage: weekend.circuitImage).bottom)
-                    .padding(.bottom, 8)
+                    .padding(.bottom, 14)
             } else {
                 Color.clear.frame(height: 0).padding(.bottom, -bottomTuck)
             }

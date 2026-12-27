@@ -1,0 +1,10 @@
+{
+ "note": "Nashville was planned for Sunday, July 19 at 5:30 PM ET. Rain moved it to Monday, July 20 at 3:00 PM ET. The demo clock is June 28, before that happened, so the app should show the planned time. Use afterRainDelay if the clock ever moves past July 19.",
+ "id": "indycar-2026-nashville-race",
+ "startET": "2026-07-19T17:30:00-04:00",
+ "afterRainDelay": {
+  "startET": "2026-07-20T15:00:00-04:00",
+  "lastDay": "2026-07-20",
+  "raceEndET": "2026-07-20T17:30:00-04:00"
+ }
+}

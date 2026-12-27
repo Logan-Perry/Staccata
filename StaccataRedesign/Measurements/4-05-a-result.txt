@@ -1,0 +1,79 @@
+SHAPES
+x	y	width	height	corner radius	fill
+138	11	126	37	19	rgb(0, 0, 0)
+16	60	44	44	22	rgba(255, 255, 255, 0.46)
+338	60	48	44	22	rgba(255, 255, 255, 0.46)
+0	500	402	874	38	Card
+16	614	370	40	20	SurfaceFill
+19	617	182	34	17	Card
+20	679	28	28	14	Card
+20	741	28	28	14	Card
+20	803	28	28	14	Card
+16	904	370	322	34	AppBackground
+16	1292	180	140	26	AppBackground
+206	1292	180	140	26	AppBackground
+16	1442	180	140	26	AppBackground
+206	1442	180	140	26	AppBackground
+20	1657	28	28	14	Card
+20	1719	28	28	14	Card
+20	1781	28	28	14	Card
+
+TEXT
+x	y	width	height	size weight	color	text
+20	517	178	54	44 650	Ink	Antonelli
+326	534	56	34	28 650	Ink	6.3s
+20	571	215	20	17 400	InkSecondary	Won the Monaco Grand Prix
+334	571	48	20	17 400	InkSecondary	ahead
+65	624	91	19	15 600	Ink	Leaderboard
+273	624	38	19	15 600	Ink	Story
+62	674	69	20	17 600	Ink	Antonelli
+306	674	76	20	17 600	Ink	2:23:31.2
+29	683	10	19	15 600	rgb(20, 17, 14)	1
+62	695	151	19	15 400	InkSecondary	Mercedes, started 1st
+317	695	65	19	15 400	InkSecondary	25 points
+62	736	70	20	17 600	Ink	Hamilton
+337	736	45	20	17 600	Ink	+6.3s
+29	745	10	19	15 600	rgb(20, 17, 14)	2
+62	757	129	19	15 400	InkSecondary	Ferrari, started 3rd
+317	757	65	19	15 400	InkSecondary	18 points
+62	798	52	20	17 600	Ink	Hadjar
+327	798	56	20	17 600	Ink	+23.4s
+29	807	10	19	15 600	rgb(20, 17, 14)	3
+62	819	139	19	15 400	InkSecondary	Red Bull, started 5th
+317	819	65	19	15 400	InkSecondary	15 points
+20	862	105	20	17 600	Ink	All 22 drivers
+36	921	128	26	22 650	Ink	How he won
+36	965	157	20	17 600	Ink	Fastest in qualifying
+36	987	262	19	15 400	InkSecondary	He started first with a lap of 1:12.051.
+36	1032	113	20	17 600	Ink	Led all 78 laps
+36	1054	308	19	15 400	InkSecondary	And set the fastest lap of the race, 1:13.481.
+36	1099	161	20	17 600	Ink	Won by 6.3 seconds
+36	1121	266	19	15 400	InkSecondary	Ahead of Lewis Hamilton in the Ferrari.
+36	1166	139	20	17 600	Ink	Five wins in a row
+36	1188	313	19	15 400	InkSecondary	And at 19, the youngest Monaco winner ever.
+20	1253	115	26	22 650	Ink	At a glance
+57	1306	33	19	15 400	InkSecondary	Laps
+247	1306	88	19	15 400	InkSecondary	Interruptions
+222	1339	135	26	22 650	Ink	2 safety cars
+32	1349	27	26	22 650	Ink	78
+222	1378	93	39	15 400	InkSecondary	1 red flag, 40 minutes
+32	1398	67	19	15 400	InkSecondary	260.3 km
+57	1456	58	19	15 400	InkSecondary	Finished
+247	1456	93	19	15 400	InkSecondary	Biggest climb
+32	1499	87	26	22 650	Ink	15 of 22
+222	1499	72	26	22 650	Ink	Alonso
+32	1548	61	19	15 400	InkSecondary	7 did not
+222	1548	124	19	15 400	InkSecondary	From 21st to 10th
+20	1609	207	26	22 650	Ink	Points after Monaco
+350	1652	32	20	17 600	Ink	156
+29	1661	10	19	15 600	rgb(20, 17, 14)	1
+62	1662	69	20	17 600	Ink	Antonelli
+340	1673	42	19	15 400	InkSecondary	points
+361	1714	21	20	17 600	Ink	90
+29	1723	10	19	15 600	rgb(20, 17, 14)	2
+62	1724	70	20	17 600	Ink	Hamilton
+312	1735	70	19	15 400	InkSecondary	66 behind
+361	1776	21	20	17 600	Ink	88
+29	1785	10	19	15 600	rgb(20, 17, 14)	3
+62	1786	56	20	17 600	Ink	Russell
+312	1797	70	19	15 400	InkSecondary	68 behind

@@ -1,0 +1,44 @@
+SHAPES
+x	y	width	height	corner radius	fill
+138	11	126	37	19	rgb(0, 0, 0)
+16	60	44	44	22	rgba(255, 255, 255, 0.46)
+338	60	48	44	22	rgba(255, 255, 255, 0.46)
+0	500	402	874	38	Card
+16	614	370	40	20	SurfaceFill
+292	617	91	34	17	Card
+16	910	370	198	34	AppBackground
+
+TEXT
+x	y	width	height	size weight	color	text
+20	517	153	54	44 650	Ink	Sunday
+286	534	96	34	28 650	Ink	3 races
+20	571	64	20	17 400	InkSecondary	June 28
+311	571	71	20	17 400	InkSecondary	2 on now
+51	624	28	19	15 600	Ink	Thu
+147	624	18	19	15 600	Ink	Fri
+235	624	23	19	15 600	Ink	Sat
+324	624	28	19	15 600	Ink	Sun
+66	674	30	20	17 600	Ink	Spa
+328	674	54	20	17 600	Ink	49 min
+66	695	99	19	15 400	InkSecondary	Race, live now
+347	695	35	19	15 400	InkSecondary	to go
+66	736	56	20	17 600	Ink	Austria
+328	736	54	20	17 600	Ink	Lap 32
+66	757	99	19	15 400	InkSecondary	Race, live now
+345	757	37	19	15 400	InkSecondary	of 71
+66	798	71	20	17 600	Ink	The Glen
+305	798	77	20	17 600	Ink	12:10 PM
+66	819	123	19	15 400	InkSecondary	Race, on Peacock
+332	819	50	19	15 400	InkSecondary	to 6:10
+20	873	119	26	22 650	Ink	By the hour
+114	932	56	20	17 600	Ink	Austria
+219	932	147	20	17 400	InkSecondary	Ends around 10:30
+114	976	30	20	17 600	Ink	Spa
+277	976	89	20	17 400	InkSecondary	Ends 10:30
+156	1015	71	20	17 600	Ink	The Glen
+290	1015	76	20	17 400	InkSecondary	12:10 PM
+135	1074	37	19	15 400	InkSecondary	Noon
+209	1074	10	19	15 400	InkSecondary	2
+274	1074	10	19	15 400	InkSecondary	4
+326	1074	36	19	15 400	InkSecondary	6 PM
+57	1074	32	19	15 600	Ink	Now

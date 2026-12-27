@@ -33,7 +33,9 @@ struct SplitRow<Leading: View, Trailing: View>: View {
 struct SectionHeading: View {
     let title: String
     var actionTitle: String?
+    var actionWeight: Font.Weight = .medium
     var top: CGFloat = 30
+    var bottom: CGFloat = 12
     var action: () -> Void = {}
 
     var body: some View {
@@ -46,19 +48,19 @@ struct SectionHeading: View {
             if let actionTitle {
                 Button(action: action) {
                     Text(actionTitle)
-                        .font(.subheadline.weight(.medium))
+                        .font(.subheadline.weight(actionWeight))
                         .foregroundStyle(Color(.brandAccent))
-                        .padding(.vertical, 12)
+                        .padding(.vertical, 13)
                         .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
                 // Keeps the 44 pt hit area without changing the heading's height.
-                .padding(.vertical, -12)
+                .padding(.vertical, -13)
             }
         }
         .padding(.horizontal, Theme.textMargin)
         .padding(.top, top)
-        .padding(.bottom, 12)
+        .padding(.bottom, bottom)
     }
 }
 
@@ -105,89 +107,33 @@ struct WatchRow: View {
 struct MainButtonLabel: View {
     let title: String
     var systemImage: String?
+    /// Turns the button gray, with a checkmark that draws itself in place of the picture.
     var isDone = false
     var height: CGFloat = 54
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
         HStack(spacing: 10) {
             if let systemImage {
-                Image(systemName: systemImage)
-                    .contentTransition(.symbolEffect(.replace))
+                ZStack {
+                    Image(systemName: systemImage)
+                        .opacity(isDone ? 0 : 1)
+                        .scaleEffect(isDone && !reduceMotion ? 0.6 : 1)
+                    Image(systemName: "checkmark")
+                        // Slow enough to still be drawing once the red has faded.
+                        .symbolEffect(.drawOn, options: .speed(0.55), isActive: !isDone && !reduceMotion)
+                        // There at once to be drawn, and gone quickly.
+                        .animation(isDone && !reduceMotion ? nil : .easeOut(duration: 0.12)) { $0.opacity(isDone ? 1 : 0) }
+                }
             }
-            Text(title)
+            Text(title).contentTransition(.opacity)
         }
         .font(.headline)
         .foregroundStyle(isDone ? Color(.ink) : .white)
         .frame(maxWidth: .infinity, minHeight: height)
         .background(isDone ? Color(.surfaceFill) : Color(.brandRed), in: .capsule)
-        .modifier(OptionalRim(isOn: !isDone))
-    }
-
-    private struct OptionalRim: ViewModifier {
-        let isOn: Bool
-
-        func body(content: Content) -> some View {
-            if isOn { content.lightRim(in: Capsule()) } else { content }
-        }
-    }
-}
-
-/// A race card in the sideways "Coming up" row.
-struct RacePoster: View {
-    let weekend: RaceWeekend
-    var trackKey: String?
-
-    var body: some View {
-        VStack(alignment: .leading, spacing: 2) {
-            if let venue = weekend.venueShort {
-                Text(venue)
-                    .font(.subheadline.weight(.medium))
-            }
-            Text(weekend.title)
-                .font(.title3.bold())
-                .lineLimit(2)
-                .minimumScaleFactor(0.8)
-            Spacer(minLength: 0)
-            Text(RaceTime.shortDay(weekend.raceStart))
-                .font(.subheadline.weight(.semibold))
-        }
-        .foregroundStyle(weekend.series.onColor)
-        .padding(.horizontal, 18)
-        .padding(.top, 15)
-        .padding(.bottom, 15)
-        .frame(width: 236, alignment: .leading)
-        .frame(minHeight: 276)
-        .background {
-            Group {
-                if let image = weekend.circuitImage {
-                    CircuitPicture(name: image, series: weekend.series, width: 255, trackKey: trackKey)
-                } else {
-                    SeriesMark(series: weekend.series, size: 72, color: weekend.series.onColor)
-                }
-            }
-            .offset(y: 16.5)
-        }
-        .seriesCard(weekend.series, radius: 30)
-        .accessibilityElement(children: .combine)
-    }
-}
-
-/// The brake picture cropped to a rounded tile.
-struct CroppedPicture: View {
-    let name: String
-    let pictureSize: CGFloat
-    let offset: CGSize
-
-    var body: some View {
-        Color.black
-            .overlay(alignment: .topLeading) {
-                Image(name)
-                    .resizable()
-                    .frame(width: pictureSize, height: pictureSize)
-                    .offset(offset)
-            }
-            .clipped()
-            .accessibilityHidden(true)
+        .overlay { Color.clear.lightRim(in: Capsule()).opacity(isDone ? 0 : 1) }
+        .animation(.easeOut(duration: 0.25), value: isDone)
     }
 }
 
@@ -252,7 +198,7 @@ private struct SharedRowSamples: View {
                 WatchRow(link: WatchLink(name: "Apple TV", url: url))
             }
             MainButtonLabel(title: "Remind Me", systemImage: "bell").padding(.horizontal)
-            MainButtonLabel(title: "Reminder Set", systemImage: "checkmark", isDone: true).padding(.horizontal)
+            MainButtonLabel(title: "Reminder Set", systemImage: "bell", isDone: true).padding(.horizontal)
         }
         .frame(maxHeight: .infinity)
         .pageBackground()

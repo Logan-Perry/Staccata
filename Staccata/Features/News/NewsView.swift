@@ -5,165 +5,115 @@
 
 import SwiftUI
 
-/// The News tab: Staccata's own story, and headlines from elsewhere.
+/// The News tab: a helmet for every series, Staccata's own story, and headlines from elsewhere.
 struct NewsView: View {
     /// `nil` shows everything.
     @State private var series: Series?
+    @State private var scroll = TodayScroll()
+    @State private var position = ScrollPosition(edge: .top)
     @Environment(AppModel.self) private var app
+    @Environment(\.dynamicTypeSize) private var typeSize
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
-    /// The chosen filter, unless that series is no longer followed.
-    private var filter: Series? { series.flatMap { app.settings.follows($0) ? $0 : nil } }
+    /// The space at the top that the system's soft edge covers.
+    private static let barHeight: CGFloat = 44
+    /// Where the row of helmets rests, below the safe area.
+    private static let shelfTop: CGFloat = 64
 
-    private var headlines: [Headline] {
-        app.headlines.filter { filter == nil || $0.series == filter }
+    /// The followed series. One alone needs no row to choose from.
+    private var filters: [NewsFilter] {
+        let followed = (app.library.news?.filters ?? []).filter { app.settings.follows($0.series) }
+        return followed.count > 1 ? followed : []
     }
 
+    /// The chosen series, unless it is no longer followed.
+    private var filter: NewsFilter? { filters.first { $0.series == series } }
+
+    private var isLarge: Bool { typeSize.isAccessibilitySize }
+
     var body: some View {
-        ScrollView {
-            VStack(alignment: .leading, spacing: 0) {
-                filters
-                if filter == nil, let story = app.library.news?.lead {
-                    Button {
-                        app.shell.push(.article(id: story.id))
-                    } label: {
-                        LeadStory(article: story)
+        GeometryReader { proxy in
+            let width = min(proxy.size.width, 500)
+            // Everything here is measured from the safe area.
+            let dock = ShelfDock(safeTop: 0, width: width, restTop: Self.shelfTop, count: filters.count)
+            page(width: width, height: proxy.size.height, dock: dock)
+                .overlay(alignment: .topLeading) { NewsTitle(scroll: scroll) }
+                .overlay(alignment: .top) {
+                    if !filters.isEmpty, !isLarge {
+                        ShelfHelmets(filters: filters, chosen: filter?.series, dock: dock, scroll: scroll)
+                            .frame(width: width)
                     }
-                    .buttonStyle(.pressable)
-                    .padding(.horizontal, Theme.margin)
-                    .padding(.top, 13)
                 }
-                SectionHeading(title: "Latest", top: filter == nil ? 27 : 28)
-                if headlines.isEmpty {
-                    EmptyNote(text: "No headlines right now.")
-                }
-                VStack(spacing: 10) {
-                    ForEach(headlines) { HeadlineCard(headline: $0) }
-                }
-                .padding(.horizontal, Theme.margin)
-            }
-            .padding(.bottom, 24)
-            .pageBackground()
+                .overlay(alignment: .topTrailing) { NewsProfileButton(scroll: scroll) }
         }
-        .tabBarExpandsAtTop()
-        .pageHeader("News") { ProfileButton() }
-        .background(Color(.appBackground))
+        .background(Color(.appBackground).ignoresSafeArea())
+        .navigationTitle("News")
+        .navigationBarTitleDisplayMode(.inline)
+        .toolbarVisibility(.hidden, for: .navigationBar)
         .sensoryFeedback(.selection, trigger: series)
     }
 
-    private var filters: some View {
-        ScrollView(.horizontal) {
-            HStack(spacing: 8) {
-                ForEach(app.library.news?.filters ?? []) { item in
-                    if item.series.map(app.settings.follows) ?? true {
-                        filterButton(item)
-                    }
+    private func page(width: CGFloat, height: CGFloat, dock: ShelfDock) -> some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 0) {
+                if isLarge, !filters.isEmpty {
+                    LargeShelf(filters: filters, chosen: filter?.series, onChoose: choose)
+                } else if !filters.isEmpty {
+                    Color.clear
+                        .frame(height: ShelfDock.restHeight)
+                        .overlay(alignment: .topLeading) {
+                            ShelfButtons(filters: filters, chosen: filter?.series, dock: dock, scroll: scroll, onChoose: choose)
+                        }
+                        // Over the stories that scroll under the small bar.
+                        .zIndex(1)
+                }
+                ZStack(alignment: .topLeading) {
+                    NewsStories(filter: filter, width: width) { choose(nil) }
+                        .id(filter?.series)
+                        .transition(.raceSwitch)
                 }
             }
+            .padding(.top, (filters.isEmpty ? Self.shelfTop - 12 : Self.shelfTop) - Self.barHeight)
+            .padding(.bottom, 24)
+            // Always long enough to keep the helmets in the bar when a series has only a few stories.
+            .frame(minHeight: height - Self.barHeight + ShelfDock.end, alignment: .top)
+            .pageBackground()
         }
-        .contentMargins(.horizontal, Theme.margin, for: .scrollContent)
-        .scrollIndicators(.hidden)
-        .padding(.top, 5 + PageHeader.drop)
+        .onScrollGeometryChange(for: CGFloat.self) { geometry in
+            geometry.contentOffset.y + geometry.contentInsets.top
+        } action: { _, y in
+            scroll.update(y)
+        }
+        .scrollPosition($position)
+        // Only here for the system's soft edge. The helmets are above the page, so they stay sharp.
+        .safeAreaBar(edge: .top, spacing: 0) {
+            Color.clear.frame(height: Self.barHeight).allowsHitTesting(false)
+        }
+        .scrollEdgeEffectStyle(.soft, for: .top)
+        .scrollEdgeEffectHidden(scroll.isAtRest, for: .top)
+        .tabBarExpandsAtTop()
     }
 
-    private func filterButton(_ item: NewsFilter) -> some View {
-        let isChosen = item.series == filter
-        return Button {
-            series = item.series
-        } label: {
-            Text(item.label)
-                .font(.subheadline.weight(.semibold))
-                .foregroundStyle(isChosen ? Color(.appBackground) : Color(.ink))
-                .padding(.horizontal, 16)
-                .frame(minHeight: 38)
-                .background(isChosen ? Color(.ink) : Color(.surfaceFill), in: .capsule)
-                .padding(.vertical, 3)
-                .contentShape(Rectangle())
+    /// Choosing the chosen series again shows everything.
+    private func choose(_ newSeries: Series?) {
+        // The helmets stay in the bar, and the new top story comes into view.
+        if !isLarge, scroll.y > ShelfDock.end { position.scrollTo(y: ShelfDock.end) }
+        withAnimation(.easeOut(duration: reduceMotion ? 0.2 : 0.28)) {
+            series = newSeries == filter?.series ? nil : newSeries
         }
-        .buttonStyle(.pressable)
-        .accessibilityAddTraits(isChosen ? .isSelected : [])
     }
 }
 
-private struct LeadStory: View {
-    let article: Article
+struct EmptyNews: View {
+    let series: String
 
-    var body: some View {
-        VStack(alignment: .leading, spacing: 3) {
-            Text(article.byline)
-                .font(.subheadline.weight(.medium))
-            Text(article.title)
-                .font(.title.bold())
-                .frame(maxWidth: 290, alignment: .leading)
-        }
-        .foregroundStyle(.white)
-        .multilineTextAlignment(.leading)
-        .padding(.horizontal, 20)
-        .padding(.top, 190)
-        .padding(.bottom, 18)
-        .frame(maxWidth: .infinity, minHeight: 392, alignment: .bottomLeading)
-        .background(alignment: .bottom) {
-            LinearGradient(colors: [.clear, .black.opacity(0.86)], startPoint: .top, endPoint: .bottom)
-                .frame(height: 210)
-        }
-        .background { CroppedPicture(name: article.image, pictureSize: 480, offset: CGSize(width: -66, height: -62)) }
-        .clipShape(RoundedRectangle.card(34))
-        .lightRim(in: RoundedRectangle.card(34))
-        .accessibilityElement(children: .combine)
-    }
-}
-
-/// A story from another publisher. Opens in the browser.
-private struct HeadlineCard: View {
-    let headline: Headline
-    @Environment(\.openURL) private var openURL
-    @Environment(\.dynamicTypeSize) private var typeSize
-
-    /// "Yesterday" follows a comma, so it starts with a small letter. Days and months keep theirs.
-    private var when: String {
-        ["Yesterday", "Today"].contains(headline.when) ? headline.when.lowercased() : headline.when
-    }
-
-    var body: some View {
-        let layout = typeSize.isAccessibilitySize
-            ? AnyLayout(VStackLayout(alignment: .leading, spacing: 12))
-            : AnyLayout(HStackLayout(spacing: 14))
-        Button {
-            openURL(headline.url)
-        } label: {
-            layout {
-                headline.series.color
-                    .overlay {
-                        CircuitPicture(name: headline.image, series: headline.series, width: 112)
-                    }
-                    .frame(width: 104, height: 84)
-                    .clipShape(RoundedRectangle.card(20))
-                VStack(alignment: .leading, spacing: 5) {
-                    Text(headline.title)
-                        .font(.headline)
-                        .foregroundStyle(Color(.ink))
-                    HStack(spacing: 5) {
-                        Text("\(headline.source), \(when)")
-                        Image(systemName: "arrow.up.right")
-                            .font(.caption2.weight(.semibold))
-                    }
-                    .font(.footnote)
-                    .foregroundStyle(Color(.inkSecondary))
-                }
-                .multilineTextAlignment(.leading)
-                if !typeSize.isAccessibilitySize { Spacer(minLength: 8) }
-            }
-            .padding(10)
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .cardBackground(radius: 28)
-        }
-        .buttonStyle(.pressable)
-        .accessibilityLabel("\(headline.title), opens \(headline.source)")
-        .accessibilityAddTraits(.isLink)
-    }
+    var body: some View { EmptyNote(text: "No \(series) news right now.") }
 }
 
 #if DEBUG
 #Preview("News, light") { PreviewApp(tab: .news) }
 #Preview("News, dark") { PreviewApp(tab: .news).preferredColorScheme(.dark) }
+#Preview("Results hidden") { PreviewApp(tab: .news) { $0.privacy.isHiding = true } }
+#Preview("One series") { PreviewApp(tab: .news) { app in Series.allCases.dropFirst().forEach { app.settings.setFollowing($0, false) } } }
 #Preview("Largest text") { PreviewApp(tab: .news).dynamicTypeSize(.accessibility5) }
 #endif

@@ -6,60 +6,59 @@
 import SwiftUI
 import UIKit
 
-/// One finished race: the winner, the gaps at the flag and the finishing order.
+/// One finished race, told through the people who won it.
 ///
-/// The first time, all of it waits behind a button. Then the winner's number drops in and lands.
+/// The first time, all of it waits behind a button. Then the winner's helmet drops in and lands.
 struct ResultView: View {
     let result: RaceResult
     @Environment(AppModel.self) private var app
 
     private enum Stage: Equatable {
-        /// The number is falling, then the winner's name comes in, then the rest of the page.
+        /// The helmet is falling, then the winner's name comes in, then the rest of the page.
         case hidden, falling, landed, complete
     }
 
     @State private var reveal: Stage = .complete
     @State private var landings = 0
     @State private var impact = UIImpactFeedbackGenerator(style: .heavy)
+    @State private var scroll = TodayScroll()
+    @State private var position = ScrollPosition(edge: .top)
+    /// Measured, because the text at the top grows with the text size.
+    @State private var headerHeight = Self.headerMinHeight
+    /// Where the "Leaderboard" title is on the page.
+    @State private var leaderboardTop: CGFloat = 0
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.dynamicTypeSize) private var typeSize
+
+    /// The text at the top is at least this high, so the helmet sits at the same height in every race.
+    private static let headerMinHeight: CGFloat = 90
+    /// From the text at the top down to the middle of the helmet, and to the next heading.
+    private static let helmetMiddle: CGFloat = 106
+    private static let helmetSpace: CGFloat = 238
 
     private var stage: Stage { app.privacy.hides(result.id) ? .hidden : reveal }
+    private var isNamed: Bool { stage == .landed || stage == .complete }
+    private var helmet: WinnerHelmet { WinnerHelmet(series: result.series, drivers: result.driversInCar) }
 
     var body: some View {
-        ScrollView {
-            VStack(alignment: .leading, spacing: 0) {
-                MarkHeader(series: result.series, line: "\(result.seriesLabel), \(result.date)", title: result.title)
-                    .zIndex(1)
-                number
-                    .padding(.top, -39)
-                    // Falls in front of the title.
-                    .zIndex(2)
-                winner
-                    .padding(.top, -3)
-                if stage == .landed || stage == .complete {
-                    Group {
-                        if let gaps = result.knownGaps { FlagCard(result: result, gaps: gaps).padding(.top, 20) }
-                        SectionHeading(title: result.listTitle, top: 28)
-                        FinishersCard(result: result)
-                        if let retired = result.didNotFinish, !retired.isEmpty {
-                            SectionHeading(title: "Did not finish", top: 28)
-                            Text(retired)
-                                .font(.body)
-                                .lineSpacing(3)
-                                .foregroundStyle(Color(.inkSecondary))
-                                .padding(.horizontal, Theme.textMargin)
-                        }
+        GeometryReader { proxy in
+            let width = min(proxy.size.width, 500)
+            page
+                .overlay(alignment: .top) {
+                    if !typeSize.isAccessibilitySize {
+                        docked(safeTop: proxy.safeAreaInsets.top, width: width)
                     }
-                    .opacity(stage == .complete ? 1 : 0)
-                    .accessibilityHidden(stage != .complete)
                 }
-            }
-            .padding(.bottom, 24)
-            .pageBackground()
         }
-        .tabBarExpandsAtTop()
-        .background(Color(.appBackground))
-        .scrolledTitle(result.tileTitle, subtitle: stage != .complete ? result.date : "\(result.tileWinner) won")
+        .background(Color(.appBackground).ignoresSafeArea())
+        // Only names the race, also for the back button of a page on top. The winner stays out of it.
+        .navigationTitle(result.tileTitle)
+        .navigationBarTitleDisplayMode(.inline)
+        .toolbar(removing: .title)
+        // Keeps both in step, so nothing of the result shows for a moment when the reveal starts.
+        .onChange(of: app.privacy.hides(result.id), initial: true) { _, hides in
+            if hides { reveal = .hidden } else if reveal == .hidden { reveal = .complete }
+        }
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
                 RaceShareLink(title: result.title, url: nil, label: "Share this result")
@@ -67,37 +66,158 @@ struct ResultView: View {
         }
     }
 
-    // MARK: The reveal
+    // MARK: The page
 
-    /// A glow where the number will be, and the number itself, which starts out large and close.
-    /// The glow is the same for every winner, because even a very blurred number can be read.
-    private var number: some View {
-        let isHidden = stage == .hidden
-        return ZStack {
-            EllipticalGradient(
-                colors: [result.series.color.opacity(0.5), result.series.color.opacity(0.18), .clear],
-                endRadiusFraction: 0.44
-            )
-            .opacity(stage == .landed || stage == .complete ? 0 : 1)
-            picture
-                // Not quite zero, so the picture is loaded before it has to move.
-                .animation(.easeOut(duration: 0.12)) { $0.opacity(isHidden ? 0.001 : 1) }
-                .scaleEffect(isHidden && !reduceMotion ? 2.3 : 1)
-                .keyframeAnimator(initialValue: 1.0, trigger: landings) { content, scale in
-                    content.scaleEffect(scale)
-                } keyframes: { _ in
-                    // Gives a little under its own weight.
-                    CubicKeyframe(reduceMotion ? 1 : 0.94, duration: 0.06)
-                    SpringKeyframe(1, duration: 0.4, spring: .init(response: 0.28, dampingRatio: 0.55))
+    private var page: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 0) {
+                header
+                helmetPlace
+                if stage == .hidden {
+                    revealButton
+                } else if isNamed {
+                    sections
+                        .opacity(stage == .complete ? 1 : 0)
+                        .accessibilityHidden(stage != .complete)
                 }
+            }
+            .coordinateSpace(.named("result"))
+            .padding(.bottom, 24)
+            .pageBackground()
         }
-        .accessibilityHidden(true)
+        .onScrollGeometryChange(for: CGFloat.self) { geometry in
+            geometry.contentOffset.y + geometry.contentInsets.top
+        } action: { _, y in
+            scroll.update(y)
+        }
+        .scrollEdgeEffectStyle(.soft, for: .top)
+        .scrollPosition($position)
+        .tabBarExpandsAtTop()
     }
 
-    private var picture: some View {
-        Image(result.numberImage)
-            .resizable()
-            .aspectRatio(4 / 3, contentMode: .fit)
+    private var header: some View {
+        ZStack(alignment: .topLeading) {
+            if isNamed {
+                ResultHeader(name: result.winnerName, line: result.winLine, detail: result.winDetail)
+                    .transition(reduceMotion ? .opacity : .opacity.combined(with: .offset(y: 14)))
+            } else {
+                ResultHeader(name: result.title, line: result.seriesLabel, detail: result.date)
+                    .transition(.opacity)
+            }
+        }
+        .frame(maxWidth: .infinity, minHeight: Self.headerMinHeight, alignment: .topLeading)
+        .padding(.horizontal, Theme.textMargin)
+        .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { headerHeight = $0 }
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(isNamed ? spokenWinner : "\(result.title), \(result.seriesLabel), \(result.date)")
+        .accessibilityAddTraits(.isHeader)
+    }
+
+    /// "Kimi Antonelli, won the Monaco Grand Prix, Mercedes, June 7"
+    private var spokenWinner: String {
+        "\(result.winnerName), \(result.winLine.prefix(1).lowercased() + result.winLine.dropFirst()), \(result.winDetail)"
+    }
+
+    /// The space that the helmet rests in. With large text it is part of the page, and otherwise drawn on top.
+    private var helmetPlace: some View {
+        Color.clear
+            .frame(height: Self.helmetSpace)
+            .overlay {
+                GeometryReader { proxy in
+                    ZStack {
+                        glow
+                        if typeSize.isAccessibilitySize { fallingHelmet }
+                    }
+                    .position(x: proxy.size.width / 2, y: Self.helmetMiddle)
+                }
+            }
+            .accessibilityHidden(true)
+    }
+
+    private var sections: some View {
+        VStack(alignment: .leading, spacing: 0) {
+            SectionHeading(title: result.driversInCar > 1 ? "How they won" : "How he won", top: 0, bottom: 4)
+            ResultReasons(reasons: result.reasons)
+            SectionHeading(title: "Leaderboard", top: 34, bottom: 4)
+                .onGeometryChange(for: CGFloat.self) { $0.frame(in: .named("result")).minY } action: { leaderboardTop = $0 + 34 }
+            Leaderboard(result: result) {
+                // The title goes just under the small bar, unless it is still on the screen.
+                if scroll.y > leaderboardTop { position.scrollTo(y: leaderboardTop - 14) }
+            }
+            if !result.facts.isEmpty {
+                SectionHeading(title: "At a glance", top: 34, bottom: 12)
+                ResultFacts(facts: result.facts)
+            }
+            if !result.story.isEmpty {
+                SectionHeading(title: "How it happened", top: 34, bottom: 4)
+                ResultStory(moments: result.story)
+            }
+            if let title = result.pointsTitle, !result.pointsAfter.isEmpty {
+                SectionHeading(title: title, actionTitle: "Standings", actionWeight: .regular, top: 34, bottom: 4) {
+                    app.shell.showStandings(result.series)
+                }
+                ResultPoints(series: result.series, rows: result.pointsAfter)
+            }
+        }
+    }
+
+    // MARK: Scrolling
+
+    /// The helmet, and the small bar it ends up in.
+    private func docked(safeTop: CGFloat, width: CGFloat) -> some View {
+        let dock = HeroDock.pushedPage(
+            safeTop: safeTop, width: width, size: helmet.box.size,
+            pictureSpaceTop: headerHeight, middle: Self.helmetMiddle, textTop: Self.helmetSpace + 3
+        )
+        return DockedHero(
+            // Ends before the share button.
+            dock: dock, scroll: scroll, width: width, trailing: 68,
+            id: result.id, title: result.barTitle, detail: result.barDetail, showsBar: stage == .complete
+        ) {
+            withAnimation(.smooth(duration: 0.45)) { position.scrollTo(edge: .top) }
+        } picture: {
+            fallingHelmet
+        }
+    }
+
+    // MARK: The reveal
+
+    /// Where the helmet will be. The same for every winner of a series.
+    private var glow: some View {
+        EllipticalGradient(
+            colors: [result.series.color.opacity(0.5), result.series.color.opacity(0.18), .clear],
+            endRadiusFraction: 0.44
+        )
+        .frame(width: 362, height: 272)
+        .opacity(isNamed ? 0 : 1)
+    }
+
+    /// Starts out large and close, and then falls onto the page.
+    private var fallingHelmet: some View {
+        let isHidden = stage == .hidden
+        return HelmetPicture(helmet: helmet)
+            // Not quite zero, so the picture is loaded before it has to move.
+            .animation(.easeOut(duration: 0.12)) { $0.opacity(isHidden ? 0.001 : 1) }
+            .scaleEffect(isHidden && !reduceMotion ? 2.3 : 1)
+            .keyframeAnimator(initialValue: 1.0, trigger: landings) { content, scale in
+                content.scaleEffect(scale)
+            } keyframes: { _ in
+                // Gives a little under its own weight.
+                CubicKeyframe(reduceMotion ? 1 : 0.94, duration: 0.06)
+                SpringKeyframe(1, duration: 0.4, spring: .init(response: 0.28, dampingRatio: 0.55))
+            }
+            .accessibilityHidden(true)
+    }
+
+    private var revealButton: some View {
+        Button(action: revealResult) {
+            MainButtonLabel(title: "Reveal Result", systemImage: "eye", height: 50)
+        }
+        .buttonStyle(.pressable)
+        .padding(.horizontal, Theme.margin)
+        .padding(.top, 8)
+        .transition(.opacity.animation(.easeOut(duration: 0.12)))
+        .accessibilityHint("Shows who won \(result.title)")
     }
 
     private func revealResult() {
@@ -114,164 +234,79 @@ struct ResultView: View {
             impact.impactOccurred(intensity: 0.9)
             landings += 1
             withAnimation(.spring(response: 0.4, dampingFraction: 0.85)) { reveal = .landed }
-            AccessibilityNotification.Announcement("Winner, \(result.winner), \(result.winnerDetail)").post()
+            AccessibilityNotification.Announcement(spokenWinner).post()
             try? await Task.sleep(for: .seconds(0.3))
             withAnimation(.easeOut(duration: 0.45)) { reveal = .complete }
         }
     }
-
-    private var winner: some View {
-        VStack(alignment: .leading, spacing: 0) {
-            Text("Winner")
-                .font(.subheadline)
-                .foregroundStyle(Color(.inkSecondary))
-            ZStack(alignment: .topLeading) {
-                // Keeps the space while hidden, so nothing moves when the name comes in.
-                winnerName.hidden()
-                switch stage {
-                case .hidden:
-                    Button(action: revealResult) {
-                        MainButtonLabel(title: "Reveal Result", systemImage: "eye", isDone: false)
-                    }
-                    .buttonStyle(.pressable)
-                    // As wide as the cards, which stick out further than the text.
-                    .padding(.horizontal, Theme.margin - Theme.textMargin)
-                    .padding(.top, 10)
-                    .transition(.opacity.animation(.easeOut(duration: 0.12)))
-                    .accessibilityHint("Shows who won \(result.title)")
-                case .falling:
-                    EmptyView()
-                case .landed, .complete:
-                    winnerName
-                        .transition(reduceMotion ? .opacity : .opacity.combined(with: .offset(y: 14)))
-                }
-            }
-        }
-        .padding(.horizontal, Theme.textMargin)
-        .accessibilityElement(children: stage == .hidden ? .contain : .combine)
-    }
-
-    private var winnerName: some View {
-        VStack(alignment: .leading, spacing: 0) {
-            HeroText(result.winner)
-                .foregroundStyle(Color(.ink))
-            Text(result.winnerDetail)
-                .font(.body)
-                .foregroundStyle(Color(.inkSecondary))
-        }
-    }
 }
 
-private struct FlagCard: View {
-    let result: RaceResult
-    let gaps: [Double]
-
-    private static let words = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"]
-
-    /// "All 15 within 49.2s", with small numbers as words.
-    private var spread: String {
-        let count = gaps.count < Self.words.count ? Self.words[gaps.count] : "\(gaps.count)"
-        return "All \(count) within \(GapText.length(gaps.max() ?? 0))"
-    }
+/// The helmets of the winning car. As large as what is drawn, with the shadow running over the edges.
+private struct HelmetPicture: View {
+    let helmet: WinnerHelmet
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 19) {
-            ViewThatFits(in: .horizontal) {
-                HStack(alignment: .firstTextBaseline) { title; Spacer(minLength: 12); detail }
-                VStack(alignment: .leading, spacing: 2) { title; detail }
+        let box = helmet.box
+        Color.clear
+            .frame(width: box.width, height: box.height)
+            .overlay(alignment: .topLeading) {
+                Image(helmet.imageName)
+                    .resizable()
+                    .frame(width: WinnerHelmet.pictureSize.width, height: WinnerHelmet.pictureSize.height)
+                    .offset(x: -box.minX, y: -box.minY)
             }
-            GapSticks(
-                gaps: gaps,
-                style: .init(
-                    firstHeight: 34, podiumHeight: 26, otherHeight: 16,
-                    firstColor: result.series.color, podiumColor: result.series.color,
-                    otherColor: Color(.inkTertiary), baseline: Color(.hairline)
-                )
-            )
-        }
-        .padding(.horizontal, 20)
-        .padding(.top, 16)
-        .padding(.bottom, 18)
-        .cardBackground(radius: 30)
-        .padding(.horizontal, Theme.margin)
-        .accessibilityElement(children: .combine)
-    }
-
-    private var title: some View {
-        Text("At the flag").font(.headline).foregroundStyle(Color(.ink))
-    }
-
-    private var detail: some View {
-        Text(spread).font(.subheadline).monospacedDigit().foregroundStyle(Color(.inkSecondary))
     }
 }
 
-private struct FinishersCard: View {
-    let result: RaceResult
+/// The large name and the two lines under it. A name that is too long takes two lines and the place of the last one.
+private struct ResultHeader: View {
+    let name: String
+    let line: String
+    let detail: String
     @Environment(\.dynamicTypeSize) private var typeSize
 
+    /// Keeps "and de Vries" together.
+    private var unbrokenName: String {
+        ["and", "de", "van", "der", "von", "di", "da"].reduce(name) {
+            $0.replacingOccurrences(of: " \($1) ", with: " \($1)\u{00A0}")
+        }
+    }
+
     var body: some View {
-        VStack(spacing: 0) {
-            ForEach(result.finishers) { finisher in
-                if finisher != result.finishers.first { Hairline().padding(.leading, 40) }
-                row(finisher)
+        if typeSize.isAccessibilitySize {
+            text(font: .largeTitle, showsDetail: true)
+        } else {
+            ViewThatFits(in: .horizontal) {
+                text(font: .largeTitle, showsDetail: true).lineLimit(1).fixedSize(horizontal: true, vertical: false)
+                text(font: .title, showsDetail: false).fixedSize(horizontal: false, vertical: true)
             }
         }
-        .padding(.leading, 20)
-        .padding(.trailing, 18)
-        .padding(.vertical, 4)
-        .cardBackground(radius: 30)
-        .padding(.horizontal, Theme.margin)
     }
 
-    private func row(_ finisher: Finisher) -> some View {
-        HStack(spacing: 0) {
-            Text("\(finisher.position)")
-                .font(.title3.weight(.semibold))
-                .monospacedDigit()
-                .padding(.trailing, 8)
-                .frame(minWidth: 40, alignment: .leading)
-            VStack(alignment: .leading, spacing: 1) {
-                Text(finisher.name).font(.headline)
-                Text(finisher.team)
-                    .font(.footnote)
+    private func text(font: Font, showsDetail: Bool) -> some View {
+        VStack(alignment: .leading, spacing: 0) {
+            Text(unbrokenName)
+                .font(font.bold())
+                .foregroundStyle(Color(.ink))
+                .padding(.bottom, 2)
+            Text(line)
+                .font(.headline)
+                .foregroundStyle(Color(.ink))
+            if showsDetail {
+                Text(detail)
+                    .font(.subheadline)
                     .foregroundStyle(Color(.inkSecondary))
-                if typeSize.isAccessibilitySize { value(finisher) }
             }
-            Spacer(minLength: 8)
-            if !typeSize.isAccessibilitySize { value(finisher) }
         }
-        .foregroundStyle(Color(.ink))
-        .padding(.vertical, 4)
-        .frame(minHeight: 57.5)
-        .accessibilityElement(children: .ignore)
-        .accessibilityLabel(spokenText(finisher))
-    }
-
-    /// The winning time or laps for first place, and the gap for the rest when it is known.
-    private func valueText(_ finisher: Finisher) -> String? {
-        finisher.position == 1 ? result.winningTime : finisher.gapSeconds.map(GapText.gap)
-    }
-
-    @ViewBuilder
-    private func value(_ finisher: Finisher) -> some View {
-        if let text = valueText(finisher) {
-            Text(text)
-                .font(.body.weight(.medium))
-                .monospacedDigit()
-        }
-    }
-
-    private func spokenText(_ finisher: Finisher) -> String {
-        let start = "Position \(finisher.position), \(finisher.name), \(finisher.team)"
-        return valueText(finisher).map { "\(start), \($0)" } ?? start
+        .multilineTextAlignment(.leading)
     }
 }
 
 #if DEBUG
 #Preview("Monaco, light") { PreviewApp(tab: .results, route: .result(id: "monaco")) }
 #Preview("Monaco, dark") { PreviewApp(tab: .results, route: .result(id: "monaco")).preferredColorScheme(.dark) }
-#Preview("Unknown gaps") { PreviewApp(tab: .results, route: .result(id: "gate")) }
+#Preview("Three drivers") { PreviewApp(tab: .results, route: .result(id: "lemans")) }
+#Preview("Two drivers") { PreviewApp(tab: .results, route: .result(id: "detroit")) }
 #Preview("Hidden") { PreviewApp(tab: .results, route: .result(id: "monaco")) { $0.privacy.isHiding = true } }
 #Preview("Largest text") { PreviewApp(tab: .results, route: .result(id: "monaco")).dynamicTypeSize(.accessibility5) }
 #endif

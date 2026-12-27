@@ -22,6 +22,7 @@ final class RaceLibrary {
     private(set) var search: SearchFile?
     private(set) var liveRaces: [LiveRace] = []
     private(set) var circuitPaths: [String: [CGPoint]] = [:]
+    private(set) var heroPaths: [String: [CGPoint]] = [:]
     private(set) var credits = Credits(text: "")
     private var details: [String: RaceDetail] = [:]
     /// Weekend ID to result ID.
@@ -50,6 +51,7 @@ final class RaceLibrary {
             search = try await dependencies.searchRepository.search()
             liveRaces = try await dependencies.liveRaceRepository.liveRaces()
             circuitPaths = try await dependencies.liveRaceRepository.circuitPaths()
+            heroPaths = try await dependencies.liveRaceRepository.heroPaths()
             credits = try await dependencies.liveRaceRepository.credits()
             resultIDs = Self.match(results: results, weekends: weekends)
             phase = .loaded
@@ -69,6 +71,12 @@ final class RaceLibrary {
     func path(forImage name: String?) -> [CGPoint] {
         guard let name else { return [] }
         return circuitPaths[name.replacingOccurrences(of: "circuit-", with: "")] ?? []
+    }
+
+    /// The path on the upright picture of a circuit, which is called "hero-spa" for "circuit-spa".
+    func heroPath(forImage name: String?) -> [CGPoint] {
+        guard let name else { return [] }
+        return heroPaths[name.replacingOccurrences(of: "circuit-", with: "")] ?? []
     }
 
     /// How far a circuit picture can move up under the page header before the track touches the text,

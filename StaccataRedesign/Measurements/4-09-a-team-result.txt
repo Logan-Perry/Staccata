@@ -1,0 +1,63 @@
+SHAPES
+x	y	width	height	corner radius	fill
+138	11	126	37	19	rgb(0, 0, 0)
+16	60	44	44	22	rgba(255, 255, 255, 0.46)
+338	60	48	44	22	rgba(255, 255, 255, 0.46)
+0	500	402	874	38	Card
+16	614	370	40	20	SurfaceFill
+19	617	182	34	17	Card
+20	679	28	28	14	Card
+20	741	28	28	14	Card
+20	803	28	28	14	Card
+16	904	370	382	34	AppBackground
+16	1352	180	140	26	AppBackground
+206	1352	180	140	26	AppBackground
+16	1502	180	140	26	AppBackground
+206	1502	180	140	26	AppBackground
+
+TEXT
+x	y	width	height	size weight	color	text
+20	517	137	54	44 650	Ink	Toyota
+308	534	74	34	28 650	Ink	10.9s
+20	571	228	20	17 400	InkSecondary	Won the 24 Hours of Le Mans
+334	571	48	20	17 400	InkSecondary	ahead
+65	624	91	19	15 600	Ink	Leaderboard
+273	624	38	19	15 600	Ink	Story
+62	674	99	20	17 600	Ink	No. 7 Toyota
+313	674	69	20	17 600	Ink	381 laps
+29	683	10	19	15 600	rgb(20, 17, 14)	1
+62	695	200	19	15 400	InkSecondary	Kobayashi, Conway, de Vries
+333	695	49	19	15 400	InkSecondary	Winner
+62	736	99	20	17 600	Ink	No. 20 BMW
+327	736	56	20	17 600	Ink	+10.9s
+29	745	10	19	15 600	rgb(20, 17, 14)	2
+62	757	176	19	15 400	InkSecondary	Frijns, Rast, van der Linde
+335	757	47	19	15 400	InkSecondary	behind
+62	798	99	20	17 600	Ink	No. 8 Toyota
+327	798	56	20	17 600	Ink	+20.4s
+29	807	10	19	15 600	rgb(20, 17, 14)	3
+62	819	173	19	15 400	InkSecondary	Buemi, Hartley, Hirakawa
+335	819	47	19	15 400	InkSecondary	behind
+20	862	84	20	17 600	Ink	All 18 cars
+36	921	148	26	22 650	Ink	How they won
+36	965	171	20	17 600	Ink	Won by 10.9 seconds
+36	987	289	19	15 400	InkSecondary	Ahead of the No. 20 BMW, after 24 hours.
+36	1032	99	20	17 600	Ink	Started 14th
+36	1054	264	39	15 400	InkSecondary	The furthest back any Le Mans winner has started.
+36	1119	198	20	17 600	Ink	Fought back from trouble
+36	1141	298	39	15 400	InkSecondary	A sensor fault cost them power. On Sunday morning they were fourth.
+36	1206	226	20	17 600	Ink	Toyota’s first win since 2022
+36	1228	330	39	15 400	InkSecondary	The second for Kobayashi and Conway, the first for de Vries.
+20	1313	115	26	22 650	Ink	At a glance
+57	1366	60	19	15 400	InkSecondary	Distance
+247	1366	103	19	15 400	InkSecondary	On the lead lap
+222	1399	64	26	22 650	Ink	7 cars
+32	1409	90	26	22 650	Ink	381 laps
+222	1438	120	39	15 400	InkSecondary	The second most ever
+32	1458	79	19	15 400	InkSecondary	In 24 hours
+57	1516	58	19	15 400	InkSecondary	Finished
+247	1516	74	19	15 400	InkSecondary	Fastest lap
+32	1559	87	26	22 650	Ink	14 of 18
+222	1559	97	26	22 650	Ink	Hirakawa
+32	1608	104	19	15 400	InkSecondary	In the top class
+222	1608	126	19	15 400	InkSecondary	3:25.041, lap 306

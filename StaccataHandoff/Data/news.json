@@ -1,0 +1,122 @@
+{
+ "filters": [
+  {
+   "id": null,
+   "label": "All"
+  },
+  {
+   "id": "F1",
+   "label": "Formula 1"
+  },
+  {
+   "id": "IMSA",
+   "label": "IMSA"
+  },
+  {
+   "id": "INDYCAR",
+   "label": "IndyCar"
+  },
+  {
+   "id": "GTWC",
+   "label": "GT World"
+  }
+ ],
+ "lead": {
+  "id": "austria-brakes",
+  "title": "Why Austria is all about the brakes",
+  "byline": "Staccata guide, 3 min read",
+  "shortByline": "Staccata, 3 min read",
+  "image": "brake",
+  "intro": "Ten corners, 4.326 km, a little over a minute a lap. The Red Bull Ring looks simple until you see where the time goes.",
+  "body": [
+   {
+    "p": "The first half of the lap climbs a hill in short, hard bursts. Full throttle, a big stop for turn one. Full throttle, a bigger stop for turn three. Then once more for turn four."
+   },
+   {
+    "p": "Carbon brakes only work when they are hot, and here they get all of that heat in about half a minute. Then the second half of the lap barely uses them, so they cool down again before the next climb."
+   },
+   {
+    "h": "Three stops to watch"
+   },
+   {
+    "card": [
+     {
+      "number": 1,
+      "title": "Uphill and fast",
+      "detail": "The car behind is always tempted. Brake a metre too late and you run wide."
+     },
+     {
+      "number": 3,
+      "title": "The slowest corner",
+      "detail": "A tight right at the top of the hill, after a long climb. The best place to pass."
+     },
+     {
+      "number": 4,
+      "title": "Downhill on the way in",
+      "detail": "The front tyres go light just as you need them, so they lock easily."
+     }
+    ]
+   },
+   {
+    "h": "Why we care"
+   },
+   {
+    "p": "In Italian, a staccata is that moment of late, heavy braking into a corner. It is where this app gets its name, and few circuits ask for it as often as this one."
+   },
+   {
+    "raceLink": "f1-2026-austria",
+    "label": "Live, lap 32 of 71"
+   }
+  ]
+ },
+ "headlines": [
+  {
+   "series": "IMSA",
+   "title": "Track repairs delay qualifying at The Glen",
+   "source": "RACER",
+   "when": "Yesterday",
+   "image": "circuit-glen",
+   "url": "https://racer.com/2026/06/27/imsa-qualifying-at-watkins-glen-delayed-for-track-repairs"
+  },
+  {
+   "series": "F1",
+   "title": "Russell beats the clock for pole in Austria",
+   "source": "ESPN",
+   "when": "Yesterday",
+   "image": "circuit-austria",
+   "url": "https://www.espn.com/f1/race/_/id/600057436"
+  },
+  {
+   "series": "GTWC",
+   "title": "Rovera puts Ferrari on pole for the 24 Hours",
+   "source": "SRO",
+   "when": "Friday",
+   "image": "circuit-spa",
+   "url": "https://gt-world-challenge-europe.com/event/249/crowdstrike-24-hours-of-spa"
+  },
+  {
+   "series": "IMSA",
+   "title": "Aitken and Cadillac set a record lap at The Glen",
+   "source": "NBC Sports",
+   "when": "Yesterday",
+   "image": "number-31",
+   "url": "https://www.nbcsports.com/motor-sports/news/2026-imsa-watkins-glen-starting-lineup-aitken-puts-no-31-cadillac-on-pole-with-record-lap"
+  },
+  {
+   "series": "INDYCAR",
+   "title": "Lundgaard wins at Road America",
+   "source": "IndyCar",
+   "when": "June 21",
+   "image": "number-7-indycar",
+   "url": "https://www.indycar.com/schedule/?year=2026"
+  },
+  {
+   "series": "INDYCAR",
+   "title": "Newgarden makes it six wins at Gateway",
+   "source": "RACER",
+   "when": "June 7",
+   "image": "number-2",
+   "url": "https://racer.com/2026/06/07/newgarden-holds-off-ericsson-for-a-declarative-victory-at-wwtr"
+  }
+ ]
+}

@@ -5,58 +5,38 @@
 
 import SwiftUI
 
-/// One of Staccata's own stories.
+/// One of Staccata's own stories: a title, the track it is about, and the text.
 struct ArticleView: View {
     let article: Article
-    /// The white symbols and status bar only make sense over the picture.
-    @State private var isOverHero = true
+    @State private var scroll = TodayScroll()
+    @State private var position = ScrollPosition(edge: .top)
+    /// Measured, because the title wraps and grows with the text size.
+    @State private var headerHeight: CGFloat = 105
     @Environment(AppModel.self) private var app
+    @Environment(\.dynamicTypeSize) private var typeSize
+
+    /// From the byline down to the middle of the drawn track, and to the text.
+    private static let trackMiddle: CGFloat = 134
+    private static let trackSpace: CGFloat = 279
 
     private var isSaved: Bool { app.reminders.savedStories.contains(article.id) }
-    private var symbolColor: Color { isOverHero ? .white : Color(.ink) }
-
-    var body: some View {
-        // The picture starts at the top of the screen, under the bar, while the text still scrolls behind it.
-        GeometryReader { proxy in
-            page(topInset: proxy.safeAreaInsets.top)
-        }
+    /// Where the drawn track is in its picture.
+    private var picture: HeroPicture {
+        HeroPicture(path: app.library.path(forImage: article.circuitImage), picture: MarkedTrack.size)
     }
 
-    private func page(topInset: CGFloat) -> some View {
-        ScrollView {
-            VStack(alignment: .leading, spacing: 0) {
-                ArticleHero(article: article)
-                    .padding(.top, -topInset)
-                Text(article.byline)
-                    .font(.subheadline)
-                    .foregroundStyle(Color(.inkSecondary))
-                    .padding(.horizontal, Theme.textMargin)
-                    .padding(.top, 17)
-                Text(article.intro)
-                    .font(.title3.weight(.semibold))
-                    .lineSpacing(4)
-                    .foregroundStyle(Color(.ink))
-                    .padding(.horizontal, Theme.textMargin)
-                    .padding(.top, 22)
-                    .padding(.bottom, 2)
-                ForEach(Array(article.body.enumerated()), id: \.offset) { _, block in
-                    ArticleBlockView(block: block)
+    var body: some View {
+        GeometryReader { proxy in
+            let width = min(proxy.size.width, 500)
+            page
+                .overlay(alignment: .top) {
+                    if !typeSize.isAccessibilitySize { docked(safeTop: proxy.safeAreaInsets.top, width: width) }
                 }
-            }
-            .padding(.bottom, 24)
-            .pageBackground()
         }
-        .scrollEdgeEffectStyle(.hard, for: .top)
-        .scrollEdgeEffectHidden(isOverHero, for: .top)
-        .tabBarExpandsAtTop()
-        .background(Color(.appBackground))
-        .onScrollGeometryChange(for: Bool.self) {
-            $0.contentOffset.y + $0.contentInsets.top < 396
-        } action: { _, isOver in
-            withAnimation(.easeInOut(duration: 0.2)) { isOverHero = isOver }
-        }
+        .background(Color(.appBackground).ignoresSafeArea())
+        .navigationTitle(article.barTitle)
         .navigationBarTitleDisplayMode(.inline)
-        .toolbarColorScheme(isOverHero ? .dark : nil, for: .navigationBar)
+        .toolbar(removing: .title)
         .toolbar {
             ToolbarItemGroup(placement: .topBarTrailing) {
                 Button {
@@ -64,46 +44,100 @@ struct ArticleView: View {
                 } label: {
                     Image(systemName: isSaved ? "bookmark.fill" : "bookmark")
                         .fontWeight(.semibold)
-                        .foregroundStyle(symbolColor)
+                        .foregroundStyle(Color(.ink))
                 }
                 .accessibilityLabel(isSaved ? "Saved" : "Save this story")
-                ShareLink(item: article.title) {
-                    ShareIcon(color: symbolColor)
-                }
-                .accessibilityLabel("Share this story")
+                ShareLink(item: article.title) { ShareIcon() }
+                    .accessibilityLabel("Share this story")
             }
         }
         .sensoryFeedback(.success, trigger: isSaved) { _, isSaved in isSaved }
     }
-}
 
-private struct ArticleHero: View {
-    let article: Article
-
-    var body: some View {
-        Text(article.title)
-            .font(.largeTitle.bold())
-            .foregroundStyle(.white)
-            .frame(maxWidth: 320, alignment: .leading)
-            .accessibilityAddTraits(.isHeader)
-            .padding(.horizontal, Theme.textMargin)
-            .padding(.top, 150)
+    private var page: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 0) {
+                header
+                trackPlace
+                Text(article.intro)
+                    .font(.title3.weight(.semibold))
+                    .lineSpacing(4)
+                    .foregroundStyle(Color(.ink))
+                    .padding(.horizontal, Theme.textMargin)
+                ForEach(Array(article.body.enumerated()), id: \.offset) { _, block in
+                    ArticleBlockView(block: block)
+                }
+            }
             .padding(.bottom, 24)
-            .frame(maxWidth: .infinity, minHeight: 452, alignment: .bottomLeading)
-            .background(alignment: .bottom) {
-                LinearGradient(colors: [.clear, .black], startPoint: .top, endPoint: .bottom)
-                    .frame(height: 200)
+            .pageBackground()
+        }
+        .onScrollGeometryChange(for: CGFloat.self) { geometry in
+            geometry.contentOffset.y + geometry.contentInsets.top
+        } action: { _, y in
+            scroll.update(y)
+        }
+        .scrollEdgeEffectStyle(.soft, for: .top)
+        .scrollPosition($position)
+        .tabBarExpandsAtTop()
+    }
+
+    private var header: some View {
+        VStack(alignment: .leading, spacing: 5) {
+            Text(article.title)
+                .font(.largeTitle.bold())
+                .foregroundStyle(Color(.ink))
+                .fixedSize(horizontal: false, vertical: true)
+                .accessibilityAddTraits(.isHeader)
+            Text(article.byline)
+                .font(.subheadline)
+                .foregroundStyle(Color(.inkSecondary))
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(.horizontal, Theme.textMargin)
+        .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { headerHeight = $0 }
+    }
+
+    /// The space that the track rests in. With large text it is part of the page, and otherwise drawn on top.
+    private var trackPlace: some View {
+        Color.clear
+            .frame(height: Self.trackSpace)
+            .overlay {
+                if typeSize.isAccessibilitySize {
+                    GeometryReader { proxy in
+                        track.position(x: proxy.size.width / 2, y: Self.trackMiddle)
+                    }
+                }
             }
-            .background(alignment: .top) {
-                LinearGradient(colors: [.black.opacity(0.55), .clear], startPoint: .top, endPoint: .bottom)
-                    .frame(height: 96)
+            .accessibilityElement()
+            .accessibilityLabel(app.spokenTrack(of: article))
+            .accessibilityAddTraits(.isImage)
+    }
+
+    /// As large as the drawn track, with the shadow running over the edges.
+    private var track: some View {
+        Color.clear
+            .frame(width: picture.box.width, height: picture.box.height)
+            .overlay(alignment: .topLeading) {
+                MarkedTrack(image: article.circuitImage, marks: article.marks, width: MarkedTrack.size.width)
+                    .offset(x: -picture.box.minX, y: -picture.box.minY)
             }
-            .background { CroppedPicture(name: article.image, pictureSize: 570, offset: CGSize(width: -92, height: -188)) }
-            .clipShape(UnevenRoundedRectangle(bottomLeadingRadius: 40, bottomTrailingRadius: 40, style: .continuous))
-            // Pulling the page down shows more black, not a gap.
-            .background(alignment: .top) {
-                Color.black.frame(height: 800).offset(y: -799)
-            }
+            .accessibilityHidden(true)
+    }
+
+    private func docked(safeTop: CGFloat, width: CGFloat) -> some View {
+        let dock = HeroDock.pushedPage(
+            safeTop: safeTop, width: width, size: picture.box.size,
+            pictureSpaceTop: headerHeight, middle: Self.trackMiddle, textTop: Self.trackSpace + 1
+        )
+        return DockedHero(
+            // Ends 8 before the Save button.
+            dock: dock, scroll: scroll, width: width, trailing: 124,
+            id: article.id, title: article.barTitle, detail: article.barDetail
+        ) {
+            withAnimation(.smooth(duration: 0.45)) { position.scrollTo(edge: .top) }
+        } picture: {
+            track
+        }
     }
 }
 
@@ -127,59 +161,54 @@ private struct ArticleBlockView: View {
                 .foregroundStyle(Color(.ink))
                 .accessibilityAddTraits(.isHeader)
                 .padding(.horizontal, Theme.textMargin)
-                .padding(.top, 32)
+                .padding(.top, 34)
                 // A paragraph brings its own space above.
-                .padding(.bottom, -10)
+                .padding(.bottom, -14)
         case .card(let points):
-            PointsCard(points: points).padding(.top, 21)
+            PointRows(points: points).padding(.top, 14)
         case .raceLink(let id):
             if let weekend = app.library.weekend(id) {
-                RaceLinkCard(weekend: weekend).padding(.top, 20)
+                RaceLinkRow(weekend: weekend).padding(.top, 34)
             }
         }
     }
 }
 
-private struct PointsCard: View {
+/// The corners in the text, with the same balls as on the track.
+private struct PointRows: View {
     let points: [NumberedPoint]
-    @ScaledMetric(relativeTo: .title3) private var circle = 40.0
 
     var body: some View {
         VStack(spacing: 0) {
             ForEach(points, id: \.self) { point in
-                if point != points.first { Hairline().padding(.leading, circle + 14) }
-                HStack(alignment: .top, spacing: 14) {
-                    Text("\(point.number)")
-                        .font(.title3.bold())
-                        .foregroundStyle(.white)
-                        .frame(width: circle, height: circle)
-                        .background(Color(.brandRed), in: .circle)
-                    VStack(alignment: .leading, spacing: 3) {
+                if point != points.first { Hairline() }
+                HStack(alignment: .top, spacing: 12) {
+                    PositionBall(position: point.number)
+                    VStack(alignment: .leading, spacing: 2) {
                         Text(point.title)
-                            .font(.headline)
+                            .font(.title3.weight(.semibold))
                             .foregroundStyle(Color(.ink))
                         Text(point.detail)
                             .font(.subheadline)
-                            .lineSpacing(1)
                             .foregroundStyle(Color(.inkSecondary))
                     }
+                    .fixedSize(horizontal: false, vertical: true)
                     .frame(maxWidth: .infinity, alignment: .leading)
                 }
-                .padding(.vertical, 16)
+                .padding(.top, 13)
+                .padding(.bottom, 14)
                 .accessibilityElement(children: .ignore)
                 .accessibilityLabel("Turn \(point.number), \(point.title). \(point.detail)")
             }
         }
-        .padding(.horizontal, 18)
-        .padding(.vertical, 4)
-        .cardBackground(radius: 30)
-        .padding(.horizontal, Theme.margin)
+        .padding(.horizontal, Theme.textMargin)
     }
 }
 
-private struct RaceLinkCard: View {
+private struct RaceLinkRow: View {
     let weekend: RaceWeekend
     @Environment(AppModel.self) private var app
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     private var status: String {
         if app.isLive(weekend), let live = app.live.snapshot(weekend.id) {
@@ -193,8 +222,13 @@ private struct RaceLinkCard: View {
         Button {
             app.open(weekend, from: weekend.trackKey(in: "article"))
         } label: {
-            HStack(spacing: 12) {
-                CircuitPicture(name: weekend.circuitImage, series: weekend.series, width: 80, trackKey: weekend.trackKey(in: "article"))
+            let layout = typeSize.isAccessibilitySize
+                ? AnyLayout(VStackLayout(alignment: .leading, spacing: 4))
+                : AnyLayout(HStackLayout(spacing: 10))
+            layout {
+                CircuitPicture(name: weekend.circuitImage, series: weekend.series, width: 96, trackKey: weekend.trackKey(in: "article"))
+                    // The picture has empty space at its edge.
+                    .padding(.leading, -8)
                 VStack(alignment: .leading, spacing: 1) {
                     Text(weekend.title)
                         .font(.headline)
@@ -205,17 +239,19 @@ private struct RaceLinkCard: View {
                         .foregroundStyle(Color(.inkSecondary))
                 }
                 .multilineTextAlignment(.leading)
-                Spacer(minLength: 8)
-                Chevron()
+                if !typeSize.isAccessibilitySize {
+                    Spacer(minLength: 8)
+                    Chevron()
+                }
             }
-            .padding(.leading, 12)
-            .padding(.trailing, 18)
-            .padding(.vertical, 8)
-            .frame(minHeight: 84)
-            .cardBackground(radius: 28)
+            .padding(.vertical, 6)
+            .frame(maxWidth: .infinity, minHeight: 84, alignment: .leading)
+            .overlay(alignment: .top) { Hairline() }
+            .overlay(alignment: .bottom) { Hairline() }
+            .contentShape(Rectangle())
         }
         .buttonStyle(.pressable)
-        .padding(.horizontal, Theme.margin)
+        .padding(.horizontal, Theme.textMargin)
     }
 }
 

@@ -12,6 +12,11 @@ struct ContentView: View {
     @State private var app: AppModel
     @Environment(\.scenePhase) private var scenePhase
 
+    /// Keeps Search in its own circle beside the tab bar. The search role alone only does that before iOS 27.
+    private static var searchRole: TabRole {
+        if #available(iOS 27, *) { .prominent } else { .search }
+    }
+
     init(app: AppModel = AppModel()) {
         _app = State(initialValue: app)
     }
@@ -32,7 +37,7 @@ struct ContentView: View {
             Tab("News", systemImage: "newspaper.fill", value: AppTab.news) {
                 TabStack(tab: .news) { NewsView() }
             }
-            Tab(value: AppTab.search, role: .search) {
+            Tab("Search", systemImage: "magnifyingglass", value: AppTab.search, role: Self.searchRole) {
                 TabStack(tab: .search) { SearchView() }
             }
         }

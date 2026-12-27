@@ -66,9 +66,14 @@ final class ResultsPrivacy {
         didSet {
             defaults.set(isHiding, forKey: Self.key)
             hasChosen = true
-            if isHiding { revealed = [] }
+            if isHiding {
+                revealed = []
+                showsHiddenNews = false
+            }
         }
     }
+    /// Whether News shows the stories that give away a result. Not saved, and the results stay hidden.
+    var showsHiddenNews = false
     private var hasChosen: Bool
     /// Results shown one by one. Saved, so each race is only revealed once.
     private var revealed: Set<String> {

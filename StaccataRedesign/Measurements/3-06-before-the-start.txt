@@ -1,0 +1,60 @@
+SHAPES
+x	y	width	height	corner radius	fill
+138	11	126	37	19	rgb(0, 0, 0)
+16	60	44	44	22	rgba(255, 255, 255, 0.46)
+294	60	92	44	22	rgba(255, 255, 255, 0.46)
+0	496	402	874	38	Card
+16	614	370	115	34	AppBackground
+16	743	370	54	27	Ink
+16	1035	180	140	26	AppBackground
+206	1035	180	140	26	AppBackground
+16	1185	180	140	26	AppBackground
+206	1185	180	140	26	AppBackground
+16	1544	370	54	27	Ink
+
+TEXT
+x	y	width	height	size weight	color	text
+20	513	181	54	44 650	Ink	The Glen
+257	530	125	34	28 650	Ink	12:10 PM
+20	567	154	20	17 400	InkSecondary	6 Hours of The Glen
+283	567	99	20	17 400	InkSecondary	in 2 h 29 min
+36	632	253	24	20 600	Ink	Rain could decide The Glen
+36	665	298	44	17 400	InkSecondary	It starts dry and 78°. Showers are likely after 4 PM, with two hours still to race.
+171	760	88	20	17 600	Card	Remind Me
+20	824	88	26	22 650	Ink	Weather
+20	851	105	77	64 650	Ink	78°
+137	880	139	20	17 600	Ink	Sunny at the start
+20	935	37	19	15 400	InkSecondary	Noon
+92	935	10	19	15 400	InkSecondary	1
+147	935	10	19	15 400	InkSecondary	2
+201	935	10	19	15 400	InkSecondary	3
+255	935	10	19	15 400	InkSecondary	4
+309	935	10	19	15 400	InkSecondary	5
+363	935	10	19	15 400	InkSecondary	6
+24	996	29	20	17 600	Ink	78°
+83	996	29	20	17 600	Ink	80°
+137	996	29	20	17 600	Ink	81°
+191	996	29	20	17 600	Ink	82°
+245	996	29	20	17 600	Ink	80°
+299	996	29	20	17 600	Ink	75°
+353	996	29	20	17 600	Ink	72°
+57	1049	30	19	15 400	InkSecondary	Rain
+247	1049	36	19	15 400	InkSecondary	Wind
+32	1088	62	34	28 650	Ink	65%
+222	1088	82	34	28 650	Ink	9 mph
+32	1141	115	19	15 400	InkSecondary	Likely after 4 PM
+222	1141	136	19	15 400	InkSecondary	Light, from the west
+57	1199	95	19	15 400	InkSecondary	Track surface
+247	1199	59	19	15 400	InkSecondary	Pit stops
+32	1238	80	34	28 650	Ink	104°F
+222	1238	103	34	28 650	Ink	About 6
+32	1291	93	19	15 400	InkSecondary	About normal
+222	1291	139	19	15 400	InkSecondary	Normal for six hours
+20	1352	144	26	22 650	Ink	This weekend
+20	1398	64	20	17 600	Ink	Practice
+341	1398	41	20	17 400	InkSecondary	Done
+20	1447	80	20	17 600	Ink	Qualifying
+341	1447	41	20	17 400	InkSecondary	Done
+20	1496	39	20	17 600	Ink	Race
+250	1496	132	20	17 400	InkSecondary	Today, 12:10 PM
+143	1561	146	20	17 600	Card	Watch on Peacock

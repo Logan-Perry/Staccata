@@ -1,0 +1,71 @@
+SHAPES
+x	y	width	height	corner radius	fill
+138	11	126	37	19	rgb(0, 0, 0)
+342	60	44	44	22	rgba(255, 255, 255, 0.46)
+16	116	370	40	20	SurfaceFill
+19	119	182	34	17	Card
+16	218	370	162	34	Card
+16	390	370	162	34	Card
+16	562	370	162	34	Card
+21	728	360	52	26	rgba(255, 255, 255, 0.62)
+16	734	370	162	34	Card
+35	743	40	22	7	rgb(221, 31, 8)
+21	790	288	62	31	rgba(255, 255, 255, 0.46)
+319	790	62	62	31	rgba(255, 255, 255, 0.46)
+165	794	70	54	27	rgba(90, 76, 62, 0.13)
+16	906	370	162	34	Card
+16	1134	370	162	34	Card
+16	1306	370	162	34	Card
+
+TEXT
+x	y	width	height	size weight	color	text
+20	62	116	41	34 700	Ink	Results
+172	72	58	20	17 600	Ink	Results
+88	126	43	19	15 600	Ink	Races
+256	126	71	19	15 600	Ink	Standings
+20	181	51	26	22 700	Ink	June
+36	236	130	24	20 600	Ink	Road America
+36	263	54	19	15 400	InkSecondary	IndyCar
+36	283	57	19	15 400	InkSecondary	June 21
+320	339	44	20	17 600	Ink	Show
+36	340	104	20	17 400	InkSecondary	Result hidden
+36	408	93	24	20 600	Ink	Barcelona
+36	435	69	19	15 400	InkSecondary	Formula 1
+36	455	57	19	15 400	InkSecondary	June 14
+320	511	44	20	17 600	Ink	Show
+36	512	104	20	17 400	InkSecondary	Result hidden
+36	580	79	24	20 600	Ink	Le Mans
+36	607	34	19	15 400	InkSecondary	WEC
+36	627	57	19	15 400	InkSecondary	June 14
+320	683	44	20	17 600	Ink	Show
+36	684	104	20	17 400	InkSecondary	Result hidden
+141	736	51	19	15 600	Ink	Austria
+289	736	27	19	15 600	Ink	Spa
+41	746	28	15	12 700	Card	LIVE
+36	752	75	24	20 600	Ink	Monaco
+141	755	42	16	13 400	InkSecondary	Lap 32
+289	755	42	16	13 400	InkSecondary	49 min
+36	779	69	19	15 400	InkSecondary	Formula 1
+36	799	48	19	15 400	InkSecondary	June 7
+44	827	32	14	11 550	Ink	Today
+105	827	50	14	11 550	Ink	Schedule
+180	827	40	14	11 650	Ink	Results
+255	827	30	14	11 550	Ink	News
+320	855	44	20	17 600	Ink	Show
+36	856	104	20	17 400	InkSecondary	Result hidden
+36	924	81	24	20 600	Ink	Gateway
+36	951	54	19	15 400	InkSecondary	IndyCar
+36	971	48	19	15 400	InkSecondary	June 7
+320	1027	44	20	17 600	Ink	Show
+36	1028	104	20	17 400	InkSecondary	Result hidden
+20	1097	45	26	22 700	Ink	May
+36	1152	62	24	20 600	Ink	Detroit
+36	1179	37	19	15 400	InkSecondary	IMSA
+36	1199	52	19	15 400	InkSecondary	May 30
+320	1255	44	20	17 600	Ink	Show
+36	1256	104	20	17 400	InkSecondary	Result hidden
+36	1324	71	24	20 600	Ink	Canada
+36	1351	69	19	15 400	InkSecondary	Formula 1
+36	1371	52	19	15 400	InkSecondary	May 24
+320	1427	44	20	17 600	Ink	Show
+36	1428	104	20	17 400	InkSecondary	Result hidden

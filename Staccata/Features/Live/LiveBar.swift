@@ -30,7 +30,7 @@ struct LiveBar: View {
                     }
                     .lineLimit(1)
                     Spacer(minLength: 4)
-                    if !isInline { PulsingDot().padding(.trailing, 4) }
+                    if !isInline { LiveDot().padding(.trailing, 4) }
                 }
                 .padding(.horizontal, isInline ? 10 : 12)
                 .frame(maxHeight: .infinity)
@@ -41,6 +41,7 @@ struct LiveBar: View {
             .dynamicTypeSize(...DynamicTypeSize.xLarge)
             .accessibilityElement(children: .combine)
             .accessibilityHint("Opens the live race")
+            .onChange(of: isInline, initial: true) { app.shell.isTabBarSmall = isInline }
         }
     }
 }

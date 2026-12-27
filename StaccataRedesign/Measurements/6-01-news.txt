@@ -1,0 +1,105 @@
+SHAPES
+x	y	width	height	corner radius	fill
+138	11	126	37	19	rgb(0, 0, 0)
+342	60	44	44	22	rgba(255, 255, 255, 0.46)
+16	114	56	44	22	Ink
+80	114	115	44	22	SurfaceFill
+203	114	75	44	22	SurfaceFill
+286	114	110	44	22	SurfaceFill
+403	114	78	44	22	SurfaceFill
+489	114	98	44	22	SurfaceFill
+16	172	370	396	34	Card
+36	190	60	26	8	SurfaceFill
+25	335	26	26	13	Card
+232	349	26	26	13	Card
+160	482	26	26	13	Card
+16	578	370	262	34	Card
+36	596	53	26	8	SurfaceFill
+21	728	360	52	26	rgba(255, 255, 255, 0.62)
+35	743	40	22	7	rgb(221, 31, 8)
+21	790	288	62	31	rgba(255, 255, 255, 0.46)
+319	790	62	62	31	rgba(255, 255, 255, 0.46)
+235	794	70	54	27	rgba(90, 76, 62, 0.13)
+16	850	370	262	34	Card
+36	868	35	26	8	SurfaceFill
+16	1122	370	262	34	Card
+36	1140	53	26	8	SurfaceFill
+16	1394	370	262	34	Card
+36	1412	37	26	8	SurfaceFill
+16	1722	370	262	34	Card
+36	1740	51	26	8	SurfaceFill
+16	1994	370	262	34	Card
+36	2012	35	26	8	SurfaceFill
+16	2266	370	262	34	Card
+36	2284	50	26	8	SurfaceFill
+16	2538	370	262	34	Card
+36	2556	51	26	8	SurfaceFill
+
+TEXT
+x	y	width	height	size weight	color	text
+20	62	89	41	34 700	Ink	News
+179	72	45	20	17 600	Ink	News
+34	126	20	20	17 600	Card	All
+98	126	79	20	17 600	Ink	Formula 1
+221	126	39	20	17 600	Ink	WEC
+304	126	74	20	17 600	Ink	GT World
+421	126	42	20	17 600	Ink	IMSA
+507	126	62	20	17 600	Ink	IndyCar
+105	193	56	20	17 600	Ink	Austria
+293	193	73	19	15 400	InkSecondary	3 min read
+45	195	42	16	13 700	Ink	GUIDE
+36	226	225	34	28 700	Ink	Why Austria is all
+36	260	218	34	28 700	Ink	about the brakes
+34	339	9	17	14 750	rgb(20, 17, 14)	3
+241	353	9	17	14 750	rgb(20, 17, 14)	4
+168	486	9	17	14 750	rgb(20, 17, 14)	1
+98	599	71	20	17 600	Ink	The Glen
+297	599	69	19	15 400	InkSecondary	Yesterday
+45	601	35	16	13 700	Ink	IMSA
+36	632	203	49	20 600	Ink	Track repairs delay qualifying at The Glen
+141	736	51	19	15 600	Ink	Austria
+289	736	27	19	15 600	Ink	Spa
+41	746	28	15	12 700	Card	LIVE
+141	755	42	16	13 400	InkSecondary	Lap 32
+289	755	42	16	13 400	InkSecondary	49 min
+36	804	48	19	15 400	InkSecondary	RACER
+44	827	32	14	11 550	Ink	Today
+105	827	50	14	11 550	Ink	Schedule
+181	827	39	14	11 550	Ink	Results
+255	827	31	14	11 650	Ink	News
+80	871	56	20	17 600	Ink	Austria
+297	871	69	19	15 400	InkSecondary	Yesterday
+45	873	17	16	13 700	Ink	F1
+36	904	212	49	20 600	Ink	Russell beats the clock for pole in Austria
+36	1076	39	19	15 400	InkSecondary	ESPN
+98	1143	71	20	17 600	Ink	The Glen
+297	1143	69	19	15 400	InkSecondary	Yesterday
+45	1145	35	16	13 700	Ink	IMSA
+36	1176	220	49	20 600	Ink	Aitken and Cadillac set a record lap at The Glen
+36	1348	80	19	15 400	InkSecondary	NBC Sports
+82	1415	30	20	17 600	Ink	Spa
+323	1415	43	19	15 400	InkSecondary	Friday
+45	1417	19	16	13 700	Ink	GT
+36	1448	204	49	20 600	Ink	Rovera puts Ferrari on pole for the 24 Hours
+36	1620	30	19	15 400	InkSecondary	SRO
+20	1685	147	26	22 700	Ink	Earlier in June
+96	1743	110	20	17 600	Ink	Road America
+309	1743	57	19	15 400	InkSecondary	June 21
+45	1745	33	16	13 700	Ink	INDY
+36	1776	237	49	20 600	Ink	Lundgaard goes from last to first at Road America
+36	1948	48	19	15 400	InkSecondary	RACER
+80	2015	79	20	17 600	Ink	Barcelona
+309	2015	57	19	15 400	InkSecondary	June 14
+45	2017	17	16	13 700	Ink	F1
+36	2048	171	49	20 600	Ink	Hamilton gets his first win for Ferrari
+36	2220	23	19	15 400	InkSecondary	FIA
+95	2287	67	20	17 600	Ink	Le Mans
+309	2287	57	19	15 400	InkSecondary	June 14
+45	2289	32	16	13 700	Ink	WEC
+36	2320	198	49	20 600	Ink	Toyota wins Le Mans again after four years
+36	2492	48	19	15 400	InkSecondary	RACER
+96	2559	69	20	17 600	Ink	Gateway
+318	2559	48	19	15 400	InkSecondary	June 7
+45	2561	33	16	13 700	Ink	INDY
+36	2592	189	49	20 600	Ink	Newgarden makes it six wins at Gateway
+36	2764	48	19	15 400	InkSecondary	RACER

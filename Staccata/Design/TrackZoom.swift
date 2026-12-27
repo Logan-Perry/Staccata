@@ -22,10 +22,12 @@ struct TrackPicture: View {
     let name: String
     /// Which picture this is. `nil` for pictures that never take part.
     var key: String?
+    /// Width divided by height.
+    var aspect: CGFloat = 4 / 3
 
     var body: some View {
         Color.clear
-            .aspectRatio(4 / 3, contentMode: .fit)
+            .aspectRatio(aspect, contentMode: .fit)
             .overlay { TrackImageView(name: name, key: key) }
             .accessibilityHidden(true)
     }

@@ -114,220 +114,180 @@ struct EmptyNote: View {
 
 private struct RaceResults: View {
     let results: [RaceResult]
-    @Environment(\.dynamicTypeSize) private var typeSize
 
-    /// Results by day, newest first, as they come from the data.
-    private var groups: [(title: String, results: [RaceResult])] {
-        var groups: [(title: String, results: [RaceResult])] = []
+    /// Results by month, newest first, as they come from the data.
+    private var months: [(name: String, results: [RaceResult])] {
+        var months: [(name: String, results: [RaceResult])] = []
         for result in results {
-            if groups.last?.title == result.group {
-                groups[groups.count - 1].results.append(result)
+            if months.last?.name == result.month {
+                months[months.count - 1].results.append(result)
             } else {
-                groups.append((result.group, [result]))
+                months.append((result.month, [result]))
             }
         }
-        return groups
+        return months
     }
 
     var body: some View {
         if results.isEmpty { EmptyNote(text: "No results for the series you follow.") }
-        ForEach(groups, id: \.title) { group in
-            Text(group.title)
-                .font(.title3.bold())
-                .foregroundStyle(Color(.ink))
-                .accessibilityAddTraits(.isHeader)
-                .padding(.horizontal, Theme.textMargin)
-                .padding(.top, 25)
-                .padding(.bottom, 11)
-            let lead = group.results.first { $0 == results.first }
-            if let lead {
-                ResultButton(result: lead) { LeadCard(result: lead, isHidden: $0) }
-                    .padding(.horizontal, Theme.margin)
-                    .padding(.bottom, group.results.count > 1 ? 10 : 0)
+        ForEach(Array(months.enumerated()), id: \.offset) { index, month in
+            SectionHeading(title: month.name, top: index == 0 ? 22 : 18, bottom: 0)
+            ForEach(month.results) { result in
+                ResultRow(result: result)
+                    .overlay(alignment: .bottom) {
+                        if result != month.results.last { Hairline().padding(.horizontal, Theme.textMargin) }
+                    }
             }
-            let columns = Array(
-                repeating: GridItem(.flexible(), spacing: 10, alignment: .top),
-                count: typeSize.isAccessibilitySize ? 1 : 2
-            )
-            LazyVGrid(columns: columns, spacing: 10) {
-                ForEach(group.results.filter { $0 != lead }) { result in
-                    ResultButton(result: result) { ResultTile(result: result, isHidden: $0) }
-                }
-            }
-            .padding(.horizontal, Theme.margin)
         }
     }
 }
 
-/// Opens a result. A hidden one is revealed on its own page.
-private struct ResultButton<Card: View>: View {
+/// One race: its track and the first three. Opens the race page, where a hidden result can be revealed too.
+private struct ResultRow: View {
     let result: RaceResult
-    @ViewBuilder let card: (Bool) -> Card
     @Environment(AppModel.self) private var app
-
-    var body: some View {
-        let isHidden = app.privacy.hides(result.id)
-        Button {
-            app.shell.push(.result(id: result.id))
-        } label: {
-            card(isHidden)
-        }
-        .buttonStyle(.pressable)
-        .accessibilityLabel(
-            isHidden
-                ? "\(result.tileTitle), result hidden"
-                : "\(result.tileTitle), \(result.tileWinner) won, \(result.tileDetail), \(result.tileMargin)"
-        )
-        .accessibilityHint(isHidden ? "Opens the race, where you can reveal the result" : "Opens the result")
-    }
-}
-
-private extension RaceResult {
-    /// Blurred in place of every hidden winner, so the length of the name gives nothing away.
-    static let hiddenName = "Unknown"
-}
-
-private struct LeadCard: View {
-    let result: RaceResult
-    let isHidden: Bool
     @Environment(\.dynamicTypeSize) private var typeSize
+    @ScaledMetric(relativeTo: .subheadline) private var lineHeight = 21.0
+    @ScaledMetric(relativeTo: .subheadline) private var positionWidth = 18.0
 
-    /// At the largest text sizes the words need the whole card, so the number steps aside.
-    private var showsNumber: Bool { !typeSize.isAccessibilitySize }
-
-    private var line: Color { result.series.onColor.opacity(0.28) }
+    private var isHidden: Bool { app.privacy.hides(result.id) }
+    private var isLarge: Bool { typeSize.isAccessibilitySize }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
-            Text(result.tileTitle)
-                .font(.subheadline.weight(.medium))
-            HeroText(isHidden ? RaceResult.hiddenName : result.tileWinner)
-                .blur(radius: isHidden ? 18 : 0)
-                .padding(.trailing, showsNumber ? 130 : 0)
-            Group {
-                Text(result.tileDetail)
-                    .font(.body)
-                    .padding(.trailing, showsNumber ? 130 : 0)
-                if let gaps = result.knownGaps {
-                    GapSticks(gaps: Array(gaps.prefix(5)), style: sticks)
-                        .padding(.top, 47)
-                        .padding(.bottom, 12)
-                } else {
-                    Color.clear.frame(height: 86)
-                }
-                ForEach(result.finishers.dropFirst().prefix(2)) { finisher in
-                    Hairline(color: line)
-                    row(finisher)
-                }
+            Button {
+                app.shell.push(.result(id: result.id))
+            } label: {
+                label
             }
-            .opacity(isHidden ? 0 : 1)
+            .buttonStyle(.pressable)
+            .accessibilityElement(children: .ignore)
+            .accessibilityAddTraits(.isButton)
+            .accessibilityLabel(spokenText)
+            .accessibilityHint(isHidden ? "Opens the race, where you can reveal the result" : "Opens the result")
+            if isLarge, isHidden { showButton.padding(.horizontal, Theme.textMargin).padding(.bottom, 14) }
         }
-        .foregroundStyle(result.series.onColor)
-        .padding(.horizontal, 20)
-        .padding(.top, 19)
-        .padding(.bottom, 8.5)
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .background(alignment: .topTrailing) {
-            if showsNumber {
-                NumberPicture(name: result.numberImage, width: 204, isHidden: isHidden)
-                    .offset(x: 20, y: 14)
+        // On top of the row, because a button cannot sit inside another one.
+        .overlayPreferenceValue(LinesKey.self) { lines in
+            if let lines, isHidden, !isLarge {
+                GeometryReader { proxy in
+                    let frame = proxy[lines]
+                    showButton
+                        .frame(width: frame.width, height: max(44, frame.height), alignment: .trailing)
+                        .offset(x: frame.minX, y: frame.midY - max(44, frame.height) / 2)
+                }
+                .transition(.opacity)
             }
         }
-        .overlay(alignment: .bottomLeading) {
-            if isHidden { ShowPill(title: "Reveal").padding(16).transition(.opacity) }
+    }
+
+    private var label: some View {
+        let layout = isLarge
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: 4))
+            : AnyLayout(HStackLayout(spacing: 10))
+        return layout {
+            picture
+                .frame(width: 132, height: 99)
+                .padding(.leading, -12)
+            VStack(alignment: .leading, spacing: 3) {
+                ViewThatFits(in: .horizontal) {
+                    HStack(alignment: .firstTextBaseline, spacing: 8) { title; Spacer(minLength: 0); day }
+                    VStack(alignment: .leading, spacing: 0) { title; day }
+                }
+                lines.anchorPreference(key: LinesKey.self, value: .bounds) { $0 }
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
         }
-        .seriesCard(result.series, radius: 32)
+        .padding(.horizontal, Theme.textMargin)
+        .padding(.vertical, isLarge ? 14 : 6)
+        .frame(minHeight: 113)
+        .contentShape(Rectangle())
     }
 
-    private var sticks: GapSticks.Style {
-        let color = result.series.onColor
-        return .init(
-            firstHeight: 26, podiumHeight: 18, otherHeight: 18,
-            firstColor: color, podiumColor: color.opacity(0.8), otherColor: color.opacity(0.8),
-            baseline: color.opacity(0.45)
-        )
+    /// A race without a track shows the winner's number, but never before the result may be seen.
+    @ViewBuilder
+    private var picture: some View {
+        if result.circuitImage == nil, isHidden {
+            SeriesMark(series: result.series, size: 52).transition(.opacity)
+        } else {
+            CircuitPicture(name: result.circuitImage ?? result.numberImage, series: result.series, width: 132)
+                .transition(.opacity)
+        }
     }
 
-    private func row(_ finisher: Finisher) -> some View {
-        HStack(spacing: 0) {
+    private var title: some View {
+        Text(result.tileTitle).font(.headline).foregroundStyle(Color(.ink))
+    }
+
+    private var day: some View {
+        Text("\(result.seriesLabel), \(result.shortDate)").font(.footnote).foregroundStyle(Color(.inkSecondary))
+    }
+
+    @ViewBuilder
+    private var lines: some View {
+        if isHidden {
+            Text("Result hidden")
+                .font(.subheadline)
+                .foregroundStyle(Color(.inkSecondary))
+                // As high as the three lines, so nothing moves when they come in.
+                .frame(maxWidth: .infinity, minHeight: isLarge ? nil : 3 * lineHeight, alignment: .leading)
+                .transition(.opacity)
+        } else {
+            VStack(alignment: .leading, spacing: 0) {
+                ForEach(result.finishers.prefix(3)) { line($0) }
+            }
+            .transition(.opacity)
+        }
+    }
+
+    private func line(_ finisher: Finisher) -> some View {
+        HStack(alignment: .firstTextBaseline, spacing: 0) {
             Text("\(finisher.position)")
-                .font(.headline)
-                .opacity(0.8)
-                .padding(.trailing, 6)
-                .frame(minWidth: 26, alignment: .leading)
-            SplitRow {
-                Text(finisher.name).font(.headline)
+                .foregroundStyle(Color(.inkSecondary))
+                .frame(width: positionWidth, alignment: .leading)
+            SplitRow(alignment: .firstTextBaseline) {
+                Text(finisher.name)
+                    .fontWeight(finisher.position == 1 ? .semibold : .regular)
+                    .foregroundStyle(Color(.ink))
             } trailing: {
-                if let gap = finisher.gapSeconds {
-                    Text(GapText.gap(gap))
-                        .font(.subheadline.weight(.medium))
-                        .monospacedDigit()
+                if let gap = finisher.gap {
+                    Text(gap).monospacedDigit().foregroundStyle(Color(.inkSecondary))
                 }
             }
         }
-        .frame(minHeight: 38.5)
+        .font(.subheadline)
+        .frame(minHeight: lineHeight)
     }
-}
 
-private struct ResultTile: View {
-    let result: RaceResult
-    let isHidden: Bool
-    @Environment(\.dynamicTypeSize) private var typeSize
-
-    var body: some View {
-        VStack(alignment: .leading, spacing: 0) {
-            Text(result.tileTitle)
-                .font(.subheadline.weight(.medium))
-                .lineLimit(1)
-            Text(isHidden ? RaceResult.hiddenName : result.tileWinner)
-                .font(.title.bold())
-                .lineLimit(1)
-                .minimumScaleFactor(0.6)
-                .blur(radius: isHidden ? 18 : 0)
-            Spacer(minLength: typeSize.isAccessibilitySize ? 12 : 110)
-            SplitRow {
-                Text(result.tileDetail)
-            } trailing: {
-                Text(result.tileMargin).monospacedDigit()
-            }
-            .font(.footnote.weight(.medium))
-            .lineLimit(1)
-            .minimumScaleFactor(0.8)
-            .opacity(isHidden ? 0 : 1)
+    private var showButton: some View {
+        Button {
+            withAnimation(.easeOut(duration: 0.25)) { app.privacy.reveal(result.id) }
+        } label: {
+            Text("Show")
+                .font(.subheadline.weight(.semibold))
+                .foregroundStyle(Color(.brandAccent))
+                .frame(minWidth: 44, minHeight: 44, alignment: isLarge ? .leading : .trailing)
+                .contentShape(Rectangle())
         }
-        .foregroundStyle(result.series.onColor)
-        .padding(.horizontal, 16)
-        .padding(.top, 15)
-        .padding(.bottom, 13)
-        .frame(maxWidth: .infinity, minHeight: 226, alignment: .leading)
-        .background(alignment: .bottom) {
-            if !typeSize.isAccessibilitySize {
-                NumberPicture(name: result.numberImage, width: nil, isHidden: isHidden)
-                    .padding(.bottom, 23)
-            }
-        }
-        .overlay(alignment: .bottomLeading) {
-            if isHidden { ShowPill(title: "Reveal").padding(.leading, 16).padding(.bottom, 8).transition(.opacity) }
-        }
-        .seriesCard(result.series, radius: 28)
+        .buttonStyle(.plain)
+        .accessibilityLabel("Show the result of \(result.tileTitle)")
     }
-}
 
-/// The winner's car number.
-private struct NumberPicture: View {
-    let name: String
-    /// `nil` fills the available width.
-    let width: CGFloat?
-    let isHidden: Bool
+    private var spokenText: String {
+        let race = "\(result.tileTitle), \(result.seriesLabel), \(result.date)"
+        guard !isHidden else { return "\(race), result hidden" }
+        let podium = result.finishers.prefix(3).map { finisher in
+            let gap = finisher.position == 1 ? nil : finisher.gapSeconds.map { "plus \(GapText.spoken($0))" }
+            return ["\(finisher.position)", finisher.name, gap].compactMap(\.self).joined(separator: ", ")
+        }
+        return ([race] + podium).joined(separator: ". ")
+    }
 
-    var body: some View {
-        Image(name)
-            .resizable()
-            .aspectRatio(4 / 3, contentMode: .fit)
-            .frame(width: width)
-            .blur(radius: isHidden ? 34 : 0)
-            .opacity(isHidden ? 0.6 : 1)
-            .accessibilityHidden(true)
+    /// Where the three lines are in the row.
+    private struct LinesKey: PreferenceKey {
+        static let defaultValue: Anchor<CGRect>? = nil
+
+        static func reduce(value: inout Anchor<CGRect>?, nextValue: () -> Anchor<CGRect>?) { value = value ?? nextValue() }
     }
 }
 
@@ -336,120 +296,88 @@ private struct NumberPicture: View {
 private struct StandingsSection: View {
     let standings: Standings
 
-    private var leader: StandingRow? { standings.rows.first }
-
     var body: some View {
-        if let leader {
-            VStack(spacing: 12) {
-                LeaderCard(leader: leader, clear: leader.points - (standings.rows.dropFirst().first?.points ?? 0), standings: standings)
-                VStack(spacing: 0) {
-                    ForEach(standings.rows.dropFirst()) { row in
-                        if row != standings.rows.dropFirst().first { Hairline().padding(.leading, 52).padding(.trailing, 18) }
-                        StandingLine(row: row, leaderPoints: leader.points, color: standings.series.color)
-                    }
+        if let leader = standings.rows.first {
+            VStack(alignment: .leading, spacing: 0) {
+                VStack(alignment: .leading, spacing: 0) {
+                    Text("Drivers’ Championship")
+                        .font(.title2.bold())
+                        .foregroundStyle(Color(.ink))
+                        .accessibilityAddTraits(.isHeader)
+                    summary(leader)
                 }
-                .padding(.vertical, 4)
-                .cardBackground(radius: 30)
+                .padding(.top, 20)
+                .padding(.bottom, 14)
+                ForEach(standings.rows) { row in
+                    StandingLine(row: row, series: standings.series, leaderPoints: leader.points)
+                }
             }
-            .padding(.horizontal, Theme.margin)
-            .padding(.top, 16)
+            .padding(.horizontal, Theme.textMargin)
         }
     }
-}
 
-private struct LeaderCard: View {
-    let leader: StandingRow
-    let clear: Int
-    let standings: Standings
-    @ScaledMetric(relativeTo: .largeTitle) private var pointsSize = 52.0
-    @Environment(\.dynamicTypeSize) private var typeSize
-
-    var body: some View {
-        VStack(alignment: .leading, spacing: 0) {
-            SplitRow(alignment: .firstTextBaseline) {
-                Text("Leader")
-            } trailing: {
-                Text(standings.after)
-            }
-            .font(.subheadline.weight(.medium))
-            Spacer(minLength: 18)
-            let layout = typeSize.isAccessibilitySize
-                ? AnyLayout(VStackLayout(alignment: .leading, spacing: 8))
-                : AnyLayout(HStackLayout(alignment: .bottom, spacing: 8))
-            layout {
-                VStack(alignment: .leading, spacing: 0) {
-                    HeroText(leader.name)
-                    Text("\(leader.team), \(clear) clear")
-                        .font(.body)
-                }
-                if !typeSize.isAccessibilitySize { Spacer(minLength: 0) }
-                VStack(alignment: .trailing, spacing: -5) {
-                    Text("\(leader.points)")
-                        .font(.system(size: pointsSize, weight: .bold))
-                        .fixedSize()
-                    Text("points").font(.subheadline)
-                }
-            }
-        }
-        .foregroundStyle(standings.series.onColor)
-        .padding(.horizontal, 20)
-        .padding(.top, 17)
-        .padding(.bottom, 18)
-        .frame(maxWidth: .infinity, minHeight: 156, alignment: .leading)
-        .seriesCard(standings.series, radius: 32)
-        .accessibilityElement(children: .ignore)
-        .accessibilityLabel("Leader, \(leader.name), \(leader.team), \(leader.points) points, \(clear) clear. \(standings.after)")
+    /// "Antonelli leads by 41, after Barcelona"
+    private func summary(_ leader: StandingRow) -> some View {
+        let lead = leader.points - (standings.rows.dropFirst().first?.points ?? 0)
+        let after = standings.after.prefix(1).lowercased() + standings.after.dropFirst()
+        let main = Text(lead > 0 ? "\(leader.name) leads by \(lead)" : "\(leader.name) leads")
+            .fontWeight(.semibold)
+            .foregroundStyle(Color(.ink))
+        return Text("\(main)\(Text(", \(after)").foregroundStyle(Color(.inkSecondary)))")
+            .font(.subheadline)
     }
 }
 
 private struct StandingLine: View {
     let row: StandingRow
+    let series: Series
     let leaderPoints: Int
-    let color: Color
+    @Environment(\.dynamicTypeSize) private var typeSize
+    @ScaledMetric(relativeTo: .footnote) private var ballSize = 25.0
 
+    private var isTop: Bool { row.position <= 3 }
+    private var font: Font { isTop ? .title.bold() : .headline }
     private var share: Double { leaderPoints > 0 ? Double(row.points) / Double(leaderPoints) : 0 }
 
     var body: some View {
-        HStack(alignment: .top, spacing: 0) {
-            Text("\(row.position)")
-                .font(.title3.weight(.semibold))
-                .padding(.trailing, 8)
-                .frame(minWidth: 36, alignment: .leading)
-            VStack(alignment: .leading, spacing: 8) {
-                HStack(alignment: .firstTextBaseline) {
+        VStack(spacing: 0) {
+            HStack(alignment: typeSize.isAccessibilitySize ? .top : .center, spacing: 10) {
+                position
+                SplitRow {
                     ViewThatFits(in: .horizontal) {
-                        HStack(alignment: .firstTextBaseline, spacing: 8) { name; team }
+                        HStack(alignment: .firstTextBaseline, spacing: 9) { name.fixedSize(); team.fixedSize() }
                         VStack(alignment: .leading, spacing: 0) { name; team }
                     }
-                    Spacer(minLength: 8)
-                    Text("\(row.points)")
-                        .font(.headline)
-                        .monospacedDigit()
+                } trailing: {
+                    Text("\(row.points)").font(font).monospacedDigit().foregroundStyle(Color(.ink))
                 }
-                Capsule()
-                    .fill(Color(.surfaceFill))
-                    .frame(height: 6)
-                    .overlay(alignment: .leading) {
-                        GeometryReader { proxy in
-                            Capsule().fill(color).frame(width: proxy.size.width * share)
-                        }
-                    }
             }
+            .frame(minHeight: isTop ? 34 : 22)
+            ShareBar(series: series, share: share, middle: isTop ? 14 : 16, height: 44)
         }
-        .foregroundStyle(Color(.ink))
-        .padding(.leading, 16)
-        .padding(.trailing, 18)
-        .padding(.top, 10)
-        .padding(.bottom, 14)
-        .frame(minHeight: 63.5)
         .accessibilityElement(children: .ignore)
         .accessibilityLabel("Position \(row.position), \(row.name), \(row.team), \(row.points) points")
     }
 
-    private var name: some View { Text(row.name).font(.headline) }
+    @ViewBuilder
+    private var position: some View {
+        if isTop {
+            PositionBall(position: row.position)
+        } else {
+            Text("\(row.position)")
+                .font(.headline)
+                .foregroundStyle(Color(.inkSecondary))
+                .fixedSize()
+                .frame(minWidth: ballSize)
+        }
+    }
+
+    private var name: some View {
+        Text(row.name).font(font).foregroundStyle(Color(.ink))
+    }
 
     private var team: some View {
-        Text(row.team).font(.footnote).foregroundStyle(Color(.inkSecondary))
+        Text(row.team).font(.subheadline).foregroundStyle(Color(.inkSecondary))
     }
 }
 

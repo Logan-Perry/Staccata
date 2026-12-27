@@ -1,0 +1,150 @@
+SHAPES
+x	y	width	height	corner radius	fill
+16	60	201	44	22	rgba(255, 255, 255, 0.46)
+0	62	402	812	34	AppBackground
+342	76	44	44	22	Ink
+16	118	342	588	34	Card
+368	118	342	588	34	Card
+720	118	342	588	34	Card
+36	138	48	26	8	rgb(224, 48, 26)
+388	138	48	26	8	rgb(224, 48, 26)
+740	138	65	26	8	SurfaceFill
+16	168	370	264	26	Card
+32	184	24	24	12	InkTertiary
+32	236	24	24	12	InkTertiary
+32	288	24	24	12	InkTertiary
+32	340	24	24	12	InkTertiary
+462	383	22	22	22	Card
+152	384	22	22	22	Card
+32	392	24	24	12	InkTertiary
+204	396	22	22	22	Card
+233	407	22	22	22	Card
+470	426	22	22	22	Card
+451	430	22	22	22	Card
+16	488	370	264	26	Card
+306	503	64	28	14	rgb(221, 31, 8)
+330	505	38	24	12	Card
+306	555	64	28	14	rgb(221, 31, 8)
+330	557	38	24	12	Card
+36	574	28	28	14	Card
+388	574	28	28	14	Card
+306	607	64	28	14	rgb(221, 31, 8)
+330	609	38	24	12	Card
+36	618	28	28	14	Card
+388	618	28	28	14	Card
+306	659	64	28	14	rgb(221, 31, 8)
+330	661	38	24	12	Card
+36	662	28	28	14	Card
+388	662	28	28	14	Card
+306	711	64	28	14	SurfaceFill
+308	713	38	24	12	Card
+16	718	370	139	34	Card
+16	867	370	198	34	Card
+16	1151	342	271	34	Card
+368	1151	342	271	34	Card
+16	1508	342	318	34	Card
+368	1508	342	318	34	Card
+720	1508	342	318	34	Card
+1072	1508	342	318	34	Card
+139	1860	125	44	22	SurfaceFill
+
+TEXT
+x	y	width	height	size weight	color	text
+20	62	200	41	34 700	Ink	Your Sunday
+161	88	81	20	17 600	Ink	Edit Home
+20	139	68	20	17 600	Ink	Sections
+45	143	30	16	13 700	Card	LIVE
+397	143	30	16	13 700	Card	LIVE
+749	143	47	16	13 700	Ink	TODAY
+36	169	131	49	40 650	Ink	Austria
+388	169	70	49	40 650	Ink	Spa
+740	169	163	49	40 650	Ink	The Glen
+263	186	75	29	24 650	Ink	Lap 32
+614	186	76	29	24 650	Ink	49 min
+936	186	106	29	24 650	Ink	12:10 PM
+72	187	86	20	17 400	Ink	Race cards
+36	218	148	20	17 400	InkSecondary	Austrian Grand Prix
+297	218	41	20	17 400	InkSecondary	of 71
+388	218	126	20	17 400	InkSecondary	24 Hours of Spa
+651	218	39	20	17 400	InkSecondary	to go
+740	218	154	20	17 400	InkSecondary	6 Hours of The Glen
+943	218	99	20	17 400	InkSecondary	in 2 h 29 min
+72	239	139	20	17 400	Ink	What matters now
+72	291	138	20	17 400	Ink	Today by the hour
+72	343	84	20	17 400	Ink	Coming up
+468	386	8	16	13 700	rgb(20, 17, 14)	1
+159	387	8	16	13 700	rgb(20, 17, 14)	3
+72	395	108	20	17 400	Ink	Worth reading
+211	399	8	16	13 700	rgb(20, 17, 14)	2
+239	410	8	16	13 700	rgb(20, 17, 14)	1
+477	429	8	16	13 700	rgb(20, 17, 14)	2
+458	433	8	16	13 700	rgb(20, 17, 14)	3
+20	459	49	20	17 600	Ink	Series
+72	507	77	20	17 400	Ink	Formula 1
+72	559	153	20	17 400	Ink	GT World Challenge
+45	578	10	19	15 600	rgb(20, 17, 14)	1
+397	578	10	19	15 600	rgb(20, 17, 14)	1
+76	579	56	20	17 600	Ink	Russell
+284	579	54	20	17 400	InkSecondary	Leader
+428	579	82	20	17 600	Ink	Lionspeed
+636	579	54	20	17 400	InkSecondary	Leader
+780	579	83	20	17 600	Ink	2 h 29 min
+940	579	102	20	17 400	InkSecondary	Until the start
+72	611	41	20	17 400	Ink	IMSA
+45	622	10	19	15 600	rgb(20, 17, 14)	2
+397	622	10	19	15 600	rgb(20, 17, 14)	2
+76	623	69	20	17 600	Ink	Antonelli
+293	623	45	20	17 400	InkSecondary	+2.1s
+428	623	73	20	17 600	Ink	AF Corse
+635	623	55	20	17 400	InkSecondary	+11.6s
+780	623	63	20	17 600	Ink	78°, dry
+959	623	83	20	17 400	InkSecondary	At the start
+72	663	60	20	17 400	Ink	IndyCar
+45	666	10	19	15 600	rgb(20, 17, 14)	3
+397	666	10	19	15 600	rgb(20, 17, 14)	3
+76	667	70	20	17 600	Ink	Hamilton
+293	667	45	20	17 400	InkSecondary	+5.8s
+428	667	86	20	17 600	Ink	Team WRT
+635	667	55	20	17 400	InkSecondary	+14.9s
+780	667	79	20	17 600	Ink	Rain likely
+960	667	82	20	17 400	InkSecondary	After 4 PM
+72	715	38	20	17 400	Ink	WEC
+36	736	250	24	20 600	Ink	Norris is closing on Leclerc
+20	762	272	19	15 400	InkSecondary	Home shows only the series you follow.
+36	769	300	68	17 400	InkSecondary	0.9 seconds back and a quarter of a second quicker each lap. He could take fifth in about 
+114	889	56	20	17 600	Ink	Austria
+219	889	147	20	17 400	InkSecondary	Ends around 10:30
+114	933	30	20	17 600	Ink	Spa
+277	933	89	20	17 400	InkSecondary	Ends 10:30
+156	972	71	20	17 600	Ink	The Glen
+290	972	76	20	17 400	InkSecondary	12:10 PM
+135	1031	37	19	15 400	InkSecondary	Noon
+209	1031	10	19	15 400	InkSecondary	2
+274	1031	10	19	15 400	InkSecondary	4
+326	1031	36	19	15 400	InkSecondary	6 PM
+57	1031	32	19	15 600	Ink	Now
+20	1112	112	26	22 700	Ink	Coming up
+287	1118	95	19	15 400	BrandAccent	See Schedule
+36	1169	119	24	20 600	Ink	Next Sunday
+388	1169	159	24	20 600	Ink	The Sunday after
+291	1172	47	20	17 400	InkSecondary	July 5
+633	1172	57	20	17 400	InkSecondary	July 12
+76	1339	137	20	17 600	Ink	British Grand Prix
+286	1339	52	20	17 400	InkSecondary	10 AM
+428	1339	165	20	17 600	Ink	6 Hours of São Paulo
+613	1339	77	20	17 400	InkSecondary	10:30 AM
+76	1383	126	20	17 600	Ink	Honda Indy 200
+262	1383	76	20	17 400	InkSecondary	12:30 PM
+428	1383	163	20	17 600	Ink	Chevrolet Grand Prix
+650	1383	40	20	17 400	InkSecondary	2 PM
+20	1469	148	26	22 700	Ink	Worth reading
+322	1475	60	19	15 400	BrandAccent	All News
+36	1526	160	49	20 600	Ink	Why Austria is all about the brakes
+388	1526	212	49	20 600	Ink	Russell beats the clock for pole in Austria
+740	1526	203	49	20 600	Ink	Track repairs delay qualifying at The Glen
+1092	1526	204	49	20 600	Ink	Rovera puts Ferrari on pole for the 24 Hours
+36	1580	142	19	15 400	InkSecondary	Staccata, 3 min read
+388	1580	114	19	15 400	InkSecondary	ESPN, yesterday
+740	1580	124	19	15 400	InkSecondary	RACER, yesterday
+1092	1580	80	19	15 400	InkSecondary	SRO, Friday
+161	1872	81	20	17 600	Ink	Edit Home
