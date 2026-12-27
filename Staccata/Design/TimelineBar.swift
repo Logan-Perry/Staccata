@@ -22,20 +22,3 @@ struct TimelineBar: View {
             .accessibilityHidden(true)
     }
 }
-
-/// The same bar from the left edge of the text, as long as its share of the largest value.
-struct ShareBar: View {
-    let series: Series
-    let share: Double
-    /// From the top of this view to the middle of the bar.
-    let middle: CGFloat
-    let height: CGFloat
-
-    var body: some View {
-        GeometryReader { proxy in
-            TimelineBar(series: series, from: 0, to: max(36, proxy.size.width * min(1, max(0, share))), middle: middle)
-        }
-        .frame(height: height)
-        .accessibilityHidden(true)
-    }
-}

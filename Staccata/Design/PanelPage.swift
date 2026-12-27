@@ -77,6 +77,11 @@ private final class PanelScroll {
     init(y: CGFloat) { self.y = y }
 }
 
+private struct Settling: Equatable {
+    let isOff: Bool
+    let contentHeight: CGFloat
+}
+
 private struct PanelStops: ScrollTargetBehavior {
     let layout: PanelLayout
     let scroll: PanelScroll
@@ -161,6 +166,10 @@ private struct PanelBody<Scene: View, Content: View>: View {
     @State private var scroll: PanelScroll
     @State private var position: ScrollPosition
     @State private var headerHeight: CGFloat = 100
+    /// Whether the panel has been moved. Until then it is kept in its first place, because the page gets its
+    /// real height, and the header its own, only after the scroll position is set.
+    @State private var hasMoved = false
+    @State private var nudges = 0
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     init(title: PanelTitle, half: CGFloat, height: CGFloat, width: CGFloat, safeTop: CGFloat, scene: Scene, content: Content) {
@@ -210,8 +219,18 @@ private struct PanelBody<Scene: View, Content: View>: View {
         .onScrollGeometryChange(for: CGFloat.self) { $0.contentOffset.y + $0.contentInsets.top } action: { _, y in
             scroll.y = y
         }
+        .onScrollGeometryChange(for: Settling.self) { geometry in
+            let y = geometry.contentOffset.y + geometry.contentInsets.top
+            return Settling(isOff: abs(y - layout.offset(.half)) > 1, contentHeight: geometry.contentSize.height)
+        } action: { _, new in
+            guard new.isOff, !hasMoved else { return }
+            nudges += 1
+            // A little different every time, because setting the same position again does nothing.
+            position.scrollTo(y: layout.offset(.half) + (nudges.isMultiple(of: 2) ? 0 : 0.1))
+        }
         .onScrollPhaseChange { _, phase in
             if phase != .animating { scroll.goal = nil }
+            if phase == .interacting || phase == .animating { hasMoved = true }
         }
         .scrollEdgeEffectHidden(true, for: .all)
         .background { SceneBackdrop(layout: layout, scroll: scroll, width: width, scene: scene) }
@@ -219,6 +238,7 @@ private struct PanelBody<Scene: View, Content: View>: View {
 
     private func move(to place: PanelLayout.Place) {
         scroll.goal = layout.offset(place)
+        hasMoved = true
         withAnimation(reduceMotion ? .easeInOut(duration: 0.25) : Theme.spring) {
             position.scrollTo(y: layout.offset(place))
         }

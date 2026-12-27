@@ -41,8 +41,11 @@ struct ResultsTests {
         for result in try Self.load() {
             let picture = result.circuitImage ?? result.numberImage
             #expect(UIImage(named: picture) != nil, "\(result.id): \(picture)")
-            let helmet = WinnerHelmet(series: result.series, drivers: result.driversInCar)
-            #expect(UIImage(named: helmet.imageName) != nil, "\(result.id): \(helmet.imageName)")
+        }
+        for color in HelmetColor.allCases {
+            for part in ["body", "stripe", "button-body", "button-stripe"] {
+                #expect(UIImage(named: "helmet-\(part)-\(color.rawValue)") != nil, "\(part) \(color)")
+            }
         }
     }
 
