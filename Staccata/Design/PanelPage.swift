@@ -211,6 +211,8 @@ private struct PanelBody<Scene: View, Content: View>: View {
                         .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { headerHeight = $0 }
                 }
             }
+            // Lazy stacks only guess their height at first, and a page that seems short cannot start half open.
+            .frame(minHeight: layout.travel - layout.up + height - layout.up, alignment: .top)
         }
         .contentMargins(.top, layout.up, for: .scrollContent)
         .scrollIndicators(.hidden)

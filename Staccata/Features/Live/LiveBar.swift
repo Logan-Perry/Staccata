@@ -71,7 +71,7 @@ struct LiveBar: View {
 
     private func moreButton(_ count: Int) -> some View {
         Button {
-            app.shell.showSchedule()
+            app.shell.push(.weekend(RaceWeek.monday(of: app.now)))
         } label: {
             Text("+\(count)")
                 .font(.subheadline.weight(.semibold))

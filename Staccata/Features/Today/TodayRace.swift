@@ -120,7 +120,7 @@ struct TodayRace {
     }
 
     /// "10:30" when it is clear which half of the day is meant, otherwise "6:10 PM" or "Sunday, 10:30 AM".
-    static func clock(_ date: Date, near now: Date) -> String {
+    nonisolated static func clock(_ date: Date, near now: Date) -> String {
         guard RaceTime.isSameDay(date, now) else { return "\(RaceTime.weekday(date)), \(RaceTime.time(date))" }
         let isSameHalf = (RaceTime.hour(of: date, on: now) < 12) == (RaceTime.hour(of: now, on: now) < 12)
         return isSameHalf ? RaceTime.clock(date) : RaceTime.time(date)

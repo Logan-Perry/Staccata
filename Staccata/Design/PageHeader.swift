@@ -49,6 +49,7 @@ private struct PageHeaderModifier<Trailing: View, Pinned: View>: ViewModifier {
             } action: { _, distance in
                 scrolled = distance
             }
+            .scrollEdgeEffectStyle(.soft, for: .top)
             .safeAreaBar(edge: .top, spacing: 0) {
                 VStack(spacing: 0) {
                     smallTitle

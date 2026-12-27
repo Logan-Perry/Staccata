@@ -114,6 +114,8 @@ private struct TabStack<Root: View>: View {
             }
         case .result(let id):
             if let result = app.library.result(id) { ResultView(result: result) } else { MissingPage() }
+        case .weekend(let id):
+            WeekendView(week: id)
         case .article:
             if let article = app.library.news?.lead { ArticleView(article: article) } else { MissingPage() }
         }
