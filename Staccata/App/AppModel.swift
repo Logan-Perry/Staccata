@@ -81,7 +81,7 @@ final class AppModel {
         }
     }
 
-    /// On every tab while a race is live, except Search. On Today only once the race cards have scrolled away,
+    /// On every tab while a race is live, except Search. On Today only once the page scrolls down,
     /// and never on a page that was opened.
     var showsLiveBar: Bool {
         guard !liveWeekends.isEmpty, shell.currentRoute == nil else { return false }
@@ -92,10 +92,10 @@ final class AppModel {
         }
     }
 
-    /// Before the live bar shows on Today, a fast swipe already makes the tab bar small and brings the live bar in
-    /// with it. The system only allows that when it is set before the finger goes down.
-    var awaitsFastSwipe: Bool {
-        !liveWeekends.isEmpty && shell.tab == .today && shell.currentRoute == nil && !shell.isSwipingSlowly
+    /// Today at its top. The live bar is not there yet, but it comes in with the small tab bar as soon as the page
+    /// scrolls down. The system only shrinks the tab bar when that was allowed before the finger went down.
+    var awaitsLiveBar: Bool {
+        !liveWeekends.isEmpty && shell.tab == .today && shell.currentRoute == nil
     }
 
     // MARK: Opening things

@@ -157,8 +157,8 @@ struct TodayView: View {
     }
 }
 
-/// Decides when Today shows the live bar. Swiping fast brings it in at once, together with the small tab bar.
-/// Otherwise it comes once the race cards, which already show what is live, have scrolled away.
+/// Brings the live bar in at the moment the tab bar gets small for it, so both are one movement. It goes when
+/// the page is back near its top, where the race cards already show what is live.
 private struct LiveBarOnScroll: ViewModifier {
     @State private var swipe = Swipe()
     @Environment(AppModel.self) private var app
@@ -166,16 +166,9 @@ private struct LiveBarOnScroll: ViewModifier {
     /// Not observed, because it changes on every frame.
     private final class Swipe {
         var y: CGFloat = 0
-        var start: (y: CGFloat, time: TimeInterval)?
-        /// Whether the live bar came in early. Then it stays until the page is back near its top.
-        var wasFast = false
+        /// The highest place of the page during this swipe. `nil` when nothing moves.
+        var top: CGFloat?
     }
-
-    /// In points per second. Reading along is well below it, and a flick well above.
-    private static let fast: CGFloat = 900
-    /// A finger has to move this far before its speed says something. The system shrinks the tab bar soon after.
-    private static let enough: CGFloat = 6
-    private static let nearTop: CGFloat = 60
 
     func body(content: Content) -> some View {
         content
@@ -183,37 +176,21 @@ private struct LiveBarOnScroll: ViewModifier {
                 geometry.contentOffset.y + geometry.contentInsets.top
             } action: { old, y in
                 swipe.y = y
-                measure()
-                if y > AppShell.liveBarStart {
-                    show(true)
-                } else if swipe.wasFast ? y < Self.nearTop && y < old : y < AppShell.liveBarEnd {
-                    // Between the start and the end nothing changes, so the bar does not flicker under a resting finger.
-                    show(false)
+                if let top = swipe.top {
+                    swipe.top = min(top, max(0, y))
+                    if y - top >= TabBarOpener.shrinkDistance { return show(true) }
                 }
+                if y < TabBarOpener.nearTop, y < old { show(false) }
             }
             .onScrollPhaseChange { _, phase in
-                swipe.start = phase == .interacting ? (swipe.y, CACurrentMediaTime()) : nil
+                if phase == .interacting { swipe.top = max(0, swipe.y) }
                 guard phase == .idle else { return }
-                if swipe.y < Self.nearTop { show(false) }
-                // Ready for the next swipe, which may be a fast one.
-                if app.shell.isSwipingSlowly { app.shell.isSwipingSlowly = false }
+                swipe.top = nil
+                if swipe.y < TabBarOpener.nearTop { show(false) }
             }
-    }
-
-    private func measure() {
-        guard let start = swipe.start, !app.shell.isTodayScrolled, swipe.y - start.y >= Self.enough else { return }
-        swipe.start = nil
-        let speed = (swipe.y - start.y) / max(CACurrentMediaTime() - start.time, 1 / 120)
-        if speed >= Self.fast {
-            swipe.wasFast = true
-            show(true)
-        } else {
-            app.shell.isSwipingSlowly = true
-        }
     }
 
     private func show(_ isShown: Bool) {
-        if !isShown { swipe.wasFast = false }
         if app.shell.isTodayScrolled != isShown { app.shell.isTodayScrolled = isShown }
     }
 }

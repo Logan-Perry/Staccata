@@ -34,12 +34,8 @@ final class AppShell {
     var paths: [AppTab: [Route]] = [:]
     /// Whether the live bar sits beside the shrunken tab bar now, instead of on top of the full one.
     var isTabBarSmall = false
-    /// Whether the race cards on Today have scrolled away. Until then they already show what is live.
+    /// Whether Today has scrolled down. At its top the race cards already show what is live.
     var isTodayScrolled = false
-    /// A slow swipe on Today keeps the tab bar at its full size.
-    var isSwipingSlowly = false
-    static let liveBarStart: CGFloat = 330
-    static let liveBarEnd: CGFloat = 290
 
     var resultsSection: ResultsSection = .races
     var standingsSeries: Series = .f1
