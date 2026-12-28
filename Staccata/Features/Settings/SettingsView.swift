@@ -33,6 +33,9 @@ struct SettingsView: View {
         } content: {
             VStack(alignment: .leading, spacing: 0) {
                 HelmetPicker().padding(.top, 16)
+                if app.icon.isSupported {
+                    section("App icon") { AppIconPicker() }
+                }
                 section("My series") {
                     SeriesList()
                 }
@@ -62,6 +65,8 @@ struct SettingsView: View {
             }
             .foregroundStyle(Color(.ink))
         }
+        .onAppear { app.icon.refresh() }
+        .onDisappear { app.icon.finishPainting(app.settings.helmet) }
         .purchaseNote(isPresented: $showsPurchaseNote)
         .alert("Notifications Are Off", isPresented: $isRefused) {
             Button("Settings") {

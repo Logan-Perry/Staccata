@@ -46,6 +46,10 @@ struct ContentView: View {
         .overlay {
             if !app.settings.hasStarted { FirstLaunchView().transition(.opacity) }
         }
+        // Here and not in the profile, which is closed by the time a painted helmet becomes the icon.
+        .alert("The Icon Could Not Be Changed", isPresented: Binding(get: { app.icon.hasFailed }, set: { app.icon.hasFailed = $0 })) {
+            Button("OK", role: .cancel) {}
+        }
         .environment(app)
         .environment(\.seriesPalette, app.settings.palette)
         .task {

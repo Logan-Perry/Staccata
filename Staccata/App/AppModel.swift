@@ -21,6 +21,7 @@ final class AppModel {
     let reminders: Reminders
     let recentSearches: RecentSearches
     let activities: LiveActivities
+    let icon: AppIcon
 
     /// The live races only move on while somebody can see them: in the app, or in the Live Activity.
     var isInBackground = true { didSet { updateClock() } }
@@ -30,7 +31,7 @@ final class AppModel {
 
     init(
         dependencies: AppDependencies = .live, defaults: UserDefaults = AppGroup.appDefaults,
-        activitySender: any ActivitySender = LocalActivitySender()
+        activitySender: any ActivitySender = LocalActivitySender(), iconChanger: any IconChanger = SystemIconChanger()
     ) {
         live = LiveStore(clock: dependencies.dateProvider)
         library = RaceLibrary(dependencies: dependencies)
@@ -39,6 +40,7 @@ final class AppModel {
         reminders = Reminders(defaults: defaults)
         recentSearches = RecentSearches(defaults: defaults)
         activities = LiveActivities(defaults: defaults, sender: activitySender)
+        icon = AppIcon(changer: iconChanger)
         activities.app = self
     }
 

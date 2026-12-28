@@ -12,6 +12,7 @@
 		87F2000030F2000700D06469 /* StaccataWidgets.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 87F2000030F2000100D06469 /* StaccataWidgets.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		87F2000030F2001500D06469 /* Colors.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 87F2000030F2001400D06469 /* Colors.xcassets */; };
 		87F2000030F2001600D06469 /* Colors.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 87F2000030F2001400D06469 /* Colors.xcassets */; };
+		87F2000030F2002900D06469 /* AppIcons.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 87F2000030F2002800D06469 /* AppIcons.xcassets */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -53,6 +54,7 @@
 		87EC669F307EE11200876B76 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		87F2000030F2000100D06469 /* StaccataWidgets.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = StaccataWidgets.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		87F2000030F2001400D06469 /* Colors.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Colors.xcassets; sourceTree = "<group>"; };
+		87F2000030F2002800D06469 /* AppIcons.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = AppIcons.xcassets; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
@@ -225,6 +227,7 @@
 				87D51A0130F0000100D06469 /* Design */,
 				87D51A0230F0000100D06469 /* Features */,
 				87F2000030F2001400D06469 /* Colors.xcassets */,
+				87F2000030F2002800D06469 /* AppIcons.xcassets */,
 				87D51A0330F0000100D06469 /* StaccataDesign.xcassets */,
 			);
 			path = Staccata;
@@ -355,6 +358,7 @@
 			files = (
 				87EC66A3307EE11200876B76 /* Assets.xcassets in Resources */,
 				87F2000030F2001500D06469 /* Colors.xcassets in Resources */,
+				87F2000030F2002900D06469 /* AppIcons.xcassets in Resources */,
 				87D51A0430F0000100D06469 /* StaccataDesign.xcassets in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -540,6 +544,7 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = YES;
 				CODE_SIGN_ENTITLEMENTS = Staccata/Staccata.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
@@ -576,6 +581,7 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = YES;
 				CODE_SIGN_ENTITLEMENTS = Staccata/Staccata.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
