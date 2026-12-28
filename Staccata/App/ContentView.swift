@@ -42,7 +42,7 @@ struct ContentView: View {
         .tabViewSearchActivation(.searchTabSelection)
         // The tab bar only shrinks to make room for the live bar beside it.
         .tabBarMinimizeBehavior(app.showsLiveBar ? .onScrollDown : .never)
-        .tabViewBottomAccessory(isEnabled: app.showsLiveBar) { LiveBar() }
+        .tabViewBottomAccessory(isEnabled: app.isLiveBarVisible) { LiveBar() }
         .overlay {
             if !app.settings.hasStarted { FirstLaunchView().transition(.opacity) }
         }

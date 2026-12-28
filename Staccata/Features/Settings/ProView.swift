@@ -22,11 +22,10 @@ struct ProView: View {
     var body: some View {
         PanelPage(
             title: PanelTitle(title: "Every lap, live", subtitle: "", style: .page),
-            // With the live bar at the bottom the links under the price need more room.
-            half: app.showsLiveBar ? 358 : 392, isMovable: false, sceneTop: 116
+            half: 392, isMovable: false, sceneTop: 116
         ) {
             if let race = app.library.weekend("f1-2026-austria") {
-                TrackScene(weekend: race, height: app.showsLiveBar ? 170 : 256, label: "Track, \(race.venueShort ?? race.title)")
+                TrackScene(weekend: race, height: 256, label: "Track, \(race.venueShort ?? race.title)")
             }
         } buttons: {
             EmptyView()

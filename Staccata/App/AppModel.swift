@@ -117,8 +117,11 @@ final class AppModel {
     /// Live races of followed series. Lap races come first, then the one that finishes first.
     var liveWeekends: [RaceWeekend] { weekends.live(in: library.liveRaces, at: now) }
 
-    /// On every screen, for as long as a race is live. Opened pages have no tab bar, and it sits at their bottom.
+    /// Whether the first page of each tab has the live bar, for as long as a race is live.
     var showsLiveBar: Bool { !liveWeekends.isEmpty }
+
+    /// The live bar belongs to the tab bar, so opened pages have neither.
+    var isLiveBarVisible: Bool { showsLiveBar && shell.currentRoute == nil }
 
     // MARK: Opening things
 

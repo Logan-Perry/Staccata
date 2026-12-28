@@ -18,17 +18,14 @@ nonisolated struct PanelLayout: Equatable {
 
     /// The screen that the design is measured on.
     static let designHeight: CGFloat = 874
-    /// What the live bar takes up at the bottom of a page.
-    static let liveBarSpace: CGFloat = 52
 
     /// - Parameters:
     ///   - half: The half open place on the design's screen.
     ///   - headerHeight: With large text the header is higher, so the panel stays further up to show all of it.
-    ///   - bottomSpace: Room for the live bar, which the header stays above.
-    init(height: CGFloat, safeTop: CGFloat, half: CGFloat, headerHeight: CGFloat, bottomSpace: CGFloat = 0) {
+    init(height: CGFloat, safeTop: CGFloat, half: CGFloat, headerHeight: CGFloat) {
         up = safeTop + 50
-        travel = height - 126 - bottomSpace
-        let lowest = max(up, min(travel, height - headerHeight - 26 - bottomSpace))
+        travel = height - 126
+        let lowest = max(up, min(travel, height - headerHeight - 26))
         self.half = min(lowest, max(up, half * height / Self.designHeight))
         // Two stops close together would feel like a hitch, so a very high header leaves only one of them.
         down = lowest - self.half < 80 ? self.half : lowest
@@ -55,13 +52,43 @@ nonisolated struct PanelLayout: Equatable {
         [Place.down, .half, .up].min { abs(self.offset($0) - offset) < abs(self.offset($1) - offset) } ?? .half
     }
 
-    /// Where a scroll ends that would come to rest at `proposed`, when the finger lifts at `current`.
-    func stop(proposed: CGFloat, current: CGFloat) -> CGFloat {
-        let up = offset(.up)
+    /// How far, in seconds, the speed of the finger carries the panel. The system's own momentum is much longer
+    /// and runs past a stop with a light swipe.
+    private static let momentum: CGFloat = 0.08
+    /// A swipe faster than this, in points per second, goes to the next stop.
+    private static let flickSpeed: CGFloat = 1100
+    /// Shorter touches are never a flick.
+    private static let flickDistance: CGFloat = 24
+    /// Leaving the top takes less than the other moves.
+    private static let leaveDistance: CGFloat = 60
+    private static let leaveSpeed: CGFloat = 400
+
+    /// Where a scroll ends when the finger lifts.
+    /// - Parameters:
+    ///   - proposed: Where the system would come to rest.
+    ///   - current: Where the finger lifts.
+    ///   - start: Where the finger came down.
+    ///   - speed: In points per second, positive on the way up.
+    func stop(proposed: CGFloat, current: CGFloat, start: CGFloat, speed: CGFloat) -> CGFloat {
+        let up = offset(.up), half = offset(.half)
         // Past the last stop the content scrolls freely, and a flick back ends at its top.
         if current >= up { return max(proposed, up) }
+        if start >= up - 1, current > half {
+            let isPulled = up - current >= Self.leaveDistance && speed < Self.flickSpeed
+            // A scroll back through the content that ends just past its top is not meant for the panel.
+            let isFlicked = start <= up + 1 && speed < -Self.leaveSpeed
+            return isPulled || isFlicked ? half : up
+        }
         // Below it the panel itself moves, and never runs on into its content.
-        return offset(place(at: proposed))
+        let stops = down == self.half ? [half, up] : [offset(.down), half, up]
+        func nearest(_ y: CGFloat) -> Int { stops.indices.min { abs(stops[$0] - y) < abs(stops[$1] - y) } ?? 0 }
+        let from = nearest(start), here = nearest(current)
+        var target = nearest(current + speed * Self.momentum)
+        if target == from, abs(speed) > Self.flickSpeed, abs(current - start) >= Self.flickDistance {
+            target += speed > 0 ? 1 : -1
+        }
+        // One stop at a time, unless the finger itself went further.
+        return stops[min(max(target, min(from - 1, here), 0), max(from + 1, here), stops.count - 1)]
     }
 
     /// 0 when half open, 1 when the panel is all the way up.
@@ -88,6 +115,16 @@ private final class PanelScroll {
     /// Whether the panel has been moved. Until then it stays half open: while a page comes in, its size changes
     /// a few times, and the system asks for a new stop each time, sometimes from a place that is not real.
     @ObservationIgnored var hasMoved = false
+    /// Where the finger came down. `nil` once the panel is on its own.
+    @ObservationIgnored var start: CGFloat?
+    /// The stop the panel slides to by itself once the finger is gone.
+    @ObservationIgnored var landing: Landing?
+
+    struct Landing {
+        let y: CGFloat
+        let speed: CGFloat
+    }
+
     init(y: CGFloat) { self.y = y }
 }
 
@@ -105,7 +142,20 @@ private struct PanelStops: ScrollTargetBehavior {
             target.rect.origin.y = layout.offset(.half)
             return
         }
-        target.rect.origin.y = scroll.goal ?? layout.stop(proposed: target.rect.minY, current: scroll.y)
+        // The system gives points per millisecond.
+        let speed = context.velocity.dy * 1000
+        let stop = scroll.goal ?? layout.stop(
+            proposed: target.rect.minY, current: scroll.y, start: scroll.start ?? scroll.y, speed: speed
+        )
+        if scroll.goal == nil, scroll.start != nil, scroll.y < layout.offset(.up) {
+            // The system is slow to come to rest, and jumps when the stop is behind the finger. So it stops here,
+            // and the panel does the rest.
+            scroll.landing = PanelScroll.Landing(y: stop, speed: speed)
+            target.rect.origin.y = scroll.y
+        } else {
+            scroll.landing = nil
+            target.rect.origin.y = stop
+        }
     }
 }
 
@@ -146,17 +196,11 @@ struct PanelPage<Scene: View, Buttons: View, Content: View>: View {
     @ViewBuilder let buttons: Buttons
     @ViewBuilder let content: Content
     @Environment(\.dismiss) private var dismiss
-    @Environment(AppModel.self) private var app
-
-    /// The first launch covers the live bar, so there it takes no room.
-    private var bottomSpace: CGFloat {
-        app.showsLiveBar && app.settings.hasStarted ? PanelLayout.liveBarSpace : 0
-    }
 
     var body: some View {
         GeometryReader { proxy in
             PanelBody(
-                title: title, half: half, isMovable: isMovable, sceneTop: sceneTop, bottomSpace: bottomSpace,
+                title: title, half: half, isMovable: isMovable, sceneTop: sceneTop,
                 height: proxy.size.height + proxy.safeAreaInsets.top + proxy.safeAreaInsets.bottom,
                 width: proxy.size.width,
                 // The navigation bar is part of the safe area, but the panel starts beside it.
@@ -190,7 +234,6 @@ private struct PanelBody<Scene: View, Content: View>: View {
     let half: CGFloat
     let isMovable: Bool
     let sceneTop: CGFloat
-    let bottomSpace: CGFloat
     let height: CGFloat
     let width: CGFloat
     let safeTop: CGFloat
@@ -205,37 +248,36 @@ private struct PanelBody<Scene: View, Content: View>: View {
     @Environment(\.dynamicTypeSize) private var typeSize
 
     init(
-        title: PanelTitle, half: CGFloat, isMovable: Bool, sceneTop: CGFloat, bottomSpace: CGFloat,
+        title: PanelTitle, half: CGFloat, isMovable: Bool, sceneTop: CGFloat,
         height: CGFloat, width: CGFloat, safeTop: CGFloat, scene: Scene, content: Content
     ) {
         self.title = title
         self.half = half
         self.isMovable = isMovable
         self.sceneTop = sceneTop
-        self.bottomSpace = bottomSpace
         self.height = height
         self.width = width
         self.safeTop = safeTop
         self.scene = scene
         self.content = content
         let layout = isMovable
-            ? PanelLayout(height: height, safeTop: safeTop, half: half, headerHeight: 100, bottomSpace: bottomSpace)
-            : Self.fixed(half, height, bottomSpace)
+            ? PanelLayout(height: height, safeTop: safeTop, half: half, headerHeight: 100)
+            : Self.fixed(half, height)
         _scroll = State(initialValue: PanelScroll(y: layout.offset(.half)))
         _position = State(initialValue: ScrollPosition(y: layout.offset(.half)))
     }
 
     private var layout: PanelLayout {
         isMovable
-            ? PanelLayout(height: height, safeTop: safeTop, half: half, headerHeight: headerHeight, bottomSpace: bottomSpace)
-            : Self.fixed(fixedTop, height, bottomSpace)
+            ? PanelLayout(height: height, safeTop: safeTop, half: half, headerHeight: headerHeight)
+            : Self.fixed(fixedTop, height)
     }
 
     /// With large text the panel needs more of the screen.
     private var fixedTop: CGFloat { typeSize.isAccessibilitySize ? 220 : half }
 
-    private static func fixed(_ top: CGFloat, _ height: CGFloat, _ bottomSpace: CGFloat) -> PanelLayout {
-        PanelLayout(fixedAt: top * height / PanelLayout.designHeight - bottomSpace)
+    private static func fixed(_ top: CGFloat, _ height: CGFloat) -> PanelLayout {
+        PanelLayout(fixedAt: top * height / PanelLayout.designHeight)
     }
 
     var body: some View {
@@ -247,7 +289,7 @@ private struct PanelBody<Scene: View, Content: View>: View {
                     content
                         .frame(maxWidth: 500)
                         .frame(maxWidth: .infinity)
-                        .padding(.bottom, 40 + bottomSpace)
+                        .padding(.bottom, 40)
                         // Always long enough for the panel to go all the way up.
                         .frame(minHeight: max(0, height - layout.up - headerHeight), alignment: .top)
                         .background(alignment: .top) {
@@ -280,12 +322,32 @@ private struct PanelBody<Scene: View, Content: View>: View {
             // A little different every time, because setting the same position again does nothing.
             position.scrollTo(y: layout.offset(.half) + (nudges.isMultiple(of: 2) ? 0 : 0.1))
         }
-        .onScrollPhaseChange { _, phase in
-            if phase != .animating { scroll.goal = nil }
+        .onScrollPhaseChange { old, phase in
+            if phase == .interacting || old == .animating { scroll.goal = nil }
             if phase == .interacting || phase == .animating { scroll.hasMoved = true }
+            if phase == .interacting {
+                scroll.start = scroll.y
+                scroll.landing = nil
+            } else {
+                scroll.start = nil
+                land()
+            }
         }
         .scrollEdgeEffectHidden(true, for: .all)
         .background { SceneBackdrop(layout: layout, scroll: scroll, width: width, top: sceneTop, scene: scene) }
+    }
+
+    /// Slides to the stop with the speed the finger had.
+    private func land() {
+        guard let landing = scroll.landing else { return }
+        scroll.landing = nil
+        let distance = landing.y - scroll.y
+        guard abs(distance) > 0.5 else { return }
+        scroll.goal = landing.y
+        let speed = min(max(landing.speed / distance, -12), 12)
+        withAnimation(.interpolatingSpring(duration: 0.35, bounce: 0.15, initialVelocity: speed)) {
+            position.scrollTo(y: landing.y)
+        }
     }
 
     private func move(to place: PanelLayout.Place) {

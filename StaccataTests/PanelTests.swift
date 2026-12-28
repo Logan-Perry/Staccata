@@ -19,20 +19,48 @@ struct PanelTests {
         #expect(layout.offset(.up) == 636)
     }
 
-    @Test func stopsAtTheNearestPlace() {
-        #expect(layout.stop(proposed: 60, current: 80) == 0)
-        #expect(layout.stop(proposed: 300, current: 260) == 228)
-        #expect(layout.stop(proposed: 500, current: 400) == 636)
+    /// The stops are at 0, 228 and 636.
+    private func stop(from start: CGFloat, to current: CGFloat, speed: CGFloat, proposed: CGFloat = 4000) -> CGFloat {
+        layout.stop(proposed: proposed, current: current, start: start, speed: speed)
     }
 
-    @Test func flickNeverRunsOnIntoTheContent() {
-        #expect(layout.stop(proposed: 4000, current: 300) == 636)
+    @Test func stopsAtTheNearestPlace() {
+        #expect(stop(from: 0, to: 80, speed: 0) == 0)
+        #expect(stop(from: 228, to: 300, speed: 0) == 228)
+        #expect(stop(from: 228, to: 450, speed: 0) == 636)
+    }
+
+    @Test func lightSwipeStopsAtTheNextPlace() {
+        #expect(stop(from: 0, to: 60, speed: 900) == 228)
+        #expect(stop(from: 228, to: 290, speed: 800) == 228)
+        #expect(stop(from: 636, to: 600, speed: -500) == 228)
+    }
+
+    @Test func flickMovesOnePlace() {
+        #expect(stop(from: 0, to: 130, speed: 5000) == 228)
+        #expect(stop(from: 228, to: 260, speed: 1200) == 636)
+        #expect(stop(from: 228, to: 190, speed: -1200) == 0)
+        #expect(stop(from: 636, to: 500, speed: -5000) == 228)
+        // Too short to be one.
+        #expect(stop(from: 228, to: 240, speed: 1200) == 228)
+    }
+
+    @Test func fingerCanGoFurther() {
+        #expect(stop(from: 0, to: 560, speed: 0) == 636)
+        #expect(stop(from: 636, to: 40, speed: 0) == 0)
+    }
+
+    @Test func smallPullStaysUp() {
+        #expect(stop(from: 636, to: 600, speed: 0) == 636)
+        #expect(stop(from: 636, to: 570, speed: 0) == 228)
+        #expect(stop(from: 636, to: 570, speed: 1500) == 636)
     }
 
     @Test func contentScrollsFreelyWhenUp() {
-        #expect(layout.stop(proposed: 1234, current: 900) == 1234)
+        #expect(stop(from: 800, to: 900, speed: 500, proposed: 1234) == 1234)
         // A flick back to the top stops there, and does not lower the panel.
-        #expect(layout.stop(proposed: -500, current: 900) == 636)
+        #expect(stop(from: 1000, to: 900, speed: -3000, proposed: -500) == 636)
+        #expect(stop(from: 1000, to: 630, speed: -3000) == 636)
     }
 
     @Test func sceneMovesWithThePanel() {
@@ -48,15 +76,7 @@ struct PanelTests {
         let layout = PanelLayout(height: 874, safeTop: 62, half: 520, headerHeight: 313)
         #expect(layout.down == layout.half)
         #expect(layout.lowered(at: 0) == 0)
-        #expect(layout.stop(proposed: 0, current: 100) == layout.offset(.half))
-    }
-
-    /// With the live bar at the bottom the header stays above it.
-    @Test func liveBarTakesRoom() {
-        let layout = PanelLayout(height: 874, safeTop: 62, half: 520, headerHeight: 100, bottomSpace: 52)
-        #expect(layout.half == 520)
-        #expect(layout.down == 696)
-        #expect(layout.offset(.down) == 0)
+        #expect(layout.stop(proposed: 0, current: 100, start: 100, speed: -3000) == layout.offset(.half))
     }
 
     /// Large text and small screens keep the places in order.
@@ -77,15 +97,17 @@ struct LiveBarTests {
         return app
     }
 
-    @Test func showsOnEveryScreen() async throws {
+    @Test func showsWithTheTabBar() async throws {
         let app = await loaded()
         #expect(app.liveWeekends.count == 2)
         for tab in AppTab.allCases {
             app.shell.select(tab)
-            #expect(app.showsLiveBar)
+            #expect(app.isLiveBarVisible)
         }
         app.open(try #require(app.weekends.first { $0.raceStart > app.now }))
-        #expect(app.showsLiveBar)
+        #expect(!app.isLiveBarVisible)
+        app.shell.paths = [:]
+        #expect(app.isLiveBarVisible)
     }
 
     /// Closing a live race goes back to where the first one was opened from.
@@ -112,7 +134,7 @@ struct LiveBarTests {
         await app.load()
         for tab in AppTab.allCases {
             app.shell.select(tab)
-            #expect(!app.showsLiveBar)
+            #expect(!app.isLiveBarVisible)
         }
     }
 }
