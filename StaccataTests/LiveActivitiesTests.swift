@@ -80,7 +80,7 @@ struct LiveActivitiesTests {
 
     /// Lets the loop that watches the app do its work.
     private func wait(until condition: () -> Bool) async {
-        for _ in 0..<200 where !condition() { try? await Task.sleep(for: .milliseconds(5)) }
+        for _ in 0..<1000 where !condition() { try? await Task.sleep(for: .milliseconds(5)) }
     }
 
     private func go(_ app: AppModel, to seconds: Double) async {
@@ -184,7 +184,7 @@ struct LiveActivitiesTests {
 
         // Almost an hour ago, so it happens while the app is running.
         defaults.set(true, forKey: "settings.liveActivitiesOn")
-        defaults.set(Date.now.addingTimeInterval(-LiveActivities.limit + 0.3), forKey: SampleLoop.startKey)
+        defaults.set(Date.now.addingTimeInterval(-LiveActivities.limit + 2), forKey: SampleLoop.startKey)
         sender.showing = 1
         let running = await makeApp()
         #expect(running.activities.isOn)

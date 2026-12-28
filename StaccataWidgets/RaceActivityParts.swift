@@ -39,8 +39,10 @@ struct ProgressLine: View {
 }
 
 struct SafetyCarLabel: View {
+    var text = "Safety car"
+
     var body: some View {
-        Text("Safety car")
+        Text(text)
             .font(.footnote.weight(.semibold))
             .foregroundStyle(Color(.onSafetyCar))
             .lineLimit(1)
@@ -50,13 +52,14 @@ struct SafetyCarLabel: View {
     }
 }
 
-/// How much of the race is over, in the color of its series.
+/// How much of the race is over, in the color of its series. The Lock Screen cuts see-through colors out of the card
+/// and shows the wallpaper there, so everything on it is solid.
 struct RaceBar: View {
     let race: ActivityRace
 
     var body: some View {
         Capsule()
-            .fill(Color(.surfaceFill))
+            .fill(Color(.solidFill))
             .frame(height: 8)
             .overlay {
                 GeometryReader { proxy in
@@ -89,7 +92,7 @@ struct FirstThree: View {
                         .lineLimit(1)
                         .padding(.horizontal, 16)
                         .frame(minHeight: 36)
-                        .background(Color(.surfaceFill), in: .capsule)
+                        .background(Color(.solidFill), in: .capsule)
                 }
                 .buttonStyle(.plain)
                 .accessibilityLabel("Show the order of \(race.name)")

@@ -14,8 +14,8 @@ struct RaceActivityLockScreen: View {
     @Environment(\.isActivityFullscreen) private var isFullscreen
     @Environment(\.isLuminanceReduced) private var isDimmed
 
-    /// Black in StandBy and on the always-on display.
-    private var isBlack: Bool { isFullscreen || isDimmed }
+    /// Black in StandBy, on the always-on display and on Apple Watch.
+    private var isBlack: Bool { isFullscreen || isDimmed || family == .small }
 
     var body: some View {
         if let first = races.first {
@@ -42,15 +42,30 @@ private struct OnBlack: ViewModifier {
     }
 }
 
+/// Offers its content all the height iOS allows, and is then only as high as the content.
+///
+/// Without this the content is offered its own height, and rounding can make it just too high for that.
+private struct HighestLayout: Layout {
+    private static let highest: CGFloat = 160
+
+    private func offer(_ width: CGFloat?) -> ProposedViewSize { ProposedViewSize(width: width, height: Self.highest) }
+
+    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
+        subviews.first?.sizeThatFits(offer(proposal.width)) ?? .zero
+    }
+
+    func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
+        subviews.first?.place(at: bounds.origin, proposal: offer(bounds.width))
+    }
+}
+
 /// Takes the most detailed version that fits in the 160 points iOS allows.
 struct ActivityContentFitted: View {
     let races: [ActivityRace]
     let isStale: Bool
 
     var body: some View {
-        fitted
-            .frame(maxWidth: .infinity, maxHeight: 160)
-            .fixedSize(horizontal: false, vertical: true)
+        HighestLayout { fitted.frame(maxWidth: .infinity) }
     }
 
     @ViewBuilder
@@ -68,12 +83,14 @@ struct ActivityContentFitted: View {
             version(races, ActivityFit())
             version(races, ActivityFit(gaps: false))
             version(races, ActivityFit(gaps: false, track: false))
-            // The largest text sizes only have room for one race, then for fewer cars.
+            // Larger text sizes only have room for one race, then for fewer cars.
+            version(Array(races.prefix(1)), ActivityFit())
+            version(Array(races.prefix(1)), ActivityFit(gaps: false))
             version(Array(races.prefix(1)), ActivityFit(gaps: false, track: false))
             version(Array(races.prefix(1)), ActivityFit(gaps: false, track: false, cars: 2))
             version(Array(races.prefix(1)), ActivityFit(gaps: false, track: false, cars: 1))
             version(Array(races.prefix(1)), ActivityFit(gaps: false, track: false, cars: 1))
-                .dynamicTypeSize(...DynamicTypeSize.accessibility1)
+                .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
         }
     }
 
@@ -136,7 +153,7 @@ private struct RaceContent: View {
                 if fit.track { Color.clear.frame(width: 104, height: 1) }
             }
             RaceBar(race: race).padding(.top, 9)
-            FirstThree(race: race, fit: fit).padding(.top, 12).frame(minHeight: 50)
+            FirstThree(race: race, fit: fit).padding(.top, 12).frame(minHeight: fit.gaps ? 50 : nil)
         }
         .padding(.horizontal, 14)
         .padding(.top, 13)
@@ -185,8 +202,8 @@ private struct TwoRacesContent: View {
             .accessibilityElement(children: .ignore)
             .accessibilityLabel(isStale ? "\(first.name). Open Staccata to continue" : first.spoken)
             RaceBar(race: first).padding(.top, 7)
-            FirstThree(race: first, fit: fit).padding(.top, 11).frame(minHeight: 49)
-            Hairline().padding(.top, 10)
+            FirstThree(race: first, fit: fit).padding(.top, 11).frame(minHeight: fit.gaps ? 49 : nil)
+            Hairline(color: Color(.solidHairline)).padding(.top, 10)
             if let link = second.link {
                 Link(destination: link) { line }
             } else {
@@ -265,7 +282,8 @@ private struct SmallActivity: View {
             }
             .minimumScaleFactor(0.7)
             .frame(maxWidth: .infinity, alignment: .leading)
-            WidgetTrack(circuit: race.circuitImage, size: .small, width: 78)
+            // The winner's name needs the room more. A larger picture shows as a gray box on the watch.
+            if race.phase != .finished { WidgetTrack(circuit: race.circuitImage, size: .mini, width: 78) }
         }
         .padding(12)
         .accessibilityElement(children: .combine)
@@ -276,6 +294,6 @@ private struct SmallActivity: View {
             .font(.subheadline)
             .monospacedDigit()
             .foregroundStyle(race.isSafetyCar && !isStale ? Color(.safetyCar) : Color(.inkSecondary))
-            .lineLimit(2)
+            .lineLimit(race.phase == .racing ? 1 : 2)
     }
 }

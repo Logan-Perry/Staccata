@@ -20,7 +20,6 @@ struct RaceActivityWidget: Widget {
                     if let race {
                         IslandTitle(race: race, isStale: isStale)
                             .padding(.leading, 6)
-                            .dynamicIsland(verticalPlacement: .belowIfTooWide)
                     }
                 }
                 DynamicIslandExpandedRegion(.trailing) {
@@ -45,31 +44,60 @@ struct RaceActivityWidget: Widget {
 
 // MARK: - Expanded
 
+/// The text and the picture beside the camera. Both get the same height, so their middles are on one line.
+private struct IslandRow: ViewModifier {
+    @ScaledMetric(relativeTo: .title2) private var height = 48.0
+
+    func body(content: Content) -> some View {
+        content.frame(height: height)
+    }
+}
+
+/// A title with a line under it. There is less room than on the Lock Screen, so the words are shorter.
 private struct IslandTitle: View {
     let race: ActivityRace
     let isStale: Bool
+    @ScaledMetric(relativeTo: .title) private var timerWidth = 96.0
 
     var body: some View {
-        switch race.phase {
-        case .countdown(let until):
-            VStack(alignment: .leading, spacing: 0) {
-                StartTimer(until: until).font(.title.bold()).foregroundStyle(.white)
-                Text(isStale ? "Open Staccata to continue" : "until \(race.name) starts")
-                    .font(.subheadline)
-                    .foregroundStyle(Color(.inkSecondary))
-                    .lineLimit(1)
+        VStack(alignment: .leading, spacing: 2) {
+            switch race.phase {
+            case .countdown(let until):
+                // Without a width the timer asks for the whole island.
+                StartTimer(until: until).font(.title.bold()).frame(width: timerWidth, alignment: .leading)
+                second("until \(race.name) starts")
+            case .racing:
+                title(race.name)
+                if race.isSafetyCar, !isStale {
+                    // Beside the name it would cut the name off.
+                    HStack(spacing: 6) {
+                        second(race.shortProgress)
+                        SafetyCarLabel(text: "Safety")
+                    }
+                } else {
+                    second(race.progress)
+                }
+            case .finished:
+                title(race.isHidden ? race.name : race.finish)
+                second(race.isHidden ? race.progress : race.title)
             }
-            .accessibilityElement(children: .combine)
-        case .racing:
-            RaceName(race: race, isStale: isStale)
-        case .finished:
-            VStack(alignment: .leading, spacing: 2) {
-                Text(race.finish).font(.title2.weight(.semibold)).foregroundStyle(.white)
-                Text(isStale ? "Open Staccata to continue" : race.title).font(.subheadline).foregroundStyle(Color(.inkSecondary))
-            }
-            .lineLimit(1)
-            .accessibilityElement(children: .combine)
         }
+        .foregroundStyle(.white)
+        .lineLimit(1)
+        .minimumScaleFactor(0.7)
+        .modifier(IslandRow())
+        // The camera leaves no room for more.
+        .dynamicTypeSize(...DynamicTypeSize.xxLarge)
+        .accessibilityElement(children: .combine)
+    }
+
+    private func title(_ text: String) -> some View { Text(text).font(.title2.weight(.semibold)) }
+
+    private func second(_ text: String) -> some View {
+        Text(isStale ? "Open Staccata" : text)
+            .font(.subheadline)
+            .monospacedDigit()
+            .foregroundStyle(Color(.inkSecondary))
     }
 }
 
@@ -77,11 +105,18 @@ private struct IslandPicture: View {
     let race: ActivityRace
 
     var body: some View {
-        if race.phase == .finished {
-            WidgetHelmet(paint: race.series.helmet, width: 80)
-        } else {
-            WidgetTrack(circuit: race.circuitImage, size: .small, width: 88)
+        Group {
+            if race.phase == .finished {
+                WidgetHelmet(paint: race.series.helmet, width: 80)
+            } else {
+                // Every track is drawn a little above the middle of its picture, to leave room for its shadow.
+                WidgetTrack(circuit: race.circuitImage, size: .small, width: 88).offset(y: 1)
+            }
         }
+        // Higher than the text, and reaching over the row by the same amount at both ends.
+        .modifier(IslandRow())
+        // The camera leaves no room for more.
+        .dynamicTypeSize(...DynamicTypeSize.xxLarge)
     }
 }
 
@@ -90,7 +125,8 @@ private struct IslandBottom: View {
 
     var body: some View {
         if case .countdown = race.phase {
-            EmptyView()
+            // Keeps the island high enough for its round corners.
+            Color.clear.frame(height: 6)
         } else {
             VStack(spacing: 10) {
                 if race.phase == .racing { RaceBar(race: race) }
@@ -100,6 +136,7 @@ private struct IslandBottom: View {
                     FirstThree(race: race, fit: ActivityFit(cars: 1))
                 }
             }
+            .padding(.top, race.phase == .finished ? 10 : 0)
             .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
         }
     }
