@@ -62,6 +62,7 @@ private struct LoadedPreview: ViewModifier {
             if app.library.phase == .loaded { content } else { ProgressView() }
         }
         .environment(app)
+        .environment(\.seriesPalette, app.settings.palette)
         .task { await app.load() }
     }
 }

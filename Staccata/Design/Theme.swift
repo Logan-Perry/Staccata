@@ -19,29 +19,20 @@ enum Theme {
 }
 
 extension Series {
-    var color: Color {
-        switch self {
-        case .f1: Color(.seriesF1)
-        case .wec: Color(.seriesWEC)
-        case .imsa: Color(.seriesIMSA)
-        case .indycar: Color(.seriesIndyCar)
-        case .gtwc: Color(.seriesGTWC)
-        }
-    }
+    /// Large areas.
+    var color: SeriesStyle { SeriesStyle(series: self, role: .fill) }
 
     /// Small marks on a page, which need more contrast than a filled card.
-    var tickColor: Color {
-        switch self {
-        case .f1: Color(.brandAccent)
-        case .wec: Color(.ticksWEC)
-        case .imsa: Color(.ticksIMSA)
-        case .indycar: Color(.ticksIndyCar)
-        case .gtwc: Color(.ticksGTWC)
-        }
-    }
+    var tickColor: SeriesStyle { SeriesStyle(series: self, role: .mark) }
+
+    /// Progress bars, which have to stand out from the card.
+    var barColor: SeriesStyle { SeriesStyle(series: self, role: .bar) }
+
+    /// Text on the black of the Dynamic Island.
+    var islandColor: SeriesStyle { SeriesStyle(series: self, role: .island) }
 
     /// Text and marks on top of the series color.
-    var onColor: Color { self == .gtwc ? Color(.onGold) : .white }
+    var onColor: SeriesStyle { SeriesStyle(series: self, role: .onFill) }
 
     /// The big helmet of a series has a white stripe.
     var helmet: HelmetPaint {
@@ -54,6 +45,52 @@ extension Series {
         }
         return HelmetPaint(body: body, stripe: .white)
     }
+}
+
+/// The color of a series, as the person chose it. A chosen color can be anything, so where it has to be read it is
+/// made darker or lighter until it can be.
+nonisolated struct SeriesStyle: ShapeStyle {
+    enum Role: Sendable { case fill, onFill, mark, bar, island }
+
+    let series: Series
+    let role: Role
+    /// The backgrounds that are hardest to stand out from.
+    private static let light = SeriesColor(red: 0.945, green: 0.945, blue: 0.945)
+    private static let dark = SeriesColor(red: 0.11, green: 0.11, blue: 0.118)
+
+    func resolve(in environment: EnvironmentValues) -> Color {
+        guard let custom = environment.seriesPalette.custom(series) else { return standard }
+        let background = environment.colorScheme == .dark ? Self.dark : Self.light
+        let marks = environment.colorSchemeContrast == .increased ? 4.5 : 3.0
+        return switch role {
+        case .fill: Color(custom)
+        case .onFill: Color(custom.onTop)
+        case .mark, .bar: Color(custom.readable(on: background, ratio: marks))
+        case .island: Color(custom.readable(on: .black, ratio: 4.5))
+        }
+    }
+
+    /// The colors we drew for the defaults. By name, because the generated ones belong to the main thread.
+    private var standard: Color {
+        switch (role, series) {
+        case (.fill, .f1), (.bar, .f1): Color("SeriesF1")
+        case (.fill, .wec), (.bar, .wec): Color("SeriesWEC")
+        case (.fill, .imsa), (.bar, .imsa): Color("SeriesIMSA")
+        case (.fill, .indycar), (.bar, .indycar): Color("SeriesIndyCar")
+        case (.fill, .gtwc), (.bar, .gtwc): Color("SeriesGTWC")
+        case (.mark, .f1), (.island, .f1): Color("BrandAccent")
+        case (.mark, .wec), (.island, .wec): Color("TicksWEC")
+        case (.mark, .imsa), (.island, .imsa): Color("TicksIMSA")
+        case (.mark, .indycar), (.island, .indycar): Color("TicksIndyCar")
+        case (.mark, .gtwc), (.island, .gtwc): Color("TicksGTWC")
+        case (.onFill, .gtwc): Color("OnGold")
+        case (.onFill, _): .white
+        }
+    }
+}
+
+nonisolated extension Color {
+    init(_ color: SeriesColor) { self.init(.sRGB, red: color.red, green: color.green, blue: color.blue) }
 }
 
 extension RoundedRectangle {

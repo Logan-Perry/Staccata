@@ -206,7 +206,7 @@ private struct SearchStart: View {
                 .padding(.top, 15)
                 .frame(maxWidth: .infinity, minHeight: 112, alignment: .topLeading)
                 .background(alignment: .bottomTrailing) {
-                    PaintedHelmet(paint: tile.series.helmet).frame(width: 118).offset(x: 2, y: 4)
+                    SeriesHelmet(series: tile.series).frame(width: 118).offset(x: 2, y: 4)
                 }
                 .clipShape(RoundedRectangle.card(28))
                 .cardBackground(radius: 28)

@@ -28,7 +28,7 @@ final class LiveActivities {
     /// A new activity may only appear right after the switch, or when a race comes back after there were none.
     /// Otherwise a missing one was swiped away.
     @ObservationIgnored private var mayStart = false
-    @ObservationIgnored private var sent: [ActivityRace]?
+    @ObservationIgnored private var sent: RaceActivityAttributes.ContentState?
     @ObservationIgnored private var following: [Task<Void, Never>] = []
     /// One change at a time, so quick taps can never leave two activities.
     @ObservationIgnored private var lastChange: Task<Void, Never>?
@@ -92,12 +92,12 @@ final class LiveActivities {
         let left = turnedOnAt.addingTimeInterval(Self.limit).timeIntervalSinceNow
         let allowed = sender.allowedUpdates
         following = [
-            // Every lap, a new phase, My series and hidden results.
+            // Every lap, a new phase, My series, its colors and hidden results.
             Task { [weak self, weak app] in
-                let states = Observations { app.map { $0.plan.isPro ? $0.activityRaces : nil } ?? nil }
-                for await races in states {
+                let states = Observations { app.map { $0.plan.isPro ? $0.activityState : nil } ?? nil }
+                for await state in states {
                     guard let self, !Task.isCancelled else { return }
-                    if races == nil { turnOff() } else { apply() }
+                    if state == nil { turnOff() } else { apply() }
                 }
             },
             Task { [weak self] in
@@ -145,20 +145,19 @@ final class LiveActivities {
             await sender.end()
             return
         }
-        let races = app.activityRaces
-        let state = RaceActivityAttributes.ContentState(races: races)
+        let state = app.activityState
         let staleDate = (app.live.nextChange ?? .now).addingTimeInterval(Self.patience)
         if sender.isShowing {
             mayStart = false
-            guard races != sent else { return }
-            let alert = alert(from: sent, to: races)
-            sent = races
+            guard state != sent else { return }
+            let alert = alert(from: sent?.races, to: state.races)
+            sent = state
             await sender.update(state, staleDate: staleDate, alert: alert)
         } else if mayStart {
             do {
                 try sender.start(state, staleDate: staleDate)
                 mayStart = false
-                sent = races
+                sent = state
             } catch {
                 turnOff()
                 isRefused = !sender.isAllowed
@@ -180,6 +179,10 @@ final class LiveActivities {
 // MARK: - The state
 
 extension AppModel {
+    var activityState: RaceActivityAttributes.ContentState {
+        RaceActivityAttributes.ContentState(races: activityRaces, palette: settings.palette)
+    }
+
     /// The races in the Live Activity, in the order of the live bar.
     var activityRaces: [ActivityRace] {
         liveWeekends.prefix(2).compactMap { weekend in

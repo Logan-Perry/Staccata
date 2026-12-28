@@ -306,22 +306,34 @@ struct EditHomeView: View {
 /// Turns a series on or off everywhere. The last one stays on.
 struct SeriesSwitch: View {
     let series: Series
+    /// Only the switch, for a row that shows the name itself.
+    var isPlain = false
     @Environment(AppModel.self) private var app
 
     var body: some View {
-        Toggle(isOn: Binding(
+        let toggle = Toggle(isOn: Binding(
             get: { app.settings.follows(series) },
             set: { isOn in
                 app.settings.setFollowing(series, isOn)
                 Task { await app.syncRaceStarts() }
             }
         )) {
-            HStack(spacing: 12) {
-                SmallHelmet(series: series)
-                Text(series.label)
-            }
+            SeriesName(series: series)
         }
         .tint(Color(.brandRed))
         .disabled(app.settings.follows(series) && !app.settings.canTurnOff(series))
+        if isPlain { toggle.labelsHidden().accessibilityLabel(series.label) } else { toggle }
+    }
+}
+
+/// The small helmet of a series and its name.
+struct SeriesName: View {
+    let series: Series
+
+    var body: some View {
+        HStack(spacing: 12) {
+            SmallHelmet(series: series)
+            Text(series.label)
+        }
     }
 }

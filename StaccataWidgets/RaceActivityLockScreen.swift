@@ -254,7 +254,7 @@ private struct FinishContent: View {
         .padding(.top, 13)
         .padding(.bottom, 15)
         .overlay(alignment: .topTrailing) {
-            if fit.track { WidgetHelmet(paint: race.series.helmet, width: 118).padding(.trailing, 4).padding(.top, 2) }
+            if fit.track { WidgetHelmet(series: race.series, width: 118).padding(.trailing, 4).padding(.top, 2) }
         }
     }
 }

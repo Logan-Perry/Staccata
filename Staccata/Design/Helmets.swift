@@ -38,9 +38,7 @@ struct SmallHelmet: View {
     var width: CGFloat = 28
 
     var body: some View {
-        Image("helmet-small-\(series.rawValue.lowercased())")
-            .resizable()
-            .scaledToFit()
+        SeriesPicture(name: "helmet-small-\(series.rawValue.lowercased())", series: series) { $0.resizable().scaledToFit() }
             .frame(width: width)
             .accessibilityHidden(true)
     }
@@ -62,6 +60,27 @@ extension HelmetColor {
     }
 }
 
+/// A color to choose, as a small ball. The chosen one has a ring.
+struct ColorDot: View {
+    let color: Color
+    let size: CGFloat
+    let isChosen: Bool
+
+    var body: some View {
+        Circle()
+            .fill(color)
+            .overlay {
+                let light = Gradient(colors: [.white.opacity(0.4), .white.opacity(0)])
+                Circle().fill(RadialGradient(gradient: light, center: UnitPoint(x: 0.32, y: 0.26), startRadius: 0, endRadius: size * 0.42))
+            }
+            // Black and white would be hard to see on a panel of the same color.
+            .overlay { Circle().strokeBorder(Color(.hairline), lineWidth: 1) }
+            .frame(width: size, height: size)
+            .padding(4)
+            .overlay { Circle().strokeBorder(Color(.ink), lineWidth: isChosen ? 2 : 0) }
+    }
+}
+
 /// Paints the helmet and its stripe. A tap on a color paints at once.
 struct HelmetPicker: View {
     private enum Part { case body, stripe }
@@ -79,13 +98,7 @@ struct HelmetPicker: View {
             HStack(spacing: 0) {
                 ForEach(HelmetColor.allCases) { color in
                     Button { paint(color) } label: {
-                        Circle()
-                            .fill(color.color)
-                            // Black and white would be hard to see on a panel of the same color.
-                            .overlay { Circle().strokeBorder(Color(.hairline), lineWidth: 1) }
-                            .frame(width: min(dot, 36), height: min(dot, 36))
-                            .padding(4)
-                            .overlay { Circle().strokeBorder(Color(.ink), lineWidth: color == chosen ? 2 : 0) }
+                        ColorDot(color: color.color, size: min(dot, 36), isChosen: color == chosen)
                             .frame(maxWidth: .infinity, minHeight: 48)
                             .contentShape(Rectangle())
                     }

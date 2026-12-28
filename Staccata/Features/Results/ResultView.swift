@@ -35,7 +35,7 @@ struct ResultView: View {
     var body: some View {
         PanelPage(title: title, half: 500) {
             ZStack {
-                PaintedHelmet(paint: result.series.helmet).opacity(isHidden ? 0 : 1)
+                SeriesHelmet(series: result.series).opacity(isHidden ? 0 : 1)
                 CoveredHelmet().opacity(isHidden ? 1 : 0)
             }
             .frame(width: 358)

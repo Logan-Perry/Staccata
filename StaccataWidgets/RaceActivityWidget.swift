@@ -12,31 +12,34 @@ struct RaceActivityWidget: Widget {
     var body: some WidgetConfiguration {
         ActivityConfiguration(for: RaceActivityAttributes.self) { context in
             RaceActivityLockScreen(races: context.state.races, isStale: context.isStale)
+                .environment(\.seriesPalette, context.state.palette)
         } dynamicIsland: { context in
             let race = context.state.races.first
             let isStale = context.isStale
+            let palette = context.state.palette
             return DynamicIsland {
                 DynamicIslandExpandedRegion(.leading) {
                     if let race {
                         IslandTitle(race: race, isStale: isStale)
                             .padding(.leading, 6)
+                            .environment(\.seriesPalette, palette)
                     }
                 }
                 DynamicIslandExpandedRegion(.trailing) {
-                    if let race { IslandPicture(race: race).padding(.trailing, 2) }
+                    if let race { IslandPicture(race: race).padding(.trailing, 2).environment(\.seriesPalette, palette) }
                 }
                 DynamicIslandExpandedRegion(.bottom) {
-                    if let race { IslandBottom(race: race).padding(.horizontal, 6) }
+                    if let race { IslandBottom(race: race).padding(.horizontal, 6).environment(\.seriesPalette, palette) }
                 }
             } compactLeading: {
-                if let race { IslandLeading(race: race) }
+                if let race { IslandLeading(race: race).environment(\.seriesPalette, palette) }
             } compactTrailing: {
-                if let race { IslandTrailing(race: race, isStale: isStale) }
+                if let race { IslandTrailing(race: race, isStale: isStale).environment(\.seriesPalette, palette) }
             } minimal: {
-                if let race { IslandMinimal(race: race, isStale: isStale) }
+                if let race { IslandMinimal(race: race, isStale: isStale).environment(\.seriesPalette, palette) }
             }
             .widgetURL(race?.link)
-            .keylineTint(race?.series.color)
+            .keylineTint(race.map { Color(palette.color(of: $0.series).readable(on: .black, ratio: 3)) })
         }
         .supplementalActivityFamilies([.small])
     }
@@ -107,7 +110,7 @@ private struct IslandPicture: View {
     var body: some View {
         Group {
             if race.phase == .finished {
-                WidgetHelmet(paint: race.series.helmet, width: 80)
+                WidgetHelmet(series: race.series, width: 80)
             } else {
                 // Every track is drawn a little above the middle of its picture, to leave room for its shadow.
                 WidgetTrack(circuit: race.circuitImage, size: .small, width: 88).offset(y: 1)
@@ -184,7 +187,9 @@ private struct IslandTrailing: View {
                 .accessibilityLabel("\(race.name). Open Staccata to continue")
         } else {
             Text(text(isLimited))
-                .foregroundStyle(race.isSafetyCar ? Color(.safetyCar) : race.isHidden ? .white : race.series.tickColor)
+                .foregroundStyle(
+                    race.isSafetyCar ? AnyShapeStyle(Color(.safetyCar)) : race.isHidden ? AnyShapeStyle(.white) : AnyShapeStyle(race.series.islandColor)
+                )
                 .accessibilityLabel(race.spoken)
         }
     }
@@ -202,7 +207,8 @@ private struct IslandMinimal: View {
     let isStale: Bool
 
     var body: some View {
-        let color = isStale ? Color(.inkSecondary) : race.isSafetyCar ? Color(.safetyCar) : race.series.tickColor
+        let color = isStale ? AnyShapeStyle(Color(.inkSecondary))
+            : race.isSafetyCar ? AnyShapeStyle(Color(.safetyCar)) : AnyShapeStyle(race.series.islandColor)
         ZStack {
             Circle().stroke(color.opacity(0.35), lineWidth: 3)
             Circle()

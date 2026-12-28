@@ -59,6 +59,9 @@ final class AppSettings {
         didSet { defaults.set(homeSections.map(\.rawValue), forKey: Key.homeSections) }
     }
 
+    /// The person's own color for every series.
+    var palette: SeriesPalette { didSet { defaults.set(palette.changed, forKey: Key.seriesColors) } }
+
     /// The person's own helmet, instead of a picture.
     var helmet: HelmetPaint {
         didSet { defaults.set(try? JSONEncoder().encode(helmet), forKey: Key.helmet) }
@@ -68,6 +71,7 @@ final class AppSettings {
 
     private enum Key {
         static let helmet = "settings.helmet"
+        static let seriesColors = "settings.seriesColors"
         static let hasStarted = "settings.hasStarted"
         static let homeSections = "settings.homeSections"
         static let followed = "settings.followedSeries"
@@ -82,6 +86,7 @@ final class AppSettings {
         raceStartAlerts = defaults.object(forKey: Key.raceStarts) as? Bool ?? true
         addToCalendar = defaults.object(forKey: Key.addToCalendar) as? Bool ?? false
         helmet = defaults.data(forKey: Key.helmet).flatMap { try? JSONDecoder().decode(HelmetPaint.self, from: $0) } ?? HelmetPaint()
+        palette = SeriesPalette(changed: defaults.dictionary(forKey: Key.seriesColors) as? [String: String] ?? [:])
         hasStarted = defaults.bool(forKey: Key.hasStarted)
         let sections = defaults.stringArray(forKey: Key.homeSections)?.compactMap(HomeSection.init(rawValue:))
         homeSections = sections.map { $0.contains(.raceCards) ? $0 : [.raceCards] + $0 } ?? HomeSection.allCases

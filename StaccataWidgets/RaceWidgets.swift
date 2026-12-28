@@ -10,7 +10,7 @@ import WidgetKit
 
 struct RacesTodayWidget: Widget {
     var body: some WidgetConfiguration {
-        StaticConfiguration(kind: "RacesToday", provider: RaceProvider()) { RacesTodayView(entry: $0) }
+        StaticConfiguration(kind: "RacesToday", provider: RaceProvider()) { RacesTodayView(entry: $0).environment(\.seriesPalette, $0.palette) }
             .configurationDisplayName("Races Today")
             .description("What is on now, and everything else today.")
             .supportedFamilies([.systemSmall, .systemMedium, .systemLarge, .accessoryRectangular, .accessoryCircular])
@@ -51,7 +51,7 @@ struct RacesTodayView: View {
 
 struct NextRaceWidget: Widget {
     var body: some WidgetConfiguration {
-        StaticConfiguration(kind: "NextRace", provider: RaceProvider()) { NextRaceView(entry: $0) }
+        StaticConfiguration(kind: "NextRace", provider: RaceProvider()) { NextRaceView(entry: $0).environment(\.seriesPalette, $0.palette) }
             .configurationDisplayName("Next Race")
             .description("Counts down to the start.")
             .supportedFamilies([.systemSmall, .systemMedium, .accessoryInline, .accessoryRectangular, .accessoryCircular])
@@ -323,7 +323,7 @@ private struct LargeDay: View {
 
 struct ComingUpWidget: Widget {
     var body: some WidgetConfiguration {
-        StaticConfiguration(kind: "ComingUp", provider: RaceProvider()) { ComingUpView(entry: $0) }
+        StaticConfiguration(kind: "ComingUp", provider: RaceProvider()) { ComingUpView(entry: $0).environment(\.seriesPalette, $0.palette) }
             .configurationDisplayName("Coming Up")
             .description("The next day with races.")
             .supportedFamilies([.systemMedium])

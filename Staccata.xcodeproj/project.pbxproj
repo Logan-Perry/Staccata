@@ -94,6 +94,7 @@
 				SampleLoop.swift,
 				Season.swift,
 				Series.swift,
+				SeriesPalette.swift,
 				"sessions-to-add.json",
 				staccata_races_2026.json,
 				standings.json,
@@ -107,6 +108,7 @@
 			membershipExceptions = (
 				DayAxis.swift,
 				PositionBall.swift,
+				SeriesPictures.swift,
 				Theme.swift,
 			);
 			target = 87F2000030F2000200D06469 /* StaccataWidgets */;

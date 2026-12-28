@@ -172,7 +172,7 @@ private struct HeadlineCard: View {
                     if let image = headline.circuitImage {
                         TrackPicture(name: image).frame(width: 190).padding(.trailing, -10)
                     } else {
-                        PaintedHelmet(paint: headline.series.helmet).frame(width: 170).padding(.trailing, -10)
+                        SeriesHelmet(series: headline.series).frame(width: 170).padding(.trailing, -10)
                     }
                 }
             }

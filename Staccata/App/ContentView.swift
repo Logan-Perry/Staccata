@@ -47,12 +47,14 @@ struct ContentView: View {
             if !app.settings.hasStarted { FirstLaunchView().transition(.opacity) }
         }
         .environment(app)
+        .environment(\.seriesPalette, app.settings.palette)
         .task {
             if app.library.phase != .loaded { await app.load() }
             warmUpRacePage()
         }
         .onOpenURL { app.open($0) }
-        .onChange(of: [app.settings.followed.map(\.rawValue).sorted(), app.settings.helmet.summary, app.privacy.summary]) {
+        .onChange(of: [app.settings.followed.map(\.rawValue).sorted(), app.settings.helmet.summary,
+                       app.settings.palette.summary, app.privacy.summary]) {
             WidgetCenter.shared.reloadAllTimelines()
         }
         .onChange(of: scenePhase, initial: true) {
@@ -72,7 +74,8 @@ extension ContentView {
         guard let weekend = app.weekends.first(where: { $0.raceStart > app.now && $0.circuitImage != nil }),
               let scene = UIApplication.shared.connectedScenes.compactMap({ $0 as? UIWindowScene }).first
         else { return }
-        let page = UIHostingController(rootView: NavigationStack { RaceView(weekend: weekend) }.environment(app))
+        let page = UIHostingController(rootView: NavigationStack { RaceView(weekend: weekend) }
+            .environment(app).environment(\.seriesPalette, app.settings.palette))
         // Never shown. A page is only built once it is in a window.
         let window = UIWindow(windowScene: scene)
         window.rootViewController = page

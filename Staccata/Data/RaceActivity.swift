@@ -11,6 +11,8 @@ nonisolated struct RaceActivityAttributes: ActivityAttributes {
     struct ContentState: Codable, Hashable, Sendable {
         /// Up to two.
         var races: [ActivityRace]
+        /// The colors come along, because a Live Activity is only drawn again when its state changes.
+        var palette = SeriesPalette()
     }
 }
 

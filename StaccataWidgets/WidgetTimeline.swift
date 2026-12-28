@@ -11,6 +11,7 @@ nonisolated struct RaceEntry: TimelineEntry {
     let date: Date
     var state: WidgetState?
     var standings: Standings?
+    var palette = SeriesPalette()
 }
 
 nonisolated enum WidgetTimeline {
@@ -21,9 +22,9 @@ nonisolated enum WidgetTimeline {
         ), let races = try? await BundledJSONLiveRaceRepository().liveRaces() else { return [RaceEntry(date: date)] }
         let hidden = Set(season.results.map(\.id))
         // The same settings the app uses.
-        let (followed, helmet, hides) = await MainActor.run {
+        let (followed, helmet, palette, hides) = await MainActor.run {
             let settings = AppSettings(defaults: AppGroup.defaults), privacy = ResultsPrivacy(defaults: AppGroup.defaults)
-            return (settings.followed, settings.helmet, hidden.filter(privacy.hides))
+            return (settings.followed, settings.helmet, settings.palette, hidden.filter(privacy.hides))
         }
         let standings = season.standings.first { $0.series.rawValue == series }
             ?? season.standings.first { followed.contains($0.series) } ?? season.standings.first
@@ -32,7 +33,7 @@ nonisolated enum WidgetTimeline {
             let state = WidgetState(
                 season: season, races: races, moment: loop.moment(at: moment), followed: followed, helmet: helmet, hides: hides.contains
             )
-            return RaceEntry(date: moment, state: state, standings: standings)
+            return RaceEntry(date: moment, state: state, standings: standings, palette: palette)
         }
     }
 }

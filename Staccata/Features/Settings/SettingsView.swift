@@ -34,10 +34,7 @@ struct SettingsView: View {
             VStack(alignment: .leading, spacing: 0) {
                 HelmetPicker().padding(.top, 16)
                 section("My series") {
-                    ForEach(Series.allCases) { series in
-                        if series != Series.allCases.first { Hairline().padding(.leading, 40) }
-                        SeriesSwitch(series: series).font(.headline).frame(minHeight: 55)
-                    }
+                    SeriesList()
                 }
                 section("Race day") { raceDay }
                 if !remindedRaces.isEmpty {

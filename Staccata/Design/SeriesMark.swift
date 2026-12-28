@@ -9,7 +9,7 @@ import SwiftUI
 struct SeriesMark: View {
     let series: Series
     var size: CGFloat = 11
-    var color: Color?
+    var color: SeriesStyle?
 
     var body: some View {
         SeriesMarkShape(series: series)

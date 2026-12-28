@@ -15,10 +15,11 @@ struct WidgetTrack: View {
     let circuit: String?
     let size: Size
     let width: CGFloat
+    @Environment(\.seriesPalette) private var palette
 
     var body: some View {
         if let circuit {
-            Image("\(size.rawValue)-\(circuit)")
+            Image("\(size.rawValue)-\(circuit)", series: Series(picture: circuit), palette: palette)
                 .resizable()
                 // Clear and tinted Home Screens have no colors.
                 .widgetAccentedRenderingMode(.desaturated)
@@ -28,14 +29,41 @@ struct WidgetTrack: View {
     }
 }
 
+private extension Image {
+    /// One of the small pictures, in the person's own color. Made here, because a widget cannot wait for it.
+    init(_ name: String, series: Series, palette: SeriesPalette) {
+        if let color = palette.custom(series), let picture = SeriesPictures.shared.picture(name, of: series, in: color) {
+            self.init(uiImage: picture)
+        } else {
+            self.init(name)
+        }
+    }
+}
+
 /// A helmet in two colors, from the small pictures.
 struct WidgetHelmet: View {
     let paint: HelmetPaint
+    /// Set for the helmet of a series, which follows its color. The person's own does not.
+    let series: Series?
     let width: CGFloat
+    @Environment(\.seriesPalette) private var palette
+
+    init(paint: HelmetPaint, width: CGFloat) {
+        self.paint = paint
+        self.width = width
+        series = nil
+    }
+
+    init(series: Series, width: CGFloat) {
+        paint = series.helmet
+        self.series = series
+        self.width = width
+    }
 
     var body: some View {
+        let name = "small-helmet-body-\(paint.body.rawValue)"
         ZStack {
-            Image("small-helmet-body-\(paint.body.rawValue)").resizable().widgetAccentedRenderingMode(.desaturated)
+            (series.map { Image(name, series: $0, palette: palette) } ?? Image(name)).resizable().widgetAccentedRenderingMode(.desaturated)
             Image("small-helmet-stripe-\(paint.stripe.rawValue)").resizable().widgetAccentedRenderingMode(.desaturated)
         }
         .frame(width: width, height: width * 3 / 4)
@@ -46,9 +74,10 @@ struct WidgetHelmet: View {
 /// The small helmet of a series at the left of a row.
 struct MiniHelmet: View {
     let series: Series
+    @Environment(\.seriesPalette) private var palette
 
     var body: some View {
-        Image("mini-helmet-small-\(series.rawValue.lowercased())")
+        Image("mini-helmet-small-\(series.rawValue.lowercased())", series: series, palette: palette)
             .resizable()
             .widgetAccentedRenderingMode(.desaturated)
             .frame(width: 28, height: 28 * 82 / 84)
@@ -63,10 +92,11 @@ struct WidgetBar: View {
     let to: CGFloat
     let middle: CGFloat
     private static let scale: CGFloat = 0.64
+    @Environment(\.seriesPalette) private var palette
 
     var body: some View {
         // The picture has 22 of empty space at each side, for its shadow.
-        Image("small-timeline-bar-\(series.rawValue.lowercased())")
+        Image("small-timeline-bar-\(series.rawValue.lowercased())", series: series, palette: palette)
             .resizable(capInsets: EdgeInsets(top: 0, leading: 40, bottom: 0, trailing: 40))
             .widgetAccentedRenderingMode(.desaturated)
             .frame(width: (to - from) / Self.scale + 44, height: 76)

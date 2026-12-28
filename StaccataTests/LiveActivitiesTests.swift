@@ -16,6 +16,7 @@ private final class TestSender: ActivitySender {
     var starts = 0
     var states: [[ActivityRace]] = []
     var staleDates: [Date] = []
+    var palettes: [SeriesPalette] = []
     var alerts = 0
     var onDismiss: () -> Void = {}
     let (allowedUpdates, allowed) = AsyncStream.makeStream(of: Bool.self)
@@ -27,12 +28,14 @@ private final class TestSender: ActivitySender {
         starts += 1
         most = max(most, showing)
         states.append(state.races)
+        palettes.append(state.palette)
         staleDates.append(staleDate)
     }
 
     func update(_ state: RaceActivityAttributes.ContentState, staleDate: Date, alert: AlertConfiguration?) async {
         await Task.yield()
         states.append(state.races)
+        palettes.append(state.palette)
         staleDates.append(staleDate)
         if alert != nil { alerts += 1 }
     }
@@ -212,6 +215,16 @@ struct LiveActivitiesTests {
         await wait { sender.showing == 1 }
         #expect(sender.states.last?.map(\.name) == ["Spa"])
         #expect(sender.states.last?.first?.phase == .racing)
+    }
+
+    @Test func followsMyColors() async {
+        let app = await makeApp()
+        app.activities.turnOn()
+        await app.activities.settle()
+        app.settings.palette.set(SeriesSwatch.pink.color, for: .f1)
+        await wait { sender.palettes.last == app.settings.palette }
+        #expect(sender.palettes.last?.name(of: .f1) == "pink")
+        #expect(sender.starts == 1)
     }
 
     @Test func alertsOnceForTheSafetyCar() async {

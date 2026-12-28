@@ -36,6 +36,17 @@ struct TrackPicture: View {
 private struct TrackImageView: UIViewRepresentable {
     let name: String
     let key: String?
+    @Environment(\.seriesPalette) private var palette
+
+    /// Which picture and color a view shows, or is about to.
+    final class Coordinator {
+        var wanted: String?
+        var loading: Task<Void, Never>?
+    }
+
+    func makeCoordinator() -> Coordinator { Coordinator() }
+
+    static func dismantleUIView(_ view: UIImageView, coordinator: Coordinator) { coordinator.loading?.cancel() }
 
     func makeUIView(context: Context) -> UIImageView {
         let view = UIImageView()
@@ -47,8 +58,26 @@ private struct TrackImageView: UIViewRepresentable {
     }
 
     func updateUIView(_ view: UIImageView, context: Context) {
-        view.image = UIImage(named: name)
         if let key { TrackViews.shared[key] = view }
+        let series = Series(picture: name), color = palette.custom(series), wanted = "\(name) \(color?.hex ?? "")"
+        guard context.coordinator.wanted != wanted else { return }
+        let isNew = context.coordinator.wanted == nil
+        context.coordinator.wanted = wanted
+        context.coordinator.loading?.cancel()
+        if isNew || color == nil, let image = color.map({ SeriesPictures.shared.cached(name, in: $0) }) ?? UIImage(named: name) {
+            show(image, in: view, fades: !isNew)
+        } else if let color {
+            context.coordinator.loading = Task {
+                let image = await SeriesPictures.shared.load(name, of: series, in: color)
+                if !Task.isCancelled { show(image, in: view, fades: true) }
+            }
+        }
+    }
+
+    /// A new color fades over the old one.
+    private func show(_ image: UIImage?, in view: UIImageView, fades: Bool) {
+        guard fades else { return view.image = image }
+        UIView.transition(with: view, duration: 0.25, options: [.transitionCrossDissolve, .allowUserInteraction]) { view.image = image }
     }
 
     func sizeThatFits(_ proposal: ProposedViewSize, uiView: UIImageView, context: Context) -> CGSize? {

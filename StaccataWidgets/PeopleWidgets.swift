@@ -11,7 +11,7 @@ import WidgetKit
 
 struct LastResultWidget: Widget {
     var body: some WidgetConfiguration {
-        StaticConfiguration(kind: "LastResult", provider: RaceProvider()) { LastResultView(entry: $0) }
+        StaticConfiguration(kind: "LastResult", provider: RaceProvider()) { LastResultView(entry: $0).environment(\.seriesPalette, $0.palette) }
             .configurationDisplayName("Last Result")
             .description("The first three, once you want to know.")
             .supportedFamilies([.systemSmall])
@@ -80,7 +80,7 @@ private struct ShowResultButton: View {
 struct StandingsWidget: Widget {
     var body: some WidgetConfiguration {
         AppIntentConfiguration(kind: "Standings", intent: PickSeriesIntent.self, provider: StandingsProvider()) {
-            StandingsWidgetView(entry: $0)
+            StandingsWidgetView(entry: $0).environment(\.seriesPalette, $0.palette)
         }
         .configurationDisplayName("Standings")
         .description("The first three of a season. Hold the widget to pick a series.")
@@ -109,7 +109,7 @@ struct StandingsWidgetView: View {
 
 struct HelmetWidget: Widget {
     var body: some WidgetConfiguration {
-        StaticConfiguration(kind: "Helmet", provider: RaceProvider()) { HelmetWidgetView(entry: $0) }
+        StaticConfiguration(kind: "Helmet", provider: RaceProvider()) { HelmetWidgetView(entry: $0).environment(\.seriesPalette, $0.palette) }
             .configurationDisplayName("Your Helmet")
             .description("Painted your way, with the days to go.")
             .supportedFamilies([.systemSmall])

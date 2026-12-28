@@ -64,7 +64,7 @@ struct RaceBar: View {
             .overlay {
                 GeometryReader { proxy in
                     Capsule()
-                        .fill(race.isSafetyCar ? Color(.safetyCar) : race.series.color)
+                        .fill(race.isSafetyCar ? AnyShapeStyle(Color(.safetyCar)) : AnyShapeStyle(race.series.barColor))
                         .frame(width: max(8, proxy.size.width * race.done))
                 }
             }

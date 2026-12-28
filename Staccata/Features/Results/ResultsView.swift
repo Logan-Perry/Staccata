@@ -301,7 +301,7 @@ private struct StandingsSection: View {
             }
             .frame(maxWidth: .infinity, alignment: .leading)
             .accessibilityElement(children: .combine)
-            PaintedHelmet(paint: standings.series.helmet).frame(width: 170)
+            SeriesHelmet(series: standings.series).frame(width: 170)
         }
         .padding(.leading, 20)
         .padding(.trailing, 6)
