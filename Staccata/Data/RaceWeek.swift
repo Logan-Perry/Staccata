@@ -77,7 +77,7 @@ nonisolated struct RaceOverlap: Equatable, Sendable {
     }
 
     func text(now: Date, mainDay: Date) -> String {
-        if start <= now { return "\(count) at once until \(TodayRace.clock(end, near: now))" }
+        if start <= now { return "\(count) at once until \(RaceTime.clock(end, near: now))" }
         let day = RaceTime.isSameDay(start, mainDay) ? "" : "\(RaceTime.shortWeekday(start)) "
         return "\(count) at once from \(day)\(RaceTime.shortTime(start))"
     }

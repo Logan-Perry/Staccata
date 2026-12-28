@@ -36,6 +36,8 @@ nonisolated enum HelmetColor: String, CaseIterable, Codable, Identifiable, Senda
 nonisolated struct HelmetPaint: Codable, Equatable, Sendable {
     var body = HelmetColor.black
     var stripe = HelmetColor.red
+
+    var summary: [String] { [body.rawValue, stripe.rawValue] }
 }
 
 /// What the person has chosen in Settings.
@@ -143,6 +145,9 @@ final class ResultsPrivacy {
         if hasChosen != (choice != nil) { hasChosen = choice != nil }
         if revealed != saved { revealed = saved }
     }
+
+    /// Changes with everything that decides what is hidden.
+    var summary: [String] { ["\(isHiding)"] + revealed.sorted() }
 
     func hides(_ id: String) -> Bool { isHiding && !revealed.contains(id) }
 

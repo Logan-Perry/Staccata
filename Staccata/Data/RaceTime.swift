@@ -98,6 +98,12 @@ nonisolated enum RaceTime {
         return calendar.date(from: DateComponents(year: parts[0], month: parts[1], day: parts[2]))
     }
 
+    /// "2026-06-28", the other way around.
+    static func dayText(_ date: Date) -> String {
+        let parts = calendar.dateComponents([.year, .month, .day], from: date)
+        return String(format: "%04d-%02d-%02d", parts.year ?? 0, parts.month ?? 0, parts.day ?? 0)
+    }
+
     /// The formatter puts a narrow space before AM and PM. The design uses a normal one.
     private static func plainSpaces(_ text: String) -> String {
         text.replacingOccurrences(of: "\u{202F}", with: " ")

@@ -81,13 +81,6 @@ nonisolated extension ActivityRace {
         return "Position \(index + 1), \(car.name), \(gap)"
     }
 
-    // MARK: Opening the race
-
     /// Opens the live race in the app.
-    var link: URL? { URL(string: "staccata://live/\(id)") }
-
-    /// The weekend a link leads to.
-    static func id(from link: URL) -> String? {
-        link.scheme == "staccata" && link.host() == "live" ? link.lastPathComponent : nil
-    }
+    var link: URL? { AppLink.live(id).url }
 }

@@ -4,7 +4,6 @@
 //
 
 import SwiftUI
-import UIKit
 
 /// The races of a day by the hour: a bar for each on one time axis, and a line for now. Used on Today and on
 /// the page of a weekend.
@@ -52,7 +51,7 @@ struct DayCard: View {
         let race = app.todayRace(weekend)
         let bar = axis.bar(of: weekend)
         let right = width - 20
-        let nameWidth = textWidth(race.name, .headline, .semibold), timeWidth = textWidth(race.timelineTime, .body, .regular)
+        let nameWidth = TextWidth.of(race.name, .headline, .semibold, typeSize), timeWidth = TextWidth.of(race.timelineTime, .body, .regular, typeSize)
         // The name goes above the bar when there is no room to the right of it.
         let fits = bar.upperBound + 14 + nameWidth + 12 + timeWidth <= right
         let nameX = fits ? bar.upperBound + 14 : max(20, min(bar.lowerBound + 3, right - nameWidth - 12 - timeWidth))
@@ -106,13 +105,6 @@ struct DayCard: View {
         Text(race.timelineTime).font(.body).foregroundStyle(Color(.inkSecondary))
     }
 
-    /// Whether a name fits next to its bar decides how high a row is, so it is measured up front.
-    private func textWidth(_ text: String, _ style: UIFont.TextStyle, _ weight: UIFont.Weight) -> CGFloat {
-        let traits = UITraitCollection(preferredContentSizeCategory: UIContentSizeCategory(typeSize))
-        let size = UIFont.preferredFont(forTextStyle: style, compatibleWith: traits).pointSize
-        return (text as NSString).size(withAttributes: [.font: UIFont.systemFont(ofSize: size, weight: weight)]).width.rounded(.up)
-    }
-
     // MARK: Axis
 
     private var nowLine: some View {
@@ -150,48 +142,5 @@ struct DayCard: View {
         .font(.subheadline)
         .frame(width: width, alignment: .topLeading)
         .accessibilityHidden(true)
-    }
-}
-
-/// Turns hours into places across the card. 8 AM to 6:30 PM, or more when a race needs it.
-private struct DayAxis {
-    let day: Date
-    let first: Double
-    let last: Double
-    let width: CGFloat
-    /// The space between the axis and the edges of the card.
-    private static let inset: CGFloat = 12
-
-    init(races: [RaceWeekend], day: Date, now: Date, width: CGFloat) {
-        self.day = day
-        self.width = width
-        let current = RaceTime.isSameDay(day, now) ? [RaceTime.hour(of: now, on: day)] : []
-        let starts = races.map { RaceTime.hour(of: $0.raceStart, on: day) }.filter { $0 >= 0 }
-        let ends = races.map { min(24, RaceTime.hour(of: $0.raceEnd, on: day)) }
-        first = ([8] + (current + starts).map { $0.rounded(.down) }).min() ?? 8
-        last = ([18.5] + current + ends).max() ?? 18.5
-    }
-
-    func x(hour: Double) -> CGFloat {
-        Self.inset + (hour - first) / (last - first) * (width - 2 * Self.inset)
-    }
-
-    func x(_ date: Date) -> CGFloat { x(hour: RaceTime.hour(of: date, on: day)) }
-
-    /// From the start to the end of a race. One that began yesterday or ends tomorrow runs off the card.
-    func bar(of weekend: RaceWeekend) -> ClosedRange<CGFloat> {
-        let startHour = RaceTime.hour(of: weekend.raceStart, on: day), endHour = RaceTime.hour(of: weekend.raceEnd, on: day)
-        let start = startHour < first ? -60 : x(hour: startHour)
-        let end = endHour > last ? width + 60 : x(hour: endHour)
-        return start...max(end, start + 36)
-    }
-
-    /// "Noon", "2", "4" and "6 PM".
-    var labels: [(hour: Int, text: String)] {
-        let hours = Array(stride(from: 12, through: Int(last), by: 2))
-        return hours.map { hour in
-            let text = hour == 12 ? "Noon" : hour == 24 ? "12 AM" : "\(hour - 12)" + (hour == hours.last ? " PM" : "")
-            return (hour, text)
-        }
     }
 }

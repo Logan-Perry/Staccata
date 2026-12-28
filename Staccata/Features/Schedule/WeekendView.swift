@@ -131,7 +131,7 @@ struct WeekendView: View {
         } else {
             if entry.isMain, let watch = entry.weekend.watch { detail = "\(label), on \(watch.name)" }
             value = RaceTime.shortTime(entry.session.start)
-            valueDetail = entry.end.map { "to \(TodayRace.clock($0, near: entry.session.start))" } ?? "start"
+            valueDetail = entry.end.map { "to \(RaceTime.clock($0, near: entry.session.start))" } ?? "start"
         }
         return ListRow(name: entry.weekend.spokenName, detail: detail, value: value, valueDetail: valueDetail, showsLine: showsLine) {
             SmallHelmet(series: entry.weekend.series)

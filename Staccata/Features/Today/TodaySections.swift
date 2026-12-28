@@ -78,22 +78,6 @@ struct RowSymbol: View {
 // MARK: - Coming up
 
 /// A day with races: its name, the tracks, and a row per race.
-struct ComingDay: Identifiable {
-    let date: Date
-    let races: [RaceWeekend]
-
-    var id: Date { date }
-
-    func name(now: Date) -> String {
-        let weekday = RaceTime.weekday(date)
-        return switch RaceTime.days(from: now, to: date) {
-        case 7: "Next \(weekday)"
-        case 14: "The \(weekday) after"
-        default: weekday
-        }
-    }
-}
-
 struct ComingDayCard: View {
     let day: ComingDay
     @Environment(AppModel.self) private var app

@@ -74,22 +74,38 @@
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
 				AppGroup.swift,
+				AppLink.swift,
+				"circuit-paths.json",
 				ContentModels.swift,
+				ContentRepositories.swift,
+				Credits.swift,
 				DateProviding.swift,
+				"hero-paths.json",
 				live.json,
 				LiveStore.swift,
+				"race-details.json",
 				RaceActivity.swift,
 				RaceModels.swift,
 				RaceRepository.swift,
 				RaceTime.swift,
+				RaceWeek.swift,
+				RaceWords.swift,
+				results.json,
 				SampleLoop.swift,
+				Season.swift,
 				Series.swift,
+				"sessions-to-add.json",
+				staccata_races_2026.json,
+				standings.json,
+				weekends.json,
+				WidgetState.swift,
 			);
 			target = 87F2000030F2000200D06469 /* StaccataWidgets */;
 		};
 		87F2000030F2002000D06469 /* Exceptions for "Design" folder in "StaccataWidgets" target */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
+				DayAxis.swift,
 				PositionBall.swift,
 				Theme.swift,
 			);

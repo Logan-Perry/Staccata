@@ -113,14 +113,7 @@ final class AppModel {
     }
 
     /// Live races of followed series. Lap races come first, then the one that finishes first.
-    var liveWeekends: [RaceWeekend] {
-        weekends.filter(isLive).sorted { a, b in
-            let aIsTimed = live.snapshot(a.id)?.isLaps == false
-            let bIsTimed = live.snapshot(b.id)?.isLaps == false
-            if aIsTimed != bIsTimed { return bIsTimed }
-            return a.raceEnd < b.raceEnd
-        }
-    }
+    var liveWeekends: [RaceWeekend] { weekends.live(in: library.liveRaces, at: now) }
 
     /// On every screen, for as long as a race is live. Opened pages have no tab bar, and it sits at their bottom.
     var showsLiveBar: Bool { !liveWeekends.isEmpty }
@@ -134,14 +127,24 @@ final class AppModel {
         return .race(weekendID: weekend.id)
     }
 
-    /// From the Live Activity.
+    /// From the Live Activity or a widget. A widget opens a page in the tab it belongs to, so Back goes there.
     func open(_ link: URL) {
         guard library.phase == .loaded else {
             waitingLink = link
             return
         }
-        guard let id = ActivityRace.id(from: link), let weekend = library.weekend(id) else { return }
-        if isLive(weekend) { shell.openLive(id) } else { open(weekend) }
+        switch AppLink(link) {
+        case .live(let id):
+            guard let weekend = library.weekend(id) else { return }
+            if isLive(weekend) { shell.openLive(id) } else { open(weekend) }
+        case .race(let id):
+            if let weekend = library.weekend(id) { shell.open(route(for: weekend), in: .today) }
+        case .weekend(let monday): shell.open(.weekend(monday), in: .schedule)
+        case .result(let id): shell.open(.result(id: id), in: .results)
+        case .standings(let series): shell.showStandings(series)
+        case .profile: shell.open(.profile, in: .today)
+        case nil: break
+        }
     }
 
     func open(_ weekend: RaceWeekend, from track: String? = nil) { shell.push(route(for: weekend), from: track) }

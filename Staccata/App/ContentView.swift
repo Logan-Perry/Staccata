@@ -7,6 +7,7 @@
 
 import SwiftUI
 import UIKit
+import WidgetKit
 
 struct ContentView: View {
     @State private var app: AppModel
@@ -51,6 +52,9 @@ struct ContentView: View {
             warmUpRacePage()
         }
         .onOpenURL { app.open($0) }
+        .onChange(of: [app.settings.followed.map(\.rawValue).sorted(), app.settings.helmet.summary, app.privacy.summary]) {
+            WidgetCenter.shared.reloadAllTimelines()
+        }
         .onChange(of: scenePhase, initial: true) {
             app.isInBackground = scenePhase == .background
             guard scenePhase == .active else { return }

@@ -26,6 +26,9 @@ nonisolated struct SampleLoop: Sendable {
 
         /// Seconds in the sample since it begins.
         var elapsed: Double { Double(lapsDone) * SampleLoop.sampleSecondsPerLap }
+
+        /// The time for widgets, which also show the end. The app stays in the last seconds of the race.
+        var widgetNow: Date { phase == .finished ? Date(timeIntervalSince1970: (now.timeIntervalSince1970 / 60).rounded(.up) * 60) : now }
     }
 
     static let countdown = 30.0, secondsPerLap = 12.0, finish = 90.0
@@ -66,6 +69,19 @@ nonisolated struct SampleLoop: Sendable {
             length
         }
         return loopStart.addingTimeInterval(next)
+    }
+
+    /// Seconds into a loop at which widgets change. iOS allows few updates, and the last one is the finish.
+    private static let widgetSteps = [0.0, 120, 240, 360, 510]
+
+    /// Now, and every change in the next hour.
+    func widgetDates(from date: Date) -> [Date] {
+        let first = position(at: date).loopStart
+        let all = (0...6).flatMap { round in
+            Self.widgetSteps.map { first.addingTimeInterval(Double(round) * length + $0) }
+        }
+        let current = all.last { $0 <= date } ?? date
+        return Array(all.filter { $0 >= current }.prefix(Self.widgetSteps.count * 6))
     }
 
     /// When the loop that `date` is in began, and how many seconds of it have passed.

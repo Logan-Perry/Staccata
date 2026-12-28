@@ -262,7 +262,7 @@ struct LiveActivitiesTests {
         #expect((0..<3).map(races[0].value) == ["Leader", "+0.6s", "+1.1s"])
         let size = try JSONEncoder().encode(RaceActivityAttributes.ContentState(races: races)).count
         #expect(size < 4000)
-        #expect(races[0].link.flatMap(ActivityRace.id) == "f1-2026-austria")
+        #expect(races[0].link.flatMap(AppLink.init) == .live("f1-2026-austria"))
     }
 
     @Test func linkOpensTheLiveRace() async throws {

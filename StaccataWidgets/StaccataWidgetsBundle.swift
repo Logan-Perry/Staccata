@@ -9,6 +9,12 @@ import WidgetKit
 @main
 struct StaccataWidgetsBundle: WidgetBundle {
     var body: some Widget {
+        RacesTodayWidget()
+        NextRaceWidget()
+        ComingUpWidget()
+        LastResultWidget()
+        StandingsWidget()
+        HelmetWidget()
         RaceActivityWidget()
     }
 }

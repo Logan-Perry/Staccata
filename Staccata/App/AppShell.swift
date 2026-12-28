@@ -75,6 +75,12 @@ final class AppShell {
         push(route)
     }
 
+    /// One page on top of a tab, whatever was open there before.
+    func open(_ route: Route, in newTab: AppTab) {
+        if paths[newTab] != [route] { paths[newTab] = [route] }
+        tab = newTab
+    }
+
     func showStandings(_ series: Series) {
         standingsSeries = series
         resultsSection = .standings

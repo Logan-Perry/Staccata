@@ -20,14 +20,7 @@ struct TodayView: View {
     private var now: Date { app.now }
 
     /// Races that run at some point today, with live lap races first.
-    private var todaysRaces: [RaceWeekend] {
-        let live = app.liveWeekends
-        let others = app.weekends.filter { weekend in
-            let isToday = RaceTime.isSameDay(weekend.raceStart, now) || RaceTime.isSameDay(weekend.raceEnd, now)
-            return isToday && !live.contains(weekend)
-        }
-        return live + others
-    }
+    private var todaysRaces: [RaceWeekend] { app.weekends.today(live: app.liveWeekends, now: now) }
 
     private var isRaceDay: Bool { todaysRaces.contains { $0.raceEnd > now } }
 
@@ -40,11 +33,9 @@ struct TodayView: View {
 
     /// The next two days after today that have races.
     private var nextDays: [ComingDay] {
-        let tomorrow = RaceTime.adding(days: 1, to: RaceTime.startOfDay(now))
         // On a quiet day the next race is already at the top.
-        let races = app.weekends.filter { $0.raceStart >= tomorrow && (isRaceDay || $0 != cards.first) }
-        let days = Dictionary(grouping: races) { RaceTime.startOfDay($0.raceStart) }
-        return days.keys.sorted().prefix(2).map { ComingDay(date: $0, races: days[$0] ?? []) }
+        let races = app.weekends.filter { isRaceDay || $0 != cards.first }
+        return Array(races.comingDays(after: now).prefix(2))
     }
 
     /// The lead story, and three headlines about the series that race today first.

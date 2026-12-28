@@ -50,7 +50,7 @@ struct TodayRace {
             title.valueDetail = "in \(countdown)"
         } else if weekend.raceEnd > now {
             title.value = "On now"
-            if weekend.raceEndIsKnown { title.valueDetail = "ends \(Self.clock(weekend.raceEnd, near: now))" }
+            if weekend.raceEndIsKnown { title.valueDetail = "ends \(RaceTime.clock(weekend.raceEnd, near: now))" }
         } else {
             title.value = "Finished"
             title.valueDetail = RaceTime.monthDay(weekend.raceEnd)
@@ -90,11 +90,7 @@ struct TodayRace {
     }
 
     /// "Ends around 10:30" or "12:10 PM". Only the end of a lap race is a guess.
-    var timelineTime: String {
-        if weekend.raceStart > now { return RaceTime.time(weekend.raceStart) }
-        if weekend.raceEnd <= now { return "Finished" }
-        return "Ends \(live?.isLaps == true ? "around " : "")\(Self.clock(weekend.raceEnd, near: now))"
-    }
+    var timelineTime: String { weekend.timelineTime(now: now, isLapRace: live?.isLaps == true) }
 
     /// What a tap on the race leads to.
     var hint: String {
@@ -117,30 +113,6 @@ struct TodayRace {
             return [start, line("cloud.fill", "Rain", "Unlikely")]
         }
         return [start, line("cloud.rain.fill", "Rain likely", "After \(RaceTime.shortTime(hour))")]
-    }
-
-    /// "10:30" when it is clear which half of the day is meant, otherwise "6:10 PM" or "Sunday, 10:30 AM".
-    nonisolated static func clock(_ date: Date, near now: Date) -> String {
-        guard RaceTime.isSameDay(date, now) else { return "\(RaceTime.weekday(date)), \(RaceTime.time(date))" }
-        let isSameHalf = (RaceTime.hour(of: date, on: now) < 12) == (RaceTime.hour(of: now, on: now) < 12)
-        return isSameHalf ? RaceTime.clock(date) : RaceTime.time(date)
-    }
-}
-
-extension RaceWeather {
-    /// Below this chance of rain it counts as dry, and from `likely` it probably rains.
-    nonisolated static let dry = 20.0
-    nonisolated static let likely = 35.0
-
-    nonisolated static func symbol(rain: Double) -> String {
-        rain < dry ? "sun.max.fill" : rain < likely ? "cloud.fill" : "cloud.rain.fill"
-    }
-
-    /// The hours in the forecast are one apart, and begin at the hour the race starts.
-    nonisolated func firstWetHour(raceStart: Date) -> Date? {
-        guard let index = rainPercent.firstIndex(where: { $0 >= Self.likely }) else { return nil }
-        let hour = raceStart.addingTimeInterval(Double(index) * 3600)
-        return RaceTime.calendar.dateInterval(of: .hour, for: hour)?.start ?? hour
     }
 }
 
@@ -168,12 +140,4 @@ extension AppModel {
             hidesOrder: privacy.hidesLive(weekend.livePrivacyID)
         )
     }
-}
-
-extension RaceWeekend {
-    /// "Spa" instead of "Spa 24 Hours", for use in a sentence.
-    var spokenName: String { shortTitle.replacingOccurrences(of: " 24 Hours", with: "") }
-
-    /// What `ResultsPrivacy` knows the order of a live race by.
-    var livePrivacyID: String { "live-\(id)" }
 }
