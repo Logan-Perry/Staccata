@@ -1,0 +1,379 @@
+{
+ "details": [
+  {
+   "weekendId": "nascar-2026-michigan",
+   "weather": null,
+   "facts": [
+    [
+     "2 mi",
+     "Lap length"
+    ],
+    [
+     "4",
+     "Corners"
+    ],
+    [
+     "200",
+     "Laps"
+    ]
+   ],
+   "watch": []
+  },
+  {
+   "weekendId": "nascar-2026-pocono",
+   "weather": null,
+   "facts": [
+    [
+     "2.5 mi",
+     "Lap length"
+    ],
+    [
+     "3",
+     "Corners"
+    ],
+    [
+     "160",
+     "Laps"
+    ]
+   ],
+   "watch": []
+  },
+  {
+   "weekendId": "nascar-2026-san-diego",
+   "weather": null,
+   "facts": [
+    [
+     "3.4 mi",
+     "Lap length"
+    ],
+    [
+     "16",
+     "Corners"
+    ],
+    [
+     "75",
+     "Laps"
+    ]
+   ],
+   "watch": []
+  },
+  {
+   "weekendId": "nascar-2026-sonoma",
+   "weather": null,
+   "facts": [
+    [
+     "1.99 mi",
+     "Lap length"
+    ],
+    [
+     "12",
+     "Corners"
+    ],
+    [
+     "110",
+     "Laps"
+    ]
+   ],
+   "watch": [
+    {
+     "icon": "stopwatch",
+     "title": "Ty Gibbs starts from pole",
+     "detail": "1:14.830 in qualifying"
+    },
+    {
+     "icon": "trophy",
+     "title": "Shane van Gisbergen won here last year",
+     "detail": "From pole"
+    }
+   ]
+  },
+  {
+   "weekendId": "nascar-2026-chicagoland",
+   "weather": null,
+   "facts": [
+    [
+     "1.5 mi",
+     "Lap length"
+    ],
+    [
+     "4",
+     "Corners"
+    ],
+    [
+     "267",
+     "Laps"
+    ]
+   ],
+   "watch": []
+  },
+  {
+   "weekendId": "nascar-2026-atlanta",
+   "weather": null,
+   "facts": [
+    [
+     "1.54 mi",
+     "Lap length"
+    ],
+    [
+     "4",
+     "Corners"
+    ],
+    [
+     "260",
+     "Laps"
+    ]
+   ],
+   "watch": [
+    {
+     "icon": "trophy",
+     "title": "Chase Elliott won here last year",
+     "detail": "In the Quaker State 400"
+    }
+   ]
+  },
+  {
+   "weekendId": "nascar-2026-north-wilkesboro",
+   "weather": null,
+   "facts": [
+    [
+     "0.625 mi",
+     "Lap length"
+    ],
+    [
+     "4",
+     "Corners"
+    ],
+    [
+     "450",
+     "Laps"
+    ]
+   ],
+   "watch": []
+  },
+  {
+   "weekendId": "nascar-2026-indianapolis",
+   "weather": null,
+   "facts": [
+    [
+     "2.5 mi",
+     "Lap length"
+    ],
+    [
+     "4",
+     "Corners"
+    ],
+    [
+     "160",
+     "Laps"
+    ]
+   ],
+   "watch": [
+    {
+     "icon": "trophy",
+     "title": "Bubba Wallace won here last year",
+     "detail": "In the Brickyard 400"
+    }
+   ]
+  },
+  {
+   "weekendId": "nascar-2026-iowa",
+   "weather": null,
+   "facts": [
+    [
+     "0.875 mi",
+     "Lap length"
+    ],
+    [
+     "4",
+     "Corners"
+    ],
+    [
+     "350",
+     "Laps"
+    ]
+   ],
+   "watch": [
+    {
+     "icon": "trophy",
+     "title": "William Byron won here last year",
+     "detail": "In the Iowa Corn 350"
+    }
+   ]
+  },
+  {
+   "weekendId": "nascar-2026-richmond",
+   "weather": null,
+   "facts": [
+    [
+     "0.75 mi",
+     "Lap length"
+    ],
+    [
+     "4",
+     "Corners"
+    ],
+    [
+     "400",
+     "Laps"
+    ]
+   ],
+   "watch": [
+    {
+     "icon": "trophy",
+     "title": "Austin Dillon won here last year",
+     "detail": "In the Cook Out 400"
+    }
+   ]
+  },
+  {
+   "weekendId": "nascar-2026-new-hampshire",
+   "weather": null,
+   "facts": [
+    [
+     "1.058 mi",
+     "Lap length"
+    ],
+    [
+     "4",
+     "Corners"
+    ],
+    [
+     "301",
+     "Laps"
+    ]
+   ],
+   "watch": [
+    {
+     "icon": "trophy",
+     "title": "Ryan Blaney won here last year",
+     "detail": "In the Mobil 1 301"
+    }
+   ]
+  },
+  {
+   "weekendId": "nascar-2026-daytona",
+   "weather": null,
+   "facts": [
+    [
+     "2.5 mi",
+     "Lap length"
+    ],
+    [
+     "4",
+     "Corners"
+    ],
+    [
+     "160",
+     "Laps"
+    ]
+   ],
+   "watch": [
+    {
+     "icon": "trophy",
+     "title": "Ryan Blaney won here last year",
+     "detail": "From pole"
+    }
+   ]
+  },
+  {
+   "weekendId": "nascar-2026-darlington",
+   "weather": null,
+   "facts": [
+    [
+     "1.366 mi",
+     "Lap length"
+    ],
+    [
+     "4",
+     "Corners"
+    ],
+    [
+     "367",
+     "Laps"
+    ]
+   ],
+   "watch": [
+    {
+     "icon": "trophy",
+     "title": "Chase Briscoe won here last year",
+     "detail": "In the Cook Out Southern 500"
+    }
+   ]
+  },
+  {
+   "weekendId": "nascar-2026-gateway",
+   "weather": null,
+   "facts": [
+    [
+     "1.25 mi",
+     "Lap length"
+    ],
+    [
+     "4",
+     "Corners"
+    ],
+    [
+     "240",
+     "Laps"
+    ]
+   ],
+   "watch": [
+    {
+     "icon": "trophy",
+     "title": "Denny Hamlin won here last year",
+     "detail": "From pole"
+    }
+   ]
+  },
+  {
+   "weekendId": "nascar-2026-bristol",
+   "weather": null,
+   "facts": [
+    [
+     "0.533 mi",
+     "Lap length"
+    ],
+    [
+     "4",
+     "Corners"
+    ],
+    [
+     "500",
+     "Laps"
+    ]
+   ],
+   "watch": [
+    {
+     "icon": "trophy",
+     "title": "Christopher Bell won here last year",
+     "detail": "In the Bass Pro Shops Night Race"
+    }
+   ]
+  },
+  {
+   "weekendId": "nascar-2026-kansas",
+   "weather": null,
+   "facts": [
+    [
+     "1.5 mi",
+     "Lap length"
+    ],
+    [
+     "4",
+     "Corners"
+    ],
+    [
+     "267",
+     "Laps"
+    ]
+   ],
+   "watch": [
+    {
+     "icon": "trophy",
+     "title": "Chase Elliott won here last year",
+     "detail": "In the Hollywood Casino 400"
+    }
+   ]
+  }
+ ]
+}

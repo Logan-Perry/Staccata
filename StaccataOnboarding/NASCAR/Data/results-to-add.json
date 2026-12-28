@@ -1,0 +1,1365 @@
+{
+ "results": [
+  {
+   "id": "sandiego",
+   "series": "NASCAR",
+   "group": "June 21",
+   "date": "June 21",
+   "tileTitle": "San Diego",
+   "tileWinner": "Heim",
+   "tileDetail": "23XI Racing",
+   "tileMargin": "+10.4s",
+   "title": "San Diego",
+   "seriesLabel": "NASCAR",
+   "winner": "Heim",
+   "winnerDetail": "23XI Racing, by 10.4 seconds",
+   "winningTime": "3:36:50",
+   "numberImage": "number-67-nascar",
+   "circuitImage": "circuit-coronado-sky",
+   "winnerName": "Corey Heim",
+   "winLine": "Won in San Diego",
+   "winDetail": "23XI Racing, June 21",
+   "barTitle": "Heim",
+   "barDetail": "Won San Diego by 10.4s",
+   "driversInCar": 1,
+   "reasons": [
+    {
+     "title": "Passed his teammate with three to go",
+     "detail": "He and Tyler Reddick went side by side on lap 73."
+    },
+    {
+     "title": "Won by 10.4 seconds",
+     "detail": "Reddick’s tire failed one lap later, and he fell to 25th."
+    },
+    {
+     "title": "Started 13th",
+     "detail": "He was second by lap 53, behind Kyle Larson."
+    },
+    {
+     "title": "His first Cup win",
+     "detail": "In only his 13th race. He does not race for Cup points."
+    }
+   ],
+   "facts": [
+    {
+     "label": "Laps",
+     "value": "75",
+     "detail": "3.4 miles each"
+    },
+    {
+     "label": "Interruptions",
+     "value": "7 cautions",
+     "detail": "And one red flag"
+    },
+    {
+     "label": "Finished",
+     "value": "33 of 39",
+     "detail": "6 did not"
+    },
+    {
+     "label": "Pole position",
+     "value": "Van Gisbergen",
+     "detail": "A lap of 2:14.788"
+    }
+   ],
+   "story": [
+    {
+     "when": "Lap 4",
+     "title": "Blaney takes the lead",
+     "detail": "Van Gisbergen reports that he has no grip at the back."
+    },
+    {
+     "when": "Lap 13",
+     "title": "Bell hands over his car",
+     "detail": "He has a broken wrist. Brent Crews drives the rest."
+    },
+    {
+     "when": "Lap 19",
+     "title": "Wallace loses a wheel",
+     "detail": "His team gets a two-lap penalty, and it brings out a caution."
+    },
+    {
+     "when": "Lap 32",
+     "title": "Three cars crash in turn 1",
+     "detail": "Hill, Zilisch and Van Gisbergen are out. The race stops for repairs."
+    },
+    {
+     "when": "Lap 53",
+     "title": "Larson leads Heim",
+     "detail": "By more than five seconds. Both stop on lap 60."
+    },
+    {
+     "when": "Lap 61",
+     "title": "Stenhouse’s engine fails",
+     "detail": "He hits the wall and leaves fluid on the track."
+    },
+    {
+     "when": "Lap 64",
+     "title": "Reddick takes the lead",
+     "detail": "Heim touches Hocevar, who spins."
+    },
+    {
+     "when": "Lap 73",
+     "title": "Heim passes Reddick",
+     "detail": "Side by side, with three laps to go."
+    },
+    {
+     "when": "Finish",
+     "title": "Heim wins by 10.4 seconds",
+     "detail": "Wallace is second, after losing two laps earlier."
+    }
+   ],
+   "finishers": [
+    {
+     "position": 1,
+     "name": "Heim",
+     "team": "23XI Racing",
+     "gapSeconds": 0,
+     "gapText": null,
+     "points": null,
+     "qualified": null
+    },
+    {
+     "position": 2,
+     "name": "Wallace",
+     "team": "23XI Racing",
+     "gapSeconds": 10.365,
+     "gapText": null,
+     "points": 35,
+     "qualified": null
+    },
+    {
+     "position": 3,
+     "name": "Larson",
+     "team": "Hendrick Motorsports",
+     "gapSeconds": 10.689,
+     "gapText": null,
+     "points": 42,
+     "qualified": null
+    },
+    {
+     "position": 4,
+     "name": "Z. Smith",
+     "team": "Front Row Motorsports",
+     "gapSeconds": 17.114,
+     "gapText": null,
+     "points": 33,
+     "qualified": null
+    },
+    {
+     "position": 5,
+     "name": "Allmendinger",
+     "team": "Kaulig Racing",
+     "gapSeconds": 17.623,
+     "gapText": null,
+     "points": 45,
+     "qualified": null
+    },
+    {
+     "position": 6,
+     "name": "Buescher",
+     "team": "RFK Racing",
+     "gapSeconds": 17.88,
+     "gapText": null,
+     "points": 39,
+     "qualified": null
+    },
+    {
+     "position": 7,
+     "name": "Chastain",
+     "team": "Trackhouse Racing",
+     "gapSeconds": 18.431,
+     "gapText": null,
+     "points": 33,
+     "qualified": null
+    },
+    {
+     "position": 8,
+     "name": "Herbst",
+     "team": "23XI Racing",
+     "gapSeconds": 19.236,
+     "gapText": null,
+     "points": 38,
+     "qualified": null
+    },
+    {
+     "position": 9,
+     "name": "Blaney",
+     "team": "Team Penske",
+     "gapSeconds": 19.556,
+     "gapText": null,
+     "points": 44,
+     "qualified": null
+    },
+    {
+     "position": 10,
+     "name": "McDowell",
+     "team": "Spire Motorsports",
+     "gapSeconds": 24.135,
+     "gapText": null,
+     "points": 27,
+     "qualified": null
+    },
+    {
+     "position": 11,
+     "name": "Preece",
+     "team": "RFK Racing",
+     "gapSeconds": 26.079,
+     "gapText": null,
+     "points": 45,
+     "qualified": null
+    },
+    {
+     "position": 12,
+     "name": "Elliott",
+     "team": "Hendrick Motorsports",
+     "gapSeconds": 27.364,
+     "gapText": null,
+     "points": 25,
+     "qualified": null
+    },
+    {
+     "position": 13,
+     "name": "Suárez",
+     "team": "Spire Motorsports",
+     "gapSeconds": 29.151,
+     "gapText": null,
+     "points": 28,
+     "qualified": null
+    },
+    {
+     "position": 14,
+     "name": "Hamlin",
+     "team": "Joe Gibbs Racing",
+     "gapSeconds": 29.92,
+     "gapText": null,
+     "points": 23,
+     "qualified": null
+    },
+    {
+     "position": 15,
+     "name": "T. Gibbs",
+     "team": "Joe Gibbs Racing",
+     "gapSeconds": 32.243,
+     "gapText": null,
+     "points": 29,
+     "qualified": null
+    },
+    {
+     "position": 16,
+     "name": "Nemechek",
+     "team": "Legacy Motor Club",
+     "gapSeconds": 32.924,
+     "gapText": null,
+     "points": 21,
+     "qualified": null
+    },
+    {
+     "position": 17,
+     "name": "Briscoe",
+     "team": "Joe Gibbs Racing",
+     "gapSeconds": 34.521,
+     "gapText": null,
+     "points": 20,
+     "qualified": null
+    },
+    {
+     "position": 18,
+     "name": "Logano",
+     "team": "Team Penske",
+     "gapSeconds": 37.607,
+     "gapText": null,
+     "points": 23,
+     "qualified": null
+    },
+    {
+     "position": 19,
+     "name": "Hocevar",
+     "team": "Spire Motorsports",
+     "gapSeconds": 39.224,
+     "gapText": null,
+     "points": 27,
+     "qualified": null
+    },
+    {
+     "position": 20,
+     "name": "E. Jones",
+     "team": "Legacy Motor Club",
+     "gapSeconds": 43.624,
+     "gapText": null,
+     "points": 17,
+     "qualified": null
+    },
+    {
+     "position": 21,
+     "name": "Gilliland",
+     "team": "Front Row Motorsports",
+     "gapSeconds": 45.737,
+     "gapText": null,
+     "points": 23,
+     "qualified": null
+    },
+    {
+     "position": 22,
+     "name": "Cindric",
+     "team": "Team Penske",
+     "gapSeconds": 46.411,
+     "gapText": null,
+     "points": 15,
+     "qualified": null
+    },
+    {
+     "position": 23,
+     "name": "Ware",
+     "team": "Rick Ware Racing",
+     "gapSeconds": 50.422,
+     "gapText": null,
+     "points": 14,
+     "qualified": null
+    },
+    {
+     "position": 24,
+     "name": "A. Dillon",
+     "team": "Richard Childress Racing",
+     "gapSeconds": 54.229,
+     "gapText": null,
+     "points": 13,
+     "qualified": null
+    },
+    {
+     "position": 25,
+     "name": "Reddick",
+     "team": "23XI Racing",
+     "gapSeconds": 71.907,
+     "gapText": null,
+     "points": 12,
+     "qualified": null
+    },
+    {
+     "position": 26,
+     "name": "Bowman",
+     "team": "Hendrick Motorsports",
+     "gapSeconds": 76.327,
+     "gapText": null,
+     "points": 11,
+     "qualified": null
+    },
+    {
+     "position": 27,
+     "name": "Magnussen",
+     "team": "Trackhouse Racing",
+     "gapSeconds": 78.006,
+     "gapText": null,
+     "points": 11,
+     "qualified": null
+    },
+    {
+     "position": 28,
+     "name": "Johnson",
+     "team": "Legacy Motor Club",
+     "gapSeconds": 99.93,
+     "gapText": null,
+     "points": 9,
+     "qualified": null
+    },
+    {
+     "position": 29,
+     "name": "Berry",
+     "team": "Wood Brothers",
+     "gapSeconds": 114.299,
+     "gapText": null,
+     "points": 8,
+     "qualified": null
+    },
+    {
+     "position": 30,
+     "name": "T. Dillon",
+     "team": "Kaulig Racing",
+     "gapSeconds": null,
+     "gapText": "1 lap",
+     "points": 7,
+     "qualified": null
+    },
+    {
+     "position": 31,
+     "name": "Custer",
+     "team": "Haas Factory Team",
+     "gapSeconds": null,
+     "gapText": "3 laps",
+     "points": 6,
+     "qualified": null
+    },
+    {
+     "position": 32,
+     "name": "Byron",
+     "team": "Hendrick Motorsports",
+     "gapSeconds": null,
+     "gapText": "7 laps",
+     "points": 6,
+     "qualified": null
+    }
+   ],
+   "retired": [
+    {
+     "name": "Stenhouse",
+     "team": "Hyak Motorsports",
+     "reason": "Engine",
+     "laps": 59
+    },
+    {
+     "name": "Keselowski",
+     "team": "RFK Racing",
+     "reason": "16 laps down",
+     "laps": 59
+    },
+    {
+     "name": "Gragson",
+     "team": "Front Row Motorsports",
+     "reason": "Crashed",
+     "laps": 37
+    },
+    {
+     "name": "Hill",
+     "team": "Richard Childress Racing",
+     "reason": "Crashed",
+     "laps": 31
+    },
+    {
+     "name": "Zilisch",
+     "team": "Trackhouse Racing",
+     "reason": "Crashed",
+     "laps": 31
+    },
+    {
+     "name": "Van Gisbergen",
+     "team": "Trackhouse Racing",
+     "reason": "Crashed",
+     "laps": 31
+    },
+    {
+     "name": "Bell",
+     "team": "Joe Gibbs Racing",
+     "reason": "Engine",
+     "laps": 28
+    }
+   ],
+   "showAllLabel": "Show All 39 Drivers",
+   "pointsTitle": "Points after San Diego",
+   "pointsAfter": [
+    {
+     "name": "Reddick",
+     "points": 716
+    },
+    {
+     "name": "Hamlin",
+     "points": 708
+    },
+    {
+     "name": "Blaney",
+     "points": 583
+    }
+   ],
+   "sources": [
+    "https://tobychristie.com/race-result/race-results-2026-nascar-cup-series-anduril-250-at-san-diego/",
+    "https://en.wikipedia.org/wiki/2026_Anduril_250",
+    "https://www.racingrefresh.com/post/2026-anduril-250-san-diego-race-recap"
+   ]
+  },
+  {
+   "id": "pocono",
+   "series": "NASCAR",
+   "group": "June 14",
+   "date": "June 14",
+   "tileTitle": "Pocono",
+   "tileWinner": "Hamlin",
+   "tileDetail": "Joe Gibbs Racing",
+   "tileMargin": "+1.7s",
+   "title": "Pocono",
+   "seriesLabel": "NASCAR",
+   "winner": "Hamlin",
+   "winnerDetail": "Joe Gibbs Racing, by 1.7 seconds",
+   "winningTime": "2:56:36.098",
+   "numberImage": "number-11-nascar",
+   "circuitImage": "circuit-pocono-sky",
+   "winnerName": "Denny Hamlin",
+   "winLine": "Won at Pocono",
+   "winDetail": "Joe Gibbs Racing, June 14",
+   "barTitle": "Hamlin",
+   "barDetail": "Won Pocono by 1.7s",
+   "driversInCar": 1,
+   "reasons": [
+    {
+     "title": "Took the lead with four laps to go",
+     "detail": "Christopher Bell had to save fuel and could not hold him off."
+    },
+    {
+     "title": "Won by 1.7 seconds",
+     "detail": "Ahead of Tyler Reddick."
+    },
+    {
+     "title": "Eight wins at Pocono",
+     "detail": "More than anyone else."
+    },
+    {
+     "title": "Three wins in a row",
+     "detail": "For the first time in his career."
+    }
+   ],
+   "facts": [
+    {
+     "label": "Laps",
+     "value": "160",
+     "detail": "2.5 miles each"
+    },
+    {
+     "label": "Interruptions",
+     "value": "5 cautions",
+     "detail": "23 laps in total"
+    },
+    {
+     "label": "Finished",
+     "value": "34 of 38",
+     "detail": "4 did not"
+    },
+    {
+     "label": "Pole position",
+     "value": "Hamlin",
+     "detail": "A lap of 51.948"
+    }
+   ],
+   "story": [
+    {
+     "when": "Lap 1",
+     "title": "Larson takes the lead",
+     "detail": "He passes Hamlin before turn 2."
+    },
+    {
+     "when": "Lap 30",
+     "title": "Hamlin wins the first stage",
+     "detail": "It is his fifth stage win this year."
+    },
+    {
+     "when": "Lap 47",
+     "title": "Nine cars crash",
+     "detail": "Keselowski is out. Logano, Wallace and Bell are in it too."
+    },
+    {
+     "when": "Lap 95",
+     "title": "Gilliland wins the second stage",
+     "detail": "The first stage win of his career."
+    },
+    {
+     "when": "Lap 138",
+     "title": "Bell takes the lead",
+     "detail": "He tries to reach the end without another stop."
+    },
+    {
+     "when": "Lap 140",
+     "title": "Hamlin is 11 seconds behind",
+     "detail": "Bell has to drive slowly to save fuel."
+    },
+    {
+     "when": "Lap 156",
+     "title": "Hamlin passes Bell",
+     "detail": "They are teammates."
+    },
+    {
+     "when": "Lap 159",
+     "title": "Bell runs out of fuel",
+     "detail": "He finishes 26th."
+    },
+    {
+     "when": "Finish",
+     "title": "Hamlin wins by 1.7 seconds",
+     "detail": "It is his 64th win."
+    }
+   ],
+   "finishers": [
+    {
+     "position": 1,
+     "name": "Hamlin",
+     "team": "Joe Gibbs Racing",
+     "gapSeconds": 0,
+     "gapText": null,
+     "points": 67,
+     "qualified": null
+    },
+    {
+     "position": 2,
+     "name": "Reddick",
+     "team": "23XI Racing",
+     "gapSeconds": 1.678,
+     "gapText": null,
+     "points": 35,
+     "qualified": null
+    },
+    {
+     "position": 3,
+     "name": "Byron",
+     "team": "Hendrick Motorsports",
+     "gapSeconds": 3.017,
+     "gapText": null,
+     "points": 38,
+     "qualified": null
+    },
+    {
+     "position": 4,
+     "name": "Nemechek",
+     "team": "Legacy Motor Club",
+     "gapSeconds": 6.883,
+     "gapText": null,
+     "points": 41,
+     "qualified": null
+    },
+    {
+     "position": 5,
+     "name": "Larson",
+     "team": "Hendrick Motorsports",
+     "gapSeconds": 8.866,
+     "gapText": null,
+     "points": 41,
+     "qualified": null
+    },
+    {
+     "position": 6,
+     "name": "E. Jones",
+     "team": "Legacy Motor Club",
+     "gapSeconds": 9.635,
+     "gapText": null,
+     "points": 41,
+     "qualified": null
+    },
+    {
+     "position": 7,
+     "name": "Buescher",
+     "team": "RFK Racing",
+     "gapSeconds": 10.666,
+     "gapText": null,
+     "points": 37,
+     "qualified": null
+    },
+    {
+     "position": 8,
+     "name": "Chastain",
+     "team": "Trackhouse Racing",
+     "gapSeconds": 11.24,
+     "gapText": null,
+     "points": 34,
+     "qualified": null
+    },
+    {
+     "position": 9,
+     "name": "T. Gibbs",
+     "team": "Joe Gibbs Racing",
+     "gapSeconds": 12.019,
+     "gapText": null,
+     "points": 36,
+     "qualified": null
+    },
+    {
+     "position": 10,
+     "name": "Blaney",
+     "team": "Team Penske",
+     "gapSeconds": 12.984,
+     "gapText": null,
+     "points": 27,
+     "qualified": null
+    },
+    {
+     "position": 11,
+     "name": "Elliott",
+     "team": "Hendrick Motorsports",
+     "gapSeconds": 17.234,
+     "gapText": null,
+     "points": 27,
+     "qualified": null
+    },
+    {
+     "position": 12,
+     "name": "Briscoe",
+     "team": "Joe Gibbs Racing",
+     "gapSeconds": 19.832,
+     "gapText": null,
+     "points": 41,
+     "qualified": null
+    },
+    {
+     "position": 13,
+     "name": "Suárez",
+     "team": "Spire Motorsports",
+     "gapSeconds": 20.199,
+     "gapText": null,
+     "points": 32,
+     "qualified": null
+    },
+    {
+     "position": 14,
+     "name": "Cindric",
+     "team": "Team Penske",
+     "gapSeconds": 21.367,
+     "gapText": null,
+     "points": 23,
+     "qualified": null
+    },
+    {
+     "position": 15,
+     "name": "Stenhouse",
+     "team": "Hyak Motorsports",
+     "gapSeconds": 33.653,
+     "gapText": null,
+     "points": 28,
+     "qualified": null
+    },
+    {
+     "position": 16,
+     "name": "Herbst",
+     "team": "23XI Racing",
+     "gapSeconds": 33.8,
+     "gapText": null,
+     "points": 21,
+     "qualified": null
+    },
+    {
+     "position": 17,
+     "name": "McDowell",
+     "team": "Spire Motorsports",
+     "gapSeconds": 34.337,
+     "gapText": null,
+     "points": 20,
+     "qualified": null
+    },
+    {
+     "position": 18,
+     "name": "Hill",
+     "team": "Richard Childress Racing",
+     "gapSeconds": 34.858,
+     "gapText": null,
+     "points": null,
+     "qualified": null
+    },
+    {
+     "position": 19,
+     "name": "Gilliland",
+     "team": "Front Row Motorsports",
+     "gapSeconds": 35.035,
+     "gapText": null,
+     "points": 28,
+     "qualified": null
+    },
+    {
+     "position": 20,
+     "name": "Hocevar",
+     "team": "Spire Motorsports",
+     "gapSeconds": 35.678,
+     "gapText": null,
+     "points": 21,
+     "qualified": null
+    },
+    {
+     "position": 21,
+     "name": "Wallace",
+     "team": "23XI Racing",
+     "gapSeconds": 36.127,
+     "gapText": null,
+     "points": 16,
+     "qualified": null
+    },
+    {
+     "position": 22,
+     "name": "Allmendinger",
+     "team": "Kaulig Racing",
+     "gapSeconds": 36.395,
+     "gapText": null,
+     "points": 15,
+     "qualified": null
+    },
+    {
+     "position": 23,
+     "name": "Zilisch",
+     "team": "Trackhouse Racing",
+     "gapSeconds": 37.074,
+     "gapText": null,
+     "points": 14,
+     "qualified": null
+    },
+    {
+     "position": 24,
+     "name": "Custer",
+     "team": "Haas Factory Team",
+     "gapSeconds": 37.28,
+     "gapText": null,
+     "points": 13,
+     "qualified": null
+    },
+    {
+     "position": 25,
+     "name": "A. Dillon",
+     "team": "Richard Childress Racing",
+     "gapSeconds": 42.649,
+     "gapText": null,
+     "points": 12,
+     "qualified": null
+    },
+    {
+     "position": 26,
+     "name": "Bell",
+     "team": "Joe Gibbs Racing",
+     "gapSeconds": 47.362,
+     "gapText": null,
+     "points": 11,
+     "qualified": null
+    },
+    {
+     "position": 27,
+     "name": "Bowman",
+     "team": "Hendrick Motorsports",
+     "gapSeconds": 50.169,
+     "gapText": null,
+     "points": 10,
+     "qualified": null
+    },
+    {
+     "position": 28,
+     "name": "Preece",
+     "team": "RFK Racing",
+     "gapSeconds": null,
+     "gapText": "1 lap",
+     "points": 9,
+     "qualified": null
+    },
+    {
+     "position": 29,
+     "name": "Dye",
+     "team": "Live Fast Motorsports",
+     "gapSeconds": null,
+     "gapText": "1 lap",
+     "points": null,
+     "qualified": null
+    },
+    {
+     "position": 30,
+     "name": "Ware",
+     "team": "Rick Ware Racing",
+     "gapSeconds": null,
+     "gapText": "1 lap",
+     "points": 7,
+     "qualified": null
+    },
+    {
+     "position": 31,
+     "name": "Van Gisbergen",
+     "team": "Trackhouse Racing",
+     "gapSeconds": null,
+     "gapText": "2 laps",
+     "points": 6,
+     "qualified": null
+    },
+    {
+     "position": 32,
+     "name": "T. Dillon",
+     "team": "Kaulig Racing",
+     "gapSeconds": null,
+     "gapText": "2 laps",
+     "points": 5,
+     "qualified": null
+    },
+    {
+     "position": 33,
+     "name": "Berry",
+     "team": "Wood Brothers",
+     "gapSeconds": null,
+     "gapText": "3 laps",
+     "points": 4,
+     "qualified": null
+    },
+    {
+     "position": 34,
+     "name": "Logano",
+     "team": "Team Penske",
+     "gapSeconds": null,
+     "gapText": "4 laps",
+     "points": 5,
+     "qualified": null
+    }
+   ],
+   "retired": [
+    {
+     "name": "Gragson",
+     "team": "Front Row Motorsports",
+     "reason": "Handling",
+     "laps": 107
+    },
+    {
+     "name": "Mears",
+     "team": "Beard Motorsports",
+     "reason": "Crashed",
+     "laps": 105
+    },
+    {
+     "name": "Z. Smith",
+     "team": "Front Row Motorsports",
+     "reason": "Handling",
+     "laps": 66
+    },
+    {
+     "name": "Keselowski",
+     "team": "RFK Racing",
+     "reason": "Crashed",
+     "laps": 46
+    }
+   ],
+   "showAllLabel": "Show All 38 Drivers",
+   "pointsTitle": "Points after Pocono",
+   "pointsAfter": [
+    {
+     "name": "Reddick",
+     "points": 704
+    },
+    {
+     "name": "Hamlin",
+     "points": 685
+    },
+    {
+     "name": "Blaney",
+     "points": 539
+    }
+   ],
+   "sources": [
+    "https://www.motorsport.com/nascar-cup/news/official-race-results-2026-nascar-cup-at-pocono/10830388/",
+    "https://frontstretch.com/2026/06/14/nascar-cup-series-results-denny-hamlin-scores-4th-win-2026-pocono/",
+    "https://speedwaymedia.com/2026/06/14/denny-hamlin-achieves-first-three-peat-in-cup-career-at-pocono/",
+    "https://www.racingrefresh.com/post/2026-great-american-getaway-400-pocono-race-recap"
+   ]
+  },
+  {
+   "id": "michigan",
+   "series": "NASCAR",
+   "group": "June 7",
+   "date": "June 7",
+   "tileTitle": "Michigan",
+   "tileWinner": "Hamlin",
+   "tileDetail": "Joe Gibbs Racing",
+   "tileMargin": "+11.1s",
+   "title": "Michigan",
+   "seriesLabel": "NASCAR",
+   "winner": "Hamlin",
+   "winnerDetail": "Joe Gibbs Racing, by 11.1 seconds",
+   "winningTime": "3:13:39.196",
+   "numberImage": "number-11-nascar",
+   "circuitImage": "circuit-michigan-sky",
+   "winnerName": "Denny Hamlin",
+   "winLine": "Won at Michigan",
+   "winDetail": "Joe Gibbs Racing, June 7",
+   "barTitle": "Hamlin",
+   "barDetail": "Won Michigan by 11.1s",
+   "driversInCar": 1,
+   "reasons": [
+    {
+     "title": "Started from the back",
+     "detail": "He had the fastest lap in qualifying, but his team changed the car after it."
+    },
+    {
+     "title": "Won by 11.1 seconds",
+     "detail": "Ahead of Erik Jones."
+    },
+    {
+     "title": "In front from lap 163",
+     "detail": "He passed Daniel Suárez for the lead."
+    },
+    {
+     "title": "His 63rd win",
+     "detail": "As many as Kyle Busch."
+    }
+   ],
+   "facts": [
+    {
+     "label": "Laps",
+     "value": "200",
+     "detail": "2 miles each"
+    },
+    {
+     "label": "Interruptions",
+     "value": "11 cautions",
+     "detail": "And one red flag"
+    },
+    {
+     "label": "Finished",
+     "value": "24 of 37",
+     "detail": "13 did not"
+    },
+    {
+     "label": "Most laps led",
+     "value": "Elliott",
+     "detail": "67, before he crashed"
+    }
+   ],
+   "story": [
+    {
+     "when": "Start",
+     "title": "Hamlin drops to the back",
+     "detail": "His car was changed after qualifying."
+    },
+    {
+     "when": "Lap 8",
+     "title": "Zilisch crashes",
+     "detail": "There are two cautions in the first nine laps."
+    },
+    {
+     "when": "Lap 83",
+     "title": "Reddick is out",
+     "detail": "Hocevar touches Nemechek at the restart, and several cars crash."
+    },
+    {
+     "when": "Lap 89",
+     "title": "Keselowski hits the wall",
+     "detail": "Another caution."
+    },
+    {
+     "when": "Lap 100",
+     "title": "Elliott leads at half distance",
+     "detail": "By 1.4 seconds."
+    },
+    {
+     "when": "Lap 148",
+     "title": "Elliott and Bell crash",
+     "detail": "The race stops for 20 minutes to repair the wall."
+    },
+    {
+     "when": "Lap 163",
+     "title": "Hamlin takes the lead",
+     "detail": "He passes Suárez."
+    },
+    {
+     "when": "Lap 190",
+     "title": "Hamlin is almost eight seconds ahead",
+     "detail": "Nobody comes close again."
+    },
+    {
+     "when": "Finish",
+     "title": "Hamlin wins by 11.1 seconds",
+     "detail": "From the back of the field."
+    }
+   ],
+   "finishers": [
+    {
+     "position": 1,
+     "name": "Hamlin",
+     "team": "Joe Gibbs Racing",
+     "gapSeconds": 0,
+     "gapText": null,
+     "points": 58,
+     "qualified": null
+    },
+    {
+     "position": 2,
+     "name": "E. Jones",
+     "team": "Legacy Motor Club",
+     "gapSeconds": 11.11,
+     "gapText": null,
+     "points": 44,
+     "qualified": null
+    },
+    {
+     "position": 3,
+     "name": "Wallace",
+     "team": "23XI Racing",
+     "gapSeconds": 12.062,
+     "gapText": null,
+     "points": 40,
+     "qualified": null
+    },
+    {
+     "position": 4,
+     "name": "Larson",
+     "team": "Hendrick Motorsports",
+     "gapSeconds": 12.267,
+     "gapText": null,
+     "points": 44,
+     "qualified": null
+    },
+    {
+     "position": 5,
+     "name": "Hocevar",
+     "team": "Spire Motorsports",
+     "gapSeconds": 12.274,
+     "gapText": null,
+     "points": 45,
+     "qualified": null
+    },
+    {
+     "position": 6,
+     "name": "Suárez",
+     "team": "Spire Motorsports",
+     "gapSeconds": 14.02,
+     "gapText": null,
+     "points": 40,
+     "qualified": null
+    },
+    {
+     "position": 7,
+     "name": "Logano",
+     "team": "Team Penske",
+     "gapSeconds": 14.492,
+     "gapText": null,
+     "points": 32,
+     "qualified": null
+    },
+    {
+     "position": 8,
+     "name": "Blaney",
+     "team": "Team Penske",
+     "gapSeconds": 14.888,
+     "gapText": null,
+     "points": 29,
+     "qualified": null
+    },
+    {
+     "position": 9,
+     "name": "Buescher",
+     "team": "RFK Racing",
+     "gapSeconds": 18.162,
+     "gapText": null,
+     "points": 31,
+     "qualified": null
+    },
+    {
+     "position": 10,
+     "name": "Briscoe",
+     "team": "Joe Gibbs Racing",
+     "gapSeconds": 19.311,
+     "gapText": null,
+     "points": 27,
+     "qualified": null
+    },
+    {
+     "position": 11,
+     "name": "Cindric",
+     "team": "Team Penske",
+     "gapSeconds": 19.404,
+     "gapText": null,
+     "points": 26,
+     "qualified": null
+    },
+    {
+     "position": 12,
+     "name": "Custer",
+     "team": "Haas Factory Team",
+     "gapSeconds": 19.828,
+     "gapText": null,
+     "points": 25,
+     "qualified": null
+    },
+    {
+     "position": 13,
+     "name": "Herbst",
+     "team": "23XI Racing",
+     "gapSeconds": 21.696,
+     "gapText": null,
+     "points": 26,
+     "qualified": null
+    },
+    {
+     "position": 14,
+     "name": "Nemechek",
+     "team": "Legacy Motor Club",
+     "gapSeconds": 23.008,
+     "gapText": null,
+     "points": 23,
+     "qualified": null
+    },
+    {
+     "position": 15,
+     "name": "Berry",
+     "team": "Wood Brothers",
+     "gapSeconds": 23.349,
+     "gapText": null,
+     "points": 22,
+     "qualified": null
+    },
+    {
+     "position": 16,
+     "name": "Chastain",
+     "team": "Trackhouse Racing",
+     "gapSeconds": 25.485,
+     "gapText": null,
+     "points": 21,
+     "qualified": null
+    },
+    {
+     "position": 17,
+     "name": "Allmendinger",
+     "team": "Kaulig Racing",
+     "gapSeconds": 25.599,
+     "gapText": null,
+     "points": 20,
+     "qualified": null
+    },
+    {
+     "position": 18,
+     "name": "Byron",
+     "team": "Hendrick Motorsports",
+     "gapSeconds": 27.139,
+     "gapText": null,
+     "points": 25,
+     "qualified": null
+    },
+    {
+     "position": 19,
+     "name": "Bowman",
+     "team": "Hendrick Motorsports",
+     "gapSeconds": 30.365,
+     "gapText": null,
+     "points": 18,
+     "qualified": null
+    },
+    {
+     "position": 20,
+     "name": "Hill",
+     "team": "Richard Childress Racing",
+     "gapSeconds": 31.127,
+     "gapText": null,
+     "points": null,
+     "qualified": null
+    },
+    {
+     "position": 21,
+     "name": "Yeley",
+     "team": "NY Racing",
+     "gapSeconds": null,
+     "gapText": "1 lap",
+     "points": null,
+     "qualified": null
+    },
+    {
+     "position": 22,
+     "name": "Gilliland",
+     "team": "Front Row Motorsports",
+     "gapSeconds": null,
+     "gapText": "1 lap",
+     "points": 15,
+     "qualified": null
+    },
+    {
+     "position": 23,
+     "name": "Ware",
+     "team": "Rick Ware Racing",
+     "gapSeconds": null,
+     "gapText": "2 laps",
+     "points": 14,
+     "qualified": null
+    },
+    {
+     "position": 24,
+     "name": "T. Dillon",
+     "team": "Kaulig Racing",
+     "gapSeconds": null,
+     "gapText": "4 laps",
+     "points": 13,
+     "qualified": null
+    }
+   ],
+   "retired": [
+    {
+     "name": "T. Gibbs",
+     "team": "Joe Gibbs Racing",
+     "reason": "Crashed",
+     "laps": 187
+    },
+    {
+     "name": "McDowell",
+     "team": "Spire Motorsports",
+     "reason": "Crashed",
+     "laps": 158
+    },
+    {
+     "name": "Gragson",
+     "team": "Front Row Motorsports",
+     "reason": "Crashed",
+     "laps": 156
+    },
+    {
+     "name": "Preece",
+     "team": "RFK Racing",
+     "reason": "Crashed",
+     "laps": 155
+    },
+    {
+     "name": "Stenhouse",
+     "team": "Hyak Motorsports",
+     "reason": "Crashed",
+     "laps": 154
+    },
+    {
+     "name": "Van Gisbergen",
+     "team": "Trackhouse Racing",
+     "reason": "Crashed",
+     "laps": 154
+    },
+    {
+     "name": "Bell",
+     "team": "Joe Gibbs Racing",
+     "reason": "Crashed",
+     "laps": 147
+    },
+    {
+     "name": "Elliott",
+     "team": "Hendrick Motorsports",
+     "reason": "Crashed",
+     "laps": 147
+    },
+    {
+     "name": "Z. Smith",
+     "team": "Front Row Motorsports",
+     "reason": "Crashed",
+     "laps": 141
+    },
+    {
+     "name": "Keselowski",
+     "team": "RFK Racing",
+     "reason": "Crashed",
+     "laps": 89
+    },
+    {
+     "name": "Reddick",
+     "team": "23XI Racing",
+     "reason": "Crashed",
+     "laps": 83
+    },
+    {
+     "name": "A. Dillon",
+     "team": "Richard Childress Racing",
+     "reason": "Crashed",
+     "laps": 82
+    },
+    {
+     "name": "Zilisch",
+     "team": "Trackhouse Racing",
+     "reason": "Crashed",
+     "laps": 8
+    }
+   ],
+   "showAllLabel": "Show All 37 Drivers",
+   "pointsTitle": "Points after Michigan",
+   "pointsAfter": [
+    {
+     "name": "Reddick",
+     "points": 669
+    },
+    {
+     "name": "Hamlin",
+     "points": 618
+    },
+    {
+     "name": "Blaney",
+     "points": 512
+    }
+   ],
+   "sources": [
+    "https://tobychristie.com/race-result/race-results-2026-nascar-cup-series-firekeepers-casino-400-at-michigan/",
+    "https://en.wikipedia.org/wiki/2026_FireKeepers_Casino_400",
+    "https://wtop.com/sports/2026/06/nascar-cup-series-firekeepers-casino-400-results/",
+    "https://athlonsports.com/racing/nascar/cup-series-michigan-firekeepers-casino-400-results-2026"
+   ]
+  }
+ ]
+}

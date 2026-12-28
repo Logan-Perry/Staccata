@@ -1,0 +1,5 @@
+NASCAR TRACKS
+Chicagoland, Michigan, Pocono, Sonoma, Atlanta, Iowa, Richmond, New Hampshire, Gateway and Kansas are drawn from
+"global-motorsport-circuits-json", licensed under the Apache License 2.0. The outlines were simplified, smoothed and redrawn.
+Daytona, Indianapolis (oval), Darlington, Bristol, North Wilkesboro and San Diego were drawn by Staccata from published
+dimensions and maps.

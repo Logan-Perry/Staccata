@@ -1,0 +1,35 @@
+{
+ "filter": {
+  "id": "NASCAR",
+  "label": "NASCAR"
+ },
+ "headlines": [
+  {
+   "series": "NASCAR",
+   "title": "Ty Gibbs takes pole at Sonoma",
+   "source": "Athlon Sports",
+   "date": "2026-06-27",
+   "circuitImage": "circuit-sonoma-sky",
+   "givesAway": null,
+   "url": "https://athlonsports.com/racing/nascar/cup-series-qualifying-pole-starting-lineup-sonoma-2026"
+  },
+  {
+   "series": "NASCAR",
+   "title": "Corey Heim gets his first Cup win in San Diego",
+   "source": "Racing News",
+   "date": "2026-06-21",
+   "circuitImage": "circuit-coronado-sky",
+   "givesAway": "sandiego",
+   "url": "https://racingnews.co/2026/06/21/san-diego-race-results-june-21-2026-nascar-cup-series/"
+  },
+  {
+   "series": "NASCAR",
+   "title": "Hamlin wins Pocono for the eighth time",
+   "source": "Frontstretch",
+   "date": "2026-06-14",
+   "circuitImage": "circuit-pocono-sky",
+   "givesAway": "pocono",
+   "url": "https://frontstretch.com/2026/06/14/nascar-cup-series-results-denny-hamlin-scores-4th-win-2026-pocono/"
+  }
+ ]
+}

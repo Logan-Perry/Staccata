@@ -1,0 +1,169 @@
+{
+ "series": {
+  "id": "NASCAR",
+  "name": "NASCAR Cup Series"
+ },
+ "note": "Race start as listed for TV. The green flag is 10 to 30 minutes later. Qualifying is left out: the times were not found.",
+ "events": [
+  {
+   "id": "nascar-2026-michigan-race",
+   "weekendId": "nascar-2026-michigan",
+   "series": "NASCAR",
+   "name": "FireKeepers Casino 400",
+   "session": "race",
+   "startET": "2026-06-07T15:00:00-04:00",
+   "timeConfirmed": true,
+   "trackId": null
+  },
+  {
+   "id": "nascar-2026-pocono-race",
+   "weekendId": "nascar-2026-pocono",
+   "series": "NASCAR",
+   "name": "The Great American Getaway 400",
+   "session": "race",
+   "startET": "2026-06-14T13:00:00-04:00",
+   "timeConfirmed": true,
+   "trackId": null
+  },
+  {
+   "id": "nascar-2026-san-diego-race",
+   "weekendId": "nascar-2026-san-diego",
+   "series": "NASCAR",
+   "name": "Anduril 250",
+   "session": "race",
+   "startET": "2026-06-21T16:00:00-04:00",
+   "timeConfirmed": true,
+   "trackId": null
+  },
+  {
+   "id": "nascar-2026-sonoma-race",
+   "weekendId": "nascar-2026-sonoma",
+   "series": "NASCAR",
+   "name": "Toyota/Save Mart 350",
+   "session": "race",
+   "startET": "2026-06-28T15:30:00-04:00",
+   "timeConfirmed": true,
+   "trackId": null
+  },
+  {
+   "id": "nascar-2026-chicagoland-race",
+   "weekendId": "nascar-2026-chicagoland",
+   "series": "NASCAR",
+   "name": "eero 400",
+   "session": "race",
+   "startET": "2026-07-05T18:00:00-04:00",
+   "timeConfirmed": true,
+   "trackId": null
+  },
+  {
+   "id": "nascar-2026-atlanta-race",
+   "weekendId": "nascar-2026-atlanta",
+   "series": "NASCAR",
+   "name": "Quaker State 400",
+   "session": "race",
+   "startET": "2026-07-12T19:00:00-04:00",
+   "timeConfirmed": true,
+   "trackId": null
+  },
+  {
+   "id": "nascar-2026-north-wilkesboro-race",
+   "weekendId": "nascar-2026-north-wilkesboro",
+   "series": "NASCAR",
+   "name": "Window World 450",
+   "session": "race",
+   "startET": "2026-07-19T19:00:00-04:00",
+   "timeConfirmed": true,
+   "trackId": null
+  },
+  {
+   "id": "nascar-2026-indianapolis-race",
+   "weekendId": "nascar-2026-indianapolis",
+   "series": "NASCAR",
+   "name": "Brickyard 400",
+   "session": "race",
+   "startET": "2026-07-26T14:00:00-04:00",
+   "timeConfirmed": true,
+   "trackId": null
+  },
+  {
+   "id": "nascar-2026-iowa-race",
+   "weekendId": "nascar-2026-iowa",
+   "series": "NASCAR",
+   "name": "Iowa Corn 350",
+   "session": "race",
+   "startET": "2026-08-09T15:30:00-04:00",
+   "timeConfirmed": true,
+   "trackId": null
+  },
+  {
+   "id": "nascar-2026-richmond-race",
+   "weekendId": "nascar-2026-richmond",
+   "series": "NASCAR",
+   "name": "Cook Out 400",
+   "session": "race",
+   "startET": "2026-08-15T19:00:00-04:00",
+   "timeConfirmed": true,
+   "trackId": null
+  },
+  {
+   "id": "nascar-2026-new-hampshire-race",
+   "weekendId": "nascar-2026-new-hampshire",
+   "series": "NASCAR",
+   "name": "Dollar Tree 301",
+   "session": "race",
+   "startET": "2026-08-23T15:00:00-04:00",
+   "timeConfirmed": true,
+   "trackId": null
+  },
+  {
+   "id": "nascar-2026-daytona-race",
+   "weekendId": "nascar-2026-daytona",
+   "series": "NASCAR",
+   "name": "Coke Zero Sugar 400",
+   "session": "race",
+   "startET": "2026-08-29T19:30:00-04:00",
+   "timeConfirmed": true,
+   "trackId": null
+  },
+  {
+   "id": "nascar-2026-darlington-race",
+   "weekendId": "nascar-2026-darlington",
+   "series": "NASCAR",
+   "name": "Cook Out Southern 500",
+   "session": "race",
+   "startET": "2026-09-06T17:00:00-04:00",
+   "timeConfirmed": true,
+   "trackId": null
+  },
+  {
+   "id": "nascar-2026-gateway-race",
+   "weekendId": "nascar-2026-gateway",
+   "series": "NASCAR",
+   "name": "Enjoy Illinois 300",
+   "session": "race",
+   "startET": "2026-09-13T15:00:00-04:00",
+   "timeConfirmed": true,
+   "trackId": null
+  },
+  {
+   "id": "nascar-2026-bristol-race",
+   "weekendId": "nascar-2026-bristol",
+   "series": "NASCAR",
+   "name": "Bass Pro Shops Night Race",
+   "session": "race",
+   "startET": "2026-09-19T19:30:00-04:00",
+   "timeConfirmed": true,
+   "trackId": null
+  },
+  {
+   "id": "nascar-2026-kansas-race",
+   "weekendId": "nascar-2026-kansas",
+   "series": "NASCAR",
+   "name": "Hollywood Casino 400",
+   "session": "race",
+   "startET": "2026-09-27T15:00:00-04:00",
+   "timeConfirmed": true,
+   "trackId": null
+  }
+ ]
+}
