@@ -99,32 +99,126 @@ struct FactGrid: View {
     }
 }
 
-/// Cards that swipe sideways and always stop at one. The last one ends in line with the cards under it,
-/// because the space at both ends is the same.
+/// Cards that swipe sideways and always stop at one, in the middle of the screen with a bit of the next card on
+/// both sides. The first and the last one have nothing beside them, so they line up with the cards under them.
+///
+/// Not a scroll view, because the system does not let us choose how one comes to rest.
 struct CardRow<Item: Identifiable, Card: View>: View where Item.ID: Hashable & Sendable {
     let items: [Item]
     let width: CGFloat
     @Binding var selection: Item.ID?
     @ViewBuilder let card: (Item) -> Card
 
-    /// The next card shows at the edge. One alone is as wide as the cards under it.
-    private var cardWidth: CGFloat { max(0, width - 2 * Theme.margin - (items.count > 1 ? 28 : 0)) }
+    /// How far the row is from where the selected card rests.
+    @State private var drag: CGFloat = 0
+    /// Where the finger was when the row started to follow it.
+    @State private var dragStart: CGFloat?
+    @State private var shown = ShownOffset()
+
+    private var layout: CardRowLayout { CardRowLayout(count: items.count, width: width) }
+    private var index: Int { items.firstIndex { $0.id == selection } ?? 0 }
 
     var body: some View {
-        ScrollView(.horizontal) {
-            HStack(alignment: .top, spacing: 10) {
-                ForEach(items) { item in
-                    card(item).frame(width: cardWidth).frame(maxHeight: .infinity, alignment: .top)
-                }
+        HStack(alignment: .top, spacing: CardRowLayout.spacing) {
+            ForEach(items) { item in
+                card(item).frame(width: layout.cardWidth).frame(maxHeight: .infinity, alignment: .top)
             }
-            .fixedSize(horizontal: false, vertical: true)
-            .scrollTargetLayout()
         }
-        .contentMargins(.horizontal, Theme.margin, for: .scrollContent)
-        .scrollTargetBehavior(.viewAligned)
-        .scrollPosition(id: $selection)
-        .scrollIndicators(.hidden)
-        .scrollClipDisabled()
-        .scrollBounceBehavior(.basedOnSize, axes: .horizontal)
+        .fixedSize(horizontal: false, vertical: true)
+        .modifier(RowOffset(x: drag - layout.offset(of: index), shown: shown))
+        .padding(.leading, Theme.margin)
+        // The cards that do not fit must not make the page wider.
+        .frame(minWidth: 0, maxWidth: .infinity, alignment: .leading)
+        .contentShape(Rectangle())
+        .gesture(HorizontalPan(onDrag: follow, onRelease: release))
+        .accessibilityElement(children: .contain)
+        .accessibilityScrollAction { edge in
+            if edge == .trailing { move(by: 1) } else if edge == .leading { move(by: -1) }
+        }
+        .accessibilityActions {
+            if index < items.count - 1 { Button("Next Card") { move(by: 1) } }
+            if index > 0 { Button("Previous Card") { move(by: -1) } }
+        }
+    }
+
+    private func follow(_ distance: CGFloat) {
+        guard items.count > 1 else { return }
+        // A row that is still sliding is caught where it is.
+        let start = dragStart ?? distance - (shown.x + layout.offset(of: index))
+        dragStart = start
+        drag = layout.drag(distance - start, at: index)
+    }
+
+    private func release(distance: CGFloat, speed: CGFloat) {
+        guard let start = dragStart else { return }
+        dragStart = nil
+        let isCalledOff = distance == 0 && speed == 0
+        move(by: isCalledOff ? 0 : layout.step(distance: distance - start, speed: speed))
+    }
+
+    private func move(by step: Int) {
+        guard !items.isEmpty else { return }
+        let next = min(max(0, index + step), items.count - 1)
+        withAnimation(CardRowLayout.settle) {
+            if next != index { selection = items[next].id }
+            drag = 0
+        }
+    }
+}
+
+/// Where the cards of a row rest, and when a swipe is enough for the next one.
+struct CardRowLayout {
+    static let spacing: CGFloat = 10
+    static let settle = Animation.spring(response: 0.35, dampingFraction: 0.9)
+    /// The part of the width a swipe has to be heading for.
+    static let swipeThreshold: CGFloat = 0.3
+
+    let count: Int
+    let width: CGFloat
+
+    /// The next card shows at the edge. One alone is as wide as the cards under it.
+    var cardWidth: CGFloat { max(0, width - 2 * Theme.margin - (count > 1 ? 28 : 0)) }
+
+    private var step: CGFloat { cardWidth + Self.spacing }
+
+    /// How far the row has moved to the left when this card is at rest.
+    func offset(of index: Int) -> CGFloat {
+        let centered = CGFloat(index) * step + Theme.margin - (width - cardWidth) / 2
+        let end = CGFloat(count) * step - Self.spacing + 2 * Theme.margin - width
+        return min(max(0, centered), max(0, end))
+    }
+
+    /// Follows the finger to the next card and no further, and gives way a little where there is none.
+    func drag(_ distance: CGFloat, at index: Int) -> CGFloat {
+        let hasNext = distance > 0 ? index > 0 : index < count - 1
+        return min(max(hasNext ? distance : distance * 0.3, -step), step)
+    }
+
+    /// 1 for the next card, -1 for the one before and 0 to go back.
+    func step(distance: CGFloat, speed: CGFloat) -> Int {
+        // Where the finger was heading, so a short flick is enough.
+        let goal = distance + speed * 0.25
+        guard abs(goal) > width * Self.swipeThreshold else { return 0 }
+        return goal < 0 ? 1 : -1
+    }
+}
+
+/// Where the row is on the screen right now, also halfway through an animation.
+private final class ShownOffset {
+    var x: CGFloat = 0
+}
+
+private struct RowOffset: ViewModifier, Animatable {
+    var x: CGFloat
+    let shown: ShownOffset
+
+    var animatableData: CGFloat {
+        get { x }
+        set { x = newValue }
+    }
+
+    func body(content: Content) -> some View {
+        shown.x = x
+        return content.offset(x: x)
     }
 }
