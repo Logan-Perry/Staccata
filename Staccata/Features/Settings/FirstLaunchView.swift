@@ -38,6 +38,7 @@ struct FirstLaunchView: View {
 
     private func start() {
         withAnimation(.easeInOut(duration: 0.35)) { app.settings.hasStarted = true }
+        Task { await app.syncRaceStarts() }
     }
 }
 

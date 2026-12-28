@@ -20,6 +20,7 @@ extension AppModel {
         let app = AppModel(dependencies: dependencies, defaults: defaults, activitySender: QuietActivitySender(), iconChanger: QuietIconChanger())
         app.privacy.isHiding = false
         app.settings.hasStarted = true
+        app.plan.isPro = true
         return app
     }
 }

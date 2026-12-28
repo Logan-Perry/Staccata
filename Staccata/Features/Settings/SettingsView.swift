@@ -62,6 +62,9 @@ struct SettingsView: View {
                     .padding(.top, 34)
                 section("About") { about }
                 version
+                #if DEBUG
+                TestingSection()
+                #endif
             }
             .foregroundStyle(Color(.ink))
         }
@@ -194,7 +197,7 @@ struct SettingsView: View {
 
 // MARK: - Pieces
 
-private struct SwitchRow: View {
+struct SwitchRow: View {
     let title: String
     var detail: String?
     @Binding var isOn: Bool

@@ -11,7 +11,11 @@ import SwiftUI
 struct StaccataMotorsportApp: App {
     var body: some Scene {
         WindowGroup {
+            #if DEBUG
+            RestartableApp()
+            #else
             ContentView(app: .shared)
+            #endif
         }
     }
 }

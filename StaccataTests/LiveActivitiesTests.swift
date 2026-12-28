@@ -76,6 +76,8 @@ struct LiveActivitiesTests {
         dependencies.dateProvider = clock
         let app = AppModel(dependencies: dependencies, defaults: defaults, activitySender: sender)
         if app.privacy.isHiding != hides { app.privacy.isHiding = hides }
+        // Live timing is part of it.
+        app.plan.isPro = true
         await app.load()
         await app.activities.settle()
         return app

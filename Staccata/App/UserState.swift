@@ -167,8 +167,16 @@ final class ResultsPrivacy {
 /// Whether the person has Staccata Pro. A stand-in until StoreKit is connected.
 @Observable
 final class Plan {
-    /// Starts as `true` so the demo shows live timing.
-    var isPro = true
+    private let defaults: UserDefaults
+    private static let key = "settings.isPro"
+
+    /// Everybody starts on the free plan.
+    var isPro: Bool { didSet { defaults.set(isPro, forKey: Self.key) } }
+
+    init(defaults: UserDefaults = .standard) {
+        self.defaults = defaults
+        isPro = defaults.bool(forKey: Self.key)
+    }
 }
 
 /// Recent searches, newest first.

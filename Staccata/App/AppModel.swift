@@ -10,12 +10,17 @@ import Observation
 @Observable
 final class AppModel {
     /// The app itself, which can also be started without a screen, by a button on the Lock Screen.
+    #if DEBUG
+    /// Replaced by a new one when a test starts over.
+    static var shared = AppModel()
+    #else
     static let shared = AppModel()
+    #endif
 
     let library: RaceLibrary
     let live: LiveStore
     let shell = AppShell()
-    let plan = Plan()
+    let plan: Plan
     let settings: AppSettings
     let privacy: ResultsPrivacy
     let reminders: Reminders
@@ -36,6 +41,7 @@ final class AppModel {
         live = LiveStore(clock: dependencies.dateProvider)
         library = RaceLibrary(dependencies: dependencies)
         settings = AppSettings(defaults: defaults)
+        plan = Plan(defaults: defaults)
         privacy = ResultsPrivacy(defaults: defaults)
         reminders = Reminders(defaults: defaults)
         recentSearches = RecentSearches(defaults: defaults)
@@ -78,8 +84,9 @@ final class AppModel {
         updateClock()
     }
 
+    /// Nobody gets alerts before the first launch is over.
     func syncRaceStarts() async {
-        await reminders.syncRaceStarts(isOn: settings.raceStartAlerts, weekends: weekends)
+        await reminders.syncRaceStarts(isOn: settings.raceStartAlerts && settings.hasStarted, weekends: weekends)
     }
 
     // MARK: Followed content
