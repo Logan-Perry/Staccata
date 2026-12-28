@@ -26,9 +26,10 @@ nonisolated struct RaceWeek: Identifiable, Hashable, Sendable {
         return RaceTime.startOfWeek(isMonday ? RaceTime.adding(days: -1, to: date) : date)
     }
 
+    /// The weekends have to be in order already. Grouping them keeps it.
     static func all(_ weekends: [RaceWeekend]) -> [RaceWeek] {
         Dictionary(grouping: weekends) { monday(of: $0.raceStart) }
-            .map { RaceWeek(id: $0.key, races: $0.value.sorted { ($0.raceStart, $0.id) < ($1.raceStart, $1.id) }) }
+            .map { RaceWeek(id: $0.key, races: $0.value) }
             .sorted { $0.id < $1.id }
     }
 

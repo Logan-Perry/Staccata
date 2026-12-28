@@ -45,6 +45,7 @@ struct FactoryResetTests {
 
         let app = makeApp(defaults)
         app.settings.setFollowing(.f1, false)
+        app.settings.seriesOrder.reverse()
         app.settings.raceStartAlerts.toggle()
         app.settings.addToCalendar.toggle()
         app.settings.homeSections = [.comingUp, .raceCards]

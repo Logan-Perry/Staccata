@@ -92,7 +92,9 @@ final class AppModel {
     // MARK: Followed content
 
     /// Weekends of followed series, by race start.
-    var weekends: [RaceWeekend] { library.weekends.filter { settings.follows($0.series) } }
+    var weekends: [RaceWeekend] {
+        library.weekends.filter { settings.follows($0.series) }.byStart(order: settings.seriesOrder)
+    }
 
     var results: [RaceResult] { library.results.filter { settings.follows($0.series) } }
 
@@ -121,8 +123,8 @@ final class AppModel {
         weekend.isRacing(at: now) && live.snapshot(weekend.id) != nil
     }
 
-    /// Live races of followed series. Lap races come first, then the one that finishes first.
-    var liveWeekends: [RaceWeekend] { weekends.live(in: library.liveRaces, at: now) }
+    /// Live races of followed series, in the person's order.
+    var liveWeekends: [RaceWeekend] { weekends.live(in: library.liveRaces, at: now, order: settings.seriesOrder) }
 
     /// Whether the first page of each tab has the live bar, for as long as a race is live.
     var showsLiveBar: Bool { !liveWeekends.isEmpty }

@@ -22,10 +22,12 @@ struct WidgetTests {
         loop = SampleLoop(start: start, race: races.first { $0.mode == .laps })
     }
 
-    private func state(at seconds: Double, followed: Set<Series> = Set(Series.allCases), hidden: Set<String> = []) -> WidgetState {
+    private func state(
+        at seconds: Double, followed: Set<Series> = Set(Series.allCases), order: [Series] = Series.allCases, hidden: Set<String> = []
+    ) -> WidgetState {
         WidgetState(
             season: season, races: races, moment: loop.moment(at: start.addingTimeInterval(seconds)), followed: followed,
-            helmet: HelmetPaint(), hides: hidden.contains
+            order: order, helmet: HelmetPaint(), hides: hidden.contains
         )
     }
 
@@ -74,6 +76,13 @@ struct WidgetTests {
         let result = try #require(hidden.result)
         for finisher in result.finishers { #expect(!hidden.spokenResult.contains(finisher.name)) }
         #expect(state(at: 0).spokenResult == "Road America: 1, Lundgaard; 2, Malukas; 3, Power")
+    }
+
+    @Test func followsMyOrder() {
+        let gtFirst = state(at: 0, order: [.gtwc, .f1, .wec, .imsa, .indycar, .nascar])
+        #expect(gtFirst.main?.spokenName == "Spa")
+        #expect(gtFirst.live.map(\.spokenName) == ["Spa", "Austria"])
+        #expect(gtFirst.day?.races.map(\.spokenName) == ["Spa", "Austria", "The Glen", "Sonoma"])
     }
 
     @Test func followsMySeries() {

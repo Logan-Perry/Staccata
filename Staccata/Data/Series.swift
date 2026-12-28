@@ -20,4 +20,11 @@ nonisolated enum Series: String, Codable, CaseIterable, Hashable, Identifiable, 
 
     /// The order used for the marks under a date.
     static let markOrder: [Series] = [.f1, .gtwc, .imsa, .wec, .indycar, .nascar]
+
+    /// The person's order from what was saved. Leaves out what we do not know, and adds what is missing at the end.
+    static func order(from saved: [String]) -> [Series] {
+        var order: [Series] = []
+        for series in saved.compactMap(Series.init(rawValue:)) + allCases where !order.contains(series) { order.append(series) }
+        return order
+    }
 }

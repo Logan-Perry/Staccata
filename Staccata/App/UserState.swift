@@ -51,6 +51,8 @@ final class AppSettings {
     private(set) var followed: Set<Series> {
         didSet { defaults.set(followed.map(\.rawValue).sorted(), forKey: Key.followed) }
     }
+    /// Every series, the most important one first. The ones that are switched off keep their place.
+    var seriesOrder: [Series] { didSet { defaults.set(seriesOrder.map(\.rawValue), forKey: Key.seriesOrder) } }
     var raceStartAlerts: Bool { didSet { defaults.set(raceStartAlerts, forKey: Key.raceStarts) } }
     var addToCalendar: Bool { didSet { defaults.set(addToCalendar, forKey: Key.addToCalendar) } }
 
@@ -75,6 +77,7 @@ final class AppSettings {
         static let hasStarted = "settings.hasStarted"
         static let homeSections = "settings.homeSections"
         static let followed = "settings.followedSeries"
+        static let seriesOrder = "settings.seriesOrder"
         static let raceStarts = "settings.raceStartAlerts"
         static let addToCalendar = "settings.addToCalendar"
     }
@@ -83,6 +86,7 @@ final class AppSettings {
         self.defaults = defaults
         let saved = defaults.stringArray(forKey: Key.followed)?.compactMap(Series.init(rawValue:)) ?? []
         followed = saved.isEmpty ? Set(Series.allCases) : Set(saved)
+        seriesOrder = Series.order(from: defaults.stringArray(forKey: Key.seriesOrder) ?? [])
         raceStartAlerts = defaults.object(forKey: Key.raceStarts) as? Bool ?? true
         addToCalendar = defaults.object(forKey: Key.addToCalendar) as? Bool ?? false
         helmet = defaults.data(forKey: Key.helmet).flatMap { try? JSONDecoder().decode(HelmetPaint.self, from: $0) } ?? HelmetPaint()
@@ -93,6 +97,12 @@ final class AppSettings {
     }
 
     func follows(_ series: Series) -> Bool { followed.contains(series) }
+
+    /// One place up is -1, and one place down is 1.
+    func move(_ series: Series, by step: Int) {
+        guard let index = seriesOrder.firstIndex(of: series), seriesOrder.indices.contains(index + step) else { return }
+        seriesOrder.swapAt(index, index + step)
+    }
 
     /// The last followed series cannot be turned off.
     func canTurnOff(_ series: Series) -> Bool { followed != [series] }

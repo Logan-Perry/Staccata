@@ -22,16 +22,18 @@ nonisolated enum WidgetTimeline {
         ), let races = try? await BundledJSONLiveRaceRepository().liveRaces() else { return [RaceEntry(date: date)] }
         let hidden = Set(season.results.map(\.id))
         // The same settings the app uses.
-        let (followed, helmet, palette, hides) = await MainActor.run {
+        let (followed, order, helmet, palette, hides) = await MainActor.run {
             let settings = AppSettings(defaults: AppGroup.defaults), privacy = ResultsPrivacy(defaults: AppGroup.defaults)
-            return (settings.followed, settings.helmet, settings.palette, hidden.filter(privacy.hides))
+            return (settings.followed, settings.seriesOrder, settings.helmet, settings.palette, hidden.filter(privacy.hides))
         }
         let standings = season.standings.first { $0.series.rawValue == series }
-            ?? season.standings.first { followed.contains($0.series) } ?? season.standings.first
+            ?? order.lazy.filter(followed.contains).compactMap { series in season.standings.first { $0.series == series } }.first
+            ?? season.standings.first
         let loop = SampleLoop.shared
         return loop.widgetDates(from: date).map { moment in
             let state = WidgetState(
-                season: season, races: races, moment: loop.moment(at: moment), followed: followed, helmet: helmet, hides: hides.contains
+                season: season, races: races, moment: loop.moment(at: moment), followed: followed, order: order,
+                helmet: helmet, hides: hides.contains
             )
             return RaceEntry(date: moment, state: state, standings: standings, palette: palette)
         }
@@ -77,8 +79,11 @@ nonisolated struct StandingsSeriesQuery: EntityQuery {
     /// The first one the person follows.
     func defaultResult() async -> StandingsSeries? {
         guard let all = try? await all() else { return nil }
-        let followed = await MainActor.run { AppSettings(defaults: AppGroup.defaults).followed.map(\.rawValue) }
-        return all.first { followed.contains($0.id) } ?? all.first
+        let followed = await MainActor.run {
+            let settings = AppSettings(defaults: AppGroup.defaults)
+            return settings.seriesOrder.filter(settings.follows).map(\.rawValue)
+        }
+        return followed.lazy.compactMap { id in all.first { $0.id == id } }.first ?? all.first
     }
 }
 

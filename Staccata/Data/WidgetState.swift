@@ -12,7 +12,7 @@ nonisolated struct WidgetState: Sendable {
     let now: Date
     /// Weekends of followed series, by race start.
     let weekends: [RaceWeekend]
-    /// What is on now, in the order of the app.
+    /// What is on now, in the person's order.
     let live: [RaceWeekend]
     let helmet: HelmetPaint
     /// The newest result of a followed series. Never the race that has just finished in the sample.
@@ -21,14 +21,14 @@ nonisolated struct WidgetState: Sendable {
     private let lapRaces: Set<String>
 
     init(
-        season: Season, races: [LiveRace], moment: SampleLoop.Moment, followed: Set<Series>, helmet: HelmetPaint,
-        hides: (String) -> Bool
+        season: Season, races: [LiveRace], moment: SampleLoop.Moment, followed: Set<Series>, order: [Series],
+        helmet: HelmetPaint, hides: (String) -> Bool
     ) {
         self.season = season
         self.helmet = helmet
         now = moment.widgetNow
-        weekends = season.weekends.filter { followed.contains($0.series) }
-        live = weekends.live(in: races, at: moment.widgetNow)
+        weekends = season.weekends.filter { followed.contains($0.series) }.byStart(order: order)
+        live = weekends.live(in: races, at: moment.widgetNow, order: order)
         lapRaces = Set(races.filter { $0.mode == .laps }.map(\.weekendId))
         result = season.results.first { followed.contains($0.series) }
         isResultHidden = result.map { hides($0.id) } ?? false

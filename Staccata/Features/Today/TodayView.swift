@@ -72,6 +72,8 @@ struct TodayView: View {
         .background(Color(.appBackground))
         .sensoryFeedback(.selection, trigger: selectedID)
         .sheet(isPresented: $showsEditor) { EditHomeView() }
+        // The series that was moved up is the first card.
+        .onChange(of: app.settings.seriesOrder) { selectedID = nil }
         .onChange(of: cards.map(\.id)) { _, ids in
             if let selectedID, !ids.contains(selectedID) { self.selectedID = nil }
         }

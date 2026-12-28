@@ -274,11 +274,12 @@ struct EditHomeView: View {
                     }
                 }
                 Section {
-                    ForEach(Series.allCases) { series in SeriesSwitch(series: series) }
+                    ForEach(app.settings.seriesOrder) { series in SeriesSwitch(series: series) }
+                        .onMove { app.settings.seriesOrder.move(fromOffsets: $0, toOffset: $1) }
                 } header: {
                     header("Series")
                 } footer: {
-                    Text("Home shows only the series you follow.").foregroundStyle(Color(.inkSecondary))
+                    Text(SeriesList.orderNote).foregroundStyle(Color(.inkSecondary))
                 }
             }
             .foregroundStyle(Color(.ink))

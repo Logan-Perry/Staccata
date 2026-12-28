@@ -57,7 +57,7 @@ struct ContentView: View {
             warmUpRacePage()
         }
         .onOpenURL { app.open($0) }
-        .onChange(of: [app.settings.followed.map(\.rawValue).sorted(), app.settings.helmet.summary,
+        .onChange(of: [app.settings.followed.map(\.rawValue).sorted(), app.settings.seriesOrder.map(\.rawValue), app.settings.helmet.summary,
                        app.settings.palette.summary, app.privacy.summary]) {
             WidgetCenter.shared.reloadAllTimelines()
         }

@@ -9,8 +9,10 @@ import SwiftUI
 struct SettingsView: View {
     @State private var showsPurchaseNote = false
     @State private var isRefused = false
+    @State private var isReordering = false
     @Environment(AppModel.self) private var app
     @Environment(\.openURL) private var openURL
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     private var remindedRaces: [RaceWeekend] {
         app.library.weekends.filter { app.reminders.weekends.contains($0.id) && $0.raceEnd > app.now }
@@ -36,9 +38,10 @@ struct SettingsView: View {
                 if app.icon.isSupported {
                     section("App icon") { AppIconPicker() }
                 }
-                section("My series") {
-                    SeriesList()
+                SectionHeading(title: "My series", actionTitle: isReordering ? "Done" : "Reorder", actionWeight: .regular, bottom: 4) {
+                    withAnimation(reduceMotion ? .easeInOut(duration: 0.2) : Theme.spring) { isReordering.toggle() }
                 }
+                SeriesList(isReordering: isReordering).padding(.horizontal, Theme.textMargin)
                 section("Race day") { raceDay }
                 if !remindedRaces.isEmpty {
                     section("Reminders") {

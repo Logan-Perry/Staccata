@@ -66,15 +66,24 @@ nonisolated struct ComingDay: Identifiable {
 
 // MARK: - Picking races
 
+nonisolated extension [Series] {
+    /// 0 for the most important one.
+    func rank(of series: Series) -> Int { firstIndex(of: series) ?? count }
+}
+
 nonisolated extension [RaceWeekend] {
-    /// The ones that are on now. Lap races come first, then the one that finishes first.
-    func live(in races: [LiveRace], at now: Date) -> [RaceWeekend] {
-        let modes = Dictionary(races.map { ($0.weekendId, $0.mode) }, uniquingKeysWith: { first, _ in first })
-        return filter { modes[$0.id] != nil && $0.isRacing(at: now) }.sorted { a, b in
-            let aIsTimed = modes[a.id] == .time, bIsTimed = modes[b.id] == .time
-            if aIsTimed != bIsTimed { return bIsTimed }
-            return a.raceEnd < b.raceEnd
+    /// The ones that are on now. The series that is higher in the person's order comes first, and of two races
+    /// of the same series the one that finishes first. The only place that puts live races in order.
+    func live(in races: [LiveRace], at now: Date, order: [Series]) -> [RaceWeekend] {
+        let known = Set(races.map(\.weekendId))
+        return filter { known.contains($0.id) && $0.isRacing(at: now) }.sorted { a, b in
+            (order.rank(of: a.series), a.raceEnd, a.id) < (order.rank(of: b.series), b.raceEnd, b.id)
         }
+    }
+
+    /// By time. The person's order only decides between races that start at the same moment.
+    func byStart(order: [Series]) -> [RaceWeekend] {
+        sorted { ($0.raceStart, order.rank(of: $0.series), $0.id) < ($1.raceStart, order.rank(of: $1.series), $1.id) }
     }
 
     /// Races that run at some point today, with the live ones first.

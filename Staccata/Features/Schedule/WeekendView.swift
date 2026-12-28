@@ -30,13 +30,16 @@ struct WeekendView: View {
     }
 
     private var entries: [Entry] {
-        races.flatMap { weekend in
+        let entries = races.flatMap { weekend in
             weekend.sessions.map { session in
                 let isMain = session.id == weekend.race?.id
                 return Entry(weekend: weekend, session: session, end: isMain ? (weekend.raceEndIsKnown ? weekend.raceEnd : nil) : session.end)
             }
         }
-        .sorted { ($0.session.start, $0.id) < ($1.session.start, $1.id) }
+        // By time. At the same moment the races keep their order.
+        return entries.enumerated()
+            .sorted { ($0.element.session.start, $0.offset) < ($1.element.session.start, $1.offset) }
+            .map(\.element)
     }
 
     private func entries(on day: Date) -> [Entry] {
