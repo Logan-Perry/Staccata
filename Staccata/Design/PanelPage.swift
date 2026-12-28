@@ -18,14 +18,17 @@ nonisolated struct PanelLayout: Equatable {
 
     /// The screen that the design is measured on.
     static let designHeight: CGFloat = 874
+    /// What the live bar takes up at the bottom of a page.
+    static let liveBarSpace: CGFloat = 52
 
     /// - Parameters:
     ///   - half: The half open place on the design's screen.
     ///   - headerHeight: With large text the header is higher, so the panel stays further up to show all of it.
-    init(height: CGFloat, safeTop: CGFloat, half: CGFloat, headerHeight: CGFloat) {
+    ///   - bottomSpace: Room for the live bar, which the header stays above.
+    init(height: CGFloat, safeTop: CGFloat, half: CGFloat, headerHeight: CGFloat, bottomSpace: CGFloat = 0) {
         up = safeTop + 50
-        travel = height - 126
-        let lowest = max(up, min(travel, height - headerHeight - 26))
+        travel = height - 126 - bottomSpace
+        let lowest = max(up, min(travel, height - headerHeight - 26 - bottomSpace))
         self.half = min(lowest, max(up, half * height / Self.designHeight))
         // Two stops close together would feel like a hitch, so a very high header leaves only one of them.
         down = lowest - self.half < 80 ? self.half : lowest
@@ -143,11 +146,17 @@ struct PanelPage<Scene: View, Buttons: View, Content: View>: View {
     @ViewBuilder let buttons: Buttons
     @ViewBuilder let content: Content
     @Environment(\.dismiss) private var dismiss
+    @Environment(AppModel.self) private var app
+
+    /// The first launch covers the live bar, so there it takes no room.
+    private var bottomSpace: CGFloat {
+        app.showsLiveBar && app.settings.hasStarted ? PanelLayout.liveBarSpace : 0
+    }
 
     var body: some View {
         GeometryReader { proxy in
             PanelBody(
-                title: title, half: half, isMovable: isMovable, sceneTop: sceneTop,
+                title: title, half: half, isMovable: isMovable, sceneTop: sceneTop, bottomSpace: bottomSpace,
                 height: proxy.size.height + proxy.safeAreaInsets.top + proxy.safeAreaInsets.bottom,
                 width: proxy.size.width,
                 // The navigation bar is part of the safe area, but the panel starts beside it.
@@ -181,6 +190,7 @@ private struct PanelBody<Scene: View, Content: View>: View {
     let half: CGFloat
     let isMovable: Bool
     let sceneTop: CGFloat
+    let bottomSpace: CGFloat
     let height: CGFloat
     let width: CGFloat
     let safeTop: CGFloat
@@ -195,33 +205,37 @@ private struct PanelBody<Scene: View, Content: View>: View {
     @Environment(\.dynamicTypeSize) private var typeSize
 
     init(
-        title: PanelTitle, half: CGFloat, isMovable: Bool, sceneTop: CGFloat,
+        title: PanelTitle, half: CGFloat, isMovable: Bool, sceneTop: CGFloat, bottomSpace: CGFloat,
         height: CGFloat, width: CGFloat, safeTop: CGFloat, scene: Scene, content: Content
     ) {
         self.title = title
         self.half = half
         self.isMovable = isMovable
         self.sceneTop = sceneTop
+        self.bottomSpace = bottomSpace
         self.height = height
         self.width = width
         self.safeTop = safeTop
         self.scene = scene
         self.content = content
         let layout = isMovable
-            ? PanelLayout(height: height, safeTop: safeTop, half: half, headerHeight: 100) : Self.fixed(half, height)
+            ? PanelLayout(height: height, safeTop: safeTop, half: half, headerHeight: 100, bottomSpace: bottomSpace)
+            : Self.fixed(half, height, bottomSpace)
         _scroll = State(initialValue: PanelScroll(y: layout.offset(.half)))
         _position = State(initialValue: ScrollPosition(y: layout.offset(.half)))
     }
 
     private var layout: PanelLayout {
-        isMovable ? PanelLayout(height: height, safeTop: safeTop, half: half, headerHeight: headerHeight) : Self.fixed(fixedTop, height)
+        isMovable
+            ? PanelLayout(height: height, safeTop: safeTop, half: half, headerHeight: headerHeight, bottomSpace: bottomSpace)
+            : Self.fixed(fixedTop, height, bottomSpace)
     }
 
     /// With large text the panel needs more of the screen.
     private var fixedTop: CGFloat { typeSize.isAccessibilitySize ? 220 : half }
 
-    private static func fixed(_ top: CGFloat, _ height: CGFloat) -> PanelLayout {
-        PanelLayout(fixedAt: top * height / PanelLayout.designHeight)
+    private static func fixed(_ top: CGFloat, _ height: CGFloat, _ bottomSpace: CGFloat) -> PanelLayout {
+        PanelLayout(fixedAt: top * height / PanelLayout.designHeight - bottomSpace)
     }
 
     var body: some View {
@@ -233,7 +247,7 @@ private struct PanelBody<Scene: View, Content: View>: View {
                     content
                         .frame(maxWidth: 500)
                         .frame(maxWidth: .infinity)
-                        .padding(.bottom, 40)
+                        .padding(.bottom, 40 + bottomSpace)
                         // Always long enough for the panel to go all the way up.
                         .frame(minHeight: max(0, height - layout.up - headerHeight), alignment: .top)
                         .background(alignment: .top) {

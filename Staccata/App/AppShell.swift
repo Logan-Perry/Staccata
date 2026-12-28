@@ -34,8 +34,6 @@ final class AppShell {
     var paths: [AppTab: [Route]] = [:]
     /// Whether the live bar sits beside the shrunken tab bar now, instead of on top of the full one.
     var isTabBarSmall = false
-    /// Whether Today has scrolled down. At its top the race cards already show what is live.
-    var isTodayScrolled = false
 
     var resultsSection: ResultsSection = .races
     var standingsSeries: Series = .f1
@@ -68,6 +66,13 @@ final class AppShell {
         guard currentRoute != route else { return }
         trackSources["\(tab)-\(route)"] = track
         paths[tab, default: []].append(route)
+    }
+
+    /// From one live race to the other. The first one is replaced, so closing still goes back to where it was opened.
+    func openLive(_ weekendID: String) {
+        let route = Route.liveRace(weekendID: weekendID)
+        if case .liveRace = currentRoute, currentRoute != route { paths[tab]?.removeLast() }
+        push(route)
     }
 
     func showStandings(_ series: Series) {

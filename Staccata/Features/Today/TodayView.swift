@@ -75,7 +75,6 @@ struct TodayView: View {
             .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { width = $0 }
             .pageBackground()
         }
-        .modifier(LiveBarOnScroll())
         .scrollPosition($position)
         .tabBarExpandsAtTop()
         .pageHeader("Your \(RaceTime.weekday(now))") { ProfileButton() }
@@ -154,44 +153,6 @@ struct TodayView: View {
             selectedID = weekend.id
             position.scrollTo(edge: .top)
         }
-    }
-}
-
-/// Brings the live bar in at the moment the tab bar gets small for it, so both are one movement. It goes when
-/// the page is back near its top, where the race cards already show what is live.
-private struct LiveBarOnScroll: ViewModifier {
-    @State private var swipe = Swipe()
-    @Environment(AppModel.self) private var app
-
-    /// Not observed, because it changes on every frame.
-    private final class Swipe {
-        var y: CGFloat = 0
-        /// The highest place of the page during this swipe. `nil` when nothing moves.
-        var top: CGFloat?
-    }
-
-    func body(content: Content) -> some View {
-        content
-            .onScrollGeometryChange(for: CGFloat.self) { geometry in
-                geometry.contentOffset.y + geometry.contentInsets.top
-            } action: { old, y in
-                swipe.y = y
-                if let top = swipe.top {
-                    swipe.top = min(top, max(0, y))
-                    if y - top >= TabBarOpener.shrinkDistance { return show(true) }
-                }
-                if y < TabBarOpener.nearTop, y < old { show(false) }
-            }
-            .onScrollPhaseChange { _, phase in
-                if phase == .interacting { swipe.top = max(0, swipe.y) }
-                guard phase == .idle else { return }
-                swipe.top = nil
-                if swipe.y < TabBarOpener.nearTop { show(false) }
-            }
-    }
-
-    private func show(_ isShown: Bool) {
-        if app.shell.isTodayScrolled != isShown { app.shell.isTodayScrolled = isShown }
     }
 }
 

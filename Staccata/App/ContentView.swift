@@ -10,7 +10,6 @@ import UIKit
 
 struct ContentView: View {
     @State private var app: AppModel
-    @State private var liveBar = LiveBarMotion()
     @Environment(\.scenePhase) private var scenePhase
 
     /// Keeps Search in its own circle beside the tab bar. The search role alone only does that before iOS 27.
@@ -44,12 +43,8 @@ struct ContentView: View {
         }
         .tint(Color(.ink))
         // The tab bar only shrinks to make room for the live bar beside it.
-        .tabBarMinimizeBehavior(liveBar.isShown || liveBar.isOpening || app.awaitsLiveBar ? .onScrollDown : .never)
-        .tabViewBottomAccessory(isEnabled: liveBar.isShown) { LiveBar(motion: liveBar) }
-        .onChange(of: app.showsLiveBar, initial: true) { _, shows in
-            // The whole tab bar leaves with a page that opens, so the live bar just goes with it.
-            liveBar.set(shows, animated: shell.currentRoute == nil, isInline: shell.isTabBarSmall)
-        }
+        .tabBarMinimizeBehavior(app.showsLiveBar ? .onScrollDown : .never)
+        .tabViewBottomAccessory(isEnabled: app.showsLiveBar) { LiveBar() }
         .overlay {
             if !app.settings.hasStarted { FirstLaunchView().transition(.opacity) }
         }

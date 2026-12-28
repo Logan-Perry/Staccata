@@ -51,6 +51,14 @@ struct PanelTests {
         #expect(layout.stop(proposed: 0, current: 100) == layout.offset(.half))
     }
 
+    /// With the live bar at the bottom the header stays above it.
+    @Test func liveBarTakesRoom() {
+        let layout = PanelLayout(height: 874, safeTop: 62, half: 520, headerHeight: 100, bottomSpace: 52)
+        #expect(layout.half == 520)
+        #expect(layout.down == 696)
+        #expect(layout.offset(.down) == 0)
+    }
+
     /// Large text and small screens keep the places in order.
     @Test(arguments: [667.0, 844, 874, 956], [100.0, 260, 420])
     func placesStayInOrder(height: Double, header: Double) {
@@ -69,26 +77,24 @@ struct LiveBarTests {
         return app
     }
 
-    @Test func showsOnTheRightTabs() async {
+    @Test func showsOnEveryScreen() async throws {
         let app = await loaded()
         #expect(app.liveWeekends.count == 2)
-        #expect(!app.showsLiveBar)
-        app.shell.isTodayScrolled = true
-        #expect(app.showsLiveBar)
-        for tab in [AppTab.schedule, .results, .news] {
+        for tab in AppTab.allCases {
             app.shell.select(tab)
             #expect(app.showsLiveBar)
         }
-        app.shell.select(.search)
-        #expect(!app.showsLiveBar)
+        app.open(try #require(app.weekends.first { $0.raceStart > app.now }))
+        #expect(app.showsLiveBar)
     }
 
-    @Test func neverOnAnOpenedPage() async throws {
+    /// Closing a live race goes back to where the first one was opened from.
+    @Test func switchingLiveRacesDoesNotPileUp() async {
         let app = await loaded()
-        app.shell.select(.schedule)
-        let race = try #require(app.weekends.first { $0.raceStart > app.now })
-        app.open(race)
-        #expect(!app.showsLiveBar)
+        app.shell.push(.profile)
+        for weekend in app.liveWeekends + app.liveWeekends { app.shell.openLive(weekend.id) }
+        #expect(app.shell.paths[.today]?.count == 2)
+        #expect(app.shell.paths[.today]?.first == .profile)
     }
 
     @Test func countsWhatDoesNotFit() async throws {
@@ -104,7 +110,6 @@ struct LiveBarTests {
     @Test func nothingLiveMeansNoBar() async {
         let app = AppModel.preview(now: FixedDateProvider.quietDate)
         await app.load()
-        app.shell.isTodayScrolled = true
         for tab in AppTab.allCases {
             app.shell.select(tab)
             #expect(!app.showsLiveBar)

@@ -81,22 +81,8 @@ final class AppModel {
         }
     }
 
-    /// On every tab while a race is live, except Search. On Today only once the page scrolls down,
-    /// and never on a page that was opened.
-    var showsLiveBar: Bool {
-        guard !liveWeekends.isEmpty, shell.currentRoute == nil else { return false }
-        switch shell.tab {
-        case .schedule, .results, .news: return true
-        case .today: return shell.isTodayScrolled
-        case .search: return false
-        }
-    }
-
-    /// Today at its top. The live bar is not there yet, but it comes in with the small tab bar as soon as the page
-    /// scrolls down. The system only shrinks the tab bar when that was allowed before the finger went down.
-    var awaitsLiveBar: Bool {
-        !liveWeekends.isEmpty && shell.tab == .today && shell.currentRoute == nil
-    }
+    /// On every screen, for as long as a race is live. Opened pages have no tab bar, and it sits at their bottom.
+    var showsLiveBar: Bool { !liveWeekends.isEmpty }
 
     // MARK: Opening things
 

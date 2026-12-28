@@ -19,11 +19,13 @@ private struct TabBarExpandsAtTop: ViewModifier {
     @State private var isDragging = false
     @Environment(AppModel.self) private var app
 
+    /// Far enough from the top that the bar is back before the page stops.
+    private static let distance: CGFloat = 80
 
     func body(content: Content) -> some View {
         content
             .onScrollGeometryChange(for: Bool.self) { geometry in
-                geometry.contentOffset.y + geometry.contentInsets.top < TabBarOpener.nearTop
+                geometry.contentOffset.y + geometry.contentInsets.top < Self.distance
             } action: { _, isNear in
                 isNearTop = isNear
                 openIfNeeded()
@@ -49,12 +51,7 @@ private struct TabBarExpandsAtTop: ViewModifier {
 }
 
 /// Changes the tab bar through UIKit, where the change can be animated.
-enum TabBarOpener {
-    /// Far enough from the top that the bar is back before the page stops.
-    static let nearTop: CGFloat = 80
-    /// How far a page scrolls down before the system lets the bar get small.
-    static let shrinkDistance: CGFloat = 64
-
+private enum TabBarOpener {
     /// Changing the direction the bar shrinks in opens it with the system's own animation. The usual
     /// direction goes back right after, so the next swipe shrinks it again.
     static func open() {

@@ -8,7 +8,6 @@ import SwiftUI
 /// The strip above the tab bar, or beside the small one, with every race that is live. It never says who leads,
 /// so it is safe for people who hide results.
 struct LiveBar: View {
-    let motion: LiveBarMotion
     @Environment(AppModel.self) private var app
     @Environment(\.tabViewBottomAccessoryPlacement) private var placement
 
@@ -32,7 +31,6 @@ struct LiveBar: View {
         .frame(maxHeight: .infinity)
         // The system gives this strip a fixed height, so larger text shows in the middle of the screen on a long press.
         .dynamicTypeSize(...DynamicTypeSize.xLarge)
-        .background { LiveBarAnchor(motion: motion).accessibilityHidden(true) }
         .onChange(of: isInline, initial: true) { app.shell.isTabBarSmall = isInline }
     }
 
@@ -42,7 +40,7 @@ struct LiveBar: View {
 
     private func part(_ weekend: RaceWeekend, _ live: LiveSnapshot) -> some View {
         Button {
-            app.shell.push(.liveRace(weekendID: weekend.id))
+            app.shell.openLive(weekend.id)
         } label: {
             HStack(spacing: 8) {
                 if !isInline {
