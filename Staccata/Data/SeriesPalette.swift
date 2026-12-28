@@ -61,9 +61,9 @@ nonisolated struct SeriesColor: Hashable, Sendable {
     }
 }
 
-/// The seven colors to choose from. No two series can have the same one.
+/// The eight colors to choose from. No two series can have the same one.
 nonisolated enum SeriesSwatch: String, CaseIterable, Identifiable, Sendable {
-    case red, orange, gold, green, blue, purple, pink
+    case red, orange, gold, green, blue, purple, pink, sky
 
     var id: String { rawValue }
 
@@ -76,6 +76,7 @@ nonisolated enum SeriesSwatch: String, CaseIterable, Identifiable, Sendable {
         case .blue: SeriesColor(red: 47 / 255, green: 130 / 255, blue: 220 / 255)
         case .purple: SeriesColor(red: 134 / 255, green: 76 / 255, blue: 212 / 255)
         case .pink: SeriesColor(red: 232 / 255, green: 70 / 255, blue: 143 / 255)
+        case .sky: SeriesColor(red: 66 / 255, green: 173 / 255, blue: 224 / 255)
         }
     }
 
@@ -92,6 +93,7 @@ nonisolated extension Series {
         case .wec: .blue
         case .imsa: .green
         case .indycar: .purple
+        case .nascar: .sky
         case .gtwc: .gold
         }
     }
@@ -117,10 +119,10 @@ nonisolated struct SeriesPalette: Codable, Hashable, Sendable {
 
     func color(of series: Series) -> SeriesColor { custom(series) ?? series.defaultSwatch.color }
 
-    /// "red", or "custom" for one that is not among the seven.
+    /// "red", or "custom" for one that is not among the eight.
     func name(of series: Series) -> String { SeriesSwatch(color(of: series))?.rawValue ?? "custom" }
 
-    /// When another series has this one of the seven, the two swap.
+    /// When another series has this one of the eight, the two swap.
     mutating func set(_ color: SeriesColor, for series: Series) {
         let old = self.color(of: series)
         guard old.hex != color.hex else { return }

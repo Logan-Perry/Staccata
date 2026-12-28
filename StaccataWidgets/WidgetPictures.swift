@@ -42,29 +42,32 @@ private extension Image {
 
 /// A helmet in two colors, from the small pictures.
 struct WidgetHelmet: View {
-    let paint: HelmetPaint
+    private let bodyColor: String
+    private let stripe: String
     /// Set for the helmet of a series, which follows its color. The person's own does not.
     let series: Series?
     let width: CGFloat
     @Environment(\.seriesPalette) private var palette
 
     init(paint: HelmetPaint, width: CGFloat) {
-        self.paint = paint
+        bodyColor = paint.body.rawValue
+        stripe = paint.stripe.rawValue
         self.width = width
         series = nil
     }
 
     init(series: Series, width: CGFloat) {
-        paint = series.helmet
+        bodyColor = series.helmetBody
+        stripe = "white"
         self.series = series
         self.width = width
     }
 
     var body: some View {
-        let name = "small-helmet-body-\(paint.body.rawValue)"
+        let name = "small-helmet-body-\(bodyColor)"
         ZStack {
             (series.map { Image(name, series: $0, palette: palette) } ?? Image(name)).resizable().widgetAccentedRenderingMode(.desaturated)
-            Image("small-helmet-stripe-\(paint.stripe.rawValue)").resizable().widgetAccentedRenderingMode(.desaturated)
+            Image("small-helmet-stripe-\(stripe)").resizable().widgetAccentedRenderingMode(.desaturated)
         }
         .frame(width: width, height: width * 3 / 4)
         .accessibilityHidden(true)

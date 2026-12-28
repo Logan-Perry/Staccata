@@ -84,6 +84,7 @@ private extension Series {
         case .wec: "WEC"
         case .imsa: "IMSA"
         case .indycar: "INDY"
+        case .nascar: "NASCAR"
         case .gtwc: "GT"
         }
     }

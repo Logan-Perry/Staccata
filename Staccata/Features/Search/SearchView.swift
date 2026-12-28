@@ -137,7 +137,9 @@ private struct SearchStart: View {
 
     var body: some View {
         let recent = app.recentSearches.terms(sample: content.recentSample)
-        let tiles = content.seriesTiles.filter { app.settings.follows($0.series) }
+        let tiles = Series.allCases.filter(app.settings.follows).compactMap { series in
+            content.seriesTiles.first { $0.series == series }
+        }
         VStack(alignment: .leading, spacing: 0) {
             title("Recent").padding(.top, 11)
             VStack(spacing: 0) {
@@ -204,7 +206,7 @@ private struct SearchStart: View {
                 .foregroundStyle(Color(.ink))
                 .padding(.horizontal, 18)
                 .padding(.top, 15)
-                .frame(maxWidth: .infinity, minHeight: 112, alignment: .topLeading)
+                .frame(maxWidth: .infinity, minHeight: 128, alignment: .topLeading)
                 .background(alignment: .bottomTrailing) {
                     SeriesHelmet(series: tile.series).frame(width: 118).offset(x: 2, y: 4)
                 }

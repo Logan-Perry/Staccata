@@ -55,7 +55,7 @@ struct SeriesList: View {
     }
 }
 
-/// The seven colors, and any other with the system's picker.
+/// The eight colors, and any other with the system's picker. Nine do not fit in one row, so there are two.
 private struct SwatchRow: View {
     let series: Series
     /// What the picker is at while a finger still moves in it.
@@ -64,7 +64,7 @@ private struct SwatchRow: View {
 
     var body: some View {
         let chosen = app.settings.palette.color(of: series), swatch = SeriesSwatch(chosen)
-        HStack(spacing: 0) {
+        LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 0), count: 5), spacing: 0) {
             ForEach(SeriesSwatch.allCases) { choice in
                 Button {
                     picked = nil

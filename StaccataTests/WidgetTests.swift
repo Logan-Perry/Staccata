@@ -41,14 +41,14 @@ struct WidgetTests {
         let now = state(at: 0)
         #expect(now.main?.spokenName == "Austria")
         #expect(now.next?.spokenName == "The Glen")
-        #expect(now.day?.races.map(\.spokenName) == ["Austria", "Spa", "The Glen"])
-        #expect(now.day?.races.map(now.time) == ["Ends around 10:30", "Ends 10:30", "12:10 PM"])
+        #expect(now.day?.races.map(\.spokenName) == ["Austria", "Spa", "The Glen", "Sonoma"])
+        #expect(now.day?.races.map(now.time) == ["Ends around 10:30", "Ends 10:30", "12:10 PM", "3:30 PM"])
         let glen = try #require(now.next)
         #expect(now.status(of: glen) == "in 2 h 29 min")
         #expect(now.shortCountdown(to: glen) == "2:29")
         #expect(now.rain(at: glen) == "Rain likely after 4 PM")
         #expect(now.daysToGo == "7 days")
-        #expect(now.coming?.races.map(\.spokenName) == ["Britain", "Mid-Ohio"])
+        #expect(now.coming?.races.map(\.spokenName) == ["Britain", "Mid-Ohio", "Chicagoland"])
         #expect(now.spoken(glen) == "The Glen starts in 2 h 29 min")
     }
 

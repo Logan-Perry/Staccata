@@ -77,6 +77,24 @@
    "subtitle": "Road course, Indiana",
    "image": "circuit-indianapolis-purple",
    "opens": "schedule"
+  },
+  {
+   "title": "Toyota/Save Mart 350",
+   "subtitle": "Today at 3:30 PM, NASCAR",
+   "image": "circuit-sonoma-sky",
+   "opens": "race:nascar-2026-sonoma"
+  },
+  {
+   "title": "Denny Hamlin",
+   "subtitle": "Joe Gibbs Racing, NASCAR",
+   "image": "number-11-nascar",
+   "opens": "standings:NASCAR"
+  },
+  {
+   "title": "Daytona",
+   "subtitle": "Daytona Beach, Florida",
+   "image": "circuit-daytona-sky",
+   "opens": "race:nascar-2026-daytona"
   }
  ],
  "seriesTiles": [
@@ -113,7 +131,14 @@
    "label": "GT World Challenge",
    "image": "circuit-spa",
    "opens": "liveRace:gtwc-2026-spa-24h",
-   "wide": true
+   "wide": false
+  },
+  {
+   "series": "NASCAR",
+   "label": "NASCAR",
+   "image": "circuit-daytona-sky",
+   "opens": "standings:NASCAR",
+   "wide": false
   }
  ],
  "circuits": [

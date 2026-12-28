@@ -374,10 +374,11 @@ private struct MonthCalendar: View {
                     .foregroundStyle(isToday ? Color(.appBackground) : series.isEmpty ? Color(.inkSecondary) : Color(.ink))
                     .frame(width: 32, height: 32)
                     .background(isToday ? Color(.ink) : .clear, in: .circle)
-                HStack(spacing: 3) {
-                    ForEach(series) { Capsule().fill($0.tickColor).frame(width: 9, height: 3) }
+                // Shapes, because the blues of WEC and NASCAR are too close at this size.
+                HStack(spacing: 2) {
+                    ForEach(series) { SeriesMark(series: $0, size: 7, color: $0.tickColor) }
                 }
-                .frame(height: 5)
+                .frame(height: 7)
             }
             .frame(maxWidth: .infinity, minHeight: 46, alignment: .top)
             .contentShape(Rectangle())
@@ -446,6 +447,6 @@ private struct SeriesFilter: View {
 #if DEBUG
 #Preview("List, light") { PreviewApp(tab: .schedule) }
 #Preview("List, dark") { PreviewApp(tab: .schedule).preferredColorScheme(.dark) }
-#Preview("One series") { PreviewApp(tab: .schedule) { $0.shell.hiddenInSchedule = [.f1, .wec, .gtwc, .imsa] } }
+#Preview("One series") { PreviewApp(tab: .schedule) { $0.shell.hiddenInSchedule = [.f1, .wec, .gtwc, .imsa, .nascar] } }
 #Preview("Largest text") { PreviewApp(tab: .schedule).dynamicTypeSize(.accessibility5) }
 #endif

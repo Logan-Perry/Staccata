@@ -497,7 +497,11 @@ struct PanelTitleView: View {
     @ViewBuilder
     private var subtitle: some View {
         if !title.subtitle.isEmpty {
-            Text(title.subtitle).font(.body).foregroundStyle(Color(.inkSecondary))
+            Text(title.subtitle)
+                .font(.body)
+                .foregroundStyle(Color(.inkSecondary))
+                // Two lines before it gets cut off.
+                .fixedSize(horizontal: false, vertical: true)
         }
     }
 

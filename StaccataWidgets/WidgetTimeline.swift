@@ -74,7 +74,12 @@ nonisolated struct StandingsSeriesQuery: EntityQuery {
 
     func suggestedEntities() async throws -> [StandingsSeries] { try await all() }
 
-    func defaultResult() async -> StandingsSeries? { try? await all().first }
+    /// The first one the person follows.
+    func defaultResult() async -> StandingsSeries? {
+        guard let all = try? await all() else { return nil }
+        let followed = await MainActor.run { AppSettings(defaults: AppGroup.defaults).followed.map(\.rawValue) }
+        return all.first { followed.contains($0.id) } ?? all.first
+    }
 }
 
 struct PickSeriesIntent: WidgetConfigurationIntent {

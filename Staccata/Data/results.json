@@ -24,67 +24,792 @@
       "barDetail": "Won Road America by 0.6s",
       "driversInCar": 1,
       "reasons": [
-        {"title": "Came back from last place", "detail": "He started 12th. Contact on lap 1 broke his front wing and cut a tyre."},
-        {"title": "Won by 0.6 seconds", "detail": "Ahead of David Malukas, after a last-lap shootout."},
-        {"title": "Led only seven laps", "detail": "He took the lead for good on lap 52."},
-        {"title": "His third IndyCar win", "detail": "And his second this season."}
+        {
+          "title": "Came back from last place",
+          "detail": "He started 12th. Contact on lap 1 broke his front wing and cut a tyre."
+        },
+        {
+          "title": "Won by 0.6 seconds",
+          "detail": "Ahead of David Malukas, after a last-lap shootout."
+        },
+        {
+          "title": "Led only seven laps",
+          "detail": "He took the lead for good on lap 52."
+        },
+        {
+          "title": "His third IndyCar win",
+          "detail": "And his second this season."
+        }
       ],
       "facts": [
-        {"label": "Laps", "value": "55", "detail": "4.014 miles each"},
-        {"label": "Interruptions", "value": "5 cautions", "detail": "11 laps in total"},
-        {"label": "Finished", "value": "22 of 25", "detail": "3 did not"},
-        {"label": "Pole position", "value": "Palou", "detail": "He led the first 13 laps"}
+        {
+          "label": "Laps",
+          "value": "55",
+          "detail": "4.014 miles each"
+        },
+        {
+          "label": "Interruptions",
+          "value": "5 cautions",
+          "detail": "11 laps in total"
+        },
+        {
+          "label": "Finished",
+          "value": "22 of 25",
+          "detail": "3 did not"
+        },
+        {
+          "label": "Pole position",
+          "value": "Palou",
+          "detail": "He led the first 13 laps"
+        }
       ],
       "story": [
-        {"when": "Lap 1", "title": "Lundgaard runs into Dixon", "detail": "A damaged wing and a flat tyre drop him to last."},
-        {"when": "Lap 15", "title": "Grosjean loses a wheel", "detail": "It comes off after his stop, and brings out the first caution."},
-        {"when": "Lap 29", "title": "Palou gets a penalty", "detail": "He speeds in the pit lane and falls to 22nd."},
-        {"when": "Lap 31", "title": "Rasmussen stops on the track", "detail": "Another caution. Armstrong leads after the stops."},
-        {"when": "Lap 49", "title": "Lundgaard is up to second", "detail": "He passes Malukas."},
-        {"when": "Lap 52", "title": "Armstrong’s engine fails", "detail": "He was almost three seconds ahead. Lundgaard takes over."},
-        {"when": "Lap 54", "title": "Rahal and Power collide", "detail": "One more caution sets up a last-lap shootout."},
-        {"when": "Finish", "title": "Lundgaard wins by 0.6 seconds", "detail": "He went from last to first."}
+        {
+          "when": "Lap 1",
+          "title": "Lundgaard runs into Dixon",
+          "detail": "A damaged wing and a flat tyre drop him to last."
+        },
+        {
+          "when": "Lap 15",
+          "title": "Grosjean loses a wheel",
+          "detail": "It comes off after his stop, and brings out the first caution."
+        },
+        {
+          "when": "Lap 29",
+          "title": "Palou gets a penalty",
+          "detail": "He speeds in the pit lane and falls to 22nd."
+        },
+        {
+          "when": "Lap 31",
+          "title": "Rasmussen stops on the track",
+          "detail": "Another caution. Armstrong leads after the stops."
+        },
+        {
+          "when": "Lap 49",
+          "title": "Lundgaard is up to second",
+          "detail": "He passes Malukas."
+        },
+        {
+          "when": "Lap 52",
+          "title": "Armstrong’s engine fails",
+          "detail": "He was almost three seconds ahead. Lundgaard takes over."
+        },
+        {
+          "when": "Lap 54",
+          "title": "Rahal and Power collide",
+          "detail": "One more caution sets up a last-lap shootout."
+        },
+        {
+          "when": "Finish",
+          "title": "Lundgaard wins by 0.6 seconds",
+          "detail": "He went from last to first."
+        }
       ],
       "finishers": [
-        {"position": 1, "name": "Lundgaard", "team": "Arrow McLaren", "gapSeconds": 0, "gapText": null, "points": 51, "qualified": null},
-        {"position": 2, "name": "Malukas", "team": "Team Penske", "gapSeconds": 0.624, "gapText": null, "points": 40, "qualified": null},
-        {"position": 3, "name": "Power", "team": "Andretti Global", "gapSeconds": 1.557, "gapText": null, "points": 35, "qualified": null},
-        {"position": 4, "name": "Simpson", "team": "Chip Ganassi", "gapSeconds": 2.31, "gapText": null, "points": 32, "qualified": null},
-        {"position": 5, "name": "Palou", "team": "Chip Ganassi", "gapSeconds": 2.968, "gapText": null, "points": 32, "qualified": null},
-        {"position": 6, "name": "Rossi", "team": "ECR", "gapSeconds": 4.583, "gapText": null, "points": 28, "qualified": null},
-        {"position": 7, "name": "McLaughlin", "team": "Team Penske", "gapSeconds": 4.641, "gapText": null, "points": 26, "qualified": null},
-        {"position": 8, "name": "Rosenqvist", "team": "Meyer Shank", "gapSeconds": 5.439, "gapText": null, "points": 27, "qualified": null},
-        {"position": 9, "name": "Ferrucci", "team": "A.J. Foyt", "gapSeconds": 7.452, "gapText": null, "points": 22, "qualified": null},
-        {"position": 10, "name": "Kirkwood", "team": "Andretti Global", "gapSeconds": 7.858, "gapText": null, "points": 20, "qualified": null},
-        {"position": 11, "name": "Dixon", "team": "Chip Ganassi", "gapSeconds": 8.356, "gapText": null, "points": 19, "qualified": null},
-        {"position": 12, "name": "O’Ward", "team": "Arrow McLaren", "gapSeconds": 9.091, "gapText": null, "points": 18, "qualified": null},
-        {"position": 13, "name": "Ericsson", "team": "Andretti Global", "gapSeconds": 10.019, "gapText": null, "points": 17, "qualified": null},
-        {"position": 14, "name": "Foster", "team": "Rahal Letterman", "gapSeconds": 10.819, "gapText": null, "points": 16, "qualified": null},
-        {"position": 15, "name": "Grosjean", "team": "Dale Coyne", "gapSeconds": 11.658, "gapText": null, "points": 15, "qualified": null},
-        {"position": 16, "name": "Collet", "team": "A.J. Foyt", "gapSeconds": 12.121, "gapText": null, "points": 14, "qualified": null},
-        {"position": 17, "name": "Schumacher", "team": "Rahal Letterman", "gapSeconds": 12.352, "gapText": null, "points": 13, "qualified": null},
-        {"position": 18, "name": "VeeKay", "team": "Juncos Hollinger", "gapSeconds": 13.141, "gapText": null, "points": 12, "qualified": null},
-        {"position": 19, "name": "Robb", "team": "Juncos Hollinger", "gapSeconds": 13.75, "gapText": null, "points": 11, "qualified": null},
-        {"position": 20, "name": "Hauger", "team": "Dale Coyne", "gapSeconds": 14.667, "gapText": null, "points": 10, "qualified": null},
-        {"position": 21, "name": "Siegel", "team": "Arrow McLaren", "gapSeconds": 19.807, "gapText": null, "points": 9, "qualified": null},
-        {"position": 22, "name": "Newgarden", "team": "Team Penske", "gapSeconds": 36.776, "gapText": null, "points": 9, "qualified": null}
+        {
+          "position": 1,
+          "name": "Lundgaard",
+          "team": "Arrow McLaren",
+          "gapSeconds": 0,
+          "gapText": null,
+          "points": 51,
+          "qualified": null
+        },
+        {
+          "position": 2,
+          "name": "Malukas",
+          "team": "Team Penske",
+          "gapSeconds": 0.624,
+          "gapText": null,
+          "points": 40,
+          "qualified": null
+        },
+        {
+          "position": 3,
+          "name": "Power",
+          "team": "Andretti Global",
+          "gapSeconds": 1.557,
+          "gapText": null,
+          "points": 35,
+          "qualified": null
+        },
+        {
+          "position": 4,
+          "name": "Simpson",
+          "team": "Chip Ganassi",
+          "gapSeconds": 2.31,
+          "gapText": null,
+          "points": 32,
+          "qualified": null
+        },
+        {
+          "position": 5,
+          "name": "Palou",
+          "team": "Chip Ganassi",
+          "gapSeconds": 2.968,
+          "gapText": null,
+          "points": 32,
+          "qualified": null
+        },
+        {
+          "position": 6,
+          "name": "Rossi",
+          "team": "ECR",
+          "gapSeconds": 4.583,
+          "gapText": null,
+          "points": 28,
+          "qualified": null
+        },
+        {
+          "position": 7,
+          "name": "McLaughlin",
+          "team": "Team Penske",
+          "gapSeconds": 4.641,
+          "gapText": null,
+          "points": 26,
+          "qualified": null
+        },
+        {
+          "position": 8,
+          "name": "Rosenqvist",
+          "team": "Meyer Shank",
+          "gapSeconds": 5.439,
+          "gapText": null,
+          "points": 27,
+          "qualified": null
+        },
+        {
+          "position": 9,
+          "name": "Ferrucci",
+          "team": "A.J. Foyt",
+          "gapSeconds": 7.452,
+          "gapText": null,
+          "points": 22,
+          "qualified": null
+        },
+        {
+          "position": 10,
+          "name": "Kirkwood",
+          "team": "Andretti Global",
+          "gapSeconds": 7.858,
+          "gapText": null,
+          "points": 20,
+          "qualified": null
+        },
+        {
+          "position": 11,
+          "name": "Dixon",
+          "team": "Chip Ganassi",
+          "gapSeconds": 8.356,
+          "gapText": null,
+          "points": 19,
+          "qualified": null
+        },
+        {
+          "position": 12,
+          "name": "O’Ward",
+          "team": "Arrow McLaren",
+          "gapSeconds": 9.091,
+          "gapText": null,
+          "points": 18,
+          "qualified": null
+        },
+        {
+          "position": 13,
+          "name": "Ericsson",
+          "team": "Andretti Global",
+          "gapSeconds": 10.019,
+          "gapText": null,
+          "points": 17,
+          "qualified": null
+        },
+        {
+          "position": 14,
+          "name": "Foster",
+          "team": "Rahal Letterman",
+          "gapSeconds": 10.819,
+          "gapText": null,
+          "points": 16,
+          "qualified": null
+        },
+        {
+          "position": 15,
+          "name": "Grosjean",
+          "team": "Dale Coyne",
+          "gapSeconds": 11.658,
+          "gapText": null,
+          "points": 15,
+          "qualified": null
+        },
+        {
+          "position": 16,
+          "name": "Collet",
+          "team": "A.J. Foyt",
+          "gapSeconds": 12.121,
+          "gapText": null,
+          "points": 14,
+          "qualified": null
+        },
+        {
+          "position": 17,
+          "name": "Schumacher",
+          "team": "Rahal Letterman",
+          "gapSeconds": 12.352,
+          "gapText": null,
+          "points": 13,
+          "qualified": null
+        },
+        {
+          "position": 18,
+          "name": "VeeKay",
+          "team": "Juncos Hollinger",
+          "gapSeconds": 13.141,
+          "gapText": null,
+          "points": 12,
+          "qualified": null
+        },
+        {
+          "position": 19,
+          "name": "Robb",
+          "team": "Juncos Hollinger",
+          "gapSeconds": 13.75,
+          "gapText": null,
+          "points": 11,
+          "qualified": null
+        },
+        {
+          "position": 20,
+          "name": "Hauger",
+          "team": "Dale Coyne",
+          "gapSeconds": 14.667,
+          "gapText": null,
+          "points": 10,
+          "qualified": null
+        },
+        {
+          "position": 21,
+          "name": "Siegel",
+          "team": "Arrow McLaren",
+          "gapSeconds": 19.807,
+          "gapText": null,
+          "points": 9,
+          "qualified": null
+        },
+        {
+          "position": 22,
+          "name": "Newgarden",
+          "team": "Team Penske",
+          "gapSeconds": 36.776,
+          "gapText": null,
+          "points": 9,
+          "qualified": null
+        }
       ],
       "retired": [
-        {"name": "Rahal", "team": "Rahal Letterman", "reason": "Crashed", "laps": 54},
-        {"name": "Armstrong", "team": "Meyer Shank", "reason": "Engine", "laps": 52},
-        {"name": "Rasmussen", "team": "ECR", "reason": "Hybrid system", "laps": 28}
+        {
+          "name": "Rahal",
+          "team": "Rahal Letterman",
+          "reason": "Crashed",
+          "laps": 54
+        },
+        {
+          "name": "Armstrong",
+          "team": "Meyer Shank",
+          "reason": "Engine",
+          "laps": 52
+        },
+        {
+          "name": "Rasmussen",
+          "team": "ECR",
+          "reason": "Hybrid system",
+          "laps": 28
+        }
       ],
       "showAllLabel": "Show All 25 Drivers",
       "pointsTitle": "Points after Road America",
       "pointsAfter": [
-        {"name": "Palou", "points": 374},
-        {"name": "Malukas", "points": 314},
-        {"name": "Kirkwood", "points": 313}
+        {
+          "name": "Palou",
+          "points": 374
+        },
+        {
+          "name": "Malukas",
+          "points": 314
+        },
+        {
+          "name": "Kirkwood",
+          "points": 313
+        }
       ],
       "sources": [
         "https://www.autosport.com/indycar/results/2026/road-america-664371/",
         "https://racer.com/2026/06/21/lundgaard-shakes-off-adversity-to-win-at-road-america",
         "https://wtop.com/sports/2026/06/indycar-road-america-grand-prix-results/"
+      ]
+    },
+    {
+      "id": "sandiego",
+      "series": "NASCAR",
+      "group": "June 21",
+      "date": "June 21",
+      "tileTitle": "San Diego",
+      "tileWinner": "Heim",
+      "tileDetail": "23XI Racing",
+      "tileMargin": "+10.4s",
+      "title": "San Diego",
+      "seriesLabel": "NASCAR",
+      "winner": "Heim",
+      "winnerDetail": "23XI Racing, by 10.4 seconds",
+      "winningTime": "3:36:50",
+      "numberImage": "number-67-nascar",
+      "circuitImage": "circuit-coronado-sky",
+      "winnerName": "Corey Heim",
+      "winLine": "Won in San Diego",
+      "winDetail": "23XI Racing, June 21",
+      "barTitle": "Heim",
+      "barDetail": "Won San Diego by 10.4s",
+      "driversInCar": 1,
+      "reasons": [
+        {
+          "title": "Passed his teammate with three to go",
+          "detail": "He and Tyler Reddick went side by side on lap 73."
+        },
+        {
+          "title": "Won by 10.4 seconds",
+          "detail": "Reddick’s tire failed one lap later, and he fell to 25th."
+        },
+        {
+          "title": "Started 13th",
+          "detail": "He was second by lap 53, behind Kyle Larson."
+        },
+        {
+          "title": "His first Cup win",
+          "detail": "In only his 13th race. He does not race for Cup points."
+        }
+      ],
+      "facts": [
+        {
+          "label": "Laps",
+          "value": "75",
+          "detail": "3.4 miles each"
+        },
+        {
+          "label": "Interruptions",
+          "value": "7 cautions",
+          "detail": "And one red flag"
+        },
+        {
+          "label": "Finished",
+          "value": "33 of 39",
+          "detail": "6 did not"
+        },
+        {
+          "label": "Pole position",
+          "value": "Van Gisbergen",
+          "detail": "A lap of 2:14.788"
+        }
+      ],
+      "story": [
+        {
+          "when": "Lap 4",
+          "title": "Blaney takes the lead",
+          "detail": "Van Gisbergen reports that he has no grip at the back."
+        },
+        {
+          "when": "Lap 13",
+          "title": "Bell hands over his car",
+          "detail": "He has a broken wrist. Brent Crews drives the rest."
+        },
+        {
+          "when": "Lap 19",
+          "title": "Wallace loses a wheel",
+          "detail": "His team gets a two-lap penalty, and it brings out a caution."
+        },
+        {
+          "when": "Lap 32",
+          "title": "Three cars crash in turn 1",
+          "detail": "Hill, Zilisch and Van Gisbergen are out. The race stops for repairs."
+        },
+        {
+          "when": "Lap 53",
+          "title": "Larson leads Heim",
+          "detail": "By more than five seconds. Both stop on lap 60."
+        },
+        {
+          "when": "Lap 61",
+          "title": "Stenhouse’s engine fails",
+          "detail": "He hits the wall and leaves fluid on the track."
+        },
+        {
+          "when": "Lap 64",
+          "title": "Reddick takes the lead",
+          "detail": "Heim touches Hocevar, who spins."
+        },
+        {
+          "when": "Lap 73",
+          "title": "Heim passes Reddick",
+          "detail": "Side by side, with three laps to go."
+        },
+        {
+          "when": "Finish",
+          "title": "Heim wins by 10.4 seconds",
+          "detail": "Wallace is second, after losing two laps earlier."
+        }
+      ],
+      "finishers": [
+        {
+          "position": 1,
+          "name": "Heim",
+          "team": "23XI Racing",
+          "gapSeconds": 0,
+          "gapText": null,
+          "points": null,
+          "qualified": null
+        },
+        {
+          "position": 2,
+          "name": "Wallace",
+          "team": "23XI Racing",
+          "gapSeconds": 10.365,
+          "gapText": null,
+          "points": 35,
+          "qualified": null
+        },
+        {
+          "position": 3,
+          "name": "Larson",
+          "team": "Hendrick Motorsports",
+          "gapSeconds": 10.689,
+          "gapText": null,
+          "points": 42,
+          "qualified": null
+        },
+        {
+          "position": 4,
+          "name": "Z. Smith",
+          "team": "Front Row Motorsports",
+          "gapSeconds": 17.114,
+          "gapText": null,
+          "points": 33,
+          "qualified": null
+        },
+        {
+          "position": 5,
+          "name": "Allmendinger",
+          "team": "Kaulig Racing",
+          "gapSeconds": 17.623,
+          "gapText": null,
+          "points": 45,
+          "qualified": null
+        },
+        {
+          "position": 6,
+          "name": "Buescher",
+          "team": "RFK Racing",
+          "gapSeconds": 17.88,
+          "gapText": null,
+          "points": 39,
+          "qualified": null
+        },
+        {
+          "position": 7,
+          "name": "Chastain",
+          "team": "Trackhouse Racing",
+          "gapSeconds": 18.431,
+          "gapText": null,
+          "points": 33,
+          "qualified": null
+        },
+        {
+          "position": 8,
+          "name": "Herbst",
+          "team": "23XI Racing",
+          "gapSeconds": 19.236,
+          "gapText": null,
+          "points": 38,
+          "qualified": null
+        },
+        {
+          "position": 9,
+          "name": "Blaney",
+          "team": "Team Penske",
+          "gapSeconds": 19.556,
+          "gapText": null,
+          "points": 44,
+          "qualified": null
+        },
+        {
+          "position": 10,
+          "name": "McDowell",
+          "team": "Spire Motorsports",
+          "gapSeconds": 24.135,
+          "gapText": null,
+          "points": 27,
+          "qualified": null
+        },
+        {
+          "position": 11,
+          "name": "Preece",
+          "team": "RFK Racing",
+          "gapSeconds": 26.079,
+          "gapText": null,
+          "points": 45,
+          "qualified": null
+        },
+        {
+          "position": 12,
+          "name": "Elliott",
+          "team": "Hendrick Motorsports",
+          "gapSeconds": 27.364,
+          "gapText": null,
+          "points": 25,
+          "qualified": null
+        },
+        {
+          "position": 13,
+          "name": "Suárez",
+          "team": "Spire Motorsports",
+          "gapSeconds": 29.151,
+          "gapText": null,
+          "points": 28,
+          "qualified": null
+        },
+        {
+          "position": 14,
+          "name": "Hamlin",
+          "team": "Joe Gibbs Racing",
+          "gapSeconds": 29.92,
+          "gapText": null,
+          "points": 23,
+          "qualified": null
+        },
+        {
+          "position": 15,
+          "name": "T. Gibbs",
+          "team": "Joe Gibbs Racing",
+          "gapSeconds": 32.243,
+          "gapText": null,
+          "points": 29,
+          "qualified": null
+        },
+        {
+          "position": 16,
+          "name": "Nemechek",
+          "team": "Legacy Motor Club",
+          "gapSeconds": 32.924,
+          "gapText": null,
+          "points": 21,
+          "qualified": null
+        },
+        {
+          "position": 17,
+          "name": "Briscoe",
+          "team": "Joe Gibbs Racing",
+          "gapSeconds": 34.521,
+          "gapText": null,
+          "points": 20,
+          "qualified": null
+        },
+        {
+          "position": 18,
+          "name": "Logano",
+          "team": "Team Penske",
+          "gapSeconds": 37.607,
+          "gapText": null,
+          "points": 23,
+          "qualified": null
+        },
+        {
+          "position": 19,
+          "name": "Hocevar",
+          "team": "Spire Motorsports",
+          "gapSeconds": 39.224,
+          "gapText": null,
+          "points": 27,
+          "qualified": null
+        },
+        {
+          "position": 20,
+          "name": "E. Jones",
+          "team": "Legacy Motor Club",
+          "gapSeconds": 43.624,
+          "gapText": null,
+          "points": 17,
+          "qualified": null
+        },
+        {
+          "position": 21,
+          "name": "Gilliland",
+          "team": "Front Row Motorsports",
+          "gapSeconds": 45.737,
+          "gapText": null,
+          "points": 23,
+          "qualified": null
+        },
+        {
+          "position": 22,
+          "name": "Cindric",
+          "team": "Team Penske",
+          "gapSeconds": 46.411,
+          "gapText": null,
+          "points": 15,
+          "qualified": null
+        },
+        {
+          "position": 23,
+          "name": "Ware",
+          "team": "Rick Ware Racing",
+          "gapSeconds": 50.422,
+          "gapText": null,
+          "points": 14,
+          "qualified": null
+        },
+        {
+          "position": 24,
+          "name": "A. Dillon",
+          "team": "Richard Childress Racing",
+          "gapSeconds": 54.229,
+          "gapText": null,
+          "points": 13,
+          "qualified": null
+        },
+        {
+          "position": 25,
+          "name": "Reddick",
+          "team": "23XI Racing",
+          "gapSeconds": 71.907,
+          "gapText": null,
+          "points": 12,
+          "qualified": null
+        },
+        {
+          "position": 26,
+          "name": "Bowman",
+          "team": "Hendrick Motorsports",
+          "gapSeconds": 76.327,
+          "gapText": null,
+          "points": 11,
+          "qualified": null
+        },
+        {
+          "position": 27,
+          "name": "Magnussen",
+          "team": "Trackhouse Racing",
+          "gapSeconds": 78.006,
+          "gapText": null,
+          "points": 11,
+          "qualified": null
+        },
+        {
+          "position": 28,
+          "name": "Johnson",
+          "team": "Legacy Motor Club",
+          "gapSeconds": 99.93,
+          "gapText": null,
+          "points": 9,
+          "qualified": null
+        },
+        {
+          "position": 29,
+          "name": "Berry",
+          "team": "Wood Brothers",
+          "gapSeconds": 114.299,
+          "gapText": null,
+          "points": 8,
+          "qualified": null
+        },
+        {
+          "position": 30,
+          "name": "T. Dillon",
+          "team": "Kaulig Racing",
+          "gapSeconds": null,
+          "gapText": "1 lap",
+          "points": 7,
+          "qualified": null
+        },
+        {
+          "position": 31,
+          "name": "Custer",
+          "team": "Haas Factory Team",
+          "gapSeconds": null,
+          "gapText": "3 laps",
+          "points": 6,
+          "qualified": null
+        },
+        {
+          "position": 32,
+          "name": "Byron",
+          "team": "Hendrick Motorsports",
+          "gapSeconds": null,
+          "gapText": "7 laps",
+          "points": 6,
+          "qualified": null
+        }
+      ],
+      "retired": [
+        {
+          "name": "Stenhouse",
+          "team": "Hyak Motorsports",
+          "reason": "Engine",
+          "laps": 59
+        },
+        {
+          "name": "Keselowski",
+          "team": "RFK Racing",
+          "reason": "16 laps down",
+          "laps": 59
+        },
+        {
+          "name": "Gragson",
+          "team": "Front Row Motorsports",
+          "reason": "Crashed",
+          "laps": 37
+        },
+        {
+          "name": "Hill",
+          "team": "Richard Childress Racing",
+          "reason": "Crashed",
+          "laps": 31
+        },
+        {
+          "name": "Zilisch",
+          "team": "Trackhouse Racing",
+          "reason": "Crashed",
+          "laps": 31
+        },
+        {
+          "name": "Van Gisbergen",
+          "team": "Trackhouse Racing",
+          "reason": "Crashed",
+          "laps": 31
+        },
+        {
+          "name": "Bell",
+          "team": "Joe Gibbs Racing",
+          "reason": "Engine",
+          "laps": 28
+        }
+      ],
+      "showAllLabel": "Show All 39 Drivers",
+      "pointsTitle": "Points after San Diego",
+      "pointsAfter": [
+        {
+          "name": "Reddick",
+          "points": 716
+        },
+        {
+          "name": "Hamlin",
+          "points": 708
+        },
+        {
+          "name": "Blaney",
+          "points": 583
+        }
+      ],
+      "sources": [
+        "https://tobychristie.com/race-result/race-results-2026-nascar-cup-series-anduril-250-at-san-diego/",
+        "https://en.wikipedia.org/wiki/2026_Anduril_250",
+        "https://www.racingrefresh.com/post/2026-anduril-250-san-diego-race-recap"
       ]
     },
     {
@@ -110,59 +835,280 @@
       "barDetail": "Won Barcelona by 19.6s",
       "driversInCar": 1,
       "reasons": [
-        {"title": "Won by 19.6 seconds", "detail": "Ahead of George Russell in the Mercedes."},
-        {"title": "Stopped three times", "detail": "One more than Russell, so he had fresher tyres."},
-        {"title": "Led the last 29 laps", "detail": "And set the fastest lap of the race, 1:20.122."},
-        {"title": "His first win for Ferrari", "detail": "And the 106th of his career."}
+        {
+          "title": "Won by 19.6 seconds",
+          "detail": "Ahead of George Russell in the Mercedes."
+        },
+        {
+          "title": "Stopped three times",
+          "detail": "One more than Russell, so he had fresher tyres."
+        },
+        {
+          "title": "Led the last 29 laps",
+          "detail": "And set the fastest lap of the race, 1:20.122."
+        },
+        {
+          "title": "His first win for Ferrari",
+          "detail": "And the 106th of his career."
+        }
       ],
       "facts": [
-        {"label": "Laps", "value": "66", "detail": "Four different leaders"},
-        {"label": "Safety cars", "value": "2 virtual", "detail": "Laps 42 and 62"},
-        {"label": "Finished", "value": "14 of 22", "detail": "8 did not"},
-        {"label": "Pole position", "value": "Russell", "detail": "1:14.679"}
+        {
+          "label": "Laps",
+          "value": "66",
+          "detail": "Four different leaders"
+        },
+        {
+          "label": "Safety cars",
+          "value": "2 virtual",
+          "detail": "Laps 42 and 62"
+        },
+        {
+          "label": "Finished",
+          "value": "14 of 22",
+          "detail": "8 did not"
+        },
+        {
+          "label": "Pole position",
+          "value": "Russell",
+          "detail": "1:14.679"
+        }
       ],
       "story": [
-        {"when": "Start", "title": "Russell leads from pole", "detail": "Hamilton starts second, on soft tyres."},
-        {"when": "Lap 12", "title": "Hamilton makes his first stop", "detail": "He takes hard tyres and comes out seventh."},
-        {"when": "Lap 28", "title": "Hamilton stops again", "detail": "Russell stays out in front."},
-        {"when": "Lap 38", "title": "Hamilton takes the lead", "detail": "Russell and Antonelli have made their second stops."},
-        {"when": "Lap 42", "title": "Alonso stops on the track", "detail": "A virtual safety car. Hamilton makes his last stop around it and keeps the lead."},
-        {"when": "Lap 61", "title": "Antonelli passes Russell", "detail": "He moves up to second, with a damaged front wing."},
-        {"when": "Lap 62", "title": "Antonelli and Leclerc are out", "detail": "Antonelli’s car stops one lap later. Leclerc has steering trouble."},
-        {"when": "Finish", "title": "Hamilton wins by 19.6 seconds", "detail": "It is the first race Mercedes has lost this season."}
+        {
+          "when": "Start",
+          "title": "Russell leads from pole",
+          "detail": "Hamilton starts second, on soft tyres."
+        },
+        {
+          "when": "Lap 12",
+          "title": "Hamilton makes his first stop",
+          "detail": "He takes hard tyres and comes out seventh."
+        },
+        {
+          "when": "Lap 28",
+          "title": "Hamilton stops again",
+          "detail": "Russell stays out in front."
+        },
+        {
+          "when": "Lap 38",
+          "title": "Hamilton takes the lead",
+          "detail": "Russell and Antonelli have made their second stops."
+        },
+        {
+          "when": "Lap 42",
+          "title": "Alonso stops on the track",
+          "detail": "A virtual safety car. Hamilton makes his last stop around it and keeps the lead."
+        },
+        {
+          "when": "Lap 61",
+          "title": "Antonelli passes Russell",
+          "detail": "He moves up to second, with a damaged front wing."
+        },
+        {
+          "when": "Lap 62",
+          "title": "Antonelli and Leclerc are out",
+          "detail": "Antonelli’s car stops one lap later. Leclerc has steering trouble."
+        },
+        {
+          "when": "Finish",
+          "title": "Hamilton wins by 19.6 seconds",
+          "detail": "It is the first race Mercedes has lost this season."
+        }
       ],
       "finishers": [
-        {"position": 1, "name": "Hamilton", "team": "Ferrari", "gapSeconds": 0, "gapText": null, "points": 25, "qualified": null},
-        {"position": 2, "name": "Russell", "team": "Mercedes", "gapSeconds": 19.561, "gapText": null, "points": 18, "qualified": null},
-        {"position": 3, "name": "Norris", "team": "McLaren", "gapSeconds": 23.719, "gapText": null, "points": 15, "qualified": null},
-        {"position": 4, "name": "Verstappen", "team": "Red Bull", "gapSeconds": 40.497, "gapText": null, "points": 12, "qualified": null},
-        {"position": 5, "name": "Piastri", "team": "McLaren", "gapSeconds": 58.661, "gapText": null, "points": 10, "qualified": null},
-        {"position": 6, "name": "Hadjar", "team": "Red Bull", "gapSeconds": null, "gapText": "+1 lap", "points": 8, "qualified": null},
-        {"position": 7, "name": "Gasly", "team": "Alpine", "gapSeconds": null, "gapText": "+1 lap", "points": 6, "qualified": null},
-        {"position": 8, "name": "Lawson", "team": "Racing Bulls", "gapSeconds": null, "gapText": "+1 lap", "points": 4, "qualified": null},
-        {"position": 9, "name": "Lindblad", "team": "Racing Bulls", "gapSeconds": null, "gapText": "+1 lap", "points": 2, "qualified": null},
-        {"position": 10, "name": "Colapinto", "team": "Alpine", "gapSeconds": null, "gapText": "+1 lap", "points": 1, "qualified": null},
-        {"position": 11, "name": "Bortoleto", "team": "Audi", "gapSeconds": null, "gapText": "+2 laps", "points": 0, "qualified": null},
-        {"position": 12, "name": "Sainz", "team": "Williams", "gapSeconds": null, "gapText": "+2 laps", "points": 0, "qualified": null},
-        {"position": 13, "name": "Ocon", "team": "Haas", "gapSeconds": null, "gapText": "+2 laps", "points": 0, "qualified": null},
-        {"position": 14, "name": "Perez", "team": "Cadillac", "gapSeconds": null, "gapText": "+3 laps", "points": 0, "qualified": null}
+        {
+          "position": 1,
+          "name": "Hamilton",
+          "team": "Ferrari",
+          "gapSeconds": 0,
+          "gapText": null,
+          "points": 25,
+          "qualified": null
+        },
+        {
+          "position": 2,
+          "name": "Russell",
+          "team": "Mercedes",
+          "gapSeconds": 19.561,
+          "gapText": null,
+          "points": 18,
+          "qualified": null
+        },
+        {
+          "position": 3,
+          "name": "Norris",
+          "team": "McLaren",
+          "gapSeconds": 23.719,
+          "gapText": null,
+          "points": 15,
+          "qualified": null
+        },
+        {
+          "position": 4,
+          "name": "Verstappen",
+          "team": "Red Bull",
+          "gapSeconds": 40.497,
+          "gapText": null,
+          "points": 12,
+          "qualified": null
+        },
+        {
+          "position": 5,
+          "name": "Piastri",
+          "team": "McLaren",
+          "gapSeconds": 58.661,
+          "gapText": null,
+          "points": 10,
+          "qualified": null
+        },
+        {
+          "position": 6,
+          "name": "Hadjar",
+          "team": "Red Bull",
+          "gapSeconds": null,
+          "gapText": "+1 lap",
+          "points": 8,
+          "qualified": null
+        },
+        {
+          "position": 7,
+          "name": "Gasly",
+          "team": "Alpine",
+          "gapSeconds": null,
+          "gapText": "+1 lap",
+          "points": 6,
+          "qualified": null
+        },
+        {
+          "position": 8,
+          "name": "Lawson",
+          "team": "Racing Bulls",
+          "gapSeconds": null,
+          "gapText": "+1 lap",
+          "points": 4,
+          "qualified": null
+        },
+        {
+          "position": 9,
+          "name": "Lindblad",
+          "team": "Racing Bulls",
+          "gapSeconds": null,
+          "gapText": "+1 lap",
+          "points": 2,
+          "qualified": null
+        },
+        {
+          "position": 10,
+          "name": "Colapinto",
+          "team": "Alpine",
+          "gapSeconds": null,
+          "gapText": "+1 lap",
+          "points": 1,
+          "qualified": null
+        },
+        {
+          "position": 11,
+          "name": "Bortoleto",
+          "team": "Audi",
+          "gapSeconds": null,
+          "gapText": "+2 laps",
+          "points": 0,
+          "qualified": null
+        },
+        {
+          "position": 12,
+          "name": "Sainz",
+          "team": "Williams",
+          "gapSeconds": null,
+          "gapText": "+2 laps",
+          "points": 0,
+          "qualified": null
+        },
+        {
+          "position": 13,
+          "name": "Ocon",
+          "team": "Haas",
+          "gapSeconds": null,
+          "gapText": "+2 laps",
+          "points": 0,
+          "qualified": null
+        },
+        {
+          "position": 14,
+          "name": "Perez",
+          "team": "Cadillac",
+          "gapSeconds": null,
+          "gapText": "+3 laps",
+          "points": 0,
+          "qualified": null
+        }
       ],
       "retired": [
-        {"name": "Leclerc", "team": "Ferrari", "reason": "Steering", "laps": 62},
-        {"name": "Antonelli", "team": "Mercedes", "reason": "Stopped on track", "laps": 61},
-        {"name": "Bearman", "team": "Haas", "reason": "Retired", "laps": 60},
-        {"name": "Albon", "team": "Williams", "reason": "Retired", "laps": 55},
-        {"name": "Alonso", "team": "Aston Martin", "reason": "Stopped on track", "laps": 37},
-        {"name": "Hulkenberg", "team": "Audi", "reason": "Retired", "laps": 29},
-        {"name": "Bottas", "team": "Cadillac", "reason": "Retired", "laps": 15},
-        {"name": "Stroll", "team": "Aston Martin", "reason": "Retired", "laps": 5}
+        {
+          "name": "Leclerc",
+          "team": "Ferrari",
+          "reason": "Steering",
+          "laps": 62
+        },
+        {
+          "name": "Antonelli",
+          "team": "Mercedes",
+          "reason": "Stopped on track",
+          "laps": 61
+        },
+        {
+          "name": "Bearman",
+          "team": "Haas",
+          "reason": "Retired",
+          "laps": 60
+        },
+        {
+          "name": "Albon",
+          "team": "Williams",
+          "reason": "Retired",
+          "laps": 55
+        },
+        {
+          "name": "Alonso",
+          "team": "Aston Martin",
+          "reason": "Stopped on track",
+          "laps": 37
+        },
+        {
+          "name": "Hulkenberg",
+          "team": "Audi",
+          "reason": "Retired",
+          "laps": 29
+        },
+        {
+          "name": "Bottas",
+          "team": "Cadillac",
+          "reason": "Retired",
+          "laps": 15
+        },
+        {
+          "name": "Stroll",
+          "team": "Aston Martin",
+          "reason": "Retired",
+          "laps": 5
+        }
       ],
       "showAllLabel": "Show All 22 Drivers",
       "pointsTitle": "Points after Barcelona",
       "pointsAfter": [
-        {"name": "Antonelli", "points": 156},
-        {"name": "Hamilton", "points": 115},
-        {"name": "Russell", "points": 106}
+        {
+          "name": "Antonelli",
+          "points": 156
+        },
+        {
+          "name": "Hamilton",
+          "points": 115
+        },
+        {
+          "name": "Russell",
+          "points": 106
+        }
       ],
       "sources": [
         "https://www.motorsport.com/f1/results/2026/barcelona-catalunya-gp/",
@@ -193,48 +1139,240 @@
       "barDetail": "Won Le Mans by 10.9s",
       "driversInCar": 3,
       "reasons": [
-        {"title": "Won by 10.9 seconds", "detail": "Ahead of the No. 20 BMW, after 24 hours."},
-        {"title": "Started 14th", "detail": "The furthest back any Le Mans winner has started."},
-        {"title": "Fought back from trouble", "detail": "A sensor fault cost them power. On Sunday morning they were fourth."},
-        {"title": "Toyota’s first win since 2022", "detail": "The second for Kobayashi and Conway, the first for de Vries."}
+        {
+          "title": "Won by 10.9 seconds",
+          "detail": "Ahead of the No. 20 BMW, after 24 hours."
+        },
+        {
+          "title": "Started 14th",
+          "detail": "The furthest back any Le Mans winner has started."
+        },
+        {
+          "title": "Fought back from trouble",
+          "detail": "A sensor fault cost them power. On Sunday morning they were fourth."
+        },
+        {
+          "title": "Toyota’s first win since 2022",
+          "detail": "The second for Kobayashi and Conway, the first for de Vries."
+        }
       ],
       "facts": [
-        {"label": "Distance", "value": "381 laps", "detail": "In 24 hours"},
-        {"label": "On the lead lap", "value": "7 cars", "detail": "The second most ever"},
-        {"label": "Finished", "value": "14 of 18", "detail": "In the top class"},
-        {"label": "Fastest lap", "value": "Hirakawa", "detail": "3:25.041, lap 306"}
+        {
+          "label": "Distance",
+          "value": "381 laps",
+          "detail": "In 24 hours"
+        },
+        {
+          "label": "On the lead lap",
+          "value": "7 cars",
+          "detail": "The second most ever"
+        },
+        {
+          "label": "Finished",
+          "value": "14 of 18",
+          "detail": "In the top class"
+        },
+        {
+          "label": "Fastest lap",
+          "value": "Hirakawa",
+          "detail": "3:25.041, lap 306"
+        }
       ],
       "story": [
-        {"when": "Start", "title": "The BMW on pole is passed at once", "detail": "The No. 12 Cadillac takes the lead."},
-        {"when": "Hour 5", "title": "The No. 7 loses power", "detail": "A sensor on the driveshaft fails."},
-        {"when": "Midnight", "title": "45 minutes behind the safety car", "detail": "Two GT cars had touched."},
-        {"when": "4 AM", "title": "The leading Cadillac breaks down", "detail": "The No. 38 was 30 seconds ahead when its power steering failed."},
-        {"when": "10 AM", "title": "Another long safety car", "detail": "It closes up the field, with the No. 7 in fourth."},
-        {"when": "5 h left", "title": "Kobayashi fights back", "detail": "The No. 50 Ferrari retires at the restart."},
-        {"when": "80 min left", "title": "BMW moves up to second", "detail": "Frijns passes Buemi in the other Toyota."},
-        {"when": "Finish", "title": "Toyota wins by 10.9 seconds", "detail": "Its cars finish first and third."}
+        {
+          "when": "Start",
+          "title": "The BMW on pole is passed at once",
+          "detail": "The No. 12 Cadillac takes the lead."
+        },
+        {
+          "when": "Hour 5",
+          "title": "The No. 7 loses power",
+          "detail": "A sensor on the driveshaft fails."
+        },
+        {
+          "when": "Midnight",
+          "title": "45 minutes behind the safety car",
+          "detail": "Two GT cars had touched."
+        },
+        {
+          "when": "4 AM",
+          "title": "The leading Cadillac breaks down",
+          "detail": "The No. 38 was 30 seconds ahead when its power steering failed."
+        },
+        {
+          "when": "10 AM",
+          "title": "Another long safety car",
+          "detail": "It closes up the field, with the No. 7 in fourth."
+        },
+        {
+          "when": "5 h left",
+          "title": "Kobayashi fights back",
+          "detail": "The No. 50 Ferrari retires at the restart."
+        },
+        {
+          "when": "80 min left",
+          "title": "BMW moves up to second",
+          "detail": "Frijns passes Buemi in the other Toyota."
+        },
+        {
+          "when": "Finish",
+          "title": "Toyota wins by 10.9 seconds",
+          "detail": "Its cars finish first and third."
+        }
       ],
       "finishers": [
-        {"position": 1, "name": "No. 7 Toyota", "team": "Kobayashi, Conway, de Vries", "gapSeconds": 0, "gapText": null, "points": null, "qualified": null},
-        {"position": 2, "name": "No. 20 BMW", "team": "Frijns, Rast, van der Linde", "gapSeconds": 10.913, "gapText": null, "points": null, "qualified": null},
-        {"position": 3, "name": "No. 8 Toyota", "team": "Buemi, Hartley, Hirakawa", "gapSeconds": 20.417, "gapText": null, "points": null, "qualified": null},
-        {"position": 4, "name": "No. 12 Cadillac", "team": "Deletraz, Stevens, Nato", "gapSeconds": 32.381, "gapText": null, "points": null, "qualified": null},
-        {"position": 5, "name": "No. 51 Ferrari", "team": "Pier Guidi, Calado, Giovinazzi", "gapSeconds": 142.423, "gapText": null, "points": null, "qualified": null},
-        {"position": 6, "name": "No. 35 Alpine", "team": "da Costa, Milesi, Habsburg", "gapSeconds": null, "gapText": null, "points": null, "qualified": null},
-        {"position": 7, "name": "No. 83 Ferrari", "team": "Ye, Kubica, Hanson", "gapSeconds": null, "gapText": null, "points": null, "qualified": null},
-        {"position": 8, "name": "No. 007 Aston Martin", "team": "Tincknell, Gamble, Gunn", "gapSeconds": null, "gapText": null, "points": null, "qualified": null},
-        {"position": 9, "name": "No. 101 Cadillac", "team": "R. Taylor, J. Taylor, Albuquerque", "gapSeconds": null, "gapText": null, "points": null, "qualified": null},
-        {"position": 10, "name": "No. 36 Alpine", "team": "Makowiecki, Gounon, Martins", "gapSeconds": null, "gapText": null, "points": null, "qualified": null},
-        {"position": 11, "name": "No. 94 Peugeot", "team": "Duval, Jakobsen, Pourchaire", "gapSeconds": null, "gapText": null, "points": null, "qualified": null},
-        {"position": 12, "name": "No. 93 Peugeot", "team": "di Resta, Vandoorne, Cassidy", "gapSeconds": null, "gapText": null, "points": null, "qualified": null},
-        {"position": 13, "name": "No. 19 Genesis", "team": "Jaminet, Chatin, Juncadella", "gapSeconds": null, "gapText": null, "points": null, "qualified": null},
-        {"position": 14, "name": "No. 009 Aston Martin", "team": "Riberas, Sorensen, De Angelis", "gapSeconds": null, "gapText": null, "points": null, "qualified": null}
+        {
+          "position": 1,
+          "name": "No. 7 Toyota",
+          "team": "Kobayashi, Conway, de Vries",
+          "gapSeconds": 0,
+          "gapText": null,
+          "points": null,
+          "qualified": null
+        },
+        {
+          "position": 2,
+          "name": "No. 20 BMW",
+          "team": "Frijns, Rast, van der Linde",
+          "gapSeconds": 10.913,
+          "gapText": null,
+          "points": null,
+          "qualified": null
+        },
+        {
+          "position": 3,
+          "name": "No. 8 Toyota",
+          "team": "Buemi, Hartley, Hirakawa",
+          "gapSeconds": 20.417,
+          "gapText": null,
+          "points": null,
+          "qualified": null
+        },
+        {
+          "position": 4,
+          "name": "No. 12 Cadillac",
+          "team": "Deletraz, Stevens, Nato",
+          "gapSeconds": 32.381,
+          "gapText": null,
+          "points": null,
+          "qualified": null
+        },
+        {
+          "position": 5,
+          "name": "No. 51 Ferrari",
+          "team": "Pier Guidi, Calado, Giovinazzi",
+          "gapSeconds": 142.423,
+          "gapText": null,
+          "points": null,
+          "qualified": null
+        },
+        {
+          "position": 6,
+          "name": "No. 35 Alpine",
+          "team": "da Costa, Milesi, Habsburg",
+          "gapSeconds": null,
+          "gapText": null,
+          "points": null,
+          "qualified": null
+        },
+        {
+          "position": 7,
+          "name": "No. 83 Ferrari",
+          "team": "Ye, Kubica, Hanson",
+          "gapSeconds": null,
+          "gapText": null,
+          "points": null,
+          "qualified": null
+        },
+        {
+          "position": 8,
+          "name": "No. 007 Aston Martin",
+          "team": "Tincknell, Gamble, Gunn",
+          "gapSeconds": null,
+          "gapText": null,
+          "points": null,
+          "qualified": null
+        },
+        {
+          "position": 9,
+          "name": "No. 101 Cadillac",
+          "team": "R. Taylor, J. Taylor, Albuquerque",
+          "gapSeconds": null,
+          "gapText": null,
+          "points": null,
+          "qualified": null
+        },
+        {
+          "position": 10,
+          "name": "No. 36 Alpine",
+          "team": "Makowiecki, Gounon, Martins",
+          "gapSeconds": null,
+          "gapText": null,
+          "points": null,
+          "qualified": null
+        },
+        {
+          "position": 11,
+          "name": "No. 94 Peugeot",
+          "team": "Duval, Jakobsen, Pourchaire",
+          "gapSeconds": null,
+          "gapText": null,
+          "points": null,
+          "qualified": null
+        },
+        {
+          "position": 12,
+          "name": "No. 93 Peugeot",
+          "team": "di Resta, Vandoorne, Cassidy",
+          "gapSeconds": null,
+          "gapText": null,
+          "points": null,
+          "qualified": null
+        },
+        {
+          "position": 13,
+          "name": "No. 19 Genesis",
+          "team": "Jaminet, Chatin, Juncadella",
+          "gapSeconds": null,
+          "gapText": null,
+          "points": null,
+          "qualified": null
+        },
+        {
+          "position": 14,
+          "name": "No. 009 Aston Martin",
+          "team": "Riberas, Sorensen, De Angelis",
+          "gapSeconds": null,
+          "gapText": null,
+          "points": null,
+          "qualified": null
+        }
       ],
       "retired": [
-        {"name": "No. 38 Cadillac", "team": "Bourdais, Bamber, Aitken", "reason": "Power steering", "laps": null},
-        {"name": "No. 50 Ferrari", "team": "Fuoco, Nielsen, Molina", "reason": "Retired", "laps": null},
-        {"name": "No. 17 Genesis", "team": "Lotterer, Derani, Jaubert", "reason": "Retired", "laps": null},
-        {"name": "No. 15 BMW", "team": "Magnussen, Marciello, D. Vanthoor", "reason": "Retired", "laps": null}
+        {
+          "name": "No. 38 Cadillac",
+          "team": "Bourdais, Bamber, Aitken",
+          "reason": "Power steering",
+          "laps": null
+        },
+        {
+          "name": "No. 50 Ferrari",
+          "team": "Fuoco, Nielsen, Molina",
+          "reason": "Retired",
+          "laps": null
+        },
+        {
+          "name": "No. 17 Genesis",
+          "team": "Lotterer, Derani, Jaubert",
+          "reason": "Retired",
+          "laps": null
+        },
+        {
+          "name": "No. 15 BMW",
+          "team": "Magnussen, Marciello, D. Vanthoor",
+          "reason": "Retired",
+          "laps": null
+        }
       ],
       "showAllLabel": "Show All 18 Cars",
       "pointsTitle": null,
@@ -243,6 +1381,472 @@
         "https://racingnews365.com/2026-le-mans-24-hours-full-results",
         "https://www.crash.net/le-mans/news/1098853/1/2026-24-hours-le-mans-full-results-all-classes",
         "https://www.motorsportmagazine.com/articles/sports-cars/le-mans/le-mans-24-hours-shows-its-cruel-side-again-what-happened-overnight/"
+      ]
+    },
+    {
+      "id": "pocono",
+      "series": "NASCAR",
+      "group": "June 14",
+      "date": "June 14",
+      "tileTitle": "Pocono",
+      "tileWinner": "Hamlin",
+      "tileDetail": "Joe Gibbs Racing",
+      "tileMargin": "+1.7s",
+      "title": "Pocono",
+      "seriesLabel": "NASCAR",
+      "winner": "Hamlin",
+      "winnerDetail": "Joe Gibbs Racing, by 1.7 seconds",
+      "winningTime": "2:56:36.098",
+      "numberImage": "number-11-nascar",
+      "circuitImage": "circuit-pocono-sky",
+      "winnerName": "Denny Hamlin",
+      "winLine": "Won at Pocono",
+      "winDetail": "Joe Gibbs Racing, June 14",
+      "barTitle": "Hamlin",
+      "barDetail": "Won Pocono by 1.7s",
+      "driversInCar": 1,
+      "reasons": [
+        {
+          "title": "Took the lead with four laps to go",
+          "detail": "Christopher Bell had to save fuel and could not hold him off."
+        },
+        {
+          "title": "Won by 1.7 seconds",
+          "detail": "Ahead of Tyler Reddick."
+        },
+        {
+          "title": "Eight wins at Pocono",
+          "detail": "More than anyone else."
+        },
+        {
+          "title": "Three wins in a row",
+          "detail": "For the first time in his career."
+        }
+      ],
+      "facts": [
+        {
+          "label": "Laps",
+          "value": "160",
+          "detail": "2.5 miles each"
+        },
+        {
+          "label": "Interruptions",
+          "value": "5 cautions",
+          "detail": "23 laps in total"
+        },
+        {
+          "label": "Finished",
+          "value": "34 of 38",
+          "detail": "4 did not"
+        },
+        {
+          "label": "Pole position",
+          "value": "Hamlin",
+          "detail": "A lap of 51.948"
+        }
+      ],
+      "story": [
+        {
+          "when": "Lap 1",
+          "title": "Larson takes the lead",
+          "detail": "He passes Hamlin before turn 2."
+        },
+        {
+          "when": "Lap 30",
+          "title": "Hamlin wins the first stage",
+          "detail": "It is his fifth stage win this year."
+        },
+        {
+          "when": "Lap 47",
+          "title": "Nine cars crash",
+          "detail": "Keselowski is out. Logano, Wallace and Bell are in it too."
+        },
+        {
+          "when": "Lap 95",
+          "title": "Gilliland wins the second stage",
+          "detail": "The first stage win of his career."
+        },
+        {
+          "when": "Lap 138",
+          "title": "Bell takes the lead",
+          "detail": "He tries to reach the end without another stop."
+        },
+        {
+          "when": "Lap 140",
+          "title": "Hamlin is 11 seconds behind",
+          "detail": "Bell has to drive slowly to save fuel."
+        },
+        {
+          "when": "Lap 156",
+          "title": "Hamlin passes Bell",
+          "detail": "They are teammates."
+        },
+        {
+          "when": "Lap 159",
+          "title": "Bell runs out of fuel",
+          "detail": "He finishes 26th."
+        },
+        {
+          "when": "Finish",
+          "title": "Hamlin wins by 1.7 seconds",
+          "detail": "It is his 64th win."
+        }
+      ],
+      "finishers": [
+        {
+          "position": 1,
+          "name": "Hamlin",
+          "team": "Joe Gibbs Racing",
+          "gapSeconds": 0,
+          "gapText": null,
+          "points": 67,
+          "qualified": null
+        },
+        {
+          "position": 2,
+          "name": "Reddick",
+          "team": "23XI Racing",
+          "gapSeconds": 1.678,
+          "gapText": null,
+          "points": 35,
+          "qualified": null
+        },
+        {
+          "position": 3,
+          "name": "Byron",
+          "team": "Hendrick Motorsports",
+          "gapSeconds": 3.017,
+          "gapText": null,
+          "points": 38,
+          "qualified": null
+        },
+        {
+          "position": 4,
+          "name": "Nemechek",
+          "team": "Legacy Motor Club",
+          "gapSeconds": 6.883,
+          "gapText": null,
+          "points": 41,
+          "qualified": null
+        },
+        {
+          "position": 5,
+          "name": "Larson",
+          "team": "Hendrick Motorsports",
+          "gapSeconds": 8.866,
+          "gapText": null,
+          "points": 41,
+          "qualified": null
+        },
+        {
+          "position": 6,
+          "name": "E. Jones",
+          "team": "Legacy Motor Club",
+          "gapSeconds": 9.635,
+          "gapText": null,
+          "points": 41,
+          "qualified": null
+        },
+        {
+          "position": 7,
+          "name": "Buescher",
+          "team": "RFK Racing",
+          "gapSeconds": 10.666,
+          "gapText": null,
+          "points": 37,
+          "qualified": null
+        },
+        {
+          "position": 8,
+          "name": "Chastain",
+          "team": "Trackhouse Racing",
+          "gapSeconds": 11.24,
+          "gapText": null,
+          "points": 34,
+          "qualified": null
+        },
+        {
+          "position": 9,
+          "name": "T. Gibbs",
+          "team": "Joe Gibbs Racing",
+          "gapSeconds": 12.019,
+          "gapText": null,
+          "points": 36,
+          "qualified": null
+        },
+        {
+          "position": 10,
+          "name": "Blaney",
+          "team": "Team Penske",
+          "gapSeconds": 12.984,
+          "gapText": null,
+          "points": 27,
+          "qualified": null
+        },
+        {
+          "position": 11,
+          "name": "Elliott",
+          "team": "Hendrick Motorsports",
+          "gapSeconds": 17.234,
+          "gapText": null,
+          "points": 27,
+          "qualified": null
+        },
+        {
+          "position": 12,
+          "name": "Briscoe",
+          "team": "Joe Gibbs Racing",
+          "gapSeconds": 19.832,
+          "gapText": null,
+          "points": 41,
+          "qualified": null
+        },
+        {
+          "position": 13,
+          "name": "Suárez",
+          "team": "Spire Motorsports",
+          "gapSeconds": 20.199,
+          "gapText": null,
+          "points": 32,
+          "qualified": null
+        },
+        {
+          "position": 14,
+          "name": "Cindric",
+          "team": "Team Penske",
+          "gapSeconds": 21.367,
+          "gapText": null,
+          "points": 23,
+          "qualified": null
+        },
+        {
+          "position": 15,
+          "name": "Stenhouse",
+          "team": "Hyak Motorsports",
+          "gapSeconds": 33.653,
+          "gapText": null,
+          "points": 28,
+          "qualified": null
+        },
+        {
+          "position": 16,
+          "name": "Herbst",
+          "team": "23XI Racing",
+          "gapSeconds": 33.8,
+          "gapText": null,
+          "points": 21,
+          "qualified": null
+        },
+        {
+          "position": 17,
+          "name": "McDowell",
+          "team": "Spire Motorsports",
+          "gapSeconds": 34.337,
+          "gapText": null,
+          "points": 20,
+          "qualified": null
+        },
+        {
+          "position": 18,
+          "name": "Hill",
+          "team": "Richard Childress Racing",
+          "gapSeconds": 34.858,
+          "gapText": null,
+          "points": null,
+          "qualified": null
+        },
+        {
+          "position": 19,
+          "name": "Gilliland",
+          "team": "Front Row Motorsports",
+          "gapSeconds": 35.035,
+          "gapText": null,
+          "points": 28,
+          "qualified": null
+        },
+        {
+          "position": 20,
+          "name": "Hocevar",
+          "team": "Spire Motorsports",
+          "gapSeconds": 35.678,
+          "gapText": null,
+          "points": 21,
+          "qualified": null
+        },
+        {
+          "position": 21,
+          "name": "Wallace",
+          "team": "23XI Racing",
+          "gapSeconds": 36.127,
+          "gapText": null,
+          "points": 16,
+          "qualified": null
+        },
+        {
+          "position": 22,
+          "name": "Allmendinger",
+          "team": "Kaulig Racing",
+          "gapSeconds": 36.395,
+          "gapText": null,
+          "points": 15,
+          "qualified": null
+        },
+        {
+          "position": 23,
+          "name": "Zilisch",
+          "team": "Trackhouse Racing",
+          "gapSeconds": 37.074,
+          "gapText": null,
+          "points": 14,
+          "qualified": null
+        },
+        {
+          "position": 24,
+          "name": "Custer",
+          "team": "Haas Factory Team",
+          "gapSeconds": 37.28,
+          "gapText": null,
+          "points": 13,
+          "qualified": null
+        },
+        {
+          "position": 25,
+          "name": "A. Dillon",
+          "team": "Richard Childress Racing",
+          "gapSeconds": 42.649,
+          "gapText": null,
+          "points": 12,
+          "qualified": null
+        },
+        {
+          "position": 26,
+          "name": "Bell",
+          "team": "Joe Gibbs Racing",
+          "gapSeconds": 47.362,
+          "gapText": null,
+          "points": 11,
+          "qualified": null
+        },
+        {
+          "position": 27,
+          "name": "Bowman",
+          "team": "Hendrick Motorsports",
+          "gapSeconds": 50.169,
+          "gapText": null,
+          "points": 10,
+          "qualified": null
+        },
+        {
+          "position": 28,
+          "name": "Preece",
+          "team": "RFK Racing",
+          "gapSeconds": null,
+          "gapText": "1 lap",
+          "points": 9,
+          "qualified": null
+        },
+        {
+          "position": 29,
+          "name": "Dye",
+          "team": "Live Fast Motorsports",
+          "gapSeconds": null,
+          "gapText": "1 lap",
+          "points": null,
+          "qualified": null
+        },
+        {
+          "position": 30,
+          "name": "Ware",
+          "team": "Rick Ware Racing",
+          "gapSeconds": null,
+          "gapText": "1 lap",
+          "points": 7,
+          "qualified": null
+        },
+        {
+          "position": 31,
+          "name": "Van Gisbergen",
+          "team": "Trackhouse Racing",
+          "gapSeconds": null,
+          "gapText": "2 laps",
+          "points": 6,
+          "qualified": null
+        },
+        {
+          "position": 32,
+          "name": "T. Dillon",
+          "team": "Kaulig Racing",
+          "gapSeconds": null,
+          "gapText": "2 laps",
+          "points": 5,
+          "qualified": null
+        },
+        {
+          "position": 33,
+          "name": "Berry",
+          "team": "Wood Brothers",
+          "gapSeconds": null,
+          "gapText": "3 laps",
+          "points": 4,
+          "qualified": null
+        },
+        {
+          "position": 34,
+          "name": "Logano",
+          "team": "Team Penske",
+          "gapSeconds": null,
+          "gapText": "4 laps",
+          "points": 5,
+          "qualified": null
+        }
+      ],
+      "retired": [
+        {
+          "name": "Gragson",
+          "team": "Front Row Motorsports",
+          "reason": "Handling",
+          "laps": 107
+        },
+        {
+          "name": "Mears",
+          "team": "Beard Motorsports",
+          "reason": "Crashed",
+          "laps": 105
+        },
+        {
+          "name": "Z. Smith",
+          "team": "Front Row Motorsports",
+          "reason": "Handling",
+          "laps": 66
+        },
+        {
+          "name": "Keselowski",
+          "team": "RFK Racing",
+          "reason": "Crashed",
+          "laps": 46
+        }
+      ],
+      "showAllLabel": "Show All 38 Drivers",
+      "pointsTitle": "Points after Pocono",
+      "pointsAfter": [
+        {
+          "name": "Reddick",
+          "points": 704
+        },
+        {
+          "name": "Hamlin",
+          "points": 685
+        },
+        {
+          "name": "Blaney",
+          "points": 539
+        }
+      ],
+      "sources": [
+        "https://www.motorsport.com/nascar-cup/news/official-race-results-2026-nascar-cup-at-pocono/10830388/",
+        "https://frontstretch.com/2026/06/14/nascar-cup-series-results-denny-hamlin-scores-4th-win-2026-pocono/",
+        "https://speedwaymedia.com/2026/06/14/denny-hamlin-achieves-first-three-peat-in-cup-career-at-pocono/",
+        "https://www.racingrefresh.com/post/2026-great-american-getaway-400-pocono-race-recap"
       ]
     },
     {
@@ -268,60 +1872,288 @@
       "barDetail": "Won Monaco by 6.3s",
       "driversInCar": 1,
       "reasons": [
-        {"title": "Fastest in qualifying", "detail": "He started first with a lap of 1:12.051."},
-        {"title": "Led all 78 laps", "detail": "And set the fastest lap of the race, 1:13.481."},
-        {"title": "Won by 6.3 seconds", "detail": "Ahead of Lewis Hamilton in the Ferrari."},
-        {"title": "Five wins in a row", "detail": "And at 19, the youngest Monaco winner ever."}
+        {
+          "title": "Fastest in qualifying",
+          "detail": "He started first with a lap of 1:12.051."
+        },
+        {
+          "title": "Led all 78 laps",
+          "detail": "And set the fastest lap of the race, 1:13.481."
+        },
+        {
+          "title": "Won by 6.3 seconds",
+          "detail": "Ahead of Lewis Hamilton in the Ferrari."
+        },
+        {
+          "title": "Five wins in a row",
+          "detail": "And at 19, the youngest Monaco winner ever."
+        }
       ],
       "facts": [
-        {"label": "Laps", "value": "78", "detail": "260.3 km"},
-        {"label": "Interruptions", "value": "2 safety cars", "detail": "1 red flag, 40 minutes"},
-        {"label": "Finished", "value": "15 of 22", "detail": "7 did not"},
-        {"label": "Biggest climb", "value": "Alonso", "detail": "From 21st to 10th"}
+        {
+          "label": "Laps",
+          "value": "78",
+          "detail": "260.3 km"
+        },
+        {
+          "label": "Interruptions",
+          "value": "2 safety cars",
+          "detail": "1 red flag, 40 minutes"
+        },
+        {
+          "label": "Finished",
+          "value": "15 of 22",
+          "detail": "7 did not"
+        },
+        {
+          "label": "Biggest climb",
+          "value": "Alonso",
+          "detail": "From 21st to 10th"
+        }
       ],
       "story": [
-        {"when": "Start", "title": "Verstappen stalls", "detail": "He was second on the grid. His engine fails and he retires."},
-        {"when": "Lap 29", "title": "Hamilton makes his first stop", "detail": "He takes hard tyres, then gets a 5-second penalty for speeding in the pit lane."},
-        {"when": "Lap 37", "title": "Antonelli pits and keeps the lead", "detail": "He comes out 17 seconds ahead of Hamilton."},
-        {"when": "Lap 43", "title": "Norris is out", "detail": "A battery problem ends his race."},
-        {"when": "Lap 60", "title": "Stroll hits the wall", "detail": "The first safety car wipes out Antonelli’s lead of almost 30 seconds."},
-        {"when": "Lap 65", "title": "Leclerc crashes at the same corner", "detail": "A second safety car, then a red flag to clear debris."},
-        {"when": "Lap 71", "title": "Standing restart", "detail": "Antonelli holds off Hamilton and pulls away again."},
-        {"when": "Finish", "title": "Antonelli wins by 6.3 seconds", "detail": "It is his fifth win in a row, and he led every lap."},
-        {"when": "After", "title": "Gasly drops from 3rd to 7th", "detail": "Two penalties for speeding in the pit lane hand third place to Hadjar."}
+        {
+          "when": "Start",
+          "title": "Verstappen stalls",
+          "detail": "He was second on the grid. His engine fails and he retires."
+        },
+        {
+          "when": "Lap 29",
+          "title": "Hamilton makes his first stop",
+          "detail": "He takes hard tyres, then gets a 5-second penalty for speeding in the pit lane."
+        },
+        {
+          "when": "Lap 37",
+          "title": "Antonelli pits and keeps the lead",
+          "detail": "He comes out 17 seconds ahead of Hamilton."
+        },
+        {
+          "when": "Lap 43",
+          "title": "Norris is out",
+          "detail": "A battery problem ends his race."
+        },
+        {
+          "when": "Lap 60",
+          "title": "Stroll hits the wall",
+          "detail": "The first safety car wipes out Antonelli’s lead of almost 30 seconds."
+        },
+        {
+          "when": "Lap 65",
+          "title": "Leclerc crashes at the same corner",
+          "detail": "A second safety car, then a red flag to clear debris."
+        },
+        {
+          "when": "Lap 71",
+          "title": "Standing restart",
+          "detail": "Antonelli holds off Hamilton and pulls away again."
+        },
+        {
+          "when": "Finish",
+          "title": "Antonelli wins by 6.3 seconds",
+          "detail": "It is his fifth win in a row, and he led every lap."
+        },
+        {
+          "when": "After",
+          "title": "Gasly drops from 3rd to 7th",
+          "detail": "Two penalties for speeding in the pit lane hand third place to Hadjar."
+        }
       ],
       "finishers": [
-        {"position": 1, "name": "Antonelli", "team": "Mercedes", "gapSeconds": 0, "gapText": null, "points": 25, "qualified": 1},
-        {"position": 2, "name": "Hamilton", "team": "Ferrari", "gapSeconds": 6.271, "gapText": null, "points": 18, "qualified": 3},
-        {"position": 3, "name": "Hadjar", "team": "Red Bull", "gapSeconds": 23.394, "gapText": null, "points": 15, "qualified": 5},
-        {"position": 4, "name": "Piastri", "team": "McLaren", "gapSeconds": 24.261, "gapText": null, "points": 12, "qualified": 7},
-        {"position": 5, "name": "Lawson", "team": "Racing Bulls", "gapSeconds": 26.553, "gapText": null, "points": 10, "qualified": 10},
-        {"position": 6, "name": "Lindblad", "team": "Racing Bulls", "gapSeconds": 29.01, "gapText": null, "points": 8, "qualified": 15},
-        {"position": 7, "name": "Gasly", "team": "Alpine", "gapSeconds": 30.369, "gapText": null, "points": 6, "qualified": 9},
-        {"position": 8, "name": "Albon", "team": "Williams", "gapSeconds": 33.413, "gapText": null, "points": 4, "qualified": 11},
-        {"position": 9, "name": "Ocon", "team": "Haas", "gapSeconds": 37.14, "gapText": null, "points": 2, "qualified": 17},
-        {"position": 10, "name": "Alonso", "team": "Aston Martin", "gapSeconds": 41.899, "gapText": null, "points": 1, "qualified": 21},
-        {"position": 11, "name": "Bortoleto", "team": "Audi", "gapSeconds": 42.748, "gapText": null, "points": 0, "qualified": 16},
-        {"position": 12, "name": "Russell", "team": "Mercedes", "gapSeconds": 43.353, "gapText": null, "points": 0, "qualified": 6},
-        {"position": 13, "name": "Hulkenberg", "team": "Audi", "gapSeconds": 44.102, "gapText": null, "points": 0, "qualified": 13},
-        {"position": 14, "name": "Colapinto", "team": "Alpine", "gapSeconds": 48.964, "gapText": null, "points": 0, "qualified": 14},
-        {"position": 15, "name": "Perez", "team": "Cadillac", "gapSeconds": 49.153, "gapText": null, "points": 0, "qualified": 18}
+        {
+          "position": 1,
+          "name": "Antonelli",
+          "team": "Mercedes",
+          "gapSeconds": 0,
+          "gapText": null,
+          "points": 25,
+          "qualified": 1
+        },
+        {
+          "position": 2,
+          "name": "Hamilton",
+          "team": "Ferrari",
+          "gapSeconds": 6.271,
+          "gapText": null,
+          "points": 18,
+          "qualified": 3
+        },
+        {
+          "position": 3,
+          "name": "Hadjar",
+          "team": "Red Bull",
+          "gapSeconds": 23.394,
+          "gapText": null,
+          "points": 15,
+          "qualified": 5
+        },
+        {
+          "position": 4,
+          "name": "Piastri",
+          "team": "McLaren",
+          "gapSeconds": 24.261,
+          "gapText": null,
+          "points": 12,
+          "qualified": 7
+        },
+        {
+          "position": 5,
+          "name": "Lawson",
+          "team": "Racing Bulls",
+          "gapSeconds": 26.553,
+          "gapText": null,
+          "points": 10,
+          "qualified": 10
+        },
+        {
+          "position": 6,
+          "name": "Lindblad",
+          "team": "Racing Bulls",
+          "gapSeconds": 29.01,
+          "gapText": null,
+          "points": 8,
+          "qualified": 15
+        },
+        {
+          "position": 7,
+          "name": "Gasly",
+          "team": "Alpine",
+          "gapSeconds": 30.369,
+          "gapText": null,
+          "points": 6,
+          "qualified": 9
+        },
+        {
+          "position": 8,
+          "name": "Albon",
+          "team": "Williams",
+          "gapSeconds": 33.413,
+          "gapText": null,
+          "points": 4,
+          "qualified": 11
+        },
+        {
+          "position": 9,
+          "name": "Ocon",
+          "team": "Haas",
+          "gapSeconds": 37.14,
+          "gapText": null,
+          "points": 2,
+          "qualified": 17
+        },
+        {
+          "position": 10,
+          "name": "Alonso",
+          "team": "Aston Martin",
+          "gapSeconds": 41.899,
+          "gapText": null,
+          "points": 1,
+          "qualified": 21
+        },
+        {
+          "position": 11,
+          "name": "Bortoleto",
+          "team": "Audi",
+          "gapSeconds": 42.748,
+          "gapText": null,
+          "points": 0,
+          "qualified": 16
+        },
+        {
+          "position": 12,
+          "name": "Russell",
+          "team": "Mercedes",
+          "gapSeconds": 43.353,
+          "gapText": null,
+          "points": 0,
+          "qualified": 6
+        },
+        {
+          "position": 13,
+          "name": "Hulkenberg",
+          "team": "Audi",
+          "gapSeconds": 44.102,
+          "gapText": null,
+          "points": 0,
+          "qualified": 13
+        },
+        {
+          "position": 14,
+          "name": "Colapinto",
+          "team": "Alpine",
+          "gapSeconds": 48.964,
+          "gapText": null,
+          "points": 0,
+          "qualified": 14
+        },
+        {
+          "position": 15,
+          "name": "Perez",
+          "team": "Cadillac",
+          "gapSeconds": 49.153,
+          "gapText": null,
+          "points": 0,
+          "qualified": 18
+        }
       ],
       "retired": [
-        {"name": "Sainz", "team": "Williams", "reason": "Crashed", "laps": 70},
-        {"name": "Leclerc", "team": "Ferrari", "reason": "Crashed", "laps": 64},
-        {"name": "Stroll", "team": "Aston Martin", "reason": "Crashed", "laps": 56},
-        {"name": "Norris", "team": "McLaren", "reason": "Battery", "laps": 43},
-        {"name": "Bearman", "team": "Haas", "reason": "Retired", "laps": 27},
-        {"name": "Bottas", "team": "Cadillac", "reason": "Retired", "laps": 15},
-        {"name": "Verstappen", "team": "Red Bull", "reason": "Engine", "laps": 0}
+        {
+          "name": "Sainz",
+          "team": "Williams",
+          "reason": "Crashed",
+          "laps": 70
+        },
+        {
+          "name": "Leclerc",
+          "team": "Ferrari",
+          "reason": "Crashed",
+          "laps": 64
+        },
+        {
+          "name": "Stroll",
+          "team": "Aston Martin",
+          "reason": "Crashed",
+          "laps": 56
+        },
+        {
+          "name": "Norris",
+          "team": "McLaren",
+          "reason": "Battery",
+          "laps": 43
+        },
+        {
+          "name": "Bearman",
+          "team": "Haas",
+          "reason": "Retired",
+          "laps": 27
+        },
+        {
+          "name": "Bottas",
+          "team": "Cadillac",
+          "reason": "Retired",
+          "laps": 15
+        },
+        {
+          "name": "Verstappen",
+          "team": "Red Bull",
+          "reason": "Engine",
+          "laps": 0
+        }
       ],
       "showAllLabel": "Show All 22 Drivers",
       "pointsTitle": "Points after Monaco",
       "pointsAfter": [
-        {"name": "Antonelli", "points": 156},
-        {"name": "Hamilton", "points": 90},
-        {"name": "Russell", "points": 88}
+        {
+          "name": "Antonelli",
+          "points": 156
+        },
+        {
+          "name": "Hamilton",
+          "points": 90
+        },
+        {
+          "name": "Russell",
+          "points": 88
+        }
       ],
       "sources": [
         "https://www.autosport.com/f1/results/2026/monaco-gp-661662/",
@@ -352,67 +2184,758 @@
       "barDetail": "Won Gateway by 0.7s",
       "driversInCar": 1,
       "reasons": [
-        {"title": "Won by 0.7 seconds", "detail": "Ahead of Marcus Ericsson, who led the most laps."},
-        {"title": "Started eighth", "detail": "And led 53 of the 260 laps."},
-        {"title": "Led the last 40 laps", "detail": "He passed Christian Rasmussen on lap 221."},
-        {"title": "His sixth win at Gateway", "detail": "With a left foot he hurt at the Indianapolis 500."}
+        {
+          "title": "Won by 0.7 seconds",
+          "detail": "Ahead of Marcus Ericsson, who led the most laps."
+        },
+        {
+          "title": "Started eighth",
+          "detail": "And led 53 of the 260 laps."
+        },
+        {
+          "title": "Led the last 40 laps",
+          "detail": "He passed Christian Rasmussen on lap 221."
+        },
+        {
+          "title": "His sixth win at Gateway",
+          "detail": "With a left foot he hurt at the Indianapolis 500."
+        }
       ],
       "facts": [
-        {"label": "Laps", "value": "260", "detail": "1.25 miles each"},
-        {"label": "Interruptions", "value": "2 red flags", "detail": "Both for rain"},
-        {"label": "Finished", "value": "21 of 25", "detail": "4 did not"},
-        {"label": "Biggest climb", "value": "Rasmussen", "detail": "From 19th to 3rd"}
+        {
+          "label": "Laps",
+          "value": "260",
+          "detail": "1.25 miles each"
+        },
+        {
+          "label": "Interruptions",
+          "value": "2 red flags",
+          "detail": "Both for rain"
+        },
+        {
+          "label": "Finished",
+          "value": "21 of 25",
+          "detail": "4 did not"
+        },
+        {
+          "label": "Biggest climb",
+          "value": "Rasmussen",
+          "detail": "From 19th to 3rd"
+        }
       ],
       "story": [
-        {"when": "Start", "title": "Hauger is out already", "detail": "A fluid leak ends his race before the green flag."},
-        {"when": "Lap 47", "title": "Ericsson takes the lead", "detail": "He started 12th, and passes Palou, who had pole."},
-        {"when": "Lap 55", "title": "Siegel hits the wall", "detail": "His car and Palou’s touch. The first caution."},
-        {"when": "Lap 114", "title": "Rahal crashes in turn 4", "detail": "The second caution."},
-        {"when": "Lap 137", "title": "Rain stops the race", "detail": "The first red flag. Racing starts again on lap 144."},
-        {"when": "Lap 200", "title": "Rain stops it again", "detail": "Dixon and Palou are in front, but almost out of fuel."},
-        {"when": "Lap 203", "title": "Palou runs out of fuel", "detail": "He loses two laps in the pit lane and finishes 17th."},
-        {"when": "Lap 221", "title": "Newgarden takes the lead for good", "detail": "He gets past Rasmussen."},
-        {"when": "Finish", "title": "Newgarden wins by 0.7 seconds", "detail": "He holds off Ericsson to the line."}
+        {
+          "when": "Start",
+          "title": "Hauger is out already",
+          "detail": "A fluid leak ends his race before the green flag."
+        },
+        {
+          "when": "Lap 47",
+          "title": "Ericsson takes the lead",
+          "detail": "He started 12th, and passes Palou, who had pole."
+        },
+        {
+          "when": "Lap 55",
+          "title": "Siegel hits the wall",
+          "detail": "His car and Palou’s touch. The first caution."
+        },
+        {
+          "when": "Lap 114",
+          "title": "Rahal crashes in turn 4",
+          "detail": "The second caution."
+        },
+        {
+          "when": "Lap 137",
+          "title": "Rain stops the race",
+          "detail": "The first red flag. Racing starts again on lap 144."
+        },
+        {
+          "when": "Lap 200",
+          "title": "Rain stops it again",
+          "detail": "Dixon and Palou are in front, but almost out of fuel."
+        },
+        {
+          "when": "Lap 203",
+          "title": "Palou runs out of fuel",
+          "detail": "He loses two laps in the pit lane and finishes 17th."
+        },
+        {
+          "when": "Lap 221",
+          "title": "Newgarden takes the lead for good",
+          "detail": "He gets past Rasmussen."
+        },
+        {
+          "when": "Finish",
+          "title": "Newgarden wins by 0.7 seconds",
+          "detail": "He holds off Ericsson to the line."
+        }
       ],
       "finishers": [
-        {"position": 1, "name": "Newgarden", "team": "Team Penske", "gapSeconds": 0, "gapText": null, "points": 51, "qualified": 8},
-        {"position": 2, "name": "Ericsson", "team": "Andretti Global", "gapSeconds": 0.661, "gapText": null, "points": 43, "qualified": 12},
-        {"position": 3, "name": "Rasmussen", "team": "ECR", "gapSeconds": 1.852, "gapText": null, "points": 36, "qualified": 19},
-        {"position": 4, "name": "VeeKay", "team": "Juncos Hollinger", "gapSeconds": 3.435, "gapText": null, "points": 32, "qualified": 13},
-        {"position": 5, "name": "McLaughlin", "team": "Team Penske", "gapSeconds": 7.223, "gapText": null, "points": 30, "qualified": 5},
-        {"position": 6, "name": "Kirkwood", "team": "Andretti Global", "gapSeconds": 7.948, "gapText": null, "points": 28, "qualified": 3},
-        {"position": 7, "name": "Malukas", "team": "Team Penske", "gapSeconds": 8.368, "gapText": null, "points": 26, "qualified": 2},
-        {"position": 8, "name": "Power", "team": "Andretti Global", "gapSeconds": 9.337, "gapText": null, "points": 24, "qualified": 21},
-        {"position": 9, "name": "Armstrong", "team": "Meyer Shank", "gapSeconds": 9.725, "gapText": null, "points": 22, "qualified": 6},
-        {"position": 10, "name": "Lundgaard", "team": "Arrow McLaren", "gapSeconds": 10.04, "gapText": null, "points": 20, "qualified": 16},
-        {"position": 11, "name": "O’Ward", "team": "Arrow McLaren", "gapSeconds": 10.869, "gapText": null, "points": 19, "qualified": 9},
-        {"position": 12, "name": "Dixon", "team": "Chip Ganassi", "gapSeconds": 11.529, "gapText": null, "points": 19, "qualified": 7},
-        {"position": 13, "name": "Ferrucci", "team": "A.J. Foyt", "gapSeconds": 15.413, "gapText": null, "points": 17, "qualified": 15},
-        {"position": 14, "name": "Rosenqvist", "team": "Meyer Shank", "gapSeconds": 18.833, "gapText": null, "points": 16, "qualified": 4},
-        {"position": 15, "name": "Grosjean", "team": "Dale Coyne", "gapSeconds": null, "gapText": "+1 lap", "points": 15, "qualified": 23},
-        {"position": 16, "name": "Schumacher", "team": "Rahal Letterman", "gapSeconds": null, "gapText": "+1 lap", "points": 14, "qualified": 18},
-        {"position": 17, "name": "Palou", "team": "Chip Ganassi", "gapSeconds": null, "gapText": "+2 laps", "points": 15, "qualified": 1},
-        {"position": 18, "name": "Rossi", "team": "ECR", "gapSeconds": null, "gapText": "+2 laps", "points": 12, "qualified": 10},
-        {"position": 19, "name": "Robb", "team": "Juncos Hollinger", "gapSeconds": null, "gapText": "+3 laps", "points": 11, "qualified": 25},
-        {"position": 20, "name": "Foster", "team": "Rahal Letterman", "gapSeconds": null, "gapText": "+10 laps", "points": 10, "qualified": 17},
-        {"position": 21, "name": "Simpson", "team": "Chip Ganassi", "gapSeconds": null, "gapText": "+24 laps", "points": 9, "qualified": 14}
+        {
+          "position": 1,
+          "name": "Newgarden",
+          "team": "Team Penske",
+          "gapSeconds": 0,
+          "gapText": null,
+          "points": 51,
+          "qualified": 8
+        },
+        {
+          "position": 2,
+          "name": "Ericsson",
+          "team": "Andretti Global",
+          "gapSeconds": 0.661,
+          "gapText": null,
+          "points": 43,
+          "qualified": 12
+        },
+        {
+          "position": 3,
+          "name": "Rasmussen",
+          "team": "ECR",
+          "gapSeconds": 1.852,
+          "gapText": null,
+          "points": 36,
+          "qualified": 19
+        },
+        {
+          "position": 4,
+          "name": "VeeKay",
+          "team": "Juncos Hollinger",
+          "gapSeconds": 3.435,
+          "gapText": null,
+          "points": 32,
+          "qualified": 13
+        },
+        {
+          "position": 5,
+          "name": "McLaughlin",
+          "team": "Team Penske",
+          "gapSeconds": 7.223,
+          "gapText": null,
+          "points": 30,
+          "qualified": 5
+        },
+        {
+          "position": 6,
+          "name": "Kirkwood",
+          "team": "Andretti Global",
+          "gapSeconds": 7.948,
+          "gapText": null,
+          "points": 28,
+          "qualified": 3
+        },
+        {
+          "position": 7,
+          "name": "Malukas",
+          "team": "Team Penske",
+          "gapSeconds": 8.368,
+          "gapText": null,
+          "points": 26,
+          "qualified": 2
+        },
+        {
+          "position": 8,
+          "name": "Power",
+          "team": "Andretti Global",
+          "gapSeconds": 9.337,
+          "gapText": null,
+          "points": 24,
+          "qualified": 21
+        },
+        {
+          "position": 9,
+          "name": "Armstrong",
+          "team": "Meyer Shank",
+          "gapSeconds": 9.725,
+          "gapText": null,
+          "points": 22,
+          "qualified": 6
+        },
+        {
+          "position": 10,
+          "name": "Lundgaard",
+          "team": "Arrow McLaren",
+          "gapSeconds": 10.04,
+          "gapText": null,
+          "points": 20,
+          "qualified": 16
+        },
+        {
+          "position": 11,
+          "name": "O’Ward",
+          "team": "Arrow McLaren",
+          "gapSeconds": 10.869,
+          "gapText": null,
+          "points": 19,
+          "qualified": 9
+        },
+        {
+          "position": 12,
+          "name": "Dixon",
+          "team": "Chip Ganassi",
+          "gapSeconds": 11.529,
+          "gapText": null,
+          "points": 19,
+          "qualified": 7
+        },
+        {
+          "position": 13,
+          "name": "Ferrucci",
+          "team": "A.J. Foyt",
+          "gapSeconds": 15.413,
+          "gapText": null,
+          "points": 17,
+          "qualified": 15
+        },
+        {
+          "position": 14,
+          "name": "Rosenqvist",
+          "team": "Meyer Shank",
+          "gapSeconds": 18.833,
+          "gapText": null,
+          "points": 16,
+          "qualified": 4
+        },
+        {
+          "position": 15,
+          "name": "Grosjean",
+          "team": "Dale Coyne",
+          "gapSeconds": null,
+          "gapText": "+1 lap",
+          "points": 15,
+          "qualified": 23
+        },
+        {
+          "position": 16,
+          "name": "Schumacher",
+          "team": "Rahal Letterman",
+          "gapSeconds": null,
+          "gapText": "+1 lap",
+          "points": 14,
+          "qualified": 18
+        },
+        {
+          "position": 17,
+          "name": "Palou",
+          "team": "Chip Ganassi",
+          "gapSeconds": null,
+          "gapText": "+2 laps",
+          "points": 15,
+          "qualified": 1
+        },
+        {
+          "position": 18,
+          "name": "Rossi",
+          "team": "ECR",
+          "gapSeconds": null,
+          "gapText": "+2 laps",
+          "points": 12,
+          "qualified": 10
+        },
+        {
+          "position": 19,
+          "name": "Robb",
+          "team": "Juncos Hollinger",
+          "gapSeconds": null,
+          "gapText": "+3 laps",
+          "points": 11,
+          "qualified": 25
+        },
+        {
+          "position": 20,
+          "name": "Foster",
+          "team": "Rahal Letterman",
+          "gapSeconds": null,
+          "gapText": "+10 laps",
+          "points": 10,
+          "qualified": 17
+        },
+        {
+          "position": 21,
+          "name": "Simpson",
+          "team": "Chip Ganassi",
+          "gapSeconds": null,
+          "gapText": "+24 laps",
+          "points": 9,
+          "qualified": 14
+        }
       ],
       "retired": [
-        {"name": "Collet", "team": "A.J. Foyt", "reason": "Engine", "laps": 226},
-        {"name": "Rahal", "team": "Rahal Letterman", "reason": "Crashed", "laps": 112},
-        {"name": "Siegel", "team": "Arrow McLaren", "reason": "Crashed", "laps": 53},
-        {"name": "Hauger", "team": "Dale Coyne", "reason": "Fluid leak", "laps": 0}
+        {
+          "name": "Collet",
+          "team": "A.J. Foyt",
+          "reason": "Engine",
+          "laps": 226
+        },
+        {
+          "name": "Rahal",
+          "team": "Rahal Letterman",
+          "reason": "Crashed",
+          "laps": 112
+        },
+        {
+          "name": "Siegel",
+          "team": "Arrow McLaren",
+          "reason": "Crashed",
+          "laps": 53
+        },
+        {
+          "name": "Hauger",
+          "team": "Dale Coyne",
+          "reason": "Fluid leak",
+          "laps": 0
+        }
       ],
       "showAllLabel": "Show All 25 Drivers",
       "pointsTitle": "Points after Gateway",
       "pointsAfter": [
-        {"name": "Palou", "points": 342},
-        {"name": "Kirkwood", "points": 293},
-        {"name": "Malukas", "points": 274}
+        {
+          "name": "Palou",
+          "points": 342
+        },
+        {
+          "name": "Kirkwood",
+          "points": 293
+        },
+        {
+          "name": "Malukas",
+          "points": 274
+        }
       ],
       "sources": [
         "https://cdn-cs-images.racer.com/v3/assets/blte77f57883ea46be1/bltf741c33eba709f9d/6a264fedc305582bdadc35ae/26wwtrindycar-race-results.pdf",
         "https://racer.com/2026/06/07/newgarden-holds-off-ericsson-for-a-declarative-victory-at-wwtr"
+      ]
+    },
+    {
+      "id": "michigan",
+      "series": "NASCAR",
+      "group": "June 7",
+      "date": "June 7",
+      "tileTitle": "Michigan",
+      "tileWinner": "Hamlin",
+      "tileDetail": "Joe Gibbs Racing",
+      "tileMargin": "+11.1s",
+      "title": "Michigan",
+      "seriesLabel": "NASCAR",
+      "winner": "Hamlin",
+      "winnerDetail": "Joe Gibbs Racing, by 11.1 seconds",
+      "winningTime": "3:13:39.196",
+      "numberImage": "number-11-nascar",
+      "circuitImage": "circuit-michigan-sky",
+      "winnerName": "Denny Hamlin",
+      "winLine": "Won at Michigan",
+      "winDetail": "Joe Gibbs Racing, June 7",
+      "barTitle": "Hamlin",
+      "barDetail": "Won Michigan by 11.1s",
+      "driversInCar": 1,
+      "reasons": [
+        {
+          "title": "Started from the back",
+          "detail": "He had the fastest lap in qualifying, but his team changed the car after it."
+        },
+        {
+          "title": "Won by 11.1 seconds",
+          "detail": "Ahead of Erik Jones."
+        },
+        {
+          "title": "In front from lap 163",
+          "detail": "He passed Daniel Suárez for the lead."
+        },
+        {
+          "title": "His 63rd win",
+          "detail": "As many as Kyle Busch."
+        }
+      ],
+      "facts": [
+        {
+          "label": "Laps",
+          "value": "200",
+          "detail": "2 miles each"
+        },
+        {
+          "label": "Interruptions",
+          "value": "11 cautions",
+          "detail": "And one red flag"
+        },
+        {
+          "label": "Finished",
+          "value": "24 of 37",
+          "detail": "13 did not"
+        },
+        {
+          "label": "Most laps led",
+          "value": "Elliott",
+          "detail": "67, before he crashed"
+        }
+      ],
+      "story": [
+        {
+          "when": "Start",
+          "title": "Hamlin drops to the back",
+          "detail": "His car was changed after qualifying."
+        },
+        {
+          "when": "Lap 8",
+          "title": "Zilisch crashes",
+          "detail": "There are two cautions in the first nine laps."
+        },
+        {
+          "when": "Lap 83",
+          "title": "Reddick is out",
+          "detail": "Hocevar touches Nemechek at the restart, and several cars crash."
+        },
+        {
+          "when": "Lap 89",
+          "title": "Keselowski hits the wall",
+          "detail": "Another caution."
+        },
+        {
+          "when": "Lap 100",
+          "title": "Elliott leads at half distance",
+          "detail": "By 1.4 seconds."
+        },
+        {
+          "when": "Lap 148",
+          "title": "Elliott and Bell crash",
+          "detail": "The race stops for 20 minutes to repair the wall."
+        },
+        {
+          "when": "Lap 163",
+          "title": "Hamlin takes the lead",
+          "detail": "He passes Suárez."
+        },
+        {
+          "when": "Lap 190",
+          "title": "Hamlin is almost eight seconds ahead",
+          "detail": "Nobody comes close again."
+        },
+        {
+          "when": "Finish",
+          "title": "Hamlin wins by 11.1 seconds",
+          "detail": "From the back of the field."
+        }
+      ],
+      "finishers": [
+        {
+          "position": 1,
+          "name": "Hamlin",
+          "team": "Joe Gibbs Racing",
+          "gapSeconds": 0,
+          "gapText": null,
+          "points": 58,
+          "qualified": null
+        },
+        {
+          "position": 2,
+          "name": "E. Jones",
+          "team": "Legacy Motor Club",
+          "gapSeconds": 11.11,
+          "gapText": null,
+          "points": 44,
+          "qualified": null
+        },
+        {
+          "position": 3,
+          "name": "Wallace",
+          "team": "23XI Racing",
+          "gapSeconds": 12.062,
+          "gapText": null,
+          "points": 40,
+          "qualified": null
+        },
+        {
+          "position": 4,
+          "name": "Larson",
+          "team": "Hendrick Motorsports",
+          "gapSeconds": 12.267,
+          "gapText": null,
+          "points": 44,
+          "qualified": null
+        },
+        {
+          "position": 5,
+          "name": "Hocevar",
+          "team": "Spire Motorsports",
+          "gapSeconds": 12.274,
+          "gapText": null,
+          "points": 45,
+          "qualified": null
+        },
+        {
+          "position": 6,
+          "name": "Suárez",
+          "team": "Spire Motorsports",
+          "gapSeconds": 14.02,
+          "gapText": null,
+          "points": 40,
+          "qualified": null
+        },
+        {
+          "position": 7,
+          "name": "Logano",
+          "team": "Team Penske",
+          "gapSeconds": 14.492,
+          "gapText": null,
+          "points": 32,
+          "qualified": null
+        },
+        {
+          "position": 8,
+          "name": "Blaney",
+          "team": "Team Penske",
+          "gapSeconds": 14.888,
+          "gapText": null,
+          "points": 29,
+          "qualified": null
+        },
+        {
+          "position": 9,
+          "name": "Buescher",
+          "team": "RFK Racing",
+          "gapSeconds": 18.162,
+          "gapText": null,
+          "points": 31,
+          "qualified": null
+        },
+        {
+          "position": 10,
+          "name": "Briscoe",
+          "team": "Joe Gibbs Racing",
+          "gapSeconds": 19.311,
+          "gapText": null,
+          "points": 27,
+          "qualified": null
+        },
+        {
+          "position": 11,
+          "name": "Cindric",
+          "team": "Team Penske",
+          "gapSeconds": 19.404,
+          "gapText": null,
+          "points": 26,
+          "qualified": null
+        },
+        {
+          "position": 12,
+          "name": "Custer",
+          "team": "Haas Factory Team",
+          "gapSeconds": 19.828,
+          "gapText": null,
+          "points": 25,
+          "qualified": null
+        },
+        {
+          "position": 13,
+          "name": "Herbst",
+          "team": "23XI Racing",
+          "gapSeconds": 21.696,
+          "gapText": null,
+          "points": 26,
+          "qualified": null
+        },
+        {
+          "position": 14,
+          "name": "Nemechek",
+          "team": "Legacy Motor Club",
+          "gapSeconds": 23.008,
+          "gapText": null,
+          "points": 23,
+          "qualified": null
+        },
+        {
+          "position": 15,
+          "name": "Berry",
+          "team": "Wood Brothers",
+          "gapSeconds": 23.349,
+          "gapText": null,
+          "points": 22,
+          "qualified": null
+        },
+        {
+          "position": 16,
+          "name": "Chastain",
+          "team": "Trackhouse Racing",
+          "gapSeconds": 25.485,
+          "gapText": null,
+          "points": 21,
+          "qualified": null
+        },
+        {
+          "position": 17,
+          "name": "Allmendinger",
+          "team": "Kaulig Racing",
+          "gapSeconds": 25.599,
+          "gapText": null,
+          "points": 20,
+          "qualified": null
+        },
+        {
+          "position": 18,
+          "name": "Byron",
+          "team": "Hendrick Motorsports",
+          "gapSeconds": 27.139,
+          "gapText": null,
+          "points": 25,
+          "qualified": null
+        },
+        {
+          "position": 19,
+          "name": "Bowman",
+          "team": "Hendrick Motorsports",
+          "gapSeconds": 30.365,
+          "gapText": null,
+          "points": 18,
+          "qualified": null
+        },
+        {
+          "position": 20,
+          "name": "Hill",
+          "team": "Richard Childress Racing",
+          "gapSeconds": 31.127,
+          "gapText": null,
+          "points": null,
+          "qualified": null
+        },
+        {
+          "position": 21,
+          "name": "Yeley",
+          "team": "NY Racing",
+          "gapSeconds": null,
+          "gapText": "1 lap",
+          "points": null,
+          "qualified": null
+        },
+        {
+          "position": 22,
+          "name": "Gilliland",
+          "team": "Front Row Motorsports",
+          "gapSeconds": null,
+          "gapText": "1 lap",
+          "points": 15,
+          "qualified": null
+        },
+        {
+          "position": 23,
+          "name": "Ware",
+          "team": "Rick Ware Racing",
+          "gapSeconds": null,
+          "gapText": "2 laps",
+          "points": 14,
+          "qualified": null
+        },
+        {
+          "position": 24,
+          "name": "T. Dillon",
+          "team": "Kaulig Racing",
+          "gapSeconds": null,
+          "gapText": "4 laps",
+          "points": 13,
+          "qualified": null
+        }
+      ],
+      "retired": [
+        {
+          "name": "T. Gibbs",
+          "team": "Joe Gibbs Racing",
+          "reason": "Crashed",
+          "laps": 187
+        },
+        {
+          "name": "McDowell",
+          "team": "Spire Motorsports",
+          "reason": "Crashed",
+          "laps": 158
+        },
+        {
+          "name": "Gragson",
+          "team": "Front Row Motorsports",
+          "reason": "Crashed",
+          "laps": 156
+        },
+        {
+          "name": "Preece",
+          "team": "RFK Racing",
+          "reason": "Crashed",
+          "laps": 155
+        },
+        {
+          "name": "Stenhouse",
+          "team": "Hyak Motorsports",
+          "reason": "Crashed",
+          "laps": 154
+        },
+        {
+          "name": "Van Gisbergen",
+          "team": "Trackhouse Racing",
+          "reason": "Crashed",
+          "laps": 154
+        },
+        {
+          "name": "Bell",
+          "team": "Joe Gibbs Racing",
+          "reason": "Crashed",
+          "laps": 147
+        },
+        {
+          "name": "Elliott",
+          "team": "Hendrick Motorsports",
+          "reason": "Crashed",
+          "laps": 147
+        },
+        {
+          "name": "Z. Smith",
+          "team": "Front Row Motorsports",
+          "reason": "Crashed",
+          "laps": 141
+        },
+        {
+          "name": "Keselowski",
+          "team": "RFK Racing",
+          "reason": "Crashed",
+          "laps": 89
+        },
+        {
+          "name": "Reddick",
+          "team": "23XI Racing",
+          "reason": "Crashed",
+          "laps": 83
+        },
+        {
+          "name": "A. Dillon",
+          "team": "Richard Childress Racing",
+          "reason": "Crashed",
+          "laps": 82
+        },
+        {
+          "name": "Zilisch",
+          "team": "Trackhouse Racing",
+          "reason": "Crashed",
+          "laps": 8
+        }
+      ],
+      "showAllLabel": "Show All 37 Drivers",
+      "pointsTitle": "Points after Michigan",
+      "pointsAfter": [
+        {
+          "name": "Reddick",
+          "points": 669
+        },
+        {
+          "name": "Hamlin",
+          "points": 618
+        },
+        {
+          "name": "Blaney",
+          "points": 512
+        }
+      ],
+      "sources": [
+        "https://tobychristie.com/race-result/race-results-2026-nascar-cup-series-firekeepers-casino-400-at-michigan/",
+        "https://en.wikipedia.org/wiki/2026_FireKeepers_Casino_400",
+        "https://wtop.com/sports/2026/06/nascar-cup-series-firekeepers-casino-400-results/",
+        "https://athlonsports.com/racing/nascar/cup-series-michigan-firekeepers-casino-400-results-2026"
       ]
     },
     {
@@ -438,38 +2961,182 @@
       "barDetail": "Won Detroit by 6.0s",
       "driversInCar": 2,
       "reasons": [
-        {"title": "Won by 6 seconds", "detail": "Ahead of the No. 25 BMW."},
-        {"title": "Fastest in qualifying", "detail": "Bamber started first with a lap of 1:05.313."},
-        {"title": "Led 73 of 82 laps", "detail": "And set the fastest lap of the race, 1:06.234."},
-        {"title": "Their first win this season", "detail": "After four podiums in four races."}
+        {
+          "title": "Won by 6 seconds",
+          "detail": "Ahead of the No. 25 BMW."
+        },
+        {
+          "title": "Fastest in qualifying",
+          "detail": "Bamber started first with a lap of 1:05.313."
+        },
+        {
+          "title": "Led 73 of 82 laps",
+          "detail": "And set the fastest lap of the race, 1:06.234."
+        },
+        {
+          "title": "Their first win this season",
+          "detail": "After four podiums in four races."
+        }
       ],
       "facts": [
-        {"label": "Laps", "value": "82", "detail": "In 100 minutes"},
-        {"label": "Last restart", "value": "6 minutes to go", "detail": "After two late cautions"},
-        {"label": "Finished", "value": "11 of 11", "detail": "In the top class"},
-        {"label": "Biggest climb", "value": "No. 10 Cadillac", "detail": "From 7th to 3rd"}
+        {
+          "label": "Laps",
+          "value": "82",
+          "detail": "In 100 minutes"
+        },
+        {
+          "label": "Last restart",
+          "value": "6 minutes to go",
+          "detail": "After two late cautions"
+        },
+        {
+          "label": "Finished",
+          "value": "11 of 11",
+          "detail": "In the top class"
+        },
+        {
+          "label": "Biggest climb",
+          "value": "No. 10 Cadillac",
+          "detail": "From 7th to 3rd"
+        }
       ],
       "story": [
-        {"when": "Start", "title": "Bamber leads from pole", "detail": "He stays in front for 27 laps."},
-        {"when": "Lap 1", "title": "Blomqvist is hit twice", "detail": "Debris from his Acura brings out the first caution."},
-        {"when": "Lap 28", "title": "Stops and driver changes", "detail": "Aitken gets in. Two other cars lead for a while."},
-        {"when": "Lap 37", "title": "Aitken is back in front", "detail": "He builds a lead of more than 14 seconds."},
-        {"when": "20 min left", "title": "The Vanthoor brothers collide", "detail": "Their BMW and Porsche leave debris. The lead is gone."},
-        {"when": "6 min left", "title": "The last restart", "detail": "A GT car had hit the barrier. Aitken pulls away again."},
-        {"when": "Finish", "title": "Cadillac wins by 6 seconds", "detail": "It is the first IMSA win of 2026 for Cadillac."}
+        {
+          "when": "Start",
+          "title": "Bamber leads from pole",
+          "detail": "He stays in front for 27 laps."
+        },
+        {
+          "when": "Lap 1",
+          "title": "Blomqvist is hit twice",
+          "detail": "Debris from his Acura brings out the first caution."
+        },
+        {
+          "when": "Lap 28",
+          "title": "Stops and driver changes",
+          "detail": "Aitken gets in. Two other cars lead for a while."
+        },
+        {
+          "when": "Lap 37",
+          "title": "Aitken is back in front",
+          "detail": "He builds a lead of more than 14 seconds."
+        },
+        {
+          "when": "20 min left",
+          "title": "The Vanthoor brothers collide",
+          "detail": "Their BMW and Porsche leave debris. The lead is gone."
+        },
+        {
+          "when": "6 min left",
+          "title": "The last restart",
+          "detail": "A GT car had hit the barrier. Aitken pulls away again."
+        },
+        {
+          "when": "Finish",
+          "title": "Cadillac wins by 6 seconds",
+          "detail": "It is the first IMSA win of 2026 for Cadillac."
+        }
       ],
       "finishers": [
-        {"position": 1, "name": "No. 31 Cadillac", "team": "Aitken, Bamber", "gapSeconds": 0, "gapText": null, "points": null, "qualified": 1},
-        {"position": 2, "name": "No. 25 BMW", "team": "Eng, Wittmann", "gapSeconds": 6.023, "gapText": null, "points": null, "qualified": 4},
-        {"position": 3, "name": "No. 10 Cadillac", "team": "R. Taylor, Albuquerque", "gapSeconds": null, "gapText": null, "points": null, "qualified": 7},
-        {"position": 4, "name": "No. 93 Acura", "team": "van der Zande, Yelloly", "gapSeconds": null, "gapText": null, "points": null, "qualified": 3},
-        {"position": 5, "name": "No. 7 Porsche", "team": "Nasr, Andlauer", "gapSeconds": null, "gapText": null, "points": null, "qualified": 8},
-        {"position": 6, "name": "No. 40 Cadillac", "team": "J. Taylor, Deletraz", "gapSeconds": null, "gapText": null, "points": null, "qualified": 2},
-        {"position": 7, "name": "No. 60 Acura", "team": "Blomqvist, Braun", "gapSeconds": null, "gapText": null, "points": null, "qualified": 6},
-        {"position": 8, "name": "No. 6 Porsche", "team": "L. Vanthoor, Estre", "gapSeconds": null, "gapText": null, "points": null, "qualified": 10},
-        {"position": 9, "name": "No. 24 BMW", "team": "S. van der Linde, D. Vanthoor", "gapSeconds": null, "gapText": null, "points": null, "qualified": 5},
-        {"position": 10, "name": "No. 23 Aston Martin", "team": "Gunn, De Angelis", "gapSeconds": null, "gapText": null, "points": null, "qualified": 9},
-        {"position": 11, "name": "No. 5 Porsche", "team": "van der Helm, Heinrich", "gapSeconds": null, "gapText": "+2 laps", "points": null, "qualified": 11}
+        {
+          "position": 1,
+          "name": "No. 31 Cadillac",
+          "team": "Aitken, Bamber",
+          "gapSeconds": 0,
+          "gapText": null,
+          "points": null,
+          "qualified": 1
+        },
+        {
+          "position": 2,
+          "name": "No. 25 BMW",
+          "team": "Eng, Wittmann",
+          "gapSeconds": 6.023,
+          "gapText": null,
+          "points": null,
+          "qualified": 4
+        },
+        {
+          "position": 3,
+          "name": "No. 10 Cadillac",
+          "team": "R. Taylor, Albuquerque",
+          "gapSeconds": null,
+          "gapText": null,
+          "points": null,
+          "qualified": 7
+        },
+        {
+          "position": 4,
+          "name": "No. 93 Acura",
+          "team": "van der Zande, Yelloly",
+          "gapSeconds": null,
+          "gapText": null,
+          "points": null,
+          "qualified": 3
+        },
+        {
+          "position": 5,
+          "name": "No. 7 Porsche",
+          "team": "Nasr, Andlauer",
+          "gapSeconds": null,
+          "gapText": null,
+          "points": null,
+          "qualified": 8
+        },
+        {
+          "position": 6,
+          "name": "No. 40 Cadillac",
+          "team": "J. Taylor, Deletraz",
+          "gapSeconds": null,
+          "gapText": null,
+          "points": null,
+          "qualified": 2
+        },
+        {
+          "position": 7,
+          "name": "No. 60 Acura",
+          "team": "Blomqvist, Braun",
+          "gapSeconds": null,
+          "gapText": null,
+          "points": null,
+          "qualified": 6
+        },
+        {
+          "position": 8,
+          "name": "No. 6 Porsche",
+          "team": "L. Vanthoor, Estre",
+          "gapSeconds": null,
+          "gapText": null,
+          "points": null,
+          "qualified": 10
+        },
+        {
+          "position": 9,
+          "name": "No. 24 BMW",
+          "team": "S. van der Linde, D. Vanthoor",
+          "gapSeconds": null,
+          "gapText": null,
+          "points": null,
+          "qualified": 5
+        },
+        {
+          "position": 10,
+          "name": "No. 23 Aston Martin",
+          "team": "Gunn, De Angelis",
+          "gapSeconds": null,
+          "gapText": null,
+          "points": null,
+          "qualified": 9
+        },
+        {
+          "position": 11,
+          "name": "No. 5 Porsche",
+          "team": "van der Helm, Heinrich",
+          "gapSeconds": null,
+          "gapText": "+2 laps",
+          "points": null,
+          "qualified": 11
+        }
       ],
       "retired": [],
       "showAllLabel": "Show All 11 Cars",
@@ -503,59 +3170,286 @@
       "barDetail": "Won Canada by 10.8s",
       "driversInCar": 1,
       "reasons": [
-        {"title": "Won by 10.8 seconds", "detail": "Ahead of Lewis Hamilton in the Ferrari."},
-        {"title": "Started second", "detail": "Next to his teammate Russell, who had pole."},
-        {"title": "Took over on lap 30", "detail": "Russell was leading when his engine failed."},
-        {"title": "Four wins in a row", "detail": "He leads the championship by 43 points."}
+        {
+          "title": "Won by 10.8 seconds",
+          "detail": "Ahead of Lewis Hamilton in the Ferrari."
+        },
+        {
+          "title": "Started second",
+          "detail": "Next to his teammate Russell, who had pole."
+        },
+        {
+          "title": "Took over on lap 30",
+          "detail": "Russell was leading when his engine failed."
+        },
+        {
+          "title": "Four wins in a row",
+          "detail": "He leads the championship by 43 points."
+        }
       ],
       "facts": [
-        {"label": "Laps", "value": "68", "detail": "Cut short by start delays"},
-        {"label": "Lead changes", "value": "5", "detail": "Between three drivers"},
-        {"label": "Finished", "value": "16 of 22", "detail": "6 did not"},
-        {"label": "Pole position", "value": "Russell", "detail": "Antonelli was second"}
+        {
+          "label": "Laps",
+          "value": "68",
+          "detail": "Cut short by start delays"
+        },
+        {
+          "label": "Lead changes",
+          "value": "5",
+          "detail": "Between three drivers"
+        },
+        {
+          "label": "Finished",
+          "value": "16 of 22",
+          "detail": "6 did not"
+        },
+        {
+          "label": "Pole position",
+          "value": "Russell",
+          "detail": "Antonelli was second"
+        }
       ],
       "story": [
-        {"when": "Start", "title": "Lindblad cannot start", "detail": "Trouble with his car means two extra formation laps."},
-        {"when": "Lap 1", "title": "Norris jumps into the lead", "detail": "McLaren chose tyres for a wet track, and soon has to change them."},
-        {"when": "Lap 11", "title": "Piastri hits Albon", "detail": "Albon is out. Piastri gets a 10-second penalty."},
-        {"when": "Lap 24", "title": "The two Mercedes touch", "detail": "Antonelli goes off and gains the place, then has to give it back."},
-        {"when": "Lap 30", "title": "Russell is out", "detail": "His engine fails while he is leading. Antonelli takes over."},
-        {"when": "Lap 40", "title": "Norris is out", "detail": "The team suspects the gearbox."},
-        {"when": "Lap 62", "title": "Hamilton passes Verstappen", "detail": "He goes around the outside to take second."},
-        {"when": "Finish", "title": "Antonelli wins by 10.8 seconds", "detail": "It is his fourth win in a row."}
+        {
+          "when": "Start",
+          "title": "Lindblad cannot start",
+          "detail": "Trouble with his car means two extra formation laps."
+        },
+        {
+          "when": "Lap 1",
+          "title": "Norris jumps into the lead",
+          "detail": "McLaren chose tyres for a wet track, and soon has to change them."
+        },
+        {
+          "when": "Lap 11",
+          "title": "Piastri hits Albon",
+          "detail": "Albon is out. Piastri gets a 10-second penalty."
+        },
+        {
+          "when": "Lap 24",
+          "title": "The two Mercedes touch",
+          "detail": "Antonelli goes off and gains the place, then has to give it back."
+        },
+        {
+          "when": "Lap 30",
+          "title": "Russell is out",
+          "detail": "His engine fails while he is leading. Antonelli takes over."
+        },
+        {
+          "when": "Lap 40",
+          "title": "Norris is out",
+          "detail": "The team suspects the gearbox."
+        },
+        {
+          "when": "Lap 62",
+          "title": "Hamilton passes Verstappen",
+          "detail": "He goes around the outside to take second."
+        },
+        {
+          "when": "Finish",
+          "title": "Antonelli wins by 10.8 seconds",
+          "detail": "It is his fourth win in a row."
+        }
       ],
       "finishers": [
-        {"position": 1, "name": "Antonelli", "team": "Mercedes", "gapSeconds": 0, "gapText": null, "points": 25, "qualified": null},
-        {"position": 2, "name": "Hamilton", "team": "Ferrari", "gapSeconds": 10.768, "gapText": null, "points": 18, "qualified": null},
-        {"position": 3, "name": "Verstappen", "team": "Red Bull", "gapSeconds": 11.276, "gapText": null, "points": 15, "qualified": null},
-        {"position": 4, "name": "Leclerc", "team": "Ferrari", "gapSeconds": 44.151, "gapText": null, "points": 12, "qualified": null},
-        {"position": 5, "name": "Hadjar", "team": "Red Bull", "gapSeconds": null, "gapText": "+1 lap", "points": 10, "qualified": null},
-        {"position": 6, "name": "Colapinto", "team": "Alpine", "gapSeconds": null, "gapText": "+1 lap", "points": 8, "qualified": null},
-        {"position": 7, "name": "Lawson", "team": "Racing Bulls", "gapSeconds": null, "gapText": "+1 lap", "points": 6, "qualified": null},
-        {"position": 8, "name": "Gasly", "team": "Alpine", "gapSeconds": null, "gapText": "+1 lap", "points": 4, "qualified": null},
-        {"position": 9, "name": "Sainz", "team": "Williams", "gapSeconds": null, "gapText": "+1 lap", "points": 2, "qualified": null},
-        {"position": 10, "name": "Bearman", "team": "Haas", "gapSeconds": null, "gapText": "+1 lap", "points": 1, "qualified": null},
-        {"position": 11, "name": "Piastri", "team": "McLaren", "gapSeconds": null, "gapText": "+2 laps", "points": 0, "qualified": null},
-        {"position": 12, "name": "Hulkenberg", "team": "Audi", "gapSeconds": null, "gapText": "+2 laps", "points": 0, "qualified": null},
-        {"position": 13, "name": "Bortoleto", "team": "Audi", "gapSeconds": null, "gapText": "+2 laps", "points": 0, "qualified": null},
-        {"position": 14, "name": "Ocon", "team": "Haas", "gapSeconds": null, "gapText": "+2 laps", "points": 0, "qualified": null},
-        {"position": 15, "name": "Stroll", "team": "Aston Martin", "gapSeconds": null, "gapText": "+4 laps", "points": 0, "qualified": null},
-        {"position": 16, "name": "Bottas", "team": "Cadillac", "gapSeconds": null, "gapText": "+4 laps", "points": 0, "qualified": null}
+        {
+          "position": 1,
+          "name": "Antonelli",
+          "team": "Mercedes",
+          "gapSeconds": 0,
+          "gapText": null,
+          "points": 25,
+          "qualified": null
+        },
+        {
+          "position": 2,
+          "name": "Hamilton",
+          "team": "Ferrari",
+          "gapSeconds": 10.768,
+          "gapText": null,
+          "points": 18,
+          "qualified": null
+        },
+        {
+          "position": 3,
+          "name": "Verstappen",
+          "team": "Red Bull",
+          "gapSeconds": 11.276,
+          "gapText": null,
+          "points": 15,
+          "qualified": null
+        },
+        {
+          "position": 4,
+          "name": "Leclerc",
+          "team": "Ferrari",
+          "gapSeconds": 44.151,
+          "gapText": null,
+          "points": 12,
+          "qualified": null
+        },
+        {
+          "position": 5,
+          "name": "Hadjar",
+          "team": "Red Bull",
+          "gapSeconds": null,
+          "gapText": "+1 lap",
+          "points": 10,
+          "qualified": null
+        },
+        {
+          "position": 6,
+          "name": "Colapinto",
+          "team": "Alpine",
+          "gapSeconds": null,
+          "gapText": "+1 lap",
+          "points": 8,
+          "qualified": null
+        },
+        {
+          "position": 7,
+          "name": "Lawson",
+          "team": "Racing Bulls",
+          "gapSeconds": null,
+          "gapText": "+1 lap",
+          "points": 6,
+          "qualified": null
+        },
+        {
+          "position": 8,
+          "name": "Gasly",
+          "team": "Alpine",
+          "gapSeconds": null,
+          "gapText": "+1 lap",
+          "points": 4,
+          "qualified": null
+        },
+        {
+          "position": 9,
+          "name": "Sainz",
+          "team": "Williams",
+          "gapSeconds": null,
+          "gapText": "+1 lap",
+          "points": 2,
+          "qualified": null
+        },
+        {
+          "position": 10,
+          "name": "Bearman",
+          "team": "Haas",
+          "gapSeconds": null,
+          "gapText": "+1 lap",
+          "points": 1,
+          "qualified": null
+        },
+        {
+          "position": 11,
+          "name": "Piastri",
+          "team": "McLaren",
+          "gapSeconds": null,
+          "gapText": "+2 laps",
+          "points": 0,
+          "qualified": null
+        },
+        {
+          "position": 12,
+          "name": "Hulkenberg",
+          "team": "Audi",
+          "gapSeconds": null,
+          "gapText": "+2 laps",
+          "points": 0,
+          "qualified": null
+        },
+        {
+          "position": 13,
+          "name": "Bortoleto",
+          "team": "Audi",
+          "gapSeconds": null,
+          "gapText": "+2 laps",
+          "points": 0,
+          "qualified": null
+        },
+        {
+          "position": 14,
+          "name": "Ocon",
+          "team": "Haas",
+          "gapSeconds": null,
+          "gapText": "+2 laps",
+          "points": 0,
+          "qualified": null
+        },
+        {
+          "position": 15,
+          "name": "Stroll",
+          "team": "Aston Martin",
+          "gapSeconds": null,
+          "gapText": "+4 laps",
+          "points": 0,
+          "qualified": null
+        },
+        {
+          "position": 16,
+          "name": "Bottas",
+          "team": "Cadillac",
+          "gapSeconds": null,
+          "gapText": "+4 laps",
+          "points": 0,
+          "qualified": null
+        }
       ],
       "retired": [
-        {"name": "Perez", "team": "Cadillac", "reason": "Retired", "laps": 39},
-        {"name": "Norris", "team": "McLaren", "reason": "Gearbox", "laps": 38},
-        {"name": "Russell", "team": "Mercedes", "reason": "Engine", "laps": 29},
-        {"name": "Alonso", "team": "Aston Martin", "reason": "Retired", "laps": 23},
-        {"name": "Albon", "team": "Williams", "reason": "Crashed", "laps": 11},
-        {"name": "Lindblad", "team": "Racing Bulls", "reason": "Did not start", "laps": 0}
+        {
+          "name": "Perez",
+          "team": "Cadillac",
+          "reason": "Retired",
+          "laps": 39
+        },
+        {
+          "name": "Norris",
+          "team": "McLaren",
+          "reason": "Gearbox",
+          "laps": 38
+        },
+        {
+          "name": "Russell",
+          "team": "Mercedes",
+          "reason": "Engine",
+          "laps": 29
+        },
+        {
+          "name": "Alonso",
+          "team": "Aston Martin",
+          "reason": "Retired",
+          "laps": 23
+        },
+        {
+          "name": "Albon",
+          "team": "Williams",
+          "reason": "Crashed",
+          "laps": 11
+        },
+        {
+          "name": "Lindblad",
+          "team": "Racing Bulls",
+          "reason": "Did not start",
+          "laps": 0
+        }
       ],
       "showAllLabel": "Show All 22 Drivers",
       "pointsTitle": "Points after Canada",
       "pointsAfter": [
-        {"name": "Antonelli", "points": 131},
-        {"name": "Russell", "points": 88},
-        {"name": "Leclerc", "points": 75}
+        {
+          "name": "Antonelli",
+          "points": 131
+        },
+        {
+          "name": "Russell",
+          "points": 88
+        },
+        {
+          "name": "Leclerc",
+          "points": 75
+        }
       ],
       "sources": [
         "https://www.autosport.com/f1/results/2026/canadian-gp-661659/?st=RACE",

@@ -1,4 +1,4 @@
-Staccata is an independent app. It is not affiliated with, endorsed by or sponsored by Formula 1, the FIA, INDYCAR, IMSA, the FIA World Endurance Championship, the ACO, SRO Motorsports Group, or any team, driver, circuit or broadcaster. F1, FORMULA ONE, FORMULA 1, FIA FORMULA ONE WORLD CHAMPIONSHIP, GRAND PRIX and related marks are trade marks of Formula One Licensing B.V. All other names and trade marks belong to their owners and are used only to say which event is meant.
+Staccata is an independent app. It is not affiliated with, endorsed by or sponsored by Formula 1, the FIA, INDYCAR, IMSA, the FIA World Endurance Championship, the ACO, SRO Motorsports Group, NASCAR, or any team, driver, circuit or broadcaster. F1, FORMULA ONE, FORMULA 1, FIA FORMULA ONE WORLD CHAMPIONSHIP, GRAND PRIX and related marks are trade marks of Formula One Licensing B.V. All other names and trade marks belong to their owners and are used only to say which event is meant.
 
 Track pictures are original artwork made for Staccata. They are simplified for looks, are not to scale, and are not for navigation. Their outlines come from these sources.
 
@@ -218,3 +218,10 @@ https://github.com/GameDev-Toolkit/global-motorsport-circuits-json
       of your accepting any such warranty or additional liability.
 
    END OF TERMS AND CONDITIONS
+
+
+NASCAR TRACKS
+Chicagoland, Michigan, Pocono, Sonoma, Atlanta, Iowa, Richmond, New Hampshire, Gateway and Kansas are drawn from
+"global-motorsport-circuits-json", licensed under the Apache License 2.0. The outlines were simplified, smoothed and redrawn.
+Daytona, Indianapolis (oval), Darlington, Bristol, North Wilkesboro and San Diego were drawn by Staccata from published
+dimensions and maps.

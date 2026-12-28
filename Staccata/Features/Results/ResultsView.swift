@@ -316,7 +316,7 @@ private extension Series {
         switch self {
         case .f1: 25
         case .indycar: 50
-        case .wec, .imsa, .gtwc: nil
+        case .wec, .imsa, .nascar, .gtwc: nil
         }
     }
 }

@@ -21,6 +21,7 @@ nonisolated extension Series {
         case "blue", "wec", "interlagos": .wec
         case "green", "imsa", "glen", "31": .imsa
         case "purple", "indycar", "indy", "2": .indycar
+        case "sky", "nascar": .nascar
         case "gold", "gtwc", "spa": .gtwc
         default: .f1
         }
@@ -155,8 +156,8 @@ struct SeriesHelmet: View {
 
     var body: some View {
         ZStack {
-            SeriesPicture(name: "helmet-body-\(series.helmet.body.rawValue)", series: series) { $0.resizable().scaledToFit() }
-            Image("helmet-stripe-\(series.helmet.stripe.rawValue)").resizable().scaledToFit()
+            SeriesPicture(name: "helmet-body-\(series.helmetBody)", series: series) { $0.resizable().scaledToFit() }
+            Image("helmet-stripe-white").resizable().scaledToFit()
         }
         .accessibilityHidden(true)
     }

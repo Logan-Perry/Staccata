@@ -14,7 +14,8 @@ struct NewsView: View {
 
     /// The followed series. One alone needs no row to choose from.
     private var filters: [NewsFilter] {
-        let followed = (app.library.news?.filters ?? []).filter { app.settings.follows($0.series) }
+        let all = app.library.news?.filters ?? []
+        let followed = Series.allCases.filter(app.settings.follows).compactMap { series in all.first { $0.series == series } }
         return followed.count > 1 ? followed : []
     }
 

@@ -63,7 +63,7 @@ struct RaceWeekTests {
         let weeks = RaceWeek.all(app.weekends).filter { $0.end > app.now }
         let first = try #require(weeks.first)
         #expect(weeks.prefix(3).map { $0.title(now: app.now) } == ["This weekend", "Next Sunday", "July 12"])
-        #expect(first.races.count == 3)
+        #expect(first.races.count == 4)
         #expect(first.detail(now: app.now) == "2 at once until 10:30")
     }
 

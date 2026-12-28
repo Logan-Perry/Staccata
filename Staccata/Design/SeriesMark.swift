@@ -36,6 +36,9 @@ private struct SeriesMarkShape: Shape {
         case .indycar:
             path.addLines([CGPoint(x: 5, y: 0.6), CGPoint(x: 9.8, y: 9.4), CGPoint(x: 0.2, y: 9.4)])
             path.closeSubpath()
+        case .nascar:
+            // An oval, like most of its tracks.
+            path.addRoundedRect(in: CGRect(x: 0.2, y: 2.3, width: 9.6, height: 5.4), cornerSize: CGSize(width: 2.7, height: 2.7), style: .circular)
         case .gtwc:
             path = Path(ellipseIn: CGRect(x: 1.5, y: 1.5, width: 7, height: 7)).strokedPath(StrokeStyle(lineWidth: 2.6))
         }

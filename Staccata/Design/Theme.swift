@@ -34,16 +34,16 @@ extension Series {
     /// Text and marks on top of the series color.
     var onColor: SeriesStyle { SeriesStyle(series: self, role: .onFill) }
 
-    /// The big helmet of a series has a white stripe.
-    var helmet: HelmetPaint {
-        let body: HelmetColor = switch self {
-        case .f1: .red
-        case .wec: .blue
-        case .imsa: .green
-        case .indycar: .purple
-        case .gtwc: .gold
+    /// The picture of its big helmet, which always has a white stripe. Sky is not a color to paint your own with.
+    var helmetBody: String {
+        switch self {
+        case .f1: "red"
+        case .wec: "blue"
+        case .imsa: "green"
+        case .indycar: "purple"
+        case .nascar: "sky"
+        case .gtwc: "gold"
         }
-        return HelmetPaint(body: body, stripe: .white)
     }
 }
 
@@ -77,12 +77,15 @@ nonisolated struct SeriesStyle: ShapeStyle {
         case (.fill, .wec), (.bar, .wec): Color("SeriesWEC")
         case (.fill, .imsa), (.bar, .imsa): Color("SeriesIMSA")
         case (.fill, .indycar), (.bar, .indycar): Color("SeriesIndyCar")
+        case (.fill, .nascar), (.bar, .nascar): Color("SeriesNASCAR")
         case (.fill, .gtwc), (.bar, .gtwc): Color("SeriesGTWC")
         case (.mark, .f1), (.island, .f1): Color("BrandAccent")
         case (.mark, .wec), (.island, .wec): Color("TicksWEC")
         case (.mark, .imsa), (.island, .imsa): Color("TicksIMSA")
         case (.mark, .indycar), (.island, .indycar): Color("TicksIndyCar")
+        case (.mark, .nascar), (.island, .nascar): Color("TicksNASCAR")
         case (.mark, .gtwc), (.island, .gtwc): Color("TicksGTWC")
+        case (.onFill, .nascar): Color("OnSky")
         case (.onFill, .gtwc): Color("OnGold")
         case (.onFill, _): .white
         }

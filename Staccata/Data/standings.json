@@ -96,6 +96,54 @@
      "points": 248
     }
    ]
+  },
+  {
+   "series": "NASCAR",
+   "after": "After San Diego",
+   "rows": [
+    {
+     "position": 1,
+     "name": "Reddick",
+     "team": "23XI Racing",
+     "points": 716
+    },
+    {
+     "position": 2,
+     "name": "Hamlin",
+     "team": "Joe Gibbs Racing",
+     "points": 708
+    },
+    {
+     "position": 3,
+     "name": "Blaney",
+     "team": "Team Penske",
+     "points": 583
+    },
+    {
+     "position": 4,
+     "name": "Larson",
+     "team": "Hendrick Motorsports",
+     "points": 536
+    },
+    {
+     "position": 5,
+     "name": "T. Gibbs",
+     "team": "Joe Gibbs Racing",
+     "points": 535
+    },
+    {
+     "position": 6,
+     "name": "Elliott",
+     "team": "Hendrick Motorsports",
+     "points": 534
+    },
+    {
+     "position": 7,
+     "name": "Buescher",
+     "team": "RFK Racing",
+     "points": 500
+    }
+   ]
   }
  ]
 }

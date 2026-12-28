@@ -95,6 +95,7 @@ nonisolated enum SeriesDisplayNames {
         "WEC": "WEC",
         "IMSA": "IMSA",
         "INDYCAR": "IndyCar",
+        "NASCAR": "NASCAR",
         "GTWC": "GT World Challenge"
     ]
 
