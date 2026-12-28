@@ -14,49 +14,46 @@ struct RaceCard: View {
 
     var body: some View {
         let key = weekend.trackKey(in: "today")
-        // Counts down to the start while the page is open.
-        TimelineView(.everyMinute) { _ in
-            let race = app.todayRace(weekend)
-            Button {
-                app.open(weekend, from: key)
-            } label: {
-                VStack(alignment: .leading, spacing: 0) {
-                    Chip(text: race.chip, isLive: race.live != nil)
-                    PanelTitleView(title: race.title, size: 40, valueFont: .title2.bold())
-                        .padding(.top, 5)
-                    GeometryReader { proxy in
-                        HeroTrack(
-                            circuit: weekend.circuitImage, series: weekend.series,
-                            height: 260, maxWidth: proxy.size.width, weekend: weekend, big: 22, small: 9, trackKey: key
-                        )
-                        .frame(maxWidth: .infinity, maxHeight: .infinity)
-                    }
-                    .frame(height: 316)
-                    ForEach(Array(race.rows.enumerated()), id: \.offset) { index, row in
-                        ListRow(
-                            name: row.name, value: row.value, showsLine: index > 0,
-                            isHidden: race.hidesOrder && row.position != nil, spoken: row.spoken
-                        ) {
-                            if let position = row.position {
-                                PositionBall(position: position)
-                            } else {
-                                RowSymbol(name: row.symbol)
-                            }
+        let race = app.todayRace(weekend)
+        Button {
+            app.open(weekend, from: key)
+        } label: {
+            VStack(alignment: .leading, spacing: 0) {
+                Chip(text: race.chip, isLive: race.live != nil)
+                PanelTitleView(title: race.title, size: 40, valueFont: .title2.bold())
+                    .padding(.top, 5)
+                GeometryReader { proxy in
+                    HeroTrack(
+                        circuit: weekend.circuitImage, series: weekend.series,
+                        height: 260, maxWidth: proxy.size.width, weekend: weekend, big: 22, small: 9, trackKey: key
+                    )
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+                }
+                .frame(height: 316)
+                ForEach(Array(race.rows.enumerated()), id: \.offset) { index, row in
+                    ListRow(
+                        name: row.name, value: row.value, showsLine: index > 0,
+                        isHidden: race.hidesOrder && row.position != nil, spoken: row.spoken
+                    ) {
+                        if let position = row.position {
+                            PositionBall(position: position)
+                        } else {
+                            RowSymbol(name: row.symbol)
                         }
                     }
                 }
-                .padding(.horizontal, 20)
-                .padding(.top, 20)
-                .padding(.bottom, 8)
-                .frame(maxWidth: .infinity, minHeight: 588, alignment: .top)
-                .cardBackground(radius: 34)
             }
-            .buttonStyle(.pressable)
-            .accessibilityElement(children: .ignore)
-            .accessibilityAddTraits(.isButton)
-            .accessibilityLabel(spokenText(race))
-            .accessibilityHint(race.hint)
+            .padding(.horizontal, 20)
+            .padding(.top, 20)
+            .padding(.bottom, 8)
+            .frame(maxWidth: .infinity, minHeight: 588, alignment: .top)
+            .cardBackground(radius: 34)
         }
+        .buttonStyle(.pressable)
+        .accessibilityElement(children: .ignore)
+        .accessibilityAddTraits(.isButton)
+        .accessibilityLabel(spokenText(race))
+        .accessibilityHint(race.hint)
     }
 
     private func spokenText(_ race: TodayRace) -> String {

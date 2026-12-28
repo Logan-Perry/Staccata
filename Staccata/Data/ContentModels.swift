@@ -142,6 +142,14 @@ nonisolated struct LiveUpdate: Decodable, Hashable, Identifiable, Sendable {
     var id: String { when + title }
 }
 
+/// The first and the last lap of something.
+nonisolated struct LapSpan: Decodable, Sendable {
+    let from: Int
+    let to: Int
+
+    var laps: ClosedRange<Int> { from...max(from, to) }
+}
+
 nonisolated struct LiveRace: Decodable, Identifiable, Sendable {
     enum Mode: String, Decodable, Sendable {
         case laps
@@ -157,6 +165,7 @@ nonisolated struct LiveRace: Decodable, Identifiable, Sendable {
     let finishLabel: String?
     let lapSeconds: Double
     let leaderFraction: Double
+    let safetyCar: LapSpan?
     let cars: [LiveCar]
     let updates: [LiveUpdate]
 

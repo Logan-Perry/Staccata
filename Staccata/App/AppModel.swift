@@ -10,7 +10,7 @@ import Observation
 @Observable
 final class AppModel {
     let library: RaceLibrary
-    let live = LiveStore()
+    let live: LiveStore
     let shell = AppShell()
     let plan = Plan()
     let settings: AppSettings
@@ -18,7 +18,8 @@ final class AppModel {
     let reminders: Reminders
     let recentSearches: RecentSearches
 
-    init(dependencies: AppDependencies = .live, defaults: UserDefaults = .standard) {
+    init(dependencies: AppDependencies = .live, defaults: UserDefaults = AppGroup.appDefaults) {
+        live = LiveStore(clock: dependencies.dateProvider)
         library = RaceLibrary(dependencies: dependencies)
         settings = AppSettings(defaults: defaults)
         privacy = ResultsPrivacy(defaults: defaults)
@@ -26,7 +27,8 @@ final class AppModel {
         recentSearches = RecentSearches(defaults: defaults)
     }
 
-    var now: Date { library.now }
+    /// Moves along with the live races, so everything on screen agrees.
+    var now: Date { live.moment.now }
 
     func load() async {
         await library.load()

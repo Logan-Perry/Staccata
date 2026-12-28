@@ -7,16 +7,17 @@ import Foundation
 import Observation
 
 /// The state of one live race at this moment.
-struct LiveSnapshot: Identifiable {
+nonisolated struct LiveSnapshot: Identifiable {
     let race: LiveRace
     let lap: Int
+    /// 0 in a race that is counted in laps.
+    let minutesLeft: Int
     /// Sorted by position.
     let cars: [LiveCar]
 
     var id: String { race.weekendId }
     var isLaps: Bool { race.mode == .laps }
     var totalLaps: Int { race.totalLaps ?? 0 }
-    var minutesLeft: Int { race.minutesLeft ?? 0 }
     var leader: LiveCar? { cars.first }
 
     /// "Lap 32 of 71" or "49 min left".
@@ -50,51 +51,87 @@ struct LiveSnapshot: Identifiable {
     }
 }
 
-/// The one source of live timing, so every screen shows the same lap and leader.
-@Observable
-final class LiveStore {
-    private var races: [LiveRace] = []
-    private var laps: [String: Int] = [:]
-    /// When the cars started moving. Only used for their position on the map.
-    let carStart = Date.now
+nonisolated extension LiveRace {
+    /// How long the cars take to spread out again after the safety car.
+    private static let lapsToSpreadOut = 4
+    /// Between two cars behind the safety car.
+    private static let safetyCarGap = 0.55
 
-    static let secondsPerLap = 12
-
-    func begin(_ races: [LiveRace]) {
-        self.races = races
-        laps = Dictionary(races.map { ($0.weekendId, $0.lap ?? 0) }, uniquingKeysWith: { first, _ in first })
+    /// The race at a moment of the sample. The only place where gaps are worked out.
+    func snapshot(at moment: SampleLoop.Moment) -> LiveSnapshot {
+        let isLaps = mode == .laps
+        let lap = isLaps ? (self.lap ?? 0) + moment.lapsDone : 0
+        // In a timed race a lap takes longer than in the one that sets the pace.
+        let lapsPassed = isLaps ? Double(moment.lapsDone) : moment.elapsed / lapSeconds
+        let minutes = Double(minutesLeft ?? 0) - moment.elapsed / 60
+        return LiveSnapshot(
+            race: self, lap: lap, minutesLeft: isLaps ? 0 : max(0, Int(minutes.rounded(.up))),
+            cars: isLaps ? bunched(order(after: lapsPassed), lap: lap) : order(after: lapsPassed)
+        )
     }
 
-    func snapshot(_ weekendID: String) -> LiveSnapshot? {
-        guard let race = races.first(where: { $0.weekendId == weekendID }) else { return nil }
-        let lap = laps[weekendID] ?? 0
-        let lapsSinceStart = Double(lap - (race.lap ?? lap))
-        let cars = race.cars
+    /// The cars with their gaps, sorted by position.
+    private func order(after laps: Double) -> [LiveCar] {
+        cars
             .map { car in
                 var car = car
-                car.gap = max(0, car.gap + car.gapChangePerLap * lapsSinceStart)
+                // Without the tiny errors of decimals, so 3.85 shows as 3.9.
+                car.gap = max(0, ((car.gap + car.gapChangePerLap * laps) * 1000).rounded() / 1000)
                 return car
             }
             .enumerated()
             .sorted { ($0.element.gap, $0.offset) < ($1.element.gap, $1.offset) }
             .map(\.element)
-        return LiveSnapshot(race: race, lap: lap, cars: cars)
     }
 
-    /// Adds a lap every 12 seconds until the task is cancelled.
-    func run() async {
-        while !Task.isCancelled {
-            do { try await Task.sleep(for: .seconds(Self.secondsPerLap)) } catch { return }
-            advance()
+    /// Behind the safety car everyone drives right behind the next one. After it the normal gaps come back
+    /// in equal steps.
+    private func bunched(_ cars: [LiveCar], lap: Int) -> [LiveCar] {
+        guard let span = safetyCar?.laps, lap >= span.lowerBound else { return cars }
+        let share = min(1, Double(max(0, lap - span.upperBound)) / Double(Self.lapsToSpreadOut))
+        guard share < 1 else { return cars }
+        return cars.enumerated().map { index, car in
+            var car = car
+            let close = Self.safetyCarGap * Double(index)
+            car.gap = close + (car.gap - close) * share
+            return car
         }
     }
+}
 
-    /// One more lap. After the last lap the race goes back to where the sample starts.
-    func advance() {
-        for race in races where race.mode == .laps {
-            let start = race.lap ?? 0
-            let lap = laps[race.weekendId] ?? start
-            laps[race.weekendId] = lap >= (race.totalLaps ?? lap) ? start : lap + 1
+/// The one source of live timing, so every screen shows the same lap, leader and time.
+@Observable
+final class LiveStore {
+    private let clock: any DateProviding
+    private var races: [LiveRace] = []
+    /// Where the sample is now. It does not count by itself, so it is right again as soon as it is asked for.
+    private(set) var moment: SampleLoop.Moment
+    /// When the cars started moving. Only used for their position on the map.
+    let carStart = Date.now
+
+    init(clock: any DateProviding) {
+        self.clock = clock
+        moment = clock.moment(at: .now)
+    }
+
+    func begin(_ races: [LiveRace]) { self.races = races }
+
+    func snapshot(_ weekendID: String) -> LiveSnapshot? {
+        races.first { $0.weekendId == weekendID }?.snapshot(at: moment)
+    }
+
+    func refresh() {
+        let current = clock.moment(at: .now)
+        if current != moment { moment = current }
+    }
+
+    /// Follows the clock until the task is cancelled, and wakes up only when something changes.
+    func run() async {
+        while !Task.isCancelled {
+            refresh()
+            guard let next = clock.nextChange(after: .now) else { return }
+            // A little late, so the change has happened for sure.
+            do { try await Task.sleep(for: .seconds(max(0, next.timeIntervalSinceNow) + 0.02)) } catch { return }
         }
     }
 }

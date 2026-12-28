@@ -8,6 +8,7 @@
    "mode": "laps",
    "lap": 32,
    "totalLaps": 71,
+   "safetyCar": { "from": 40, "to": 43 },
    "lapSeconds": 68.5,
    "leaderFraction": 0.78,
    "threeLetterLeader": "RUS",

@@ -16,9 +16,9 @@ nonisolated struct AppDependencies: Sendable {
     var searchRepository: any SearchRepository
 
     /// The one place that chooses the implementations the app runs with.
-    /// Swap `FixedDateProvider()` for `SystemDateProvider()` to use the real date.
+    /// Swap `SampleDateProvider()` for `SystemDateProvider()` to use the real date.
     static let live = AppDependencies(
-        dateProvider: FixedDateProvider(),
+        dateProvider: SampleDateProvider(),
         raceRepository: BundledJSONRaceRepository(),
         weekendRepository: BundledJSONWeekendRepository(),
         liveRaceRepository: BundledJSONLiveRaceRepository(),

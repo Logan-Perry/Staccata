@@ -29,8 +29,7 @@ struct RaceView: View {
     }
 
     var body: some View {
-        // Counts down to the start while the page is open.
-        TimelineView(.everyMinute) { _ in page }
+        page
             .sensoryFeedback(.success, trigger: hasReminder) { _, isSet in isSet }
             .sensoryFeedback(.success, trigger: isInCalendar) { _, isAdded in isAdded }
             .alert("Notifications Are Off", isPresented: $isRefused) {

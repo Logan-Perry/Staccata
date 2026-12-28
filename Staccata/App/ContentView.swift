@@ -50,8 +50,12 @@ struct ContentView: View {
             if app.library.phase != .loaded { await app.load() }
             warmUpRacePage()
         }
-        .task(id: scenePhase) {
-            if scenePhase == .active { await app.live.run() }
+        .task(id: scenePhase == .background) {
+            if scenePhase != .background { await app.live.run() }
+        }
+        .onChange(of: scenePhase) {
+            // A widget can have changed it.
+            if scenePhase == .active { app.privacy.reload() }
         }
     }
 }

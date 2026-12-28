@@ -32,8 +32,6 @@ final class RaceLibrary {
         self.dependencies = dependencies
     }
 
-    var now: Date { dependencies.dateProvider.now }
-
     func load() async {
         phase = .loading
         do {

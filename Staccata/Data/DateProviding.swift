@@ -8,6 +8,19 @@ import Foundation
 /// Supplies "now" so screens never call `Date()` directly and can run against a fixed date.
 nonisolated protocol DateProviding: Sendable {
     var now: Date { get }
+    /// Where the sample races are at a real moment.
+    func moment(at date: Date) -> SampleLoop.Moment
+    /// The real moment at which `moment(at:)` changes next. `nil` when it never does.
+    func nextChange(after date: Date) -> Date?
+}
+
+extension DateProviding {
+    /// Without a loop the sample stays where it begins.
+    nonisolated func moment(at date: Date) -> SampleLoop.Moment {
+        SampleLoop.Moment(phase: .racing, lap: 0, lapsDone: 0, now: now, isSafetyCar: false)
+    }
+
+    nonisolated func nextChange(after date: Date) -> Date? { nil }
 }
 
 /// Pins "now" to a fixed moment. Defaults to Sunday, June 28, 2026 at 9:41 AM Eastern.
@@ -35,6 +48,8 @@ nonisolated struct FixedDateProvider: DateProviding {
 /// The real device clock.
 nonisolated struct SystemDateProvider: DateProviding {
     var now: Date { Date() }
+
+    func nextChange(after date: Date) -> Date? { RaceTime.calendar.dateInterval(of: .minute, for: date)?.end }
 }
 
 extension TimeZone {

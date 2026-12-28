@@ -138,6 +138,15 @@ final class ResultsPrivacy {
         revealed = Set(defaults.stringArray(forKey: Self.revealedKey) ?? [])
     }
 
+    /// Reads what was saved outside the app.
+    func reload() {
+        let choice = defaults.object(forKey: Self.key) as? Bool
+        let saved = Set(defaults.stringArray(forKey: Self.revealedKey) ?? [])
+        if let choice, choice != isHiding { isHiding = choice }
+        if hasChosen != (choice != nil) { hasChosen = choice != nil }
+        if revealed != saved { revealed = saved }
+    }
+
     func hides(_ id: String) -> Bool { isHiding && !revealed.contains(id) }
 
     /// Whether the order of races that are on now is hidden.

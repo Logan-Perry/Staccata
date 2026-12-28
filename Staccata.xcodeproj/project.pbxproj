@@ -25,6 +25,7 @@
 		87336AD22FB14269005702EC /* Staccata.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Staccata.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		87A98A1F30DD627300F2C980 /* StaccataTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = StaccataTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		87D51A0330F0000100D06469 /* StaccataDesign.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = StaccataDesign.xcassets; sourceTree = "<group>"; };
+		87D8566030E1F438008F1B56 /* Staccata.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Staccata.entitlements; sourceTree = "<group>"; };
 		87EC669F307EE11200876B76 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -95,6 +96,7 @@
 		87EC66A2307EE11200876B76 /* Staccata */ = {
 			isa = PBXGroup;
 			children = (
+				87D8566030E1F438008F1B56 /* Staccata.entitlements */,
 				87EC669F307EE11200876B76 /* Assets.xcassets */,
 				87979CEE3086DD9E00D06469 /* App */,
 				8798F6AD30CB7AFF0052230D /* Data */,
@@ -366,6 +368,7 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = Staccata/Staccata.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = BUKM2QMN39;
@@ -383,6 +386,7 @@
 				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = Staccata.StaccataMotorsport;
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				REGISTER_APP_GROUPS = YES;
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
 				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
@@ -398,6 +402,7 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = Staccata/Staccata.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = BUKM2QMN39;
@@ -415,6 +420,7 @@
 				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = Staccata.StaccataMotorsport;
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				REGISTER_APP_GROUPS = YES;
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
 				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;

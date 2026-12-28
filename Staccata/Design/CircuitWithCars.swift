@@ -32,8 +32,11 @@ struct CircuitWithCars: View {
     /// Gaps shown before the last change, so cars ease to their new place and never jump.
     @State private var previousGaps: [String: Double] = [:]
     @State private var changedAt = Date.distantPast
+    @State private var easeSeconds = Self.shortestEase
 
-    private static let easeSeconds = 1.5
+    private static let shortestEase = 1.5
+    /// Just under a lap of the sample, so one change is over before the next.
+    private static let longestEase = 11.0
 
     private var isPaused: Bool { reduceMotion || !isOnScreen || scenePhase == .background }
 
@@ -46,9 +49,13 @@ struct CircuitWithCars: View {
                     }
                 }
             }
-            .onChange(of: cars) { old, _ in
+            .onChange(of: cars) { old, new in
                 let now = Date.now
-                previousGaps = Dictionary(uniqueKeysWithValues: old.map { ($0.name, gap(of: $0, at: now)) })
+                let shown = Dictionary(uniqueKeysWithValues: old.map { ($0.name, gap(of: $0, at: now)) })
+                let change = new.map { abs($0.gap - (shown[$0.name] ?? $0.gap)) }.max() ?? 0
+                previousGaps = shown
+                // The safety car changes gaps by a lot. Cars take longer for that, or they would drive backwards.
+                easeSeconds = min(Self.longestEase, max(Self.shortestEase, change * 1.5))
                 changedAt = now
             }
             .onScrollVisibilityChange(threshold: 0.01) { isOnScreen = $0 }
@@ -60,7 +67,7 @@ struct CircuitWithCars: View {
 
     private func gap(of car: LiveCar, at date: Date) -> Double {
         guard !reduceMotion, let previous = previousGaps[car.name] else { return car.gap }
-        let progress = min(1, max(0, date.timeIntervalSince(changedAt) / Self.easeSeconds))
+        let progress = min(1, max(0, date.timeIntervalSince(changedAt) / easeSeconds))
         let eased = progress * progress * (3 - 2 * progress)
         return previous + (car.gap - previous) * eased
     }
