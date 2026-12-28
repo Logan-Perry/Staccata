@@ -46,20 +46,6 @@ struct SmallHelmet: View {
     }
 }
 
-extension Series {
-    /// The big helmet of a series has a white stripe.
-    var helmet: HelmetPaint {
-        let body: HelmetColor = switch self {
-        case .f1: .red
-        case .wec: .blue
-        case .imsa: .green
-        case .indycar: .purple
-        case .gtwc: .gold
-        }
-        return HelmetPaint(body: body, stripe: .white)
-    }
-}
-
 extension HelmetColor {
     /// The color of its dot.
     var color: Color {

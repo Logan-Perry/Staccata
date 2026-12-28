@@ -9,6 +9,9 @@
 /* Begin PBXBuildFile section */
 		87D51A0430F0000100D06469 /* StaccataDesign.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 87D51A0330F0000100D06469 /* StaccataDesign.xcassets */; };
 		87EC66A3307EE11200876B76 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 87EC669F307EE11200876B76 /* Assets.xcassets */; };
+		87F2000030F2000700D06469 /* StaccataWidgets.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 87F2000030F2000100D06469 /* StaccataWidgets.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		87F2000030F2001500D06469 /* Colors.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 87F2000030F2001400D06469 /* Colors.xcassets */; };
+		87F2000030F2001600D06469 /* Colors.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 87F2000030F2001400D06469 /* Colors.xcassets */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -19,7 +22,28 @@
 			remoteGlobalIDString = 87336AD12FB14269005702EC;
 			remoteInfo = Staccata;
 		};
+		87F2000030F2000800D06469 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 87336ACA2FB14269005702EC /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 87F2000030F2000200D06469;
+			remoteInfo = StaccataWidgets;
+		};
 /* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		87F2000030F2000600D06469 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				87F2000030F2000700D06469 /* StaccataWidgets.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
 		87336AD22FB14269005702EC /* Staccata.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Staccata.app; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -27,16 +51,73 @@
 		87D51A0330F0000100D06469 /* StaccataDesign.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = StaccataDesign.xcassets; sourceTree = "<group>"; };
 		87D8566030E1F438008F1B56 /* Staccata.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Staccata.entitlements; sourceTree = "<group>"; };
 		87EC669F307EE11200876B76 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		87F2000030F2000100D06469 /* StaccataWidgets.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = StaccataWidgets.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		87F2000030F2001400D06469 /* Colors.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Colors.xcassets; sourceTree = "<group>"; };
 /* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		87F2000030F2000E00D06469 /* Exceptions for "StaccataWidgets" folder in "StaccataWidgets" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = 87F2000030F2000200D06469 /* StaccataWidgets */;
+		};
+		87F2000030F2001E00D06469 /* Exceptions for "App" folder in "StaccataWidgets" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				UserState.swift,
+			);
+			target = 87F2000030F2000200D06469 /* StaccataWidgets */;
+		};
+		87F2000030F2001F00D06469 /* Exceptions for "Data" folder in "StaccataWidgets" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				AppGroup.swift,
+				ContentModels.swift,
+				DateProviding.swift,
+				live.json,
+				LiveStore.swift,
+				RaceActivity.swift,
+				RaceModels.swift,
+				RaceRepository.swift,
+				RaceTime.swift,
+				SampleLoop.swift,
+				Series.swift,
+			);
+			target = 87F2000030F2000200D06469 /* StaccataWidgets */;
+		};
+		87F2000030F2002000D06469 /* Exceptions for "Design" folder in "StaccataWidgets" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				PositionBall.swift,
+				Theme.swift,
+			);
+			target = 87F2000030F2000200D06469 /* StaccataWidgets */;
+		};
+		87F2000030F2002100D06469 /* Exceptions for "Features" folder in "StaccataWidgets" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Live/ShowOrderIntent.swift,
+			);
+			target = 87F2000030F2000200D06469 /* StaccataWidgets */;
+		};
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		87979CEE3086DD9E00D06469 /* App */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				87F2000030F2001E00D06469 /* Exceptions for "App" folder in "StaccataWidgets" target */,
+			);
 			path = App;
 			sourceTree = "<group>";
 		};
 		8798F6AD30CB7AFF0052230D /* Data */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				87F2000030F2001F00D06469 /* Exceptions for "Data" folder in "StaccataWidgets" target */,
+			);
 			path = Data;
 			sourceTree = "<group>";
 		};
@@ -47,12 +128,26 @@
 		};
 		87D51A0130F0000100D06469 /* Design */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				87F2000030F2002000D06469 /* Exceptions for "Design" folder in "StaccataWidgets" target */,
+			);
 			path = Design;
 			sourceTree = "<group>";
 		};
 		87D51A0230F0000100D06469 /* Features */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				87F2000030F2002100D06469 /* Exceptions for "Features" folder in "StaccataWidgets" target */,
+			);
 			path = Features;
+			sourceTree = "<group>";
+		};
+		87F2000030F2000D00D06469 /* StaccataWidgets */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				87F2000030F2000E00D06469 /* Exceptions for "StaccataWidgets" folder in "StaccataWidgets" target */,
+			);
+			path = StaccataWidgets;
 			sourceTree = "<group>";
 		};
 /* End PBXFileSystemSynchronizedRootGroup section */
@@ -72,6 +167,13 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		87F2000030F2000400D06469 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
@@ -80,6 +182,7 @@
 			children = (
 				87A98A2330DD627300F2C980 /* StaccataTests */,
 				87EC66A2307EE11200876B76 /* Staccata */,
+				87F2000030F2000D00D06469 /* StaccataWidgets */,
 				87336AD32FB14269005702EC /* Products */,
 			);
 			sourceTree = "<group>";
@@ -89,6 +192,7 @@
 			children = (
 				87336AD22FB14269005702EC /* Staccata.app */,
 				87A98A1F30DD627300F2C980 /* StaccataTests.xctest */,
+				87F2000030F2000100D06469 /* StaccataWidgets.appex */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -102,6 +206,7 @@
 				8798F6AD30CB7AFF0052230D /* Data */,
 				87D51A0130F0000100D06469 /* Design */,
 				87D51A0230F0000100D06469 /* Features */,
+				87F2000030F2001400D06469 /* Colors.xcassets */,
 				87D51A0330F0000100D06469 /* StaccataDesign.xcassets */,
 			);
 			path = Staccata;
@@ -117,10 +222,12 @@
 				87336ACE2FB14269005702EC /* Sources */,
 				87336ACF2FB14269005702EC /* Frameworks */,
 				87336AD02FB14269005702EC /* Resources */,
+				87F2000030F2000600D06469 /* Embed Foundation Extensions */,
 			);
 			buildRules = (
 			);
 			dependencies = (
+				87F2000030F2000900D06469 /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
 				87979CEE3086DD9E00D06469 /* App */,
@@ -158,6 +265,28 @@
 			productReference = 87A98A1F30DD627300F2C980 /* StaccataTests.xctest */;
 			productType = "com.apple.product-type.bundle.unit-test";
 		};
+		87F2000030F2000200D06469 /* StaccataWidgets */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 87F2000030F2000A00D06469 /* Build configuration list for PBXNativeTarget "StaccataWidgets" */;
+			buildPhases = (
+				87F2000030F2000300D06469 /* Sources */,
+				87F2000030F2000400D06469 /* Frameworks */,
+				87F2000030F2000500D06469 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				87F2000030F2000D00D06469 /* StaccataWidgets */,
+			);
+			name = StaccataWidgets;
+			packageProductDependencies = (
+			);
+			productName = StaccataWidgets;
+			productReference = 87F2000030F2000100D06469 /* StaccataWidgets.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -174,6 +303,9 @@
 					87A98A1E30DD627300F2C980 = {
 						CreatedOnToolsVersion = 27.3;
 						TestTargetID = 87336AD12FB14269005702EC;
+					};
+					87F2000030F2000200D06469 = {
+						CreatedOnToolsVersion = 27.3;
 					};
 				};
 			};
@@ -193,6 +325,7 @@
 			targets = (
 				87336AD12FB14269005702EC /* Staccata */,
 				87A98A1E30DD627300F2C980 /* StaccataTests */,
+				87F2000030F2000200D06469 /* StaccataWidgets */,
 			);
 		};
 /* End PBXProject section */
@@ -203,6 +336,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				87EC66A3307EE11200876B76 /* Assets.xcassets in Resources */,
+				87F2000030F2001500D06469 /* Colors.xcassets in Resources */,
 				87D51A0430F0000100D06469 /* StaccataDesign.xcassets in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -211,6 +345,14 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		87F2000030F2000500D06469 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				87F2000030F2001600D06469 /* Colors.xcassets in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -231,6 +373,13 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		87F2000030F2000300D06469 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
@@ -238,6 +387,11 @@
 			isa = PBXTargetDependency;
 			target = 87336AD12FB14269005702EC /* Staccata */;
 			targetProxy = 87A98A2530DD627300F2C980 /* PBXContainerItemProxy */;
+		};
+		87F2000030F2000900D06469 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 87F2000030F2000200D06469 /* StaccataWidgets */;
+			targetProxy = 87F2000030F2000800D06469 /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
@@ -374,6 +528,8 @@
 				DEVELOPMENT_TEAM = BUKM2QMN39;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "Config/Debug-Info.plist";
+				INFOPLIST_KEY_NSSupportsLiveActivities = YES;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -408,6 +564,7 @@
 				DEVELOPMENT_TEAM = BUKM2QMN39;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_NSSupportsLiveActivities = YES;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -479,6 +636,68 @@
 			};
 			name = Release;
 		};
+		87F2000030F2000B00D06469 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = StaccataWidgets/StaccataWidgets.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = BUKM2QMN39;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = StaccataWidgets/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = Staccata;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = Staccata.StaccataMotorsport.StaccataWidgets;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				REGISTER_APP_GROUPS = YES;
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) WIDGETS";
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		87F2000030F2000C00D06469 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = StaccataWidgets/StaccataWidgets.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = BUKM2QMN39;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = StaccataWidgets/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = Staccata;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = Staccata.StaccataMotorsport.StaccataWidgets;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				REGISTER_APP_GROUPS = YES;
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) WIDGETS";
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -505,6 +724,15 @@
 			buildConfigurations = (
 				87A98A2130DD627300F2C980 /* Debug */,
 				87A98A2230DD627300F2C980 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		87F2000030F2000A00D06469 /* Build configuration list for PBXNativeTarget "StaccataWidgets" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				87F2000030F2000B00D06469 /* Debug */,
+				87F2000030F2000C00D06469 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

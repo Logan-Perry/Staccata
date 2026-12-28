@@ -8,8 +8,13 @@ import SwiftUI
 /// A position as a white ball. It looks like the numbered cars on the live tracks, so drivers can be found there.
 struct PositionBall: View {
     let position: Int
-    @ScaledMetric(relativeTo: .subheadline) private var size = 28.0
+    @ScaledMetric private var size: CGFloat
     @Environment(\.colorScheme) private var colorScheme
+
+    init(position: Int, size: CGFloat = 28) {
+        self.position = position
+        _size = ScaledMetric(wrappedValue: size, relativeTo: .subheadline)
+    }
 
     var body: some View {
         Text("\(position)")

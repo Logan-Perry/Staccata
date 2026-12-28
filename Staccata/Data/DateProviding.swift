@@ -17,7 +17,7 @@ nonisolated protocol DateProviding: Sendable {
 extension DateProviding {
     /// Without a loop the sample stays where it begins.
     nonisolated func moment(at date: Date) -> SampleLoop.Moment {
-        SampleLoop.Moment(phase: .racing, lap: 0, lapsDone: 0, now: now, isSafetyCar: false)
+        SampleLoop.Moment(phase: .racing, lap: 0, lapsDone: 0, now: now, isSafetyCar: false, loop: 0)
     }
 
     nonisolated func nextChange(after date: Date) -> Date? { nil }

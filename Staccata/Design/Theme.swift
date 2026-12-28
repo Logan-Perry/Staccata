@@ -42,6 +42,18 @@ extension Series {
 
     /// Text and marks on top of the series color.
     var onColor: Color { self == .gtwc ? Color(.onGold) : .white }
+
+    /// The big helmet of a series has a white stripe.
+    var helmet: HelmetPaint {
+        let body: HelmetColor = switch self {
+        case .f1: .red
+        case .wec: .blue
+        case .imsa: .green
+        case .indycar: .purple
+        case .gtwc: .gold
+        }
+        return HelmetPaint(body: body, stripe: .white)
+    }
 }
 
 extension RoundedRectangle {

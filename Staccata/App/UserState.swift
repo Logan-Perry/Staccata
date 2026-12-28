@@ -50,7 +50,6 @@ final class AppSettings {
         didSet { defaults.set(followed.map(\.rawValue).sorted(), forKey: Key.followed) }
     }
     var raceStartAlerts: Bool { didSet { defaults.set(raceStartAlerts, forKey: Key.raceStarts) } }
-    var liveActivities: Bool { didSet { defaults.set(liveActivities, forKey: Key.liveActivities) } }
     var addToCalendar: Bool { didSet { defaults.set(addToCalendar, forKey: Key.addToCalendar) } }
 
     /// The parts of Today, in the order the person chose. The ones that were removed are left out.
@@ -71,7 +70,6 @@ final class AppSettings {
         static let homeSections = "settings.homeSections"
         static let followed = "settings.followedSeries"
         static let raceStarts = "settings.raceStartAlerts"
-        static let liveActivities = "settings.liveActivities"
         static let addToCalendar = "settings.addToCalendar"
     }
 
@@ -80,7 +78,6 @@ final class AppSettings {
         let saved = defaults.stringArray(forKey: Key.followed)?.compactMap(Series.init(rawValue:)) ?? []
         followed = saved.isEmpty ? Set(Series.allCases) : Set(saved)
         raceStartAlerts = defaults.object(forKey: Key.raceStarts) as? Bool ?? true
-        liveActivities = defaults.object(forKey: Key.liveActivities) as? Bool ?? true
         addToCalendar = defaults.object(forKey: Key.addToCalendar) as? Bool ?? false
         helmet = defaults.data(forKey: Key.helmet).flatMap { try? JSONDecoder().decode(HelmetPaint.self, from: $0) } ?? HelmetPaint()
         hasStarted = defaults.bool(forKey: Key.hasStarted)

@@ -41,6 +41,13 @@ nonisolated struct LiveSnapshot: Identifiable {
         return lap >= totalLaps ? "Final lap" : "\(totalLaps - lap) to go"
     }
 
+    /// How much of the race is over, from 0 to 1.
+    var done: Double {
+        let total = isLaps ? Double(totalLaps) : Double((race.durationHours ?? 0) * 60)
+        guard total > 0 else { return 0 }
+        return min(1, max(0, (isLaps ? Double(lap) : total - Double(minutesLeft)) / total))
+    }
+
     /// One tick per lap, or per 20 minutes in a time race.
     var tickCount: Int { isLaps ? totalLaps : (race.durationHours ?? 0) * 3 }
 
@@ -120,6 +127,9 @@ final class LiveStore {
         races.first { $0.weekendId == weekendID }?.snapshot(at: moment)
     }
 
+    /// When `moment` changes next. `nil` when it never does.
+    var nextChange: Date? { clock.nextChange(after: .now) }
+
     func refresh() {
         let current = clock.moment(at: .now)
         if current != moment { moment = current }
@@ -129,7 +139,7 @@ final class LiveStore {
     func run() async {
         while !Task.isCancelled {
             refresh()
-            guard let next = clock.nextChange(after: .now) else { return }
+            guard let next = nextChange else { return }
             // A little late, so the change has happened for sure.
             do { try await Task.sleep(for: .seconds(max(0, next.timeIntervalSinceNow) + 0.02)) } catch { return }
         }

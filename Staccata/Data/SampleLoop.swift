@@ -21,6 +21,8 @@ nonisolated struct SampleLoop: Sendable {
         /// The time in the sample.
         let now: Date
         let isSafetyCar: Bool
+        /// How many loops were finished before this one.
+        let loop: Int
 
         /// Seconds in the sample since it begins.
         var elapsed: Double { Double(lapsDone) * SampleLoop.sampleSecondsPerLap }
@@ -48,7 +50,8 @@ nonisolated struct SampleLoop: Sendable {
         return Moment(
             phase: phase, lap: laps.lowerBound + index, lapsDone: index,
             now: FixedDateProvider.defaultDate.addingTimeInterval(Double(index) * Self.sampleSecondsPerLap),
-            isSafetyCar: phase == .racing && safetyCar?.contains(laps.lowerBound + index) == true
+            isSafetyCar: phase == .racing && safetyCar?.contains(laps.lowerBound + index) == true,
+            loop: Int((loopStart.timeIntervalSince(start) / length).rounded())
         )
     }
 
@@ -78,7 +81,7 @@ nonisolated struct SampleLoop: Sendable {
 }
 
 nonisolated extension SampleLoop {
-    private static let startKey = "sample.loopStart"
+    static let startKey = "sample.loopStart"
     /// Used until a start is saved. Any fixed date does, as long as everyone uses the same one.
     private static let fallbackStart = Date(timeIntervalSinceReferenceDate: 0)
 

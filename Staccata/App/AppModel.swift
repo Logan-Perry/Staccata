@@ -9,6 +9,9 @@ import Observation
 /// The app's shared state, and the few rules that need more than one part of it.
 @Observable
 final class AppModel {
+    /// The app itself, which can also be started without a screen, by a button on the Lock Screen.
+    static let shared = AppModel()
+
     let library: RaceLibrary
     let live: LiveStore
     let shell = AppShell()
@@ -17,14 +20,26 @@ final class AppModel {
     let privacy: ResultsPrivacy
     let reminders: Reminders
     let recentSearches: RecentSearches
+    let activities: LiveActivities
 
-    init(dependencies: AppDependencies = .live, defaults: UserDefaults = AppGroup.appDefaults) {
+    /// The live races only move on while somebody can see them: in the app, or in the Live Activity.
+    var isInBackground = true { didSet { updateClock() } }
+    @ObservationIgnored private var clock: Task<Void, Never>?
+    /// A link that came in before the races were loaded.
+    @ObservationIgnored private var waitingLink: URL?
+
+    init(
+        dependencies: AppDependencies = .live, defaults: UserDefaults = AppGroup.appDefaults,
+        activitySender: any ActivitySender = LocalActivitySender()
+    ) {
         live = LiveStore(clock: dependencies.dateProvider)
         library = RaceLibrary(dependencies: dependencies)
         settings = AppSettings(defaults: defaults)
         privacy = ResultsPrivacy(defaults: defaults)
         reminders = Reminders(defaults: defaults)
         recentSearches = RecentSearches(defaults: defaults)
+        activities = LiveActivities(defaults: defaults, sender: activitySender)
+        activities.app = self
     }
 
     /// Moves along with the live races, so everything on screen agrees.
@@ -34,7 +49,31 @@ final class AppModel {
         await library.load()
         guard library.phase == .loaded else { return }
         live.begin(library.liveRaces)
+        activities.resume()
+        if let link = waitingLink {
+            waitingLink = nil
+            open(link)
+        }
         await syncRaceStarts()
+    }
+
+    // MARK: The clock
+
+    func updateClock() {
+        guard !isInBackground || activities.isOn else {
+            clock?.cancel()
+            clock = nil
+            return
+        }
+        if clock == nil { clock = Task { [live] in await live.run() } }
+    }
+
+    /// For when the loop has a new beginning.
+    func restartClock() {
+        clock?.cancel()
+        clock = nil
+        live.refresh()
+        updateClock()
     }
 
     func syncRaceStarts() async {
@@ -93,6 +132,16 @@ final class AppModel {
         if isLive(weekend) { return .liveRace(weekendID: weekend.id) }
         if let result = library.result(forWeekend: weekend.id), weekend.raceEnd <= now { return .result(id: result.id) }
         return .race(weekendID: weekend.id)
+    }
+
+    /// From the Live Activity.
+    func open(_ link: URL) {
+        guard library.phase == .loaded else {
+            waitingLink = link
+            return
+        }
+        guard let id = ActivityRace.id(from: link), let weekend = library.weekend(id) else { return }
+        if isLive(weekend) { shell.openLive(id) } else { open(weekend) }
     }
 
     func open(_ weekend: RaceWeekend, from track: String? = nil) { shell.push(route(for: weekend), from: track) }

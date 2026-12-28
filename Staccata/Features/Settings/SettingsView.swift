@@ -22,6 +22,7 @@ struct SettingsView: View {
 
     var body: some View {
         let count = app.settings.followed.count
+        @Bindable var activities = app.activities
         PanelPage(
             title: PanelTitle(title: app.settings.name, subtitle: count == 1 ? "Following 1 series" : "Following \(count) series"),
             half: 500
@@ -73,6 +74,14 @@ struct SettingsView: View {
         } message: {
             Text("Turn them on in Settings to hear about race starts.")
         }
+        .alert("Live Activities Are Off", isPresented: $activities.isRefused) {
+            Button("Settings") {
+                if let url = URL(string: UIApplication.openSettingsURLString) { openURL(url) }
+            }
+            Button("Cancel", role: .cancel) {}
+        } message: {
+            Text("Turn them on in Settings to follow a race on your Lock Screen.")
+        }
     }
 
     // MARK: Sections
@@ -93,7 +102,7 @@ struct SettingsView: View {
             isOn: Binding(get: { settings.raceStartAlerts }, set: setRaceStarts)
         )
         Hairline()
-        SwitchRow(title: "Live Activities", detail: "Lock Screen and Dynamic Island", isOn: $settings.liveActivities)
+        SwitchRow(title: "Live Activities", detail: "Lock Screen and Dynamic Island", isOn: Binding(get: { app.activities.isOn }, set: setLiveActivities))
         Hairline()
         SwitchRow(title: "Add races to Calendar", isOn: $settings.addToCalendar)
         Hairline()
@@ -155,6 +164,17 @@ struct SettingsView: View {
             // Switches between Pro and the free plan while testing.
             .onLongPressGesture { app.plan.isPro.toggle() }
             #endif
+    }
+
+    /// Live timing is part of Pro.
+    private func setLiveActivities(_ isOn: Bool) {
+        if !isOn {
+            app.activities.turnOff()
+        } else if app.plan.isPro {
+            app.activities.turnOn()
+        } else {
+            app.shell.push(.pro)
+        }
     }
 
     /// Turning alerts on needs permission. Without it the switch goes back off.

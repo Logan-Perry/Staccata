@@ -12,7 +12,7 @@ struct ContentView: View {
     @State private var app: AppModel
     @Environment(\.scenePhase) private var scenePhase
 
-    init(app: AppModel = AppModel()) {
+    init(app: AppModel) {
         _app = State(initialValue: app)
     }
 
@@ -50,12 +50,13 @@ struct ContentView: View {
             if app.library.phase != .loaded { await app.load() }
             warmUpRacePage()
         }
-        .task(id: scenePhase == .background) {
-            if scenePhase != .background { await app.live.run() }
-        }
-        .onChange(of: scenePhase) {
+        .onOpenURL { app.open($0) }
+        .onChange(of: scenePhase, initial: true) {
+            app.isInBackground = scenePhase == .background
+            guard scenePhase == .active else { return }
             // A widget can have changed it.
-            if scenePhase == .active { app.privacy.reload() }
+            app.privacy.reload()
+            if app.library.phase == .loaded { app.activities.resume() }
         }
     }
 }
