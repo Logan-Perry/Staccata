@@ -12,11 +12,6 @@ struct ContentView: View {
     @State private var app: AppModel
     @Environment(\.scenePhase) private var scenePhase
 
-    /// Keeps Search in its own circle beside the tab bar. The search role alone only does that before iOS 27.
-    private static var searchRole: TabRole {
-        if #available(iOS 27, *) { .prominent } else { .search }
-    }
-
     init(app: AppModel = AppModel()) {
         _app = State(initialValue: app)
     }
@@ -37,11 +32,13 @@ struct ContentView: View {
             Tab("News", systemImage: "newspaper.fill", value: AppTab.news) {
                 TabStack(tab: .news) { NewsView() }
             }
-            Tab("Search", systemImage: "magnifyingglass", value: AppTab.search, role: Self.searchRole) {
+            Tab("Search", systemImage: "magnifyingglass", value: AppTab.search, role: .search) {
                 TabStack(tab: .search) { SearchView() }
             }
         }
         .tint(Color(.ink))
+        // Choosing Search starts typing at once, and closing the field goes back to the tab before.
+        .tabViewSearchActivation(.searchTabSelection)
         // The tab bar only shrinks to make room for the live bar beside it.
         .tabBarMinimizeBehavior(app.showsLiveBar ? .onScrollDown : .never)
         .tabViewBottomAccessory(isEnabled: app.showsLiveBar) { LiveBar() }

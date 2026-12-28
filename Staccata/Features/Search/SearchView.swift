@@ -5,13 +5,16 @@
 
 import SwiftUI
 
-/// The Search tab. Results appear from the first letter.
+/// The Search tab. The system's search field comes up with the keyboard as soon as the tab is chosen, and
+/// closing it goes back to the tab before. Results appear from the first letter.
 struct SearchView: View {
     @State private var text = ""
-    @FocusState private var isFocused: Bool
+    @State private var isSearching = false
     @Environment(AppModel.self) private var app
 
     private var query: String { text.trimmingCharacters(in: .whitespaces) }
+
+    private var isAtRoot: Bool { app.shell.paths[.search, default: []].isEmpty }
 
     private var results: [SearchItem] { app.searchResults(for: query) }
 
@@ -33,10 +36,19 @@ struct SearchView: View {
         }
         .background(Color(.appBackground))
         .scrollDismissesKeyboard(.immediately)
-        .pageHeader("Search") { EmptyView() } pinned: {
-            SearchField(text: $text, prompt: app.library.search?.placeholder ?? "", isFocused: $isFocused)
+        .tabBarExpandsAtTop()
+        .pageHeader("Search") { EmptyView() }
+        .searchable(text: $text, isPresented: $isSearching, prompt: app.library.search?.placeholder ?? "")
+        .autocorrectionDisabled()
+        .onChange(of: app.shell.searchFocuses) { isSearching = true }
+        // A page without a tab bar ends the search. Back from it, the results need the words they belong to.
+        .task(id: isAtRoot) {
+            guard isAtRoot, !query.isEmpty else { return }
+            // The field can only come up once the page has closed and the tab bar is back.
+            try? await Task.sleep(for: .seconds(0.6))
+            guard !Task.isCancelled, app.shell.tab == .search else { return }
+            isSearching = true
         }
-        .onChange(of: app.shell.searchFocuses) { isFocused = true }
     }
 
     private func resultList(_ content: SearchFile) -> some View {
@@ -112,54 +124,6 @@ private extension RaceWeekend {
     /// By the name of the race, the track, the place or the series.
     func matches(_ query: String) -> Bool {
         [title, shortTitle, venueShort, place, series.label].contains { $0?.localizedStandardContains(query) == true }
-    }
-}
-
-// MARK: - Search field
-
-/// Looks and works like the system's field, which needs the navigation bar that the page header replaces.
-private struct SearchField: View {
-    @Binding var text: String
-    let prompt: String
-    @FocusState.Binding var isFocused: Bool
-
-    var body: some View {
-        HStack(spacing: 8) {
-            Image(systemName: "magnifyingglass")
-                .foregroundStyle(Color(.inkSecondary))
-                .accessibilityHidden(true)
-            TextField("Search", text: $text, prompt: Text(prompt).foregroundStyle(Color(.inkSecondary)))
-                .foregroundStyle(Color(.ink))
-                .focused($isFocused)
-                .submitLabel(.search)
-                .autocorrectionDisabled()
-                .accessibilityAddTraits(.isSearchField)
-            if !text.isEmpty {
-                Button {
-                    text = ""
-                    isFocused = true
-                } label: {
-                    Image(systemName: "xmark.circle.fill")
-                        .foregroundStyle(Color(.inkSecondary))
-                        .frame(width: 44, height: 44)
-                        .contentShape(Rectangle())
-                }
-                .buttonStyle(.plain)
-                .padding(.trailing, -14)
-                .accessibilityLabel("Clear text")
-            }
-        }
-        .font(.body)
-        .dynamicTypeSize(...DynamicTypeSize.accessibility1)
-        .padding(.horizontal, 14)
-        .frame(minHeight: 44)
-        .contentShape(Capsule())
-        // The whole field can be tapped, not just the line of text.
-        .onTapGesture { isFocused = true }
-        .glassEffect(.regular.interactive(), in: .capsule)
-        .padding(.horizontal, Theme.margin)
-        .padding(.top, 2)
-        .padding(.bottom, 8)
     }
 }
 
