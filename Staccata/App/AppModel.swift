@@ -12,7 +12,7 @@ final class AppModel {
     /// The app itself, which can also be started without a screen, by a button on the Lock Screen.
     #if DEBUG
     /// Replaced by a new one when a test starts over.
-    static var shared = AppModel()
+    static var shared = OnboardingTour.makeApp()
     #else
     static let shared = AppModel()
     #endif

@@ -37,7 +37,8 @@ final class Opening {
     @ObservationIgnored var bottom = CGFloat.infinity
 
     /// Today is built behind the plain color for up to this long, so it cannot make the pad stutter.
-    private static let patience = 0.4
+    /// Longer before the onboarding, which is built together with Today.
+    private var patience: Double { isFirst ? 1 : 0.4 }
     /// How long after the data a page without a card is taken as built.
     private static let grace = 0.2
 
@@ -87,7 +88,7 @@ final class Opening {
             loaded = loaded ?? .now
             return loaded.map { Date.now.timeIntervalSince($0) > Self.grace } ?? false
         }
-        while !isBuilt(), Date.now.timeIntervalSince(launched) < Self.patience { await Self.nextFrame() }
+        while !isBuilt(), Date.now.timeIntervalSince(launched) < patience { await Self.nextFrame() }
         // The layout is known a moment before it has been drawn.
         for _ in 0..<3 { await Self.nextFrame() }
         start = .now

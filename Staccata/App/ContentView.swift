@@ -46,6 +46,9 @@ struct ContentView: View {
                 app.privacy.reload()
                 if app.library.phase == .loaded, !opening.isPlaying { app.activities.resume() }
             }
+            #if DEBUG
+            .task { await OnboardingTour.play(onboarding, in: app) }
+            #endif
             .onChange(of: opening.welcomeStart) { opening.welcomeStart.map(onboarding.begin) }
             .onChange(of: app.shell.titleFocuses) {
                 Task {
