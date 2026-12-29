@@ -13,8 +13,8 @@ struct OpeningView: View {
     @Environment(\.self) private var environment
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
-    /// The red of the brake pad.
-    private static let red = Color(red: 214 / 255, green: 44 / 255, blue: 32 / 255)
+    /// The red of the brake pad on the app icon, #FF0033.
+    private static let red = Color(red: 1, green: 0, blue: 51 / 255)
 
     var body: some View {
         let colors = Colors(environment, red: Self.red)
