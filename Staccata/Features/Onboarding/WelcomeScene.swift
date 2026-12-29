@@ -86,8 +86,8 @@ struct DrawnTrack: View {
         Canvas { canvas, size in
             let line = Path { $0.addLines(path.trail(from: gone, to: drawn, in: size)) }
             canvas.stroke(line, with: .color(.black), style: StrokeStyle(lineWidth: size.width * 0.088, lineCap: .round, lineJoin: .round))
-            // The shadow is wider than the line, so the rest of the picture comes at the end.
-            let rest = min(Curve.clamp((drawn - 0.7) / 0.3), 1 - Curve.clamp(gone / 0.2))
+            // The shadow is wider than the line, so the rest of the picture comes at the very end.
+            let rest = min(Curve.clamp((drawn - 0.95) / 0.05), 1 - Curve.clamp(gone / 0.05))
             if rest > 0 { canvas.fill(Path(CGRect(origin: .zero, size: size)), with: .color(.black.opacity(rest))) }
         }
     }
