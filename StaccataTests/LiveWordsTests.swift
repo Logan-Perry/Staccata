@@ -63,3 +63,31 @@ struct LiveWordsTests {
         #expect(LiveWords.of(1, in: cars, lap: 30) == .notStopped)
     }
 }
+
+/// Who is where in a live race is part of Pro.
+@MainActor
+struct FreePlanTests {
+    @Test func givesNothingAway() async throws {
+        let app = AppModel.preview()
+        await app.load()
+        app.plan.isPro = false
+        for weekend in app.liveWeekends {
+            let race = app.todayRace(weekend), names = try #require(race.live).cars.map(\.name)
+            #expect(race.isLocked)
+            #expect(race.note == nil)
+            #expect(race.rows.allSatisfy { row in !names.contains { row.spoken.contains($0) } })
+        }
+        app.plan.isPro = true
+        let race = app.todayRace(try #require(app.liveWeekends.first))
+        #expect(!race.isLocked)
+        #expect(race.note != nil)
+    }
+
+    /// Everything about a race that has not started stays free.
+    @Test func onlyLocksLiveRaces() async {
+        let app = AppModel.preview()
+        await app.load()
+        app.plan.isPro = false
+        for weekend in app.weekends where !app.isLive(weekend) { #expect(!app.todayRace(weekend).isLocked) }
+    }
+}

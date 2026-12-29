@@ -40,19 +40,26 @@ struct RaceCard: View {
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
                 }
                 .frame(height: 316)
-                ForEach(Array(race.rows.enumerated()), id: \.offset) { index, row in
-                    ListRow(
-                        name: row.name, value: row.value, showsLine: index > 0,
-                        isHidden: race.hidesOrder && row.position != nil, spoken: row.spoken
-                    ) {
-                        if let position = row.position {
-                            PositionBall(position: position)
-                        } else {
-                            RowSymbol(name: row.symbol)
+                VStack(spacing: 0) {
+                    ForEach(Array(race.rows.enumerated()), id: \.offset) { index, row in
+                        ListRow(
+                            name: row.name, value: row.value, showsLine: index > 0,
+                            isHidden: (race.hidesOrder || race.isLocked) && row.position != nil, spoken: row.spoken
+                        ) {
+                            if let position = row.position {
+                                PositionBall(position: position)
+                            } else {
+                                RowSymbol(name: row.symbol)
+                            }
                         }
+                        .openingPart(.row(index))
                     }
-                    .openingPart(.row(index))
                 }
+                .opacity(race.isLocked ? 0 : 1)
+                .overlay {
+                    if race.isLocked { MadeUpRows(count: race.rows.count, height: nil, hasDetail: false).overlay { LockBadge(size: 48) } }
+                }
+                .animation(.easeInOut(duration: 0.35), value: race.isLocked)
             }
             .padding(.horizontal, 20)
             .padding(.top, 20)
@@ -71,7 +78,8 @@ struct RaceCard: View {
 
     private func spokenText(_ race: TodayRace) -> String {
         let value = race.title.spokenValue ?? [race.title.value, race.title.valueDetail].compactMap(\.self).joined(separator: " ")
-        return (["\(race.name), \(race.chip.capitalized), \(value)"] + race.rows.map(\.spoken)).joined(separator: ". ")
+        let rows = race.isLocked ? ["The live order is part of Staccata Pro"] : race.rows.map(\.spoken)
+        return (["\(race.name), \(race.chip.capitalized), \(value)"] + rows).joined(separator: ". ")
     }
 }
 

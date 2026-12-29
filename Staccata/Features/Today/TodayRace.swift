@@ -28,6 +28,8 @@ struct TodayRace {
     let detail: RaceDetail?
     let now: Date
     let hidesOrder: Bool
+    /// Who is where in a live race is part of Pro, and so is everything that happens in it.
+    let isLocked: Bool
 
     var name: String { weekend.spokenName }
 
@@ -65,7 +67,7 @@ struct TodayRace {
                 let spokenGap = index == 0 ? "leader" : "plus \(GapText.spoken(car.gap))"
                 return TodayRow(
                     position: index + 1, name: car.name, value: gap,
-                    spoken: hidesOrder ? "Position \(index + 1), hidden" : "Position \(index + 1), \(car.name), \(spokenGap)"
+                    spoken: hidesOrder || isLocked ? "Position \(index + 1), hidden" : "Position \(index + 1), \(car.name), \(spokenGap)"
                 )
             }
         }
@@ -79,10 +81,11 @@ struct TodayRace {
         return Array(rows.prefix(3))
     }
 
-    /// The newest thing that happened, or the weather before the start. Nothing that gives away a hidden order.
+    /// The newest thing that happened, or the weather before the start. Nothing that gives away a hidden order, or
+    /// what only Pro shows.
     var note: RaceNote? {
         if let live {
-            guard !hidesOrder, let newest = live.race.updates.first else { return nil }
+            guard !hidesOrder, !isLocked, let newest = live.race.updates.first else { return nil }
             return RaceNote(title: newest.title, detail: newest.detail)
         }
         guard weekend.raceStart > now, let weather = detail?.weather else { return nil }
@@ -132,12 +135,14 @@ extension RaceFact {
 
 extension AppModel {
     func todayRace(_ weekend: RaceWeekend) -> TodayRace {
-        TodayRace(
+        let isLive = isLive(weekend)
+        return TodayRace(
             weekend: weekend,
-            live: isLive(weekend) ? live.snapshot(weekend.id) : nil,
+            live: isLive ? live.snapshot(weekend.id) : nil,
             detail: library.detail(for: weekend.id),
             now: now,
-            hidesOrder: privacy.hidesLive(weekend.livePrivacyID)
+            hidesOrder: privacy.hidesLive(weekend.livePrivacyID),
+            isLocked: isLive && !plan.isPro
         )
     }
 }

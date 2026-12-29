@@ -71,8 +71,8 @@ struct LiveRaceView: View {
 
     @ViewBuilder
     private func order(_ live: LiveSnapshot, isHidden: Bool) -> some View {
-        if panel == .leaderboard, !isPro {
-            FreePlanCard(live: live).padding(.top, 8)
+        if !isPro {
+            FreePlanCard(live: live, panel: panel).padding(.top, 8)
         } else if panel == .leaderboard {
             LiveLeaderboard(live: live, isHidden: isHidden, openDriver: $openDriver)
         } else if isHidden {
@@ -80,7 +80,7 @@ struct LiveRaceView: View {
         } else {
             MomentList(moments: live.race.updates.map { Moment(when: $0.when, title: $0.title, detail: $0.detail) })
         }
-        if isHidden, isPro || panel == .updates {
+        if isHidden, isPro {
             Button { app.privacy.reveal(weekend.livePrivacyID) } label: {
                 MainButtonLabel(title: "Show the Order", systemImage: "eye")
             }
@@ -144,11 +144,13 @@ struct ShareIcon: View {
 
 private struct FreePlanCard: View {
     let live: LiveSnapshot
+    let panel: LiveRaceView.Panel
     @ScaledMetric(relativeTo: .headline) private var buttonWidth = 148.5
     @ScaledMetric(relativeTo: .subheadline) private var pitchWidth = 210.0
     @Environment(AppModel.self) private var app
 
     private var pitch: String {
+        guard panel == .leaderboard else { return "Overtakes, pit stops and the safety car, as they happen." }
         guard live.isLaps else { return "Positions, gaps and tires for the \(live.minutesLeft) minutes still to come." }
         let laps = max(0, live.totalLaps - live.lap)
         return "Positions, gaps and tires for the \(laps) laps still to come."
@@ -157,14 +159,8 @@ private struct FreePlanCard: View {
     var body: some View {
         VStack(spacing: 14) {
             VStack(spacing: 0) {
-                Image(systemName: "lock")
-                    .font(.title2.weight(.medium))
-                    .foregroundStyle(Color(.ink))
-                    .dynamicTypeSize(...DynamicTypeSize.large)
-                    .frame(width: 56, height: 56)
-                    .background(Color(.surfaceFill), in: .circle)
-                    .accessibilityHidden(true)
-                Text("See every car live")
+                LockBadge(size: 56)
+                Text(panel == .leaderboard ? "See every car live" : "See every update live")
                     .font(.title2.bold())
                     .foregroundStyle(Color(.ink))
                     .accessibilityAddTraits(.isHeader)
@@ -186,7 +182,7 @@ private struct FreePlanCard: View {
             }
             .padding(.vertical, 24)
             .frame(maxWidth: .infinity, minHeight: 296)
-            .background { MadeUpRows().blur(radius: 9).opacity(0.55).accessibilityHidden(true) }
+            .background { MadeUpRows().padding(.horizontal, 20) }
             .clipShape(RoundedRectangle.card(34))
             .panelCard()
 
@@ -198,27 +194,49 @@ private struct FreePlanCard: View {
     }
 }
 
-/// Stand-ins behind the blur, so no real timing can leak.
-private struct MadeUpRows: View {
+/// The lock on top of what only Pro shows.
+struct LockBadge: View {
+    let size: CGFloat
+
+    var body: some View {
+        Image(systemName: "lock")
+            .font(.title2.weight(.medium))
+            .foregroundStyle(Color(.ink))
+            .dynamicTypeSize(...DynamicTypeSize.large)
+            .frame(width: size, height: size)
+            .background(Color(.surfaceFill), in: .circle)
+            .accessibilityHidden(true)
+    }
+}
+
+/// Blurred stand-ins for what only Pro shows, so no real timing can leak.
+struct MadeUpRows: View {
+    var count = 5
+    /// `nil` takes an equal part of the space there is.
+    var height: CGFloat? = 60
+    var hasDetail = true
     private let nameWidths: [CGFloat] = [91, 58, 49, 52, 64]
 
     var body: some View {
         VStack(spacing: 0) {
-            ForEach(nameWidths.indices, id: \.self) { index in
+            ForEach(nameWidths.indices.prefix(count), id: \.self) { index in
                 HStack(spacing: 0) {
                     Capsule().frame(width: 14, height: 18).frame(width: 40, alignment: .leading)
                     VStack(alignment: .leading, spacing: 8) {
                         Capsule().frame(width: nameWidths[index], height: 14)
-                        Capsule().opacity(0.5).frame(width: 48, height: 9)
+                        if hasDetail { Capsule().opacity(0.5).frame(width: 48, height: 9) }
                     }
                     Spacer()
                     Capsule().frame(width: 50, height: 14)
                 }
-                .frame(height: 60)
+                .frame(height: height)
+                .frame(maxHeight: height == nil ? .infinity : nil)
             }
         }
         .foregroundStyle(Color(.ink))
-        .padding(.horizontal, 20)
+        .blur(radius: 9)
+        .opacity(0.55)
+        .accessibilityHidden(true)
     }
 }
 
