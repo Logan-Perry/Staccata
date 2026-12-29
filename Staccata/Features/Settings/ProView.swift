@@ -7,15 +7,12 @@ import SwiftUI
 
 /// What Staccata Pro includes and costs, under a live track.
 struct ProView: View {
-    enum Billing { case yearly, monthly }
-
-    @State private var billing: Billing
+    @State private var billing: ProBilling
     @State private var showsPurchaseNote = false
     @Environment(AppModel.self) private var app
     @Environment(\.dismiss) private var dismiss
-    @Environment(\.dynamicTypeSize) private var typeSize
 
-    init(billing: Billing = .yearly) {
+    init(billing: ProBilling = .yearly) {
         _billing = State(initialValue: billing)
     }
 
@@ -31,13 +28,8 @@ struct ProView: View {
             EmptyView()
         } content: {
             VStack(alignment: .leading, spacing: 0) {
-                VStack(alignment: .leading, spacing: 14) {
-                    benefit("stopwatch", "Live timing in every series", "Positions, gaps and tires, lap by lap")
-                    benefit("newspaper", "Full stories, no jumping out", "Read everything inside the app")
-                    benefit("bell", "Live Activities", "The race on your Lock Screen")
-                }
-                .padding(.horizontal, Theme.textMargin)
-                plans.padding(.top, 16)
+                ProBenefits()
+                ProPlans(billing: $billing).padding(.top, 16)
                 Button {
                     // A stand-in until StoreKit is connected.
                     app.plan.isPro = true
@@ -48,7 +40,7 @@ struct ProView: View {
                 .buttonStyle(.pressable)
                 .padding(.horizontal, Theme.margin)
                 .padding(.top, 12)
-                Text(billing == .yearly ? "Then $29.99 a year. Cancel anytime." : "Then $4.99 a month. Cancel anytime.")
+                Text("Then \(billing.price). Cancel anytime.")
                     .font(.footnote)
                     .foregroundStyle(Color(.inkSecondary))
                     .multilineTextAlignment(.center)
@@ -63,37 +55,6 @@ struct ProView: View {
         }
         .purchaseNote(isPresented: $showsPurchaseNote)
         .sensoryFeedback(.selection, trigger: billing)
-    }
-
-    private func benefit(_ symbol: String, _ title: String, _ detail: String) -> some View {
-        HStack(spacing: 14) {
-            Image(systemName: symbol)
-                .font(.body.weight(.semibold))
-                .foregroundStyle(Color(.ink))
-                .dynamicTypeSize(...DynamicTypeSize.large)
-                .frame(width: 44, height: 44)
-                .background(Color(.surfaceFill), in: .circle)
-                .accessibilityHidden(true)
-            VStack(alignment: .leading, spacing: 1) {
-                Text(title).font(.headline).foregroundStyle(Color(.ink))
-                Text(detail).font(.subheadline).foregroundStyle(Color(.inkSecondary))
-            }
-        }
-        .accessibilityElement(children: .combine)
-    }
-
-    private var plans: some View {
-        let layout = typeSize.isAccessibilitySize ? AnyLayout(VStackLayout(spacing: 10)) : AnyLayout(HStackLayout(spacing: 10))
-        return layout {
-            PlanCard(name: "Yearly", price: "$29.99", detail: "$2.50 a month", badge: "SAVE 50%", isChosen: billing == .yearly) {
-                billing = .yearly
-            }
-            PlanCard(name: "Monthly", price: "$4.99", detail: "Billed every month", badge: nil, isChosen: billing == .monthly) {
-                billing = .monthly
-            }
-        }
-        .fixedSize(horizontal: false, vertical: true)
-        .padding(.horizontal, Theme.margin)
     }
 
     @ViewBuilder
@@ -116,11 +77,71 @@ struct ProView: View {
     }
 }
 
+enum ProBilling {
+    case yearly, monthly
+
+    var price: String { self == .yearly ? "$29.99 a year" : "$4.99 a month" }
+}
+
+/// The three things Pro adds.
+struct ProBenefits: View {
+    var spacing: CGFloat = 14
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: spacing) {
+            benefit("stopwatch", "Live timing in every series", "Positions, gaps and tires, lap by lap")
+            benefit("newspaper", "Full stories, no jumping out", "Read everything inside the app")
+            benefit("bell", "Live Activities", "The race on your Lock Screen")
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(.horizontal, Theme.textMargin)
+    }
+
+    private func benefit(_ symbol: String, _ title: String, _ detail: String) -> some View {
+        HStack(spacing: 14) {
+            Image(systemName: symbol)
+                .font(.body.weight(.semibold))
+                .foregroundStyle(Color(.ink))
+                .dynamicTypeSize(...DynamicTypeSize.large)
+                .frame(width: 44, height: 44)
+                .background(Color(.surfaceFill), in: .circle)
+                .accessibilityHidden(true)
+            VStack(alignment: .leading, spacing: 1) {
+                Text(title).font(.headline).foregroundStyle(Color(.ink))
+                Text(detail).font(.subheadline).foregroundStyle(Color(.inkSecondary))
+            }
+        }
+        .accessibilityElement(children: .combine)
+    }
+}
+
+/// By the year or by the month.
+struct ProPlans: View {
+    @Binding var billing: ProBilling
+    var height: CGFloat = 104
+    @Environment(\.dynamicTypeSize) private var typeSize
+
+    var body: some View {
+        let layout = typeSize.isAccessibilitySize ? AnyLayout(VStackLayout(spacing: 10)) : AnyLayout(HStackLayout(spacing: 10))
+        layout {
+            PlanCard(name: "Yearly", price: "$29.99", detail: "$2.50 a month", badge: "SAVE 50%", height: height, isChosen: billing == .yearly) {
+                billing = .yearly
+            }
+            PlanCard(name: "Monthly", price: "$4.99", detail: "Billed every month", badge: nil, height: height, isChosen: billing == .monthly) {
+                billing = .monthly
+            }
+        }
+        .fixedSize(horizontal: false, vertical: true)
+        .padding(.horizontal, Theme.margin)
+    }
+}
+
 private struct PlanCard: View {
     let name: String
     let price: String
     let detail: String
     let badge: String?
+    let height: CGFloat
     let isChosen: Bool
     let action: () -> Void
 
@@ -137,8 +158,8 @@ private struct PlanCard: View {
             }
             .multilineTextAlignment(.leading)
             .padding(.horizontal, 16)
-            .padding(.vertical, 12)
-            .frame(maxWidth: .infinity, minHeight: 104, maxHeight: .infinity, alignment: .topLeading)
+            .padding(.vertical, height < 100 ? 9 : 12)
+            .frame(maxWidth: .infinity, minHeight: height, maxHeight: .infinity, alignment: .topLeading)
             .panelCard(radius: 26)
             .overlay {
                 if isChosen { RoundedRectangle.card(26).strokeBorder(Color(.ink), lineWidth: 2) }

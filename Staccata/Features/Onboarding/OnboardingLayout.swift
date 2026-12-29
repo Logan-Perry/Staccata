@@ -13,7 +13,9 @@ nonisolated struct OnboardingLayout: Equatable {
     /// Between the end of the content and the button.
     static let gap: CGFloat = 6
     /// What always stays free above the panel, when large text makes it grow.
-    private static let leastScene: CGFloat = 230
+    private static let leastScene: CGFloat = 270
+    /// The scene begins under the buttons at the top.
+    private static let designTop: CGFloat = 106
 
     let size: CGSize
     let safeTop: CGFloat
@@ -32,13 +34,14 @@ nonisolated struct OnboardingLayout: Equatable {
     /// The room for the content of the panel. When it is higher than this, it scrolls.
     var contentRoom: CGFloat { max(0, panel - Self.gap - Self.buttonHeight - Self.buttonBottom) }
 
-    private var sceneHeight: CGFloat { Self.design.height - planned }
+    private var top: CGFloat { barCenter + 24 }
+    private var designHeight: CGFloat { Self.design.height - planned - Self.designTop }
 
-    var scale: CGFloat { min(size.width / Self.design.width, (size.height - panel) / sceneHeight) }
+    var scale: CGFloat { min(size.width / Self.design.width, max(0.1, size.height - panel - top) / designHeight) }
 
     /// The top left corner of the design's scene.
     var origin: CGPoint {
-        CGPoint(x: (size.width - Self.design.width * scale) / 2, y: (size.height - panel - sceneHeight * scale) / 2)
+        CGPoint(x: (size.width - Self.design.width * scale) / 2, y: (top + size.height - panel - (designHeight + 2 * Self.designTop) * scale) / 2)
     }
 
     func point(_ x: CGFloat, _ y: CGFloat) -> CGPoint { CGPoint(x: origin.x + x * scale, y: origin.y + y * scale) }

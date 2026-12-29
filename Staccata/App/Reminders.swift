@@ -39,6 +39,9 @@ final class Reminders {
         defaults.set(values.sorted(), forKey: key)
     }
 
+    /// Without asking.
+    func permission() async -> UNAuthorizationStatus { await UNUserNotificationCenter.current().notificationSettings().authorizationStatus }
+
     /// Asks the first time. Returns `false` when notifications are not allowed.
     func requestPermission() async -> Bool {
         (try? await UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound])) ?? false

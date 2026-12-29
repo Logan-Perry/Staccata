@@ -106,7 +106,9 @@ struct OnboardingTests {
                 let layout = OnboardingLayout(size: size, safeTop: size.height < 700 ? 20 : 59, planned: step.panel, content: content)
                 #expect(layout.panel <= size.height - layout.barCenter - 22)
                 #expect(layout.scale > 0.2)
-                #expect(layout.origin.x >= -0.01 && layout.origin.y >= -0.01)
+                // Between the buttons at the top and the panel.
+                #expect(layout.origin.x >= -0.01 && layout.point(0, 106).y >= layout.barCenter + 23.9)
+                #expect(layout.point(0, 874 - step.panel).y <= size.height - layout.panel + 0.1)
             }
         }
         let layout = OnboardingLayout(size: OnboardingLayout.design, safeTop: 62, planned: 284, content: 0)
@@ -193,5 +195,45 @@ struct OnboardingTests {
     func spokenHelmet() {
         #expect(HelmetPaint(body: .red, stripe: .white).spoken == "Your helmet, red with a white stripe")
         #expect(HelmetPaint(body: .red, stripe: .red).spoken == "Your helmet, red all over")
+    }
+
+    // MARK: Alerts and Pro
+
+    @Test("The answer about alerts is kept, and only counts on that step", arguments: [true, false])
+    func alerts(isOn: Bool) async {
+        let app = await makeApp(), flow = Onboarding()
+        app.settings.raceStartAlerts = !isOn
+        flow.answerAlerts(isOn, in: app)
+        #expect(app.settings.raceStartAlerts != isOn && flow.step == .welcome)
+        while flow.step < .alerts { flow.next() }
+        flow.answerAlerts(isOn, in: app)
+        #expect(app.settings.raceStartAlerts == isOn && flow.step == .pro)
+        // A second answer cannot skip a step.
+        flow.answerAlerts(isOn, in: app)
+        #expect(flow.step == .pro)
+    }
+
+    @Test("Going on without Pro ends on the free plan, also after starting the trial")
+    func continueFree() async {
+        let app = await makeApp(), flow = Onboarding()
+        while flow.step < .pro { flow.next() }
+        app.plan.isPro = true
+        app.nextStep(of: flow)
+        flow.back()
+        app.skipStep(of: flow)
+        #expect(flow.step == .ready && !app.plan.isPro)
+    }
+
+    @Test("The helmet goes from third to first between second 2 and second 8")
+    func proRace() {
+        #expect(ProRace(at: 0).words == "You're 3rd" && ProRace(at: 2).place == 3)
+        #expect(ProRace(at: 8).words == "You're leading" && ProRace(at: 60).place == 1)
+        let places = stride(from: 0.0, through: 10, by: 0.05).map { ProRace(at: $0).place }
+        #expect(places == places.sorted(by: >) && Set(places) == [1, 2, 3])
+        // Everyone has a place of their own.
+        for time in stride(from: 0.0, through: 20, by: 0.3) {
+            let race = ProRace(at: time)
+            #expect(Set(race.theirs.indices.map(race.place(of:)) + [race.place]) == [1, 2, 3, 4])
+        }
     }
 }

@@ -35,6 +35,8 @@ private struct OnboardingBody: View {
     /// The colors of the page before the lights went out. The scene keeps them in the dark.
     @State private var sceneColors: ColorScheme?
     @Environment(\.colorScheme) private var colorScheme
+    @Environment(\.scenePhase) private var scenePhase
+    @Environment(\.dynamicTypeSize) private var typeSize
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     private var isDark: Bool { flow.step == .reveal }
@@ -59,6 +61,7 @@ private struct OnboardingBody: View {
             Group {
                 panel(layout)
                 TurningHelmet(stage: stage(layout))
+                front(layout)
                 if flow.step == .helmet || flow.step == .stripe {
                     HelmetHandle(motion: flow.helmet)
                         .frame(width: 300 * layout.scale, height: 290 * layout.scale)
@@ -81,6 +84,20 @@ private struct OnboardingBody: View {
             if !Task.isCancelled { sceneColors = nil }
         }
         .task(id: flow.stepStart) { await playTaps() }
+        .onChange(of: scenePhase) {
+            if scenePhase == .active { Task { await flow.checkSettings(in: app) } }
+        }
+        #if DEBUG
+        .alert(
+            "Test: \u{201C}Staccata\u{201D} Would Like to Send You Notifications",
+            isPresented: Binding(get: { flow.asksPretend }, set: { flow.asksPretend = $0 })
+        ) {
+            Button("Don't Allow") { flow.answerAlerts(false, in: app) }
+            Button("Allow") { flow.answerAlerts(true, in: app) }
+        } message: {
+            Text("Notifications may include alerts, sounds, and icon badges.")
+        }
+        #endif
         .frame(width: size.width, height: size.height)
         .animation(reduceMotion ? .easeInOut(duration: 0.3) : .spring(response: 0.6, dampingFraction: 0.86), value: flow.step)
         .animation(reduceMotion ? nil : .spring(response: 0.6, dampingFraction: 0.86), value: layout.panel)
@@ -92,28 +109,54 @@ private struct OnboardingBody: View {
             step: flow.step, layout: layout,
             // Who skipped the painting has our own colors from then on.
             paint: flow.step < .alerts ? draft.tones : draft.helmet.tones,
+            proTrack: app.proRace.map { StageTrack(flat: app.library.path(forImage: $0.circuitImage)) },
             reduceMotion: reduceMotion, motion: flow.helmet, time: flow.time
         )
     }
 
     /// The taps that go with what happens in the scene.
     private func playTaps() async {
-        guard !reduceMotion, flow.step == .reveal else { return }
-        try? await Task.sleep(for: .seconds(Reveal.lights.lowerBound))
-        if !Task.isCancelled { UIImpactFeedbackGenerator(style: .medium).impactOccurred() }
+        guard !reduceMotion else { return }
+        func tap(_ style: UIImpactFeedbackGenerator.FeedbackStyle, at time: Double) async {
+            try? await Task.sleep(for: .seconds(time - flow.time(at: .now)))
+            if !Task.isCancelled { UIImpactFeedbackGenerator(style: style).impactOccurred() }
+        }
+        switch flow.step {
+        case .reveal: await tap(.medium, at: Reveal.lights.lowerBound)
+        case .alerts:
+            for time in RaceStart.reds { await tap(.light, at: time) }
+            await tap(.medium, at: RaceStart.go)
+        default: break
+        }
     }
 
     // MARK: The scene
 
     /// Everything on the mountains, on the design's screen.
     private func scene(_ layout: OnboardingLayout) -> some View {
-        ZStack(alignment: .topLeading) {
+        onDesign(layout) {
             switch flow.step {
             case .welcome: WelcomeScene(flow: flow).transition(.opacity)
             case .series: StartingGrid(picked: app.settings.draft.picked).transition(.opacity)
+            case .pro: ProScene(flow: flow).transition(.opacity)
             default: EmptyView()
             }
         }
+    }
+
+    /// What is in front of the helmet.
+    private func front(_ layout: OnboardingLayout) -> some View {
+        onDesign(layout) {
+            switch flow.step {
+            case .alerts: AlertsScene(flow: flow).transition(.opacity)
+            case .pro: ProLabel(flow: flow).transition(.opacity)
+            default: EmptyView()
+            }
+        }
+    }
+
+    private func onDesign(_ layout: OnboardingLayout, @ViewBuilder content: () -> some View) -> some View {
+        ZStack(alignment: .topLeading) { content() }
         .frame(width: OnboardingLayout.design.width, height: OnboardingLayout.design.height, alignment: .topLeading)
         .scaleEffect(layout.scale, anchor: .topLeading)
         .offset(x: layout.origin.x, y: layout.origin.y)
@@ -161,7 +204,9 @@ private struct OnboardingBody: View {
             OnboardingMainButton(flow: flow)
                 .padding(.horizontal, Theme.margin)
             OnboardingQuietLine(flow: flow)
-                .frame(minHeight: 44)
+            if flow.step == .pro, !typeSize.isAccessibilitySize {
+                OnboardingLegalLinks().padding(.top, -4).transition(.opacity)
+            }
         }
         .dynamicTypeSize(...DynamicTypeSize.accessibility1)
         .frame(maxWidth: 500)
@@ -207,6 +252,8 @@ private struct OnboardingBody: View {
 extension AppModel {
     func skipStep(of flow: Onboarding) {
         applyDraft()
+        // Also after going back from the trial.
+        if flow.step == .pro { plan.isPro = false }
         flow.skip()
     }
 
@@ -270,13 +317,14 @@ struct OnboardingTitle: View {
     let title: String
     var detail = ""
     var top: CGFloat = 26
+    var spacing: CGFloat = 6
     var alignment = HorizontalAlignment.leading
     /// How much of the title and of the line is there. They come up a little.
     var shown = [1.0, 1.0]
     @AccessibilityFocusState private var isFocused: Bool
 
     var body: some View {
-        VStack(alignment: alignment, spacing: 6) {
+        VStack(alignment: alignment, spacing: spacing) {
             Text(title)
                 .font(.largeTitle.bold())
                 .foregroundStyle(Color(.ink))
@@ -329,8 +377,11 @@ private struct OnboardingContent: View {
                     ColorChoice(part: .stripe, motion: flow.helmet)
                 }
             case .reveal: RevealWords(flow: flow)
-            case .alerts: OnboardingTitle(step: .alerts, title: "Never miss a start")
-            case .pro: OnboardingTitle(step: .pro, title: "Every lap, live")
+            case .alerts: 
+                OnboardingTitle(
+                    step: .alerts, title: "Never miss a start", detail: "A heads-up 15 minutes before every race in the series you follow."
+                )
+            case .pro: ProOffer()
             case .ready: OnboardingTitle(step: .ready, title: "You're on the grid")
             }
         }
@@ -385,13 +436,19 @@ private struct OnboardingMainButton: View {
         case .helmet: return app.settings.draft.body == nil ? "Pick a Color" : "Next"
         case .stripe: return app.settings.draft.stripe == nil ? "Keep It Plain" : "That's Mine"
         case .reveal: return "Continue"
+        case .alerts: return "Turn On Alerts"
+        case .pro: return "Start 7-Day Free Trial"
         case .ready: return "See Today's Races"
-        default: return "Next"
         }
     }
 
     private func act() {
         switch flow.step {
+        case .alerts: Task { await flow.turnOnAlerts(in: app) }
+        case .pro:
+            // A stand-in until StoreKit is connected.
+            app.plan.isPro = true
+            app.nextStep(of: flow)
         case .ready:
             app.nextStep(of: flow)
             withAnimation(.easeInOut(duration: 0.45)) { app.settings.hasStarted = true }
@@ -417,8 +474,10 @@ private struct OnboardingQuietLine: View {
             button(isAll ? "Clear All" : "Follow All") {
                 withAnimation(Theme.spring) { app.settings.draft.picked = isAll ? [] : Series.allCases }
             }
+        case .alerts: button("Not Now") { flow.answerAlerts(false, in: app) }
+        case .pro: button("Continue Free", height: 40) { app.skipStep(of: flow) }
+        case .reveal: Color.clear.frame(height: 44)
         case .ready: note("You can change all of this in your profile")
-        default: Color.clear.frame(height: 44)
         }
     }
 
@@ -432,14 +491,14 @@ private struct OnboardingQuietLine: View {
             .frame(height: 44)
     }
 
-    private func button(_ title: String, action: @escaping () -> Void) -> some View {
+    private func button(_ title: String, height: CGFloat = 44, action: @escaping () -> Void) -> some View {
         Button(action: action) {
             Text(title)
                 .font(.headline.weight(.medium))
                 .foregroundStyle(Color(.ink))
                 .lineLimit(1)
                 .padding(.horizontal, 24)
-                .frame(height: 44)
+                .frame(height: height)
                 .contentShape(Rectangle())
         }
         .buttonStyle(.plain)

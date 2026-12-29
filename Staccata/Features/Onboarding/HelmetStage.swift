@@ -11,6 +11,8 @@ struct HelmetStage {
     let layout: OnboardingLayout
     /// What it is painted with now.
     let paint: [HelmetTone]
+    /// The track of the race in Pro.
+    var proTrack: StageTrack?
     let reduceMotion: Bool
     let motion: HelmetMotion
     /// The seconds since the step began.
@@ -64,8 +66,22 @@ struct HelmetStage {
         case .welcome, .series: return nil
         case .helmet, .stripe: return pose(201, 342, 1, angle: motion.angle(at: date))
         case .reveal: return pose(201, 345, 1.127, angle: reduceMotion ? 0 : -360 * Curve.inOut((time - Reveal.lights.lowerBound) / 1.15))
-        case .alerts, .pro, .ready: return pose(200, 434, 0.737, angle: 0)
+        case .alerts:
+            guard !reduceMotion else { return pose(200, 434, 0.737, angle: 0) }
+            let jump = 26 * sin(.pi * Curve.clamp((time - RaceStart.go) / 0.5))
+            return pose(200, 434 - jump, 0.737, angle: -360 * Curve.inOut((time - RaceStart.go) / 1.0))
+        case .pro, .ready:
+            guard let track = proTrack else { return pose(200, 434, 0.737, angle: 0) }
+            return driving(on: track, at: ProRace(at: reduceMotion ? 20 : time).mine)
         }
+    }
+
+    /// A quarter of its size, and looking where it goes.
+    private func driving(on track: StageTrack, at part: Double) -> HelmetPose {
+        let place = track.place(at: part)
+        return HelmetPose(
+            center: layout.point(place.x, place.y - 6), scale: 0.25 * layout.scale, angle: HelmetPose.angle(driving: track.heading(at: part))
+        )
     }
 
     private func light(_ look: inout HelmetLook, at time: Double) {

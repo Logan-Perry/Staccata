@@ -45,6 +45,14 @@ final class Onboarding {
     private(set) var stepStart = Date.now
     /// The helmet is on its way to the profile button, over the real page.
     private(set) var isLanding = false
+    /// While iOS shows its popup.
+    @ObservationIgnored var isAsking = false
+    /// Whether they are in the iOS settings to turn on alerts.
+    @ObservationIgnored var waitsForSettings = false
+    #if DEBUG
+    /// Shows our own popup in place of the one from iOS.
+    var asksPretend = false
+    #endif
     /// The steps to go back to.
     @ObservationIgnored private var history: [Step] = []
     /// After Skip only Alerts is left, because nobody should miss that one.
@@ -100,7 +108,10 @@ final class Onboarding {
     }
 
     /// Plays the step again from its beginning.
-    func replay() { stepStart = .now }
+    func replay() {
+        helmet.leave(step, time: time(at: .now))
+        stepStart = .now
+    }
 
     func land() {
         helmet.leave(step, time: time(at: .now))
