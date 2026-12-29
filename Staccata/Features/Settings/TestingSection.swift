@@ -51,7 +51,7 @@ struct RestartableApp: View {
     @State private var app = AppModel.shared
 
     var body: some View {
-        ContentView(app: app)
+        ContentView(app: app, opens: !LaunchDelegate.opensPage)
             // A new app also gets new screens, so nothing stays typed, scrolled or selected.
             .id(ObjectIdentifier(app))
             .environment(\.startOver, startOver)

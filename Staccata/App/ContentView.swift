@@ -11,10 +11,15 @@ import WidgetKit
 
 struct ContentView: View {
     @State private var app: AppModel
+    @State private var opening: Opening
     @Environment(\.scenePhase) private var scenePhase
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
-    init(app: AppModel) {
+    /// - Parameter opens: Whether the loading animation may play. It only does for a fresh start into Today, and
+    ///   not when the app was already running without a screen.
+    init(app: AppModel, opens: Bool = false) {
         _app = State(initialValue: app)
+        _opening = State(initialValue: Opening(plays: opens && app.settings.hasStarted && app.library.phase != .loaded))
     }
 
     var body: some View {
@@ -46,17 +51,26 @@ struct ContentView: View {
         .overlay {
             if !app.settings.hasStarted { FirstLaunchView().transition(.opacity) }
         }
+        .overlay { if opening.isPlaying { OpeningView(opening: opening, progress: app.library.progress) } }
         // Here and not in the profile, which is closed by the time a painted helmet becomes the icon.
         .alert("The Icon Could Not Be Changed", isPresented: Binding(get: { app.icon.hasFailed }, set: { app.icon.hasFailed = $0 })) {
             Button("OK", role: .cancel) {}
         }
         .environment(app)
+        .environment(opening)
         .environment(\.seriesPalette, app.settings.palette)
         .task {
-            if app.library.phase != .loaded { await app.load() }
+            // Nothing heavy may run while the opening moves.
+            async let opened: Void = opening.play(in: app.library, reduceMotion: reduceMotion)
+            if app.library.phase != .loaded { await app.loadLibrary() }
+            await opened
+            await app.startWork()
             warmUpRacePage()
         }
-        .onOpenURL { app.open($0) }
+        .onOpenURL {
+            opening.skip()
+            app.open($0)
+        }
         .onChange(of: [app.settings.followed.map(\.rawValue).sorted(), app.settings.seriesOrder.map(\.rawValue), app.settings.helmet.summary,
                        app.settings.palette.summary, app.privacy.summary]) {
             WidgetCenter.shared.reloadAllTimelines()
@@ -66,7 +80,7 @@ struct ContentView: View {
             guard scenePhase == .active else { return }
             // A widget can have changed it.
             app.privacy.reload()
-            if app.library.phase == .loaded { app.activities.resume() }
+            if app.library.phase == .loaded, !opening.isPlaying { app.activities.resume() }
         }
     }
 }

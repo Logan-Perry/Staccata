@@ -54,14 +54,25 @@ final class AppModel {
     var now: Date { live.moment.now }
 
     func load() async {
+        await loadLibrary()
+        await startWork()
+    }
+
+    /// Only what the screens need.
+    func loadLibrary() async {
         await library.load()
         guard library.phase == .loaded else { return }
         live.begin(library.liveRaces)
-        activities.resume()
         if let link = waitingLink {
             waitingLink = nil
             open(link)
         }
+    }
+
+    /// What can wait until the opening is over.
+    func startWork() async {
+        guard library.phase == .loaded else { return }
+        activities.resume()
         await syncRaceStarts()
     }
 

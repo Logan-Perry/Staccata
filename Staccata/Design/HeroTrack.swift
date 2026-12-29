@@ -81,6 +81,7 @@ struct HeroTrack: View {
                 picture(track)
                     .frame(width: layout.picture.width, height: layout.picture.height)
                     .overlay(alignment: .topLeading) { balls(in: layout.picture) }
+                    .openingPart(.track)
                     .offset(x: -layout.box.minX, y: -layout.box.minY)
             }
             .accessibilityHidden(true)

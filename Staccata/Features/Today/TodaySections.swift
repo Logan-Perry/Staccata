@@ -9,8 +9,11 @@ import SwiftUI
 
 /// A race of today: its track, and the three things to know about it now. The whole card opens the race.
 struct RaceCard: View {
+    static let radius: CGFloat = 34
+
     let weekend: RaceWeekend
     @Environment(AppModel.self) private var app
+    @Environment(\.openingCard) private var opening
 
     var body: some View {
         let key = weekend.trackKey(in: "today")
@@ -20,7 +23,14 @@ struct RaceCard: View {
         } label: {
             VStack(alignment: .leading, spacing: 0) {
                 Chip(text: race.chip, isLive: race.live != nil)
+                    .openingPart(.chip)
+                    .onAppear {
+                        opening?.isLive = race.live != nil
+                        opening?.track = app.library.heroPath(forImage: weekend.circuitImage)
+                    }
                 PanelTitleView(title: race.title, size: 40, valueFont: .title2.bold())
+                    .openingReveal(.title)
+                    .openingPart(.title)
                     .padding(.top, 5)
                 GeometryReader { proxy in
                     HeroTrack(
@@ -41,13 +51,16 @@ struct RaceCard: View {
                             RowSymbol(name: row.symbol)
                         }
                     }
+                    .openingPart(.row(index))
                 }
             }
             .padding(.horizontal, 20)
             .padding(.top, 20)
             .padding(.bottom, 8)
             .frame(maxWidth: .infinity, minHeight: 588, alignment: .top)
-            .cardBackground(radius: 34)
+            .cardBackground(radius: Self.radius)
+            .openingReveal(.card)
+            .openingPart(.card)
         }
         .buttonStyle(.pressable)
         .accessibilityElement(children: .ignore)

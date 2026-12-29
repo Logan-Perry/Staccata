@@ -15,6 +15,8 @@ final class RaceLibrary {
     private let dependencies: AppDependencies
 
     private(set) var phase: Phase = .loading
+    /// How much of the loading is done, from 0 to 1.
+    private(set) var progress = 0.0
     private(set) var weekends: [RaceWeekend] = []
     private(set) var results: [RaceResult] = []
     private(set) var standings: [Standings] = []
@@ -34,21 +36,33 @@ final class RaceLibrary {
 
     func load() async {
         phase = .loading
+        progress = 0
         do {
+            #if DEBUG
+            for step in 1...10 where Opening.delay > 0 {
+                try await Task.sleep(for: .seconds(Opening.delay / 10))
+                progress = Double(step) / 20
+            }
+            #endif
             let season = try await Season.load(
                 races: dependencies.raceRepository, details: dependencies.weekendRepository, results: dependencies.resultsRepository
             )
+            progress = 0.5
             weekends = season.weekends
             details = season.details
             results = season.results
             standings = season.standings
             resultIDs = season.resultIDs
             news = try await dependencies.newsRepository.news()
+            progress = 0.6
             search = try await dependencies.searchRepository.search()
+            progress = 0.7
             liveRaces = try await dependencies.liveRaceRepository.liveRaces()
+            progress = 0.8
             circuitPaths = try await dependencies.liveRaceRepository.circuitPaths()
             heroPaths = try await dependencies.liveRaceRepository.heroPaths()
             credits = try await dependencies.liveRaceRepository.credits()
+            progress = 1
             phase = .loaded
         } catch {
             phase = .failed

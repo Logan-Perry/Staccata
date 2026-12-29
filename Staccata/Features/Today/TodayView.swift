@@ -15,6 +15,7 @@ struct TodayView: View {
     @State private var width: CGFloat = 402
     @State private var position = ScrollPosition(edge: .top)
     @Environment(AppModel.self) private var app
+    @Environment(Opening.self) private var opening: Opening?
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     private var now: Date { app.now }
@@ -66,6 +67,7 @@ struct TodayView: View {
             .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { width = $0 }
             .pageBackground()
         }
+        .onGeometryChange(for: CGFloat.self) { $0.frame(in: .global).maxY } action: { opening?.bottom = $0 }
         .scrollPosition($position)
         .tabBarExpandsAtTop()
         .pageHeader("Your \(RaceTime.weekday(now))") { ProfileButton() }
@@ -88,7 +90,11 @@ struct TodayView: View {
             if cards.isEmpty {
                 EmptyNote(text: "No races for the series you follow.")
             } else {
-                CardRow(items: cards, width: width, selection: $selectedID) { RaceCard(weekend: $0) }
+                CardRow(items: cards, width: width, selection: $selectedID) { weekend in
+                    // The opening grows into the first card, when that is the first thing on the page.
+                    let isFirst = weekend.id == cards.first?.id && app.settings.homeSections.first == .raceCards
+                    RaceCard(weekend: weekend).environment(\.openingCard, isFirst ? opening : nil)
+                }
             }
             if !isRaceDay, !missed.isEmpty { MissedCard(races: missed).padding(.top, 10) }
         case .whatMatters:
