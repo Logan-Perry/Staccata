@@ -194,7 +194,11 @@ struct ProfileButton: View {
         Button {
             app.shell.push(.profile)
         } label: {
-            ButtonHelmet(paint: app.settings.helmet).contentShape(Circle())
+            ButtonHelmet(paint: app.settings.helmet)
+                // At the end of the onboarding the helmet flies here.
+                .opacity(app.shell.isHelmetFlying ? 0 : 1)
+                .contentShape(Circle())
+                .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { app.shell.profileButton = $0 }
         }
         .headerGlass()
         .accessibilityLabel("Your profile")

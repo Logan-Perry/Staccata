@@ -40,6 +40,21 @@ nonisolated struct HelmetPaint: Codable, Equatable, Sendable {
     var summary: [String] { [body.rawValue, stripe.rawValue] }
 }
 
+/// What was chosen so far in the onboarding. Saved, so closing the app halfway loses nothing.
+nonisolated struct OnboardingDraft: Codable, Equatable, Sendable {
+    /// In the order they were picked, which becomes the person's order.
+    var picked: [Series] = []
+    /// `nil` while the helmet is still in primer.
+    var body: HelmetColor?
+    var stripe: HelmetColor?
+
+    var followed: Set<Series> { Set(picked.isEmpty ? Series.allCases : picked) }
+    var order: [Series] { picked + Series.allCases.filter { !picked.contains($0) } }
+
+    /// Without a stripe the helmet is plain, and without any color it is our black and red one.
+    var helmet: HelmetPaint { body.map { HelmetPaint(body: $0, stripe: stripe ?? $0) } ?? HelmetPaint() }
+}
+
 /// What the person has chosen in Settings.
 @Observable
 final class AppSettings {
@@ -68,12 +83,15 @@ final class AppSettings {
     var helmet: HelmetPaint {
         didSet { defaults.set(try? JSONEncoder().encode(helmet), forKey: Key.helmet) }
     }
-    /// Whether the first launch, where the helmet gets painted, is over.
+    /// The choices of the onboarding while it is not over.
+    var draft: OnboardingDraft { didSet { defaults.set(try? JSONEncoder().encode(draft), forKey: Key.draft) } }
+    /// Whether the onboarding is over.
     var hasStarted: Bool { didSet { defaults.set(hasStarted, forKey: Key.hasStarted) } }
 
     private enum Key {
         static let helmet = "settings.helmet"
         static let seriesColors = "settings.seriesColors"
+        static let draft = "settings.onboarding"
         static let hasStarted = "settings.hasStarted"
         static let homeSections = "settings.homeSections"
         static let followed = "settings.followedSeries"
@@ -91,12 +109,19 @@ final class AppSettings {
         addToCalendar = defaults.object(forKey: Key.addToCalendar) as? Bool ?? false
         helmet = defaults.data(forKey: Key.helmet).flatMap { try? JSONDecoder().decode(HelmetPaint.self, from: $0) } ?? HelmetPaint()
         palette = SeriesPalette(changed: defaults.dictionary(forKey: Key.seriesColors) as? [String: String] ?? [:])
+        draft = defaults.data(forKey: Key.draft).flatMap { try? JSONDecoder().decode(OnboardingDraft.self, from: $0) } ?? OnboardingDraft()
         hasStarted = defaults.bool(forKey: Key.hasStarted)
         let sections = defaults.stringArray(forKey: Key.homeSections)?.compactMap(HomeSection.init(rawValue:))
         homeSections = sections.map { $0.contains(.raceCards) ? $0 : [.raceCards] + $0 } ?? HomeSection.allCases
     }
 
     func follows(_ series: Series) -> Bool { followed.contains(series) }
+
+    /// Everything at once, as the onboarding does.
+    func follow(_ series: Set<Series>, order: [Series]) {
+        followed = series
+        seriesOrder = order
+    }
 
     /// One place up is -1, and one place down is 1.
     func move(_ series: Series, by step: Int) {

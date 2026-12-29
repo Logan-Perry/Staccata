@@ -3,6 +3,7 @@
 //  Staccata
 //
 
+import CoreGraphics
 import Foundation
 import Observation
 
@@ -43,6 +44,11 @@ final class AppShell {
     private(set) var scheduleResets = 0
     /// Goes up when the Search tab is tapped while it is already at its root, to start typing.
     private(set) var searchFocuses = 0
+
+    /// Where the round profile button is on the screen.
+    @ObservationIgnored var profileButton = CGRect.zero
+    /// While it is, the profile button has no helmet yet.
+    var isHelmetFlying = false
 
     var currentRoute: Route? { paths[tab]?.last }
 

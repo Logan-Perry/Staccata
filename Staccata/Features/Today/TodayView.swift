@@ -27,7 +27,8 @@ struct TodayView: View {
 
     /// The races of today, or the next one on a quiet day.
     private var cards: [RaceWeekend] {
-        isRaceDay ? todaysRaces : app.weekends.first { $0.raceStart > now }.map { [$0] } ?? []
+        // One that is over never comes before one that is still to come.
+        isRaceDay ? todaysRaces.filter { $0.raceEnd > now } + todaysRaces.filter { $0.raceEnd <= now } : app.weekends.first { $0.raceStart > now }.map { [$0] } ?? []
     }
 
     private var selected: RaceWeekend? { cards.first { $0.id == selectedID } ?? cards.first }

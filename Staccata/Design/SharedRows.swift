@@ -167,6 +167,9 @@ struct MainButtonLabel: View {
     var systemImage: String?
     /// Turns the button gray, with a checkmark that draws itself in place of the picture.
     var isDone = false
+    /// Gray, for a button that cannot be used yet.
+    var isOff = false
+    var height: CGFloat = 54
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
@@ -187,9 +190,9 @@ struct MainButtonLabel: View {
             Text(title).contentTransition(.opacity)
         }
         .font(.headline)
-        .foregroundStyle(isDone ? Color(.ink) : Color(.onMainButton))
-        .frame(maxWidth: .infinity, minHeight: 54)
-        .background(isDone ? Color(.surfaceFill) : Color(.mainButton), in: .capsule)
+        .foregroundStyle(isOff ? Color(.inkSecondary) : isDone ? Color(.ink) : Color(.onMainButton))
+        .frame(maxWidth: .infinity, minHeight: height)
+        .background(isDone || isOff ? Color(.surfaceFill) : Color(.mainButton), in: .capsule)
         .animation(.easeOut(duration: 0.25), value: isDone)
     }
 }

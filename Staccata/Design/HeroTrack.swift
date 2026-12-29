@@ -91,7 +91,7 @@ struct HeroTrack: View {
     private func picture(_ track: HeroImage?) -> some View {
         if let track {
             let aspect = HeroImage.size.width / HeroImage.size.height
-            if let weekend, app.isLive(weekend), let live = app.live.snapshot(weekend.id) {
+            if let weekend, app.settings.hasStarted, app.isLive(weekend), let live = app.live.snapshot(weekend.id) {
                 CircuitWithCars(
                     imageName: track.name,
                     path: track.path,

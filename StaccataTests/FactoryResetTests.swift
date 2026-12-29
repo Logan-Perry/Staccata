@@ -51,6 +51,7 @@ struct FactoryResetTests {
         app.settings.homeSections = [.comingUp, .raceCards]
         app.settings.palette.set(SeriesSwatch.pink.color, for: .f1)
         app.settings.helmet = HelmetPaint(body: .white, stripe: .blue)
+        app.settings.draft = OnboardingDraft(picked: [.f1], body: .red)
         app.settings.hasStarted = true
         app.plan.isPro = true
         app.privacy.isHiding = false

@@ -12,6 +12,7 @@ import WidgetKit
 struct ContentView: View {
     @State private var app: AppModel
     @State private var opening: Opening
+    @State private var onboarding = Onboarding()
     @Environment(\.scenePhase) private var scenePhase
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
@@ -48,8 +49,10 @@ struct ContentView: View {
         // The tab bar only shrinks to make room for the live bar beside it.
         .tabBarMinimizeBehavior(app.showsLiveBar ? .onScrollDown : .never)
         .tabViewBottomAccessory(isEnabled: app.isLiveBarVisible) { LiveBar() }
+        // The app is under it all the time, so it can open into the real page.
+        .background { TabsForVoiceOver(isHidden: !app.settings.hasStarted).accessibilityHidden(true) }
         .overlay {
-            if !app.settings.hasStarted { FirstLaunchView().transition(.opacity) }
+            if !app.settings.hasStarted { OnboardingView(flow: onboarding).transition(.opacity) }
         }
         .overlay { if opening.isPlaying { OpeningView(opening: opening, progress: app.library.progress) } }
         // Here and not in the profile, which is closed by the time a painted helmet becomes the icon.
@@ -101,6 +104,40 @@ extension ContentView {
         page.view.setNeedsLayout()
         page.view.layoutIfNeeded()
         _ = page.sizeThatFits(in: window.bounds.size)
+    }
+}
+
+/// Hides the tabs from VoiceOver while the onboarding is over them. `accessibilityHidden` does not reach into a tab view.
+private struct TabsForVoiceOver: UIViewRepresentable {
+    let isHidden: Bool
+
+    func makeUIView(context: Context) -> Finder { Finder() }
+
+    func updateUIView(_ view: Finder, context: Context) {
+        view.isTabHidden = isHidden
+        view.apply()
+    }
+
+    final class Finder: UIView {
+        var isTabHidden = false
+
+        override func didMoveToWindow() {
+            super.didMoveToWindow()
+            // The tabs come a moment later.
+            Task { apply() }
+        }
+
+        func apply() {
+            guard let root = window?.rootViewController else { return }
+            var waiting = [root]
+            while let controller = waiting.popLast() {
+                if controller is UITabBarController {
+                    controller.view.accessibilityElementsHidden = isTabHidden
+                    return
+                }
+                waiting += controller.children
+            }
+        }
     }
 }
 
