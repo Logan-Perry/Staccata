@@ -13,6 +13,10 @@ struct HelmetStage {
     let paint: [HelmetTone]
     /// The track of the race in Pro.
     var proTrack: StageTrack?
+    /// The track of their first race in Ready.
+    var readyTrack: StageTrack?
+    /// The profile button, while the helmet flies to it.
+    var button: CGRect?
     let reduceMotion: Bool
     let motion: HelmetMotion
     /// The seconds since the step began.
@@ -24,6 +28,10 @@ struct HelmetStage {
     func shot(at date: Date) -> (pose: HelmetPose, look: HelmetLook)? {
         let time = time(date)
         var look = motion.look(paint, at: date)
+        if let button, let from = motion.from {
+            look.shadow *= 1 - Curve.clamp(time / 0.5)
+            return (Landing.pose(at: time, from: from, to: button), look)
+        }
         light(&look, at: time)
         guard let pose = pose(at: time, date) else {
             motion.shown = nil
@@ -54,7 +62,8 @@ struct HelmetStage {
             pose.opacity = Curve.clamp(abs(time - 0.15) / 0.15)
             return pose
         }
-        return time < Self.travel ? from.mixed(with: goal, Curve.inOut(time / Self.travel)) : goal
+        let travel = step == .ready ? ReadyDrive.flight : Self.travel
+        return time < travel ? from.mixed(with: goal, Curve.inOut(time / travel)) : goal
     }
 
     /// Where it wants to be in this step.
@@ -70,7 +79,11 @@ struct HelmetStage {
             guard !reduceMotion else { return pose(200, 434, 0.737, angle: 0) }
             let jump = 26 * sin(.pi * Curve.clamp((time - RaceStart.go) / 0.5))
             return pose(200, 434 - jump, 0.737, angle: -360 * Curve.inOut((time - RaceStart.go) / 1.0))
-        case .pro, .ready:
+        case .ready:
+            // A race without a picture of its track.
+            guard let track = readyTrack, track.path.count > 1 else { return pose(200, 366, 0.6, angle: 0) }
+            return driving(on: track, at: reduceMotion ? 0 : ReadyDrive.laps(at: time))
+        case .pro:
             guard let track = proTrack else { return pose(200, 434, 0.737, angle: 0) }
             return driving(on: track, at: ProRace(at: reduceMotion ? 20 : time).mine)
         }

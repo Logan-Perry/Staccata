@@ -236,4 +236,55 @@ struct OnboardingTests {
             #expect(Set(race.theirs.indices.map(race.place(of:)) + [race.place]) == [1, 2, 3, 4])
         }
     }
+
+    // MARK: Ready
+
+    @Test("The sentence names the first card on Today", arguments: [
+        ([Series.f1, .gtwc], "Austria is live right now."), ([.gtwc, .f1], "Spa is live right now."),
+        ([.imsa], "Your first race is The Glen at 12:10 PM."), ([.indycar], "Your first race is Mid-Ohio, next Sunday."),
+        ([.wec], "Your first race is São Paulo, on July 12.")
+    ])
+    func sentence(picked: [Series], text: String) async {
+        let app = await makeApp()
+        app.settings.draft.picked = picked
+        app.applyDraft()
+        #expect(app.firstRaceSentence == text)
+        #expect(app.todayCards.first == app.firstRace)
+        app.plan.isPro = true
+        #expect(app.trialSentence == "Pro is on, free until July 5.")
+        app.plan.isPro = false
+        #expect(app.trialSentence == nil)
+    }
+
+    @Test("Every series alone has a first race that is also the first card")
+    func firstRaces() async {
+        let app = await makeApp()
+        for series in Series.allCases {
+            app.settings.draft.picked = [series]
+            app.applyDraft()
+            #expect(app.firstRace != nil && app.todayCards.first == app.firstRace)
+        }
+    }
+
+    @Test("The helmet draws the track once and never stops or jumps")
+    func readyDrive() {
+        #expect(ReadyDrive.laps(at: 0) == 0 && ReadyDrive.laps(at: 0.8) == 0)
+        #expect(abs(ReadyDrive.laps(at: 4) - 1) < 1e-9 && abs(ReadyDrive.laps(at: 13) - 2) < 1e-9)
+        let laps = stride(from: 0.8, through: 20, by: 1.0 / 60).map(ReadyDrive.laps)
+        let steps = zip(laps.dropFirst(), laps).map { $0 - $1 }
+        #expect(steps.allSatisfy { $0 >= 0 && $0 < 0.01 })
+        #expect(zip(steps.dropFirst(), steps).allSatisfy { abs($0 - $1) < 0.0004 })
+    }
+
+    @Test("The flight begins where the helmet is and ends on the button")
+    func landing() {
+        let from = HelmetPose(center: CGPoint(x: 90, y: 300), scale: 0.25, angle: 500)
+        let button = CGRect(x: 342, y: 62, width: 44, height: 44)
+        #expect(Landing.pose(at: 0, from: from, to: button) == from)
+        let end = Landing.pose(at: Landing.length, from: from, to: button)
+        #expect(abs(end.center.x - 363.38) < 0.01 && abs(end.center.y - 84.32) < 0.01)
+        #expect(abs(end.scale * HelmetPose.size - 38.4) < 0.01)
+        #expect(end.angle.truncatingRemainder(dividingBy: 360) == 0)
+        #expect(Landing.pose(at: 5, from: from, to: button).center == end.center)
+    }
 }

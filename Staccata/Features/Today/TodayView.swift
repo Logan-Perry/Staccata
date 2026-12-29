@@ -5,6 +5,21 @@
 
 import SwiftUI
 
+extension AppModel {
+    /// Races that run at some point today, with live lap races first.
+    var todaysRaces: [RaceWeekend] { weekends.today(live: liveWeekends, now: now) }
+
+    var isRaceDay: Bool { todaysRaces.contains { $0.raceEnd > now } }
+
+    /// The races of today, or the next one on a quiet day.
+    var todayCards: [RaceWeekend] {
+        let races = todaysRaces
+        guard isRaceDay else { return weekends.first { $0.raceStart > now }.map { [$0] } ?? [] }
+        // One that is over never comes before one that is still to come.
+        return races.filter { $0.raceEnd > now } + races.filter { $0.raceEnd <= now }
+    }
+}
+
 /// The first tab: a card for every race today, what matters now, and what comes next.
 struct TodayView: View {
     /// The race card in view. `nil` means the first.
@@ -20,16 +35,9 @@ struct TodayView: View {
 
     private var now: Date { app.now }
 
-    /// Races that run at some point today, with live lap races first.
-    private var todaysRaces: [RaceWeekend] { app.weekends.today(live: app.liveWeekends, now: now) }
-
-    private var isRaceDay: Bool { todaysRaces.contains { $0.raceEnd > now } }
-
-    /// The races of today, or the next one on a quiet day.
-    private var cards: [RaceWeekend] {
-        // One that is over never comes before one that is still to come.
-        isRaceDay ? todaysRaces.filter { $0.raceEnd > now } + todaysRaces.filter { $0.raceEnd <= now } : app.weekends.first { $0.raceStart > now }.map { [$0] } ?? []
-    }
+    private var todaysRaces: [RaceWeekend] { app.todaysRaces }
+    private var isRaceDay: Bool { app.isRaceDay }
+    private var cards: [RaceWeekend] { app.todayCards }
 
     private var selected: RaceWeekend? { cards.first { $0.id == selectedID } ?? cards.first }
 

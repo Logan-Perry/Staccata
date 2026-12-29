@@ -52,7 +52,8 @@ struct ContentView: View {
         // The app is under it all the time, so it can open into the real page.
         .background { TabsForVoiceOver(isHidden: !app.settings.hasStarted).accessibilityHidden(true) }
         .overlay {
-            if !app.settings.hasStarted { OnboardingView(flow: onboarding).transition(.opacity) }
+            // The helmet still flies over the page after the start.
+            if !app.settings.hasStarted || onboarding.isLanding { OnboardingView(flow: onboarding).transition(.opacity) }
         }
         .overlay { if opening.isPlaying { OpeningView(opening: opening, progress: app.library.progress) } }
         // Here and not in the profile, which is closed by the time a painted helmet becomes the icon.

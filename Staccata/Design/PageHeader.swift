@@ -78,6 +78,8 @@ private struct HeaderTitle: View {
     @State private var large = CGSize.zero
     @State private var small = CGSize.zero
     @State private var width: CGFloat = 0
+    @AccessibilityFocusState private var isFocused: Bool
+    @Environment(AppModel.self) private var app: AppModel?
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
@@ -111,6 +113,8 @@ private struct HeaderTitle: View {
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(title)
         .accessibilityAddTraits(.isHeader)
+        .accessibilityFocused($isFocused)
+        .onChange(of: app?.shell.titleFocuses) { isFocused = true }
     }
 
     private var progress: CGFloat { isCollapsed ? 1 : 0 }

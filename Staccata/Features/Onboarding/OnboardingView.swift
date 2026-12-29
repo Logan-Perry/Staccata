@@ -50,28 +50,33 @@ private struct OnboardingBody: View {
     var body: some View {
         let layout = layout
         ZStack(alignment: .top) {
-            Group {
-                OnboardingBackdrop(width: size.width)
-                scene(layout)
-            }
-            .environment(\.colorScheme, sceneColors ?? colorScheme)
-            RevealDark(center: UnitPoint(x: 0.5, y: layout.point(201, 345).y / size.height))
-                .opacity(isDark ? 1 : 0)
-                .animation(.easeInOut(duration: Reveal.dark), value: isDark)
-            Group {
-                panel(layout)
-                TurningHelmet(stage: stage(layout))
-                front(layout)
-                if flow.step == .helmet || flow.step == .stripe {
-                    HelmetHandle(motion: flow.helmet)
-                        .frame(width: 300 * layout.scale, height: 290 * layout.scale)
-                        .position(layout.point(201, 345))
+            ZStack(alignment: .top) {
+                Group {
+                    OnboardingBackdrop(width: size.width)
+                    scene(layout)
                 }
+                .environment(\.colorScheme, sceneColors ?? colorScheme)
+                RevealDark(center: UnitPoint(x: 0.5, y: layout.point(201, 345).y / size.height))
+                    .opacity(isDark ? 1 : 0)
+                    .animation(.easeInOut(duration: Reveal.dark), value: isDark)
+                panel(layout)
                 buttons
-                if flow.step.bars != nil { topBar.transition(.opacity) }
             }
-            .environment(\.colorScheme, isDark ? .dark : sceneColors ?? colorScheme)
+            // As one picture, so nothing shines through while it fades to the app.
+            .compositingGroup()
+            .opacity(flow.isLanding ? 0 : 1)
+            .animation(.easeInOut(duration: Landing.fade), value: flow.isLanding)
+            TurningHelmet(stage: stage(layout))
+            front(layout)
+            if flow.step == .helmet || flow.step == .stripe {
+                HelmetHandle(motion: flow.helmet)
+                    .frame(width: 300 * layout.scale, height: 290 * layout.scale)
+                    .position(layout.point(201, 345))
+            }
+            if flow.step.bars != nil { topBar.transition(.opacity) }
         }
+        .environment(\.colorScheme, isDark ? .dark : sceneColors ?? colorScheme)
+        .allowsHitTesting(!flow.isLanding)
         // For the clock and the battery at the top.
         .preferredColorScheme(isDark ? .dark : nil)
         .onChange(of: isDark) {
@@ -110,6 +115,8 @@ private struct OnboardingBody: View {
             // Who skipped the painting has our own colors from then on.
             paint: flow.step < .alerts ? draft.tones : draft.helmet.tones,
             proTrack: app.proRace.map { StageTrack(flat: app.library.path(forImage: $0.circuitImage)) },
+            readyTrack: app.firstRace.flatMap { DrawnTrack.stage($0, library: app.library) },
+            button: flow.isLanding ? app.shell.profileButton : nil,
             reduceMotion: reduceMotion, motion: flow.helmet, time: flow.time
         )
     }
@@ -139,6 +146,7 @@ private struct OnboardingBody: View {
             case .welcome: WelcomeScene(flow: flow).transition(.opacity)
             case .series: StartingGrid(picked: app.settings.draft.picked).transition(.opacity)
             case .pro: ProScene(flow: flow).transition(.opacity)
+            case .ready: ReadyScene(flow: flow).transition(.opacity)
             default: EmptyView()
             }
         }
@@ -357,6 +365,7 @@ struct OnboardingTitle: View {
 /// What is on the panel in each step.
 private struct OnboardingContent: View {
     let flow: Onboarding
+    @Environment(AppModel.self) private var app
     /// Stays, also while it fades out and the flow is already further.
     @State private var step: Onboarding.Step?
 
@@ -382,7 +391,11 @@ private struct OnboardingContent: View {
                     step: .alerts, title: "Never miss a start", detail: "A heads-up 15 minutes before every race in the series you follow."
                 )
             case .pro: ProOffer()
-            case .ready: OnboardingTitle(step: .ready, title: "You're on the grid")
+            case .ready:
+                OnboardingTitle(
+                    step: .ready, title: "You're on the grid",
+                    detail: [app.firstRaceSentence, app.trialSentence].compactMap(\.self).joined(separator: " ")
+                )
             }
         }
         .onAppear { step = step ?? flow.step }
@@ -402,6 +415,7 @@ private struct OnboardingContent: View {
 private struct OnboardingMainButton: View {
     let flow: Onboarding
     @Environment(AppModel.self) private var app
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
         let isOff = isOff
@@ -450,9 +464,7 @@ private struct OnboardingMainButton: View {
             app.plan.isPro = true
             app.nextStep(of: flow)
         case .ready:
-            app.nextStep(of: flow)
-            withAnimation(.easeInOut(duration: 0.45)) { app.settings.hasStarted = true }
-            Task { await app.syncRaceStarts() }
+            app.start(from: flow, reduceMotion: reduceMotion)
         default: app.nextStep(of: flow)
         }
     }

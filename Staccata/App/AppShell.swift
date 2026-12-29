@@ -49,6 +49,8 @@ final class AppShell {
     @ObservationIgnored var profileButton = CGRect.zero
     /// While it is, the profile button has no helmet yet.
     var isHelmetFlying = false
+    /// Goes up when VoiceOver should go to the title of the page.
+    var titleFocuses = 0
 
     var currentRoute: Route? { paths[tab]?.last }
 

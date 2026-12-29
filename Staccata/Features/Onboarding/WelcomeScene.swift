@@ -59,6 +59,10 @@ struct DrawnTrack: View {
         )
     }
 
+    static func stage(_ race: RaceWeekend, library: RaceLibrary) -> StageTrack? {
+        HeroImage(circuit: race.circuitImage, library: library).map { StageTrack(path: $0.path, frame: frame(of: $0)) }
+    }
+
     var body: some View {
         if let track = HeroImage(circuit: race.circuitImage, library: app.library), track.path.count > 1 {
             let frame = Self.frame(of: track), front = track.path.point(at: min(drawn, 0.99999))
