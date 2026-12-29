@@ -5,6 +5,7 @@
 
 import CoreGraphics
 import Foundation
+import Observation
 
 /// Where the helmet is on the screen, how large, and which way it faces.
 nonisolated struct HelmetPose: Equatable {
@@ -36,9 +37,13 @@ nonisolated struct HelmetLook: Equatable {
     var newPaint: [HelmetTone]?
     /// How far the new color has washed over the old one.
     var wash = 0.0
+    /// With Reduce Motion the new color fades in everywhere at once.
+    var isFade = false
     var light = 1.0
     /// The middle of the beam in the dark, in picture points.
     var beam: Double?
+    /// How dark the shadow under it is.
+    var shadow = 0.34
 }
 
 /// The colors in linear light, for the turning helmet.
@@ -59,6 +64,21 @@ nonisolated enum HelmetTone: Equatable {
     }
 }
 
+nonisolated extension HelmetPaint {
+    /// `nil` for primer, which only the turning helmet can show.
+    init?(_ tones: [HelmetTone]) {
+        guard tones.count == 2, case .color(let body) = tones[0], case .color(let stripe) = tones[1] else { return nil }
+        self.init(body: body, stripe: stripe)
+    }
+
+    var tones: [HelmetTone] { [.color(body), .color(stripe)] }
+
+    /// "Your helmet, red with a white stripe"
+    var spoken: String {
+        body == stripe ? "Your helmet, \(body.rawValue) all over" : "Your helmet, \(body.rawValue) with a \(stripe.rawValue) stripe"
+    }
+}
+
 nonisolated extension OnboardingDraft {
     var tones: [HelmetTone] {
         guard let body else { return [.primer, .primer] }
@@ -67,8 +87,40 @@ nonisolated extension OnboardingDraft {
 }
 
 /// The parts of the helmet's movement that depend on what the person does: turning it by hand and painting it.
-/// Read once per frame, so nothing here has to be observed.
+/// Read once per frame, so only what the views show is observed.
+@Observable
 final class HelmetMotion {
+    /// Our normal pictures, which are sharper. Shown over the turning helmet while it stands still at the front.
+    struct Sharp: Equatable {
+        let pose: HelmetPose
+        let paint: HelmetPaint
+    }
+
+    private(set) var sharp: Sharp?
+    private(set) var renderer: HelmetRenderer?
+    /// Whether this device cannot show the turning helmet.
+    private(set) var hasFailed = false
+
+    func prepare() async {
+        guard renderer == nil, !hasFailed else { return }
+        renderer = await HelmetRenderer.make()
+        hasFailed = renderer == nil
+    }
+
+    /// Called for every frame, with how many frames it has looked the same.
+    func settle(_ shot: (pose: HelmetPose, look: HelmetLook)?, stillness: Int) {
+        #if DEBUG
+        // To compare the turning helmet with our normal pictures.
+        if UserDefaults.standard.bool(forKey: "onlyTurningHelmet") { return }
+        #endif
+        var new: Sharp?
+        if let (pose, look) = shot, stillness > 4, look.newPaint == nil, look.light == 1, look.beam == nil,
+           abs(pose.angle.remainder(dividingBy: 360)) < 0.5, let paint = HelmetPaint(look.paint) {
+            new = Sharp(pose: pose, paint: paint)
+        }
+        if new != sharp { sharp = new }
+    }
+
     private enum Turn {
         case still(Double)
         /// Rolls on after the finger has let go, and stops by itself.
@@ -82,12 +134,12 @@ final class HelmetMotion {
     private static let rollTime = 0.32
     private static let degreesPerPoint = 0.83
 
-    private var turn = Turn.still(0)
-    private var grabbed: Double?
-    private var washing: (old: [HelmetTone], start: Date)?
+    @ObservationIgnored private var turn = Turn.still(0)
+    @ObservationIgnored private var grabbed: Double?
+    @ObservationIgnored private var washing: (old: [HelmetTone], start: Date, isFade: Bool)?
     /// The last pose drawn. The next step begins there.
-    var shown: HelmetPose?
-    private(set) var from: HelmetPose?
+    @ObservationIgnored var shown: HelmetPose?
+    @ObservationIgnored private(set) var from: HelmetPose?
 
     func angle(at date: Date) -> Double {
         switch turn {
@@ -99,23 +151,11 @@ final class HelmetMotion {
         }
     }
 
-    /// Whether it faces the front and does not move.
-    func rests(at date: Date) -> Bool {
-        if grabbed != nil { return false }
-        let isDone = switch turn {
-        case .still: true
-        case .rolling(_, _, let start): date.timeIntervalSince(start) > Self.rollTime * 6
-        case .spin(_, _, let start): date.timeIntervalSince(start) > Self.spinTime
-        }
-        let isWashed = washing.map { date.timeIntervalSince($0.start) > Self.washTime } ?? true
-        return isDone && isWashed && abs(angle(at: date).remainder(dividingBy: 360)) < 0.5
-    }
-
     func look(_ paint: [HelmetTone], at date: Date) -> HelmetLook {
         var look = HelmetLook(paint: paint)
         if let washing {
             let u = date.timeIntervalSince(washing.start) / Self.washTime
-            if u < 1 { look = HelmetLook(paint: washing.old, newPaint: paint, wash: max(0, u)) }
+            if u < 1 { look = HelmetLook(paint: washing.old, newPaint: paint, wash: max(0, u), isFade: washing.isFade) }
         }
         return look
     }
@@ -129,9 +169,9 @@ final class HelmetMotion {
         turn = .still(start - distance * Self.degreesPerPoint)
     }
 
-    func letGo(speed: CGFloat) {
+    func letGo(speed: CGFloat, isStill: Bool) {
         guard grabbed != nil else { return }
-        let angle = angle(at: .now), degrees = min(max(-speed * Self.degreesPerPoint, -900), 900)
+        let angle = angle(at: .now), degrees = isStill ? 0 : min(max(-speed * Self.degreesPerPoint, -900), 900)
         grabbed = nil
         // Close to the front it comes to rest exactly there, where our sharper pictures take over.
         let end = angle + degrees * Self.rollTime, front = (end / 360).rounded() * 360
@@ -140,8 +180,8 @@ final class HelmetMotion {
 
     /// A new color washes over it, and it turns around once.
     func paint(over old: [HelmetTone], isStill: Bool) {
+        washing = (old, .now, isStill)
         guard !isStill else { return }
-        washing = (old, .now)
         let angle = angle(at: .now)
         turn = .spin(from: angle, to: (angle / 360).rounded() * 360 - 360, start: .now)
     }

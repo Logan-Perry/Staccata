@@ -32,7 +32,12 @@ private struct OnboardingBody: View {
     /// How high the content of every step really is.
     @State private var heights: [Onboarding.Step: CGFloat] = [:]
     @Environment(AppModel.self) private var app
+    /// The colors of the page before the lights went out. The scene keeps them in the dark.
+    @State private var sceneColors: ColorScheme?
+    @Environment(\.colorScheme) private var colorScheme
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+    private var isDark: Bool { flow.step == .reveal }
 
     static let shape = UnevenRoundedRectangle(topLeadingRadius: 38, topTrailingRadius: 38, style: .continuous)
 
@@ -43,15 +48,59 @@ private struct OnboardingBody: View {
     var body: some View {
         let layout = layout
         ZStack(alignment: .top) {
-            OnboardingBackdrop(width: size.width)
-            scene(layout)
-            panel(layout)
-            buttons
-            if flow.step.bars != nil { topBar.transition(.opacity) }
+            Group {
+                OnboardingBackdrop(width: size.width)
+                scene(layout)
+            }
+            .environment(\.colorScheme, sceneColors ?? colorScheme)
+            RevealDark(center: UnitPoint(x: 0.5, y: layout.point(201, 345).y / size.height))
+                .opacity(isDark ? 1 : 0)
+                .animation(.easeInOut(duration: Reveal.dark), value: isDark)
+            Group {
+                panel(layout)
+                TurningHelmet(stage: stage(layout))
+                if flow.step == .helmet || flow.step == .stripe {
+                    HelmetHandle(motion: flow.helmet)
+                        .frame(width: 300 * layout.scale, height: 290 * layout.scale)
+                        .position(layout.point(201, 345))
+                }
+                buttons
+                if flow.step.bars != nil { topBar.transition(.opacity) }
+            }
+            .environment(\.colorScheme, isDark ? .dark : sceneColors ?? colorScheme)
         }
+        // For the clock and the battery at the top.
+        .preferredColorScheme(isDark ? .dark : nil)
+        .onChange(of: isDark) {
+            if isDark { sceneColors = colorScheme }
+        }
+        .task(id: isDark) {
+            // Until the system has its own colors back.
+            guard !isDark, sceneColors != nil else { return }
+            try? await Task.sleep(for: .seconds(0.8))
+            if !Task.isCancelled { sceneColors = nil }
+        }
+        .task(id: flow.stepStart) { await playTaps() }
         .frame(width: size.width, height: size.height)
         .animation(reduceMotion ? .easeInOut(duration: 0.3) : .spring(response: 0.6, dampingFraction: 0.86), value: flow.step)
         .animation(reduceMotion ? nil : .spring(response: 0.6, dampingFraction: 0.86), value: layout.panel)
+    }
+
+    private func stage(_ layout: OnboardingLayout) -> HelmetStage {
+        let draft = app.settings.draft
+        return HelmetStage(
+            step: flow.step, layout: layout,
+            // Who skipped the painting has our own colors from then on.
+            paint: flow.step < .alerts ? draft.tones : draft.helmet.tones,
+            reduceMotion: reduceMotion, motion: flow.helmet, time: flow.time
+        )
+    }
+
+    /// The taps that go with what happens in the scene.
+    private func playTaps() async {
+        guard !reduceMotion, flow.step == .reveal else { return }
+        try? await Task.sleep(for: .seconds(Reveal.lights.lowerBound))
+        if !Task.isCancelled { UIImpactFeedbackGenerator(style: .medium).impactOccurred() }
     }
 
     // MARK: The scene
@@ -75,10 +124,16 @@ private struct OnboardingBody: View {
 
     private func panel(_ layout: OnboardingLayout) -> some View {
         ZStack(alignment: .top) {
+            // In the dark there is only the button.
             OnboardingPanelSurface()
+                .offset(y: isDark ? layout.panel + 80 : 0)
+                .environment(\.colorScheme, sceneColors ?? colorScheme)
             content
                 .id(flow.step)
-                .transition(.opacity)
+                // The old words are gone before the panel is far away from them.
+                .transition(.asymmetric(
+                    insertion: .opacity.animation(.easeOut(duration: 0.3).delay(0.15)), removal: .opacity.animation(.easeOut(duration: 0.18))
+                ))
                 .frame(maxWidth: 500)
                 .frame(height: layout.contentRoom)
         }
@@ -215,22 +270,32 @@ struct OnboardingTitle: View {
     let title: String
     var detail = ""
     var top: CGFloat = 26
+    var alignment = HorizontalAlignment.leading
+    /// How much of the title and of the line is there. They come up a little.
+    var shown = [1.0, 1.0]
     @AccessibilityFocusState private var isFocused: Bool
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 6) {
+        VStack(alignment: alignment, spacing: 6) {
             Text(title)
                 .font(.largeTitle.bold())
                 .foregroundStyle(Color(.ink))
+                .opacity(shown[0])
+                .offset(y: 12 * (1 - shown[0]))
                 .accessibilityAddTraits(.isHeader)
                 .accessibilityValue(step.bars.map { "Step \($0) of 4" } ?? "")
                 .accessibilityFocused($isFocused)
             if !detail.isEmpty {
-                Text(detail).font(.body).foregroundStyle(Color(.inkSecondary))
+                Text(detail)
+                    .font(.body)
+                    .foregroundStyle(Color(.inkSecondary))
+                    .opacity(shown[1])
+                    .offset(y: 12 * (1 - shown[1]))
             }
         }
         .fixedSize(horizontal: false, vertical: true)
-        .frame(maxWidth: .infinity, alignment: .leading)
+        .multilineTextAlignment(alignment == .center ? .center : .leading)
+        .frame(maxWidth: .infinity, alignment: alignment == .center ? .center : .leading)
         .padding(.horizontal, Theme.textMargin)
         .padding(.top, top)
         .task {
@@ -253,9 +318,17 @@ private struct OnboardingContent: View {
             case .welcome:
                 OnboardingTitle(step: .welcome, title: "Every race. One app.", detail: "Schedules, results and news from \(Self.seriesCount) series.")
             case .series: SeriesChoice()
-            case .helmet: OnboardingTitle(step: .helmet, title: "Paint your helmet")
-            case .stripe: OnboardingTitle(step: .stripe, title: "Now the stripe")
-            case .reveal: OnboardingTitle(step: .reveal, title: "Looks fast.")
+            case .helmet: 
+                VStack(spacing: 24) {
+                    OnboardingTitle(step: .helmet, title: "Paint your helmet", detail: "It's your picture all over the app.")
+                    ColorChoice(part: .body, motion: flow.helmet)
+                }
+            case .stripe: 
+                VStack(spacing: 24) {
+                    OnboardingTitle(step: .stripe, title: "Now the stripe", detail: "Turn it with your finger to see every side.")
+                    ColorChoice(part: .stripe, motion: flow.helmet)
+                }
+            case .reveal: RevealWords(flow: flow)
             case .alerts: OnboardingTitle(step: .alerts, title: "Never miss a start")
             case .pro: OnboardingTitle(step: .pro, title: "Every lap, live")
             case .ready: OnboardingTitle(step: .ready, title: "You're on the grid")
@@ -290,7 +363,13 @@ private struct OnboardingMainButton: View {
         .accessibilityShowsLargeContentViewer()
     }
 
-    private var isOff: Bool { flow.step == .series && app.settings.draft.picked.isEmpty }
+    private var isOff: Bool {
+        switch flow.step {
+        case .series: app.settings.draft.picked.isEmpty
+        case .helmet: app.settings.draft.body == nil
+        default: false
+        }
+    }
 
     private var title: String {
         switch flow.step {
@@ -303,6 +382,9 @@ private struct OnboardingMainButton: View {
             case Series.allCases.count: "Follow All \(count) Series"
             default: "Follow \(count) Series"
             }
+        case .helmet: return app.settings.draft.body == nil ? "Pick a Color" : "Next"
+        case .stripe: return app.settings.draft.stripe == nil ? "Keep It Plain" : "That's Mine"
+        case .reveal: return "Continue"
         case .ready: return "See Today's Races"
         default: return "Next"
         }
@@ -323,9 +405,12 @@ private struct OnboardingMainButton: View {
 private struct OnboardingQuietLine: View {
     let flow: Onboarding
     @Environment(AppModel.self) private var app
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
         switch flow.step {
+        case .helmet, .stripe:
+            button("Surprise Me") { app.surprise(flow.step == .helmet ? .body : .stripe, motion: flow.helmet, isStill: reduceMotion) }
         case .welcome: note("Free to use, no account needed")
         case .series:
             let isAll = app.settings.draft.picked.count == Series.allCases.count

@@ -131,6 +131,6 @@ struct YourHelmet: View {
         }
         .frame(width: 358, height: 267)
         .accessibilityElement()
-        .accessibilityLabel("Your helmet, \(paint.body.rawValue) with a \(paint.stripe.rawValue) stripe")
+        .accessibilityLabel(paint.spoken)
     }
 }

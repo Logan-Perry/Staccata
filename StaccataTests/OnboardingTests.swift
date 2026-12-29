@@ -5,6 +5,7 @@
 
 import CoreGraphics
 import Foundation
+import Metal
 import Testing
 @testable import Staccata
 
@@ -119,5 +120,78 @@ struct OnboardingTests {
         #expect(square.point(at: 1.875) == CGPoint(x: 0, y: 0.5))
         #expect(square.trail(from: 0.5, to: 0.5, in: CGSize(width: 1, height: 1)).isEmpty)
         #expect(square.trail(from: 0, to: 1, in: CGSize(width: 10, height: 10)).count == 5)
+    }
+
+    // MARK: The helmet
+
+    @Test("Every side of the helmet has a picture, and the nearest one is taken")
+    func sides() {
+        for index in 0..<HelmetPictures.count {
+            #expect(Bundle.main.url(forResource: String(format: "helmet-turn-%02d", index), withExtension: "webp") != nil)
+        }
+        #expect(HelmetPictures.index(of: 0) == 0)
+        #expect(HelmetPictures.index(of: 3.7) == 0 && HelmetPictures.index(of: 3.8) == 1)
+        #expect(HelmetPictures.index(of: -7.5) == 47 && HelmetPictures.index(of: 360) == 0 && HelmetPictures.index(of: -725) == 47)
+        // Straight at us, away from us, to the right and to the left.
+        #expect([90, 270, 0, 180].map { HelmetPictures.index(of: HelmetPose.angle(driving: $0)) } == [44, 20, 32, 8])
+    }
+
+    @Test("The pictures and the shader work, and only a few pictures stay in memory")
+    func picturesLoad() async throws {
+        let device = try #require(MTLCreateSystemDefaultDevice()), pictures = try #require(HelmetPictures(device: device))
+        #expect(pictures.outline != nil)
+        #expect(await HelmetRenderer.make() != nil)
+        for angle in stride(from: 0.0, through: 720, by: 30) {
+            _ = pictures.texture(at: angle)
+            try await Task.sleep(for: .milliseconds(30))
+        }
+        for _ in 0..<100 where pictures.texture(at: 720)?.index != 0 || pictures.count > 15 { try await Task.sleep(for: .milliseconds(30)) }
+        #expect(pictures.texture(at: 720)?.index == 0)
+        #expect(pictures.count <= 15)
+    }
+
+    @Test("Turning by hand follows the finger, and near the front it stops exactly there")
+    func turning() async throws {
+        let motion = HelmetMotion()
+        motion.drag(by: 100)
+        #expect(abs(motion.angle(at: .now) + 83) < 0.01)
+        motion.letGo(speed: 0, isStill: false)
+        #expect(abs(motion.angle(at: .now.addingTimeInterval(5)) + 83) < 0.01)
+        motion.drag(by: -92)
+        motion.letGo(speed: 0, isStill: false)
+        #expect(abs(motion.angle(at: .now.addingTimeInterval(9))) < 0.01)
+    }
+
+    @Test("A new color washes over the old one and the helmet turns around once")
+    func washing() {
+        let motion = HelmetMotion(), red = HelmetPaint(body: .red, stripe: .red).tones
+        motion.paint(over: [.primer, .primer], isStill: false)
+        let half = motion.look(red, at: .now.addingTimeInterval(HelmetMotion.washTime / 2))
+        #expect(half.paint == [.primer, .primer] && half.newPaint == red && !half.isFade)
+        #expect(motion.look(red, at: .now.addingTimeInterval(1)) == HelmetLook(paint: red))
+        #expect(motion.angle(at: .now.addingTimeInterval(2)) == -360)
+        let still = HelmetMotion()
+        still.paint(over: [.primer, .primer], isStill: true)
+        #expect(still.angle(at: .now.addingTimeInterval(2)) == 0)
+        #expect(still.look(red, at: .now.addingTimeInterval(0.1)).isFade)
+    }
+
+    @Test("Surprise Me always changes something", .timeLimit(.minutes(1)))
+    func surprise() async {
+        let app = await makeApp(), motion = HelmetMotion()
+        for _ in 0..<30 {
+            let old = app.settings.draft
+            app.surprise(.body, motion: motion, isStill: true)
+            #expect(app.settings.draft.body != nil && app.settings.draft.body != old.body)
+            app.surprise(.stripe, motion: motion, isStill: true)
+            #expect(app.settings.draft.stripe != nil && app.settings.draft.stripe != old.stripe)
+            #expect(app.settings.draft.stripe != app.settings.draft.body)
+        }
+    }
+
+    @Test("VoiceOver says what the helmet looks like")
+    func spokenHelmet() {
+        #expect(HelmetPaint(body: .red, stripe: .white).spoken == "Your helmet, red with a white stripe")
+        #expect(HelmetPaint(body: .red, stripe: .red).spoken == "Your helmet, red all over")
     }
 }

@@ -33,8 +33,8 @@ final class Onboarding {
             switch self {
             case .welcome, .alerts, .ready: 284
             case .series: 547
-            case .helmet, .stripe: 330
-            case .reveal: 0
+            // The reveal has no panel, only the room for its words.
+            case .helmet, .stripe, .reveal: 330
             case .pro: 514
             }
         }
