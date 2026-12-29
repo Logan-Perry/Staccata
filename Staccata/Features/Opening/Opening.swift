@@ -6,14 +6,17 @@
 import SwiftUI
 import UIKit
 
-/// The loading animation over Today: a brake pad that grows into the first card.
+/// The loading animation over Today: a brake pad that grows into the first card. The very first one also leaves our
+/// name behind on its way, and grows into the panel of Welcome.
 ///
 /// Knows the one time everything is drawn from, and where the parts of the card are. `OpeningView` draws it.
 @Observable
 final class Opening {
-    enum Part: Hashable { case card, chip, title, track, row(Int) }
+    enum Part: Hashable { case card, chip, title, track, row(Int), panel, heading, line, button, note }
     enum Ending { case morph, fade }
 
+    /// Before the onboarding, and not before Today.
+    let isFirst: Bool
     /// Whether it is still over the page. Everything heavy waits until it is not.
     private(set) var isPlaying: Bool
     /// `nil` while there is only the plain color of the launch screen.
@@ -38,11 +41,16 @@ final class Opening {
     /// How long after the data a page without a card is taken as built.
     private static let grace = 0.2
 
-    init(plays: Bool) { isPlaying = plays }
+    private var earliest: Double { isFirst ? FirstOpening.earliest : EverydayOpening.earliest }
+
+    init(plays: Bool, isFirst: Bool = false) {
+        isPlaying = plays
+        self.isFirst = isFirst
+    }
 
     func time(at date: Date) -> Double {
         #if DEBUG
-        if let frozen = Self.frozenTime, start != nil { return ready.isFinite ? frozen : min(frozen, EverydayOpening.earliest) }
+        if let frozen = Self.frozenTime, start != nil { return ready.isFinite ? frozen : min(frozen, earliest) }
         #endif
         return start.map { date.timeIntervalSince($0) } ?? 0
     }
@@ -50,6 +58,17 @@ final class Opening {
     func report(_ part: Part, _ frame: CGRect) {
         guard isPlaying, frame.width > 0 else { return }
         parts[part] = frame
+    }
+
+    /// Whether what the pad grows into can be seen now.
+    func showsTarget(at time: Double) -> Bool {
+        isFirst ? FirstOpening.showsPanel(at: time, ready: ready) : EverydayOpening.showsCard(at: time, ready: ready)
+    }
+
+    /// When Welcome begins to move.
+    var welcomeStart: Date? {
+        guard isFirst, ready.isFinite else { return nil }
+        return start?.addingTimeInterval(ready + (ending == .morph ? FirstOpening.track : 0))
     }
 
     /// Goes at once. For a link that opens another page.
@@ -64,7 +83,7 @@ final class Opening {
         func isBuilt() -> Bool {
             if library.phase == .failed { return true }
             guard library.phase == .loaded else { return false }
-            if parts[.card] != nil { return true }
+            if parts[isFirst ? .panel : .card] != nil { return true }
             loaded = loaded ?? .now
             return loaded.map { Date.now.timeIntervalSince($0) > Self.grace } ?? false
         }
@@ -73,18 +92,20 @@ final class Opening {
         for _ in 0..<3 { await Self.nextFrame() }
         start = .now
         let voice = Task {
+            if isFirst { return AccessibilityNotification.Announcement("Staccata").post() }
             try? await Task.sleep(for: .seconds(1))
             if !Task.isCancelled { AccessibilityNotification.Announcement("Staccata is loading").post() }
         }
         while !isBuilt(), isPlaying { await Self.nextFrame() }
         voice.cancel()
         // A page that came late still has to be drawn, while the pad only waits.
-        if let start, Date.now.timeIntervalSince(start) > EverydayOpening.earliest { for _ in 0..<3 { await Self.nextFrame() } }
+        if let start, Date.now.timeIntervalSince(start) > earliest { for _ in 0..<3 { await Self.nextFrame() } }
 
         measure()
         ending = target == nil || reduceMotion ? .fade : .morph
-        ready = max(EverydayOpening.earliest, start.map { Date.now.timeIntervalSince($0) } ?? 0)
-        let length = ending == .morph ? EverydayOpening.morph : EverydayOpening.fade
+        let least = isFirst && ending == .fade ? FirstOpening.still : earliest
+        ready = max(least, start.map { Date.now.timeIntervalSince($0) } ?? 0)
+        let length = ending == .fade ? EverydayOpening.fade : isFirst ? FirstOpening.morph : EverydayOpening.morph
         #if DEBUG
         if Self.frozenTime != nil { return await Self.forever() }
         #endif
@@ -94,6 +115,11 @@ final class Opening {
 
     /// The card can only be reached when it and its rows are on screen, and not behind the bars.
     private func measure() {
+        if isFirst {
+            guard let panel = parts[.panel], let title = parts[.heading], let line = parts[.line], let button = parts[.button] else { return }
+            target = MorphTarget(panel: panel, radius: 38, title: title, line: line, button: button)
+            return
+        }
         guard let card = parts[.card], card.minX >= 0 else { return }
         let rows = (0..<3).compactMap { parts[.row($0)] }
         guard !rows.isEmpty, rows.allSatisfy({ $0.midY < bottom }) else { return }
@@ -159,7 +185,7 @@ private struct OpeningPart: ViewModifier {
 
 struct OpeningReveal: ViewModifier {
     enum Change {
-        /// The whole card stays away until the pad has its place.
+        /// The whole card, or the panel of Welcome, stays away until the pad has its place.
         case card
         /// Comes up by 10 points. The pad uncovers it.
         case title
@@ -171,10 +197,10 @@ struct OpeningReveal: ViewModifier {
     func body(content: Content) -> some View {
         let isPlaying = opening?.isPlaying == true
         TimelineView(.animation(paused: !isPlaying)) { context in
-            if let opening, isPlaying, opening.ending == .morph {
+            if let opening, isPlaying, opening.ending == .morph || opening.isFirst && !opening.ready.isFinite {
                 let time = opening.time(at: context.date)
                 content
-                    .opacity(change == .card && !EverydayOpening.showsCard(at: time, ready: opening.ready) ? 0 : 1)
+                    .opacity(change == .card && !opening.showsTarget(at: time) ? 0 : 1)
                     .offset(y: change == .title ? 10 * (1 - EverydayOpening.title(at: time, ready: opening.ready)) : 0)
             } else {
                 content.opacity(1).offset(y: 0)

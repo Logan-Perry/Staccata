@@ -17,14 +17,17 @@ struct OpeningView: View {
     private static let red = Color(red: 1, green: 0, blue: 51 / 255)
 
     var body: some View {
-        let colors = Colors(environment, red: Self.red)
+        let colors = Colors(environment, red: Self.red, isFirst: opening.isFirst)
         TimelineView(.animation) { context in
             let time = opening.time(at: context.date)
             Canvas { canvas, size in
                 let frame = frame(at: time, size: size)
                 guard !frame.isOver else { return }
                 canvas.fill(Path(CGRect(origin: .zero, size: size)), with: .color(colors.background.opacity(frame.background)))
-                if opening.start != nil { drawPad(frame, at: time, colors: colors, size: size, in: canvas) }
+                if opening.start != nil {
+                    drawName(frame, colors: colors, size: size, in: canvas)
+                    drawPad(frame, at: time, colors: colors, size: size, in: canvas)
+                }
             }
             .overlay { if time > 2, !opening.ready.isFinite { slowLine } }
         }
@@ -35,6 +38,11 @@ struct OpeningView: View {
 
     private func frame(at time: Double, size: CGSize) -> OpeningFrame {
         let middle = CGPoint(x: size.width / 2, y: size.height / 2)
+        if opening.isFirst {
+            guard !reduceMotion else { return FirstOpening.fadeFrame(at: time, ready: opening.ready, middle: middle) }
+            let small = MorphTarget(card: CGRect(origin: middle, size: .zero), radius: 0, rows: [])
+            return FirstOpening.frame(at: time, ready: opening.ready, middle: middle, target: opening.target ?? small)
+        }
         if opening.ending == .morph, let target = opening.target {
             return EverydayOpening.frame(at: time, ready: opening.ready, middle: middle, target: target)
         }
@@ -47,12 +55,30 @@ struct OpeningView: View {
             .fill(Color(.surfaceFill))
             .overlay(alignment: .leading) { Capsule().fill(Color(.ink)).frame(width: 80 * progress) }
             .frame(width: 80, height: 3)
-            .offset(y: 70)
+            .offset(y: opening.isFirst ? 89 : 70)
             .animation(.easeOut(duration: 0.3), value: progress)
             .transition(.opacity)
     }
 
     // MARK: Drawing
+
+    /// Our name, up to an edge that leans like the pad. So it looks as if it was behind it.
+    private func drawName(_ frame: OpeningFrame, colors: Colors, size: CGSize, in canvas: GraphicsContext) {
+        guard let edge = frame.nameEdge else { return }
+        var canvas = canvas
+        canvas.opacity = frame.opacity
+        let middle = CGPoint(x: size.width / 2, y: size.height / 2), lean = tan(Pad.lean * .pi / 180) * 100
+        canvas.clip(to: Path {
+            $0.addLines([
+                CGPoint(x: 0, y: middle.y - 100), CGPoint(x: edge + lean, y: middle.y - 100),
+                CGPoint(x: edge - lean, y: middle.y + 100), CGPoint(x: 0, y: middle.y + 100)
+            ])
+        })
+        // As the outline of a filled box. A canvas does not draw a template picture in another color by itself.
+        let box = FirstOpening.name.offsetBy(dx: middle.x + frame.nameShift, dy: middle.y)
+        canvas.clipToLayer { $0.draw(Image("wordmark").renderingMode(.original), in: box) }
+        canvas.fill(Path(box), with: .color(colors.bar(1)))
+    }
 
     private func drawPad(_ frame: OpeningFrame, at time: Double, colors: Colors, size: CGSize, in canvas: GraphicsContext) {
         var canvas = canvas
@@ -67,19 +93,24 @@ struct OpeningView: View {
             colors.pad(frame.fade).shadow(.drop(color: .black.opacity(0.14 * frame.fade * frame.background), radius: 18, y: 12))
         )
         let isMorphing = opening.ending == .morph && opening.target != nil
+        let bars = frame.bars.enumerated().filter { $0.element.rect.width > 0.5 && $0.element.rect.height > 0.5 }.map { index, bar in
+            let shape = Path(roundedRect: bar.rect, cornerRadius: min(bar.rect.width, bar.rect.height) / 2).applying(turn)
+            return (index: index, shape: shape, color: colors.bar(bar.ink, isLine: index == 1))
+        }
+        // The button of Welcome stays, and its words come up through it.
+        let button = opening.isFirst ? bars.last { $0.index == 2 } : nil
         canvas.drawLayer { layer in
             layer.fill(pad, with: shadow)
+            if let button { layer.fill(button.shape, with: .color(button.color)) }
             layer.blendMode = .destinationOut
             if isMorphing { cut(frame, at: time, size: size, in: layer) }
         }
-        for bar in frame.bars where bar.rect.width > 0.5 && bar.rect.height > 0.5 {
-            let shape = Path(roundedRect: bar.rect, cornerRadius: min(bar.rect.width, bar.rect.height) / 2).applying(turn)
-            canvas.fill(shape, with: .color(colors.bar(bar.ink)))
-        }
+        for bar in bars where bar.index != button?.index { canvas.fill(bar.shape, with: .color(bar.color)) }
     }
 
     /// The holes through which the real card shows.
     private func cut(_ frame: OpeningFrame, at time: Double, size: CGSize, in layer: GraphicsContext) {
+        guard !opening.isFirst else { return cutWelcome(frame, at: time, in: layer) }
         let ready = opening.ready, parts = opening.parts
         if opening.bottom < size.height, frame.background < 1 {
             let below = CGRect(x: 0, y: opening.bottom, width: size.width, height: size.height - opening.bottom)
@@ -108,6 +139,19 @@ struct OpeningView: View {
         }
     }
 
+    private func cutWelcome(_ frame: OpeningFrame, at time: Double, in layer: GraphicsContext) {
+        for (bar, part) in zip(frame.bars, [Opening.Part.heading, .line]) where bar.wipe > 0 {
+            guard let words = opening.parts[part] else { continue }
+            let end = bar.wipe < 1 ? bar.rect.minX : words.maxX + 4
+            layer.fill(Path(CGRect(x: words.minX - 4, y: words.minY, width: end - words.minX + 4, height: words.height)), with: .color(.black))
+        }
+        let ready = opening.ready
+        for (part, share) in [(Opening.Part.button, FirstOpening.buttonText(at: time, ready: ready)), (.note, FirstOpening.note(at: time, ready: ready))] {
+            guard share > 0, let rect = opening.parts[part] else { continue }
+            layer.fill(Path(rect), with: .color(.black.opacity(share)))
+        }
+    }
+
     /// Along the way the cars drive. Its shadow is wider than the line, so the rest of the picture fades in at the end.
     private func cutTrack(_ drawn: Double, in layer: GraphicsContext) {
         guard drawn > 0, let picture = opening.parts[.track] else { return }
@@ -126,17 +170,20 @@ struct OpeningView: View {
         private let card: Color.Resolved
         private let plain: Color.Resolved
         private let ink: Color.Resolved
+        /// The line under the title of Welcome is gray.
+        private let line: Color.Resolved
 
-        init(_ environment: EnvironmentValues, red: Color) {
+        init(_ environment: EnvironmentValues, red: Color, isFirst: Bool) {
             background = Color(.launchBackground)
             self.red = red.resolve(in: environment)
-            card = Color(.card).resolve(in: environment)
+            card = Color(isFirst ? .panel : .card).resolve(in: environment)
             plain = Color(.launchBackground).resolve(in: environment)
             ink = Color(.ink).resolve(in: environment)
+            line = Color(isFirst ? .inkSecondary : .ink).resolve(in: environment)
         }
 
         func pad(_ share: Double) -> Color { mix(red, card, share) }
-        func bar(_ share: Double) -> Color { mix(plain, ink, share) }
+        func bar(_ share: Double, isLine: Bool = false) -> Color { mix(plain, isLine ? line : ink, share) }
 
         private func mix(_ a: Color.Resolved, _ b: Color.Resolved, _ share: Double) -> Color {
             func part(_ a: Float, _ b: Float) -> Double { Curve.mix(Double(a), Double(b), share) }

@@ -102,7 +102,7 @@ struct TodayView: View {
                 CardRow(items: cards, width: width, selection: $selectedID) { weekend in
                     // The opening grows into the first card, when that is the first thing on the page.
                     let isFirst = weekend.id == cards.first?.id && app.settings.homeSections.first == .raceCards
-                    RaceCard(weekend: weekend).environment(\.openingCard, isFirst ? opening : nil)
+                    RaceCard(weekend: weekend).environment(\.openingCard, isFirst && opening?.isFirst == false ? opening : nil)
                 }
             }
             if !isRaceDay, !missed.isEmpty { MissedCard(races: missed).padding(.top, 10) }

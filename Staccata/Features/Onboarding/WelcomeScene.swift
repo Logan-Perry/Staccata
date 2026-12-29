@@ -32,7 +32,7 @@ struct WelcomeScene: View {
                     .frame(width: OnboardingLayout.design.width)
                     .opacity(min(Curve.clamp(own / 0.35), 1 - Curve.clamp(gone * 1.4)))
                     .offset(y: 116)
-                    DrawnTrack(race: race, drawn: Curve.soft(own / Self.draw), gone: gone, ball: reduceMotion ? 0 : 26 * Curve.clamp((1 - gone) * 8))
+                    DrawnTrack(race: race, drawn: Curve.soft(own / Self.draw), gone: gone, ball: reduceMotion ? 0 : 26 * Curve.clamp(own / 0.12) * Curve.clamp((1 - gone) * 8))
                         .id(race.id)
                 }
             }

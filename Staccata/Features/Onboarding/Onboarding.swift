@@ -107,6 +107,12 @@ final class Onboarding {
         stepStart = .now
     }
 
+    /// The opening is over Welcome until then.
+    func begin(at date: Date) {
+        guard step == .welcome else { return }
+        stepStart = date
+    }
+
     /// Plays the step again from its beginning.
     func replay() {
         helmet.leave(step, time: time(at: .now))

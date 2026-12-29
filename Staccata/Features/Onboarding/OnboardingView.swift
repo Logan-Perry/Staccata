@@ -59,8 +59,12 @@ private struct OnboardingBody: View {
                 RevealDark(center: UnitPoint(x: 0.5, y: layout.point(201, 345).y / size.height))
                     .opacity(isDark ? 1 : 0)
                     .animation(.easeInOut(duration: Reveal.dark), value: isDark)
-                panel(layout)
-                buttons
+                Group {
+                    panel(layout)
+                    buttons
+                }
+                // In the first opening the pad becomes the panel.
+                .openingReveal(.card)
             }
             // As one picture, so nothing shines through while it fades to the app.
             .compositingGroup()
@@ -189,6 +193,7 @@ private struct OnboardingBody: View {
                 .frame(height: layout.contentRoom)
         }
         .frame(width: size.width, height: layout.panel, alignment: .top)
+        .openingPart(.panel)
         .frame(height: size.height, alignment: .bottom)
     }
 
@@ -330,10 +335,12 @@ struct OnboardingTitle: View {
     /// How much of the title and of the line is there. They come up a little.
     var shown = [1.0, 1.0]
     @AccessibilityFocusState private var isFocused: Bool
+    @Environment(Opening.self) private var opening: Opening?
 
     var body: some View {
         VStack(alignment: alignment, spacing: spacing) {
             Text(title)
+                .openingPart(.heading)
                 .font(.largeTitle.bold())
                 .foregroundStyle(Color(.ink))
                 .opacity(shown[0])
@@ -343,6 +350,7 @@ struct OnboardingTitle: View {
                 .accessibilityFocused($isFocused)
             if !detail.isEmpty {
                 Text(detail)
+                    .openingPart(.line)
                     .font(.body)
                     .foregroundStyle(Color(.inkSecondary))
                     .opacity(shown[1])
@@ -354,7 +362,9 @@ struct OnboardingTitle: View {
         .frame(maxWidth: .infinity, alignment: alignment == .center ? .center : .leading)
         .padding(.horizontal, Theme.textMargin)
         .padding(.top, top)
-        .task {
+        .task(id: opening?.isPlaying) {
+            // The opening says our name first.
+            guard opening?.isPlaying != true else { return }
             // VoiceOver only takes it once the old step is gone.
             try? await Task.sleep(for: .seconds(0.7))
             isFocused = true
@@ -420,7 +430,7 @@ private struct OnboardingMainButton: View {
     var body: some View {
         let isOff = isOff
         Button(action: act) {
-            MainButtonLabel(title: title, isOff: isOff, height: OnboardingLayout.buttonHeight)
+            MainButtonLabel(title: title, isOff: isOff, height: OnboardingLayout.buttonHeight).openingPart(.button)
         }
         .buttonStyle(.pressable)
         .disabled(isOff)
@@ -499,6 +509,7 @@ private struct OnboardingQuietLine: View {
             .foregroundStyle(Color(.inkSecondary))
             .lineLimit(1)
             .minimumScaleFactor(0.6)
+            .openingPart(.note)
             .padding(.horizontal, Theme.textMargin)
             .frame(height: 44)
     }

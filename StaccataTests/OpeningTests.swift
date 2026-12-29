@@ -70,3 +70,65 @@ struct OpeningTests {
         #expect(frame(1.16).isOver)
     }
 }
+
+@MainActor
+struct FirstOpeningTests {
+    private let middle = CGPoint(x: 201, y: 437)
+    private var target: MorphTarget {
+        MorphTarget(
+            panel: CGRect(x: 0, y: 590, width: 402, height: 284), radius: 38, title: CGRect(x: 20, y: 616, width: 319, height: 41),
+            line: CGRect(x: 20, y: 663, width: 335, height: 22), button: CGRect(x: 16, y: 736, width: 370, height: 56)
+        )
+    }
+
+    private func frame(_ time: Double, ready: Double = 2.1) -> OpeningFrame {
+        FirstOpening.frame(at: time, ready: ready, middle: middle, target: target)
+    }
+
+    @Test func beginsLikeTheLaunchScreen() {
+        #expect(frame(0).opacity == 0 && frame(0).background == 1 && frame(0).nameEdge == nil)
+    }
+
+    /// The pad at the right of the whole name, at the size of the everyday one.
+    @Test func standsAsTheLogo() {
+        let logo = frame(1.8), name = FirstOpening.name.offsetBy(dx: middle.x, dy: middle.y)
+        #expect(abs(logo.pad.midX - 303.5) < 0.01 && abs(logo.pad.width - 47.9) < 0.1 && abs(logo.degrees - Pad.lean) < 1e-9)
+        #expect(logo.nameShift == 0 && (logo.nameEdge ?? 0) > name.maxX)
+        #expect(logo.fade == 0 && logo.background == 1)
+        // As long as the data takes.
+        let waiting = frame(30, ready: .infinity)
+        #expect(waiting.pad == logo.pad && waiting.background == 1 && !waiting.isOver)
+    }
+
+    @Test func endsOnThePanel() {
+        let last = frame(2.1 + FirstOpening.morph)
+        #expect(last.pad == target.pad && last.radius == 38 && last.degrees == 0 && last.fade == 1 && last.background == 0)
+        #expect(last.bars[0].wipe == 1 && last.bars[1].wipe == 1)
+        // The button stays, exactly where the real one is.
+        #expect(last.bars[2].rect == target.bars[2] && last.bars[2].wipe == 0)
+        #expect(last.nameEdge == nil && !last.isOver && frame(3.73).isOver)
+        #expect(FirstOpening.buttonText(at: 3.72, ready: 2.1) == 1 && FirstOpening.note(at: 3.72, ready: 2.1) == 1)
+    }
+
+    @Test func realPanelComesWhenThePadIsThere() {
+        #expect(!FirstOpening.showsPanel(at: 3.1, ready: 2.1))
+        let frame = frame(2.1 + 1.04)
+        #expect(FirstOpening.showsPanel(at: 3.15, ready: 2.1))
+        #expect(abs(frame.pad.minY - 590) < 0.5 && abs(frame.pad.width - 402) < 0.5)
+    }
+
+    /// The pad is always one shape with its slots inside.
+    @Test func slotsNeverLeaveThePad() {
+        for step in 0...372 {
+            let frame = frame(Double(step) / 100), bars = frame.bars.map(\.rect).filter { $0.width > 0 }
+            #expect(bars.allSatisfy { frame.pad.insetBy(dx: -0.5, dy: -0.5).contains($0) })
+            #expect(zip(bars, bars.dropFirst()).allSatisfy { $0.maxY < $1.minY })
+        }
+    }
+
+    @Test func fadesInstead() {
+        let still = FirstOpening.fadeFrame(at: 1, ready: 1.3, middle: middle)
+        #expect(still.pad == frame(1.8).pad && still.opacity == 1 && still.nameEdge != nil)
+        #expect(FirstOpening.fadeFrame(at: 1.61, ready: 1.3, middle: middle).isOver)
+    }
+}

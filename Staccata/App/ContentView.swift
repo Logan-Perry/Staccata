@@ -20,13 +20,46 @@ struct ContentView: View {
     ///   not when the app was already running without a screen.
     init(app: AppModel, opens: Bool = false) {
         _app = State(initialValue: app)
-        _opening = State(initialValue: Opening(plays: opens && app.settings.hasStarted && app.library.phase != .loaded))
+        let isFirst = !app.settings.hasStarted
+        var plays = opens && (isFirst || app.library.phase != .loaded)
+        #if DEBUG
+        // To look at one step of the onboarding.
+        if UserDefaults.standard.object(forKey: "onboardingStep") != nil { plays = false }
+        #endif
+        _opening = State(initialValue: Opening(plays: plays, isFirst: isFirst))
     }
 
     var body: some View {
+        tabs
+            .onOpenURL {
+                opening.skip()
+                app.open($0)
+            }
+            .onChange(of: [app.settings.followed.map(\.rawValue).sorted(), app.settings.seriesOrder.map(\.rawValue), app.settings.helmet.summary,
+                           app.settings.palette.summary, app.privacy.summary]) {
+                WidgetCenter.shared.reloadAllTimelines()
+            }
+            .onChange(of: scenePhase, initial: true) {
+                app.isInBackground = scenePhase == .background
+                guard scenePhase == .active else { return }
+                // A widget can have changed it.
+                app.privacy.reload()
+                if app.library.phase == .loaded, !opening.isPlaying { app.activities.resume() }
+            }
+            .onChange(of: opening.welcomeStart) { opening.welcomeStart.map(onboarding.begin) }
+            .onChange(of: app.shell.titleFocuses) {
+                Task {
+                    try? await Task.sleep(for: .seconds(0.5))
+                    warmUpRacePage()
+                }
+            }
+    }
+
+    /// The tabs, with the onboarding and the opening on top of them.
+    private var tabs: some View {
         let shell = app.shell
 
-        TabView(selection: Binding(get: { shell.tab }, set: { shell.select($0) })) {
+        return TabView(selection: Binding(get: { shell.tab }, set: { shell.select($0) })) {
             Tab("Today", systemImage: "stopwatch.fill", value: AppTab.today) {
                 TabStack(tab: .today) { TodayView() }
             }
@@ -53,7 +86,11 @@ struct ContentView: View {
         .background { TabsForVoiceOver(isHidden: !app.settings.hasStarted).accessibilityHidden(true) }
         .overlay {
             // The helmet still flies over the page after the start.
-            if !app.settings.hasStarted || onboarding.isLanding { OnboardingView(flow: onboarding).transition(.opacity) }
+            if !app.settings.hasStarted || onboarding.isLanding {
+                OnboardingView(flow: onboarding)
+                    .environment(\.openingCard, opening.isFirst ? opening : nil)
+                    .transition(.opacity)
+            }
         }
         .overlay { if opening.isPlaying { OpeningView(opening: opening, progress: app.library.progress) } }
         // Here and not in the profile, which is closed by the time a painted helmet becomes the icon.
@@ -64,27 +101,14 @@ struct ContentView: View {
         .environment(opening)
         .environment(\.seriesPalette, app.settings.palette)
         .task {
+            if opening.isFirst, opening.isPlaying { onboarding.begin(at: .distantFuture) }
             // Nothing heavy may run while the opening moves.
             async let opened: Void = opening.play(in: app.library, reduceMotion: reduceMotion)
             if app.library.phase != .loaded { await app.loadLibrary() }
             await opened
             await app.startWork()
-            warmUpRacePage()
-        }
-        .onOpenURL {
-            opening.skip()
-            app.open($0)
-        }
-        .onChange(of: [app.settings.followed.map(\.rawValue).sorted(), app.settings.seriesOrder.map(\.rawValue), app.settings.helmet.summary,
-                       app.settings.palette.summary, app.privacy.summary]) {
-            WidgetCenter.shared.reloadAllTimelines()
-        }
-        .onChange(of: scenePhase, initial: true) {
-            app.isInBackground = scenePhase == .background
-            guard scenePhase == .active else { return }
-            // A widget can have changed it.
-            app.privacy.reload()
-            if app.library.phase == .loaded, !opening.isPlaying { app.activities.resume() }
+            // The onboarding moves too, so it waits until that is over.
+            if app.settings.hasStarted { warmUpRacePage() }
         }
     }
 }
