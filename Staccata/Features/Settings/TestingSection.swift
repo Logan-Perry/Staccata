@@ -111,6 +111,11 @@ struct TestingSection: View {
                 .disabled(isErasing)
                 Hairline()
                 SwitchRow(
+                    title: "Staccata Pro", detail: "Off shows the free version.",
+                    isOn: Binding(get: { app.plan.isPro }, set: { app.plan.isPro = $0 })
+                )
+                Hairline()
+                SwitchRow(
                     title: "Show a pretend alerts popup",
                     detail: "To see the real popup again, delete the app from the iPhone and run it from Xcode again.",
                     isOn: Binding(get: { pretends }, set: { pretends = $0; PretendAlerts.set($0) })
