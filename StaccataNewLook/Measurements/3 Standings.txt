@@ -1,0 +1,55 @@
+SHAPES AND PICTURES
+x	y	width	height	corner radius	fill or picture
+0	0	402	874		picture vemptyracehills
+16	157	107	44	32	glass
+131	157	95	44	32	glass
+234	157	102	44	32	glass
+186	225	300	224		picture hbf1
+10	451	382	660	34	Card
+
+TEXT
+x	y	width	height	size weight	color	text
+20	67	96	34	28 700	Ink	Results
+20	112	75	31	26 700	InkSecondary	Races
+117	112	124	31	26 700	Ink	Standings
+32	169	75	20	17 600	AppBackground	Formula 1
+147	169	63	20	17 600	Ink	IndyCar
+250	169	70	20	17 600	Ink	NASCAR
+18	232	157	46	38 700	Ink	Antonelli
+18	275	114	26	22 700	Ink	leads by 41
+20	309	119	20	17 400	InkSecondary	After Barcelona
+64	480	82	24	20 600	Ink	Antonelli
+341	480	33	24	20 600	Ink	156
+28	484	7	20	17 600	InkSecondary	1
+64	505	70	19	15 500	InkSecondary	Mercedes
+331	505	43	19	15 500	InkSecondary	points
+64	570	83	24	20 600	Ink	Hamilton
+346	570	28	24	20 600	Ink	115
+28	574	10	20	17 600	InkSecondary	2
+64	595	46	19	15 500	InkSecondary	Ferrari
+306	595	68	19	15 500	InkSecondary	41 behind
+64	660	67	24	20 600	Ink	Russell
+341	660	33	24	20 600	Ink	106
+28	664	10	20	17 600	InkSecondary	3
+64	685	70	19	15 500	InkSecondary	Mercedes
+303	685	71	19	15 500	InkSecondary	50 behind
+64	750	68	24	20 600	Ink	Leclerc
+351	750	23	24	20 600	Ink	75
+28	754	11	20	17 600	InkSecondary	4
+64	775	46	19	15 500	InkSecondary	Ferrari
+307	775	68	19	15 500	InkSecondary	81 behind
+64	840	57	24	20 600	Ink	Norris
+351	840	23	24	20 600	Ink	73
+28	844	10	20	17 600	InkSecondary	5
+64	865	62	19	15 500	InkSecondary	McLaren
+303	865	71	19	15 500	InkSecondary	83 behind
+64	930	58	24	20 600	Ink	Piastri
+349	930	25	24	20 600	Ink	68
+28	934	11	20	17 600	InkSecondary	6
+64	955	62	19	15 500	InkSecondary	McLaren
+303	955	71	19	15 500	InkSecondary	88 behind
+64	1020	108	24	20 600	Ink	Verstappen
+350	1020	24	24	20 600	Ink	55
+28	1024	9	20	17 600	InkSecondary	7
+64	1045	57	19	15 500	InkSecondary	Red Bull
+300	1045	74	19	15 500	InkSecondary	101 behind

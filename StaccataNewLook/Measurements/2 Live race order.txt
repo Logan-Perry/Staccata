@@ -1,0 +1,62 @@
+SHAPES AND PICTURES
+x	y	width	height	corner radius	fill or picture
+0	0	402	874		picture vemptyracehills
+5	66	392	410		picture qaustria
+126	278	28	28	14	rgb(255, 255, 255)
+201	281	28	28	14	rgb(255, 255, 255)
+254	303	28	28	14	rgb(255, 255, 255)
+10	679	382	752	34	Card
+
+TEXT
+x	y	width	height	size weight	color	text
+135	282	10	19	15 700	Ink	3
+210	285	9	19	15 700	Ink	2
+265	307	6	19	15 700	Ink	1
+20	451	67	24	20 600	Ink	Austria
+18	471	193	77	64 700	Ink	Lap 32
+339	513	43	24	20 600	InkSecondary	of 71
+20	583	91	19	15 500	InkSecondary	39 laps to go
+20	627	70	31	26 700	Ink	Order
+112	627	103	31	26 700	InkSecondary	Updates
+236	627	122	31	26 700	InkSecondary	Right now
+66	707	67	24	20 600	Ink	Russell
+309	717	65	24	20 600	Ink	Leader
+28	719	7	20	17 600	InkSecondary	1
+66	732	144	19	15 500	InkSecondary	Mercedes, in control
+66	775	82	24	20 600	Ink	Antonelli
+327	785	47	24	20 600	Ink	+2.1s
+28	787	10	20	17 600	InkSecondary	2
+66	800	187	19	15 500	InkSecondary	Mercedes, holding second
+66	843	83	24	20 600	Ink	Hamilton
+321	853	53	24	20 600	Ink	+5.8s
+28	855	10	20	17 600	InkSecondary	3
+66	868	137	19	15 500	InkSecondary	Ferrari, catching up
+66	911	108	24	20 600	Ink	Verstappen
+320	921	54	24	20 600	Ink	+9.4s
+28	923	11	20	17 600	InkSecondary	4
+66	936	204	19	15 500	InkSecondary	Red Bull, has not stopped yet
+66	979	68	24	20 600	Ink	Leclerc
+314	989	60	24	20 600	Ink	+12.7s
+28	991	10	20	17 600	InkSecondary	5
+66	1004	161	19	15 500	InkSecondary	Ferrari, under pressure
+126	1042	158	19	15 600	Ink	0.9s apart and closing
+66	1087	57	24	20 600	Ink	Norris
+313	1097	61	24	20 600	Ink	+13.6s
+28	1099	11	20	17 600	InkSecondary	6
+66	1112	137	19	15 500	InkSecondary	McLaren, closing in
+66	1155	58	24	20 600	Ink	Piastri
+312	1165	62	24	20 600	Ink	+18.2s
+28	1167	9	20	17 600	InkSecondary	7
+66	1180	151	19	15 500	InkSecondary	McLaren, falling back
+66	1223	61	24	20 600	Ink	Hadjar
+309	1233	65	24	20 600	Ink	+24.9s
+28	1235	11	20	17 600	InkSecondary	8
+66	1248	141	19	15 500	InkSecondary	Red Bull, on his own
+66	1291	73	24	20 600	Ink	Lawson
+312	1301	62	24	20 600	Ink	+31.5s
+28	1303	11	20	17 600	InkSecondary	9
+66	1316	233	19	15 500	InkSecondary	Racing Bulls, has not stopped yet
+66	1359	53	24	20 600	Ink	Gasly
+308	1369	66	24	20 600	Ink	+36.0s
+28	1371	18	20	17 600	InkSecondary	10
+66	1384	100	19	15 500	InkSecondary	Alpine, steady

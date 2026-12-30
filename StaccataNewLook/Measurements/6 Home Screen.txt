@@ -1,0 +1,56 @@
+SHAPES AND PICTURES
+x	y	width	height	corner radius	fill or picture
+0	0	402	874		picture vemptyracehills
+138	11	126	37	19	rgb(0, 0, 0)
+32	72	338	158	28	rgb(243, 243, 243)
+32	268	158	158	28	rgb(243, 243, 243)
+212	268	158	158	28	rgb(243, 243, 243)
+248	270	122	91		picture hbblack
+248	270	122	91		picture hstf1
+46	284	40	20	6.5	rgb(221, 31, 8)
+123	470	64	64	15	rgb(243, 243, 243)
+215	470	64	64	15	rgb(243, 243, 243)
+306	470	64	64	15	rgb(243, 243, 243)
+32	470	64	64		picture icop
+32	562	64	64	15	rgb(243, 243, 243)
+123	562	64	64	15	rgb(243, 243, 243)
+215	562	64	64	15	rgb(243, 243, 243)
+306	562	64	64	15	rgb(243, 243, 243)
+165	730	72	30	15	rgba(255, 255, 255, 0.46)
+14	768	374	92	40	rgba(255, 255, 255, 0.46)
+32	782	64	64	15	rgb(243, 243, 243)
+123	782	64	64	15	rgb(243, 243, 243)
+215	782	64	64	15	rgb(243, 243, 243)
+306	782	64	64	15	rgb(243, 243, 243)
+
+TEXT
+x	y	width	height	size weight	color	text
+51	22	36	20	17 600	Ink	9:41
+119	90	58	20	17 700	Ink	Austria
+221	90	133	19	15 500	InkSecondary	Ends around 10:30
+119	120	31	20	17 700	Ink	Spa
+274	120	80	19	15 500	InkSecondary	Ends 10:30
+153	148	72	20	17 700	Ink	The Glen
+285	148	69	19	15 500	InkSecondary	12:10 PM
+68	204	29	16	13 700	Ink	Now
+131	204	33	16	13 500	InkSecondary	Noon
+200	204	8	16	13 500	InkSecondary	2
+256	204	8	16	13 500	InkSecondary	4
+301	204	32	16	13 500	InkSecondary	6 PM
+176	236	50	15	12 500	Ink	Staccata
+52	286	28	15	12 700	rgb(255, 255, 255)	LIVE
+228	363	78	31	26 700	Ink	7 days
+48	364	84	31	26 700	Ink	Austria
+228	393	78	19	15 500	InkSecondary	until Britain
+48	395	124	17	14 500	InkSecondary	Ends around 10:30
+86	432	50	15	12 500	Ink	Staccata
+266	432	50	15	12 500	Ink	Staccata
+39	539	50	15	12 500	Ink	Staccata
+129	539	52	15	12 500	Ink	Calendar
+218	539	58	15	12 500	Ink	Television
+325	539	27	15	12 500	Ink	Files
+33	631	61	15	12 500	Ink	Reminders
+132	631	47	15	12 500	Ink	Reading
+227	631	40	15	12 500	Ink	Photos
+318	631	41	15	12 500	Ink	Gallery
+179	737	43	16	13 500	Ink	Search

@@ -1,0 +1,16 @@
+SHAPES AND PICTURES
+x	y	width	height	corner radius	fill or picture
+0	0	402	874		picture vemptyracehills
+138	11	126	37	19	rgb(0, 0, 0)
+10	604	382	252	38	rgb(243, 243, 243)
+24	730	354	56	28	Ink
+
+TEXT
+x	y	width	height	size weight	color	text
+51	22	38	20	17 600	Ink	9:41
+18	503	176	65	54 700	Ink	Austria
+20	565	108	20	17 400	InkSecondary	Live right now
+28	622	280	41	34 700	Ink	You’re on the grid
+28	668	166	20	17 400	InkSecondary	This is your first race.
+124	748	154	20	17 600	rgb(255, 255, 255)	See Today’s Races
+60	802	283	19	15 400	InkSecondary	You can change all of this in your profile

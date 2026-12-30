@@ -1,0 +1,42 @@
+SHAPES AND PICTURES
+x	y	width	height	corner radius	fill or picture
+0	0	402	874		picture vemptyracehills
+-26	70	520	388		picture hbf1
+10	634	382	1319	34	Card
+
+TEXT
+x	y	width	height	size weight	color	text
+20	453	260	24	20 600	Ink	Won the Monaco Grand Prix
+18	473	222	68	56 700	Ink	Antonelli
+279	508	103	24	20 600	InkSecondary	6.3s ahead
+20	537	139	20	17 400	InkSecondary	Mercedes, June 7
+20	582	150	31	26 700	InkSecondary	How he won
+192	582	70	31	26 700	InkSecondary	Order
+284	582	66	31	26 700	Ink	Story
+28	660	35	19	15 600	InkSecondary	Start
+28	683	193	29	24 600	Ink	Verstappen stalls
+28	719	333	44	17 400	InkSecondary	He was second on the grid. His engine fails and he retires.
+28	801	48	19	15 600	InkSecondary	Lap 29
+28	824	322	29	24 600	Ink	Hamilton makes his first stop
+28	860	318	44	17 400	InkSecondary	He takes hard tires, then gets a 5-second penalty for speeding in the pit lane.
+28	942	48	19	15 600	InkSecondary	Lap 37
+28	965	192	58	24 600	Ink	Antonelli pits and keeps the lead
+28	1030	250	44	17 400	InkSecondary	He comes out 17 seconds ahead of Hamilton.
+28	1112	49	19	15 600	InkSecondary	Lap 43
+28	1135	135	29	24 600	Ink	Norris is out
+28	1171	251	20	17 400	InkSecondary	A battery problem ends his race.
+28	1229	49	19	15 600	InkSecondary	Lap 60
+28	1252	195	29	24 600	Ink	Stroll hits the wall
+28	1288	344	44	17 400	InkSecondary	The first safety car wipes out Antonelli’s lead of almost 30 seconds.
+28	1370	48	19	15 600	InkSecondary	Lap 65
+28	1393	203	58	24 600	Ink	Leclerc crashes at the same corner
+28	1458	293	44	17 400	InkSecondary	A second safety car, then a red flag to clear debris.
+28	1540	44	19	15 600	InkSecondary	Lap 71
+28	1563	179	29	24 600	Ink	Standing restart
+28	1599	285	44	17 400	InkSecondary	Antonelli holds off Hamilton and pulls away again.
+28	1681	42	19	15 600	InkSecondary	Finish
+28	1704	332	29	24 600	Ink	Antonelli wins by 6.3 seconds
+28	1740	272	44	17 400	InkSecondary	It is his fifth win in a row, and he led every lap.
+28	1822	35	19	15 600	InkSecondary	After
+28	1845	303	29	24 600	Ink	Gasly drops from 3rd to 7th
+28	1881	316	44	17 400	InkSecondary	Two penalties for speeding in the pit lane hand third place to Hadjar.

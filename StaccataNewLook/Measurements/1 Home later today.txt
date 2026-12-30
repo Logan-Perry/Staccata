@@ -1,0 +1,103 @@
+SHAPES AND PICTURES
+x	y	width	height	corner radius	fill or picture
+0	0	402	874		picture vemptyracehills
+-135	112	123	44	22	glass
+-4	112	96	44	22	glass
+100	112	143	44	22	Ink
+251	112	135	44	22	glass
+23	150	356	372		picture qglen
+20	604	176	54	27	Ink
+206	604	176	54	27	PageFill
+10	692	382	337	34	Card
+10	1043	382	562	34	Card
+240	1111	148	155		picture qaustria
+240	1269	148	155		picture qspa
+240	1427	148	155		picture n3sonoma
+10	1545	402	700		picture vemptyracehills
+10	1619	382	698	34	Card with mountains
+3	1751	396	296		picture silverstone
+20	2145	113	68	20	CardFill
+28	2241	346	54	27	Ink
+10	2331	382	872	34	Card
+-36	2451	620	442		picture disc
+28	2835	346	54	27	Ink
+28	3127	168	54	27	CardFill
+206	3127	168	54	27	CardFill
+
+TEXT
+x	y	width	height	size weight	color	text
+20	67	99	34	28 700	Ink	Sunday
+-120	124	57	20	17 600	Ink	Austria
+-56	124	29	19	15 500	InkSecondary	Live
+11	124	31	20	17 600	Ink	Spa
+48	124	29	19	15 500	InkSecondary	Live
+115	124	71	20	17 600	AppBackground	The Glen
+193	124	35	19	15 500	AppBackground	12:10
+266	124	65	20	17 600	Ink	Sonoma
+338	124	32	19	15 500	InkSecondary	3:30
+18	506	192	59	48 700	Ink	The Glen
+283	530	99	29	24 600	Ink	12:10 PM
+20	565	156	20	17 400	InkSecondary	6 Hours of The Glen
+283	565	99	20	17 400	InkSecondary	in 2 h 29 min
+64	621	89	20	17 600	AppBackground	Remind Me
+221	621	147	20	17 600	Ink	Watch on Peacock
+28	719	324	31	26 700	Ink	Rain could decide The Glen
+28	761	338	44	17 400	InkSecondary	It starts dry and 78°. Showers are likely after 4 PM, with two hours still to race.
+34	829	38	19	15 500	InkSecondary	Noon
+99	829	6	19	15 500	InkSecondary	1
+147	829	9	19	15 500	InkSecondary	2
+196	829	9	19	15 500	InkSecondary	3
+246	829	10	19	15 500	InkSecondary	4
+295	829	9	19	15 500	InkSecondary	5
+345	829	9	19	15 500	InkSecondary	6
+39	890	27	20	17 600	Ink	78°
+88	890	29	20	17 600	Ink	80°
+139	890	25	20	17 600	Ink	81°
+187	890	28	20	17 600	Ink	82°
+236	890	29	20	17 600	Ink	80°
+286	890	27	20	17 600	Ink	75°
+336	890	27	20	17 600	Ink	72°
+28	941	31	19	15 600	InkSecondary	Rain
+146	941	40	19	15 600	InkSecondary	Track
+264	941	61	19	15 600	InkSecondary	Pit stops
+28	962	44	24	20 600	Ink	65%
+146	962	53	24	20 600	Ink	104°F
+264	962	74	24	20 600	Ink	About 6
+28	987	75	19	15 500	InkSecondary	After 4 PM
+146	987	95	19	15 500	InkSecondary	About normal
+264	987	51	19	15 500	InkSecondary	Normal
+28	1069	138	34	28 700	Ink	Also today
+26	1128	112	65	54 700	Ink	Now
+28	1192	67	24	20 600	Ink	Austria
+28	1217	85	19	15 500	InkSecondary	Lap 32 of 71
+26	1286	112	65	54 700	Ink	Now
+28	1350	36	24	20 600	Ink	Spa
+28	1375	88	19	15 500	InkSecondary	49 min to go
+26	1444	114	65	54 700	Ink	3:30
+146	1476	31	24	20 600	Ink	PM
+28	1508	77	24	20 600	Ink	Sonoma
+28	1533	171	19	15 500	InkSecondary	While The Glen is still on
+28	1717	166	34	28 700	Ink	Next Sunday
+327	1729	47	20	17 500	InkSecondary	July 5
+26	2044	155	65	54 700	Ink	Britain
+305	2071	69	29	24 600	Ink	10 AM
+28	2106	134	20	17 400	InkSecondary	British Grand Prix
+303	2106	71	20	17 400	InkSecondary	Apple TV
+32	2159	51	20	17 600	Ink	Britain
+151	2159	74	20	17 600	Ink	Mid-Ohio
+270	2159	100	20	17 600	Ink	Chicagoland
+32	2181	43	19	15 500	InkSecondary	10 AM
+151	2181	65	19	15 500	InkSecondary	12:30 PM
+270	2181	36	19	15 500	InkSecondary	6 PM
+147	2258	108	20	17 600	Card	See Schedule
+28	2358	113	20	17 600	InkSecondary	Worth reading
+26	2386	271	80	34 700	Ink	Why Austria is all about the brakes
+155	2852	92	20	17 600	Card	Read, 3 min
+28	2936	117	19	15 500	InkSecondary	ESPN, yesterday
+28	2958	324	20	17 600	Ink	Russell beats the clock for pole in Austria
+28	3002	126	19	15 500	InkSecondary	RACER, yesterday
+28	3024	327	20	17 600	Ink	Track repairs delay qualifying at The Glen
+28	3068	81	19	15 500	InkSecondary	SRO, Friday
+28	3090	344	20	17 600	Ink	Rovera puts Ferrari on pole for the 24 Hours
+77	3144	69	20	17 600	Ink	All News
+250	3144	81	20	17 600	Ink	Edit Home

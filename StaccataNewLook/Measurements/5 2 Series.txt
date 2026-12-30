@@ -1,0 +1,41 @@
+SHAPES AND PICTURES
+x	y	width	height	corner radius	fill or picture
+-11	-10	442	961		picture vemptyracehills
+138	11	126	37	19	rgb(0, 0, 0)
+16	60	44	44	22	rgba(255, 255, 255, 0.72)
+317	60	69	44	22	rgba(255, 255, 255, 0.72)
+10	200	186	164	30	Card
+206	200	186	164	30	Card
+24	206	158	118		picture hbf1
+220	206	158	118		picture hbgtwc
+156	325	28	28	14	Ink
+352	325	28	28	14	Ink
+10	374	186	164	30	Card
+206	374	186	164	30	Card
+24	380	158	118		picture hbimsa
+220	380	158	118		picture hbnascar
+156	499	28	28	14	Ink
+10	548	186	164	30	Card
+206	548	186	164	30	Card
+24	554	158	118		picture hbindy
+220	554	158	118		picture hbwec
+24	730	354	56	28	Ink
+10	916	382	252	38	rgb(243, 243, 243)
+
+TEXT
+x	y	width	height	size weight	color	text
+51	22	38	20	17 600	Ink	9:41
+334	72	35	20	17 500	Ink	Skip
+20	118	323	41	34 700	Ink	What do you follow?
+20	163	349	20	17 400	InkSecondary	Tap your favorite first. It goes first in the app.
+26	328	83	21	18 600	Ink	Formula 1
+222	328	78	21	18 600	Ink	GT World
+165	329	10	19	15 700	rgb(255, 255, 255)	1
+361	329	10	19	15 700	rgb(255, 255, 255)	3
+26	502	45	21	18 600	Ink	IMSA
+222	502	74	21	18 600	Ink	NASCAR
+165	503	10	19	15 700	rgb(255, 255, 255)	2
+26	676	66	21	18 600	Ink	IndyCar
+222	676	41	21	18 600	Ink	WEC
+138	748	125	20	17 600	rgb(255, 255, 255)	Follow 3 Series
+162	802	78	20	17 500	Ink	Follow All

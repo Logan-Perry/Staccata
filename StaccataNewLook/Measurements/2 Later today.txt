@@ -1,0 +1,56 @@
+SHAPES AND PICTURES
+x	y	width	height	corner radius	fill or picture
+0	0	402	874		picture vemptyracehills
+5	66	392	410		picture qglen
+20	609	362	54	27	Ink
+10	693	382	423	34	Card
+10	1130	382	246	34	Card
+10	1390	382	260	34	Card
+
+TEXT
+x	y	width	height	size weight	color	text
+20	451	83	24	20 600	Ink	The Glen
+18	471	253	77	64 700	Ink	12:10 PM
+20	544	118	24	20 600	InkSecondary	in 2 h 29 min
+20	570	156	20	17 400	InkSecondary	6 Hours of The Glen
+157	626	89	20	17 600	AppBackground	Remind Me
+28	720	324	31	26 700	Ink	Rain could decide The Glen
+28	762	338	44	17 400	InkSecondary	It starts dry and 78°. Showers are likely after 4 PM, with two hours still to race.
+34	830	38	19	15 500	InkSecondary	Noon
+99	830	6	19	15 500	InkSecondary	1
+147	830	9	19	15 500	InkSecondary	2
+196	830	9	19	15 500	InkSecondary	3
+246	830	10	19	15 500	InkSecondary	4
+295	830	9	19	15 500	InkSecondary	5
+345	830	9	19	15 500	InkSecondary	6
+39	891	27	20	17 600	Ink	78°
+88	891	29	20	17 600	Ink	80°
+139	891	25	20	17 600	Ink	81°
+187	891	28	20	17 600	Ink	82°
+236	891	29	20	17 600	Ink	80°
+286	891	27	20	17 600	Ink	75°
+336	891	27	20	17 600	Ink	72°
+28	940	31	19	15 600	InkSecondary	Rain
+205	940	37	19	15 600	InkSecondary	Wind
+28	961	44	24	20 600	Ink	65%
+205	961	59	24	20 600	Ink	9 mph
+28	986	117	19	15 500	InkSecondary	Likely after 4 PM
+205	986	140	19	15 500	InkSecondary	Light, from the west
+28	1028	98	19	15 600	InkSecondary	Track surface
+205	1028	61	19	15 600	InkSecondary	Pit stops
+28	1049	53	24	20 600	Ink	104°F
+205	1049	74	24	20 600	Ink	About 6
+28	1074	95	19	15 500	InkSecondary	About normal
+205	1074	142	19	15 500	InkSecondary	Normal for six hours
+28	1156	181	34	28 700	Ink	This weekend
+28	1214	65	20	17 600	Ink	Practice
+332	1214	42	20	17 600	Ink	Done
+28	1270	81	20	17 600	Ink	Qualifying
+332	1270	42	20	17 600	Ink	Done
+28	1326	39	20	17 600	Ink	Race
+248	1326	126	20	17 600	Ink	Today, 12:10 PM
+28	1416	198	34	28 700	Ink	Worth knowing
+28	1469	250	29	24 600	Ink	Jack Aitken starts first
+28	1505	284	20	17 400	InkSecondary	No. 31 Cadillac, 1:31.284 in qualifying
+28	1566	276	29	24 600	Ink	Acura won here last year
+28	1602	302	20	17 400	InkSecondary	Tom Blomqvist and Colin Braun, No. 60

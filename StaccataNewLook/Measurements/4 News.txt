@@ -1,0 +1,62 @@
+SHAPES AND PICTURES
+x	y	width	height	corner radius	fill or picture
+0	0	402	874		picture vemptyracehills
+16	109	52	44	32	glass
+76	109	107	44	32	glass
+191	109	106	44	32	glass
+305	109	74	44	32	glass
+388	109	102	44	32	glass
+497	109	95	44	32	glass
+600	109	71	44	32	glass
+10	173	382	410	34	Card
+-26	279	540	385		picture disc
+10	597	382	649	34	Card
+260	669	128	96		picture austria
+260	781	128	96		picture glen
+260	893	128	96		picture sonoma-sky
+260	1005	128	96		picture hbimsa
+260	1134	128	96		picture hbgtwc
+10	1260	382	778	34	Card
+260	1332	128	96		picture road-america-purple
+260	1461	128	96		picture n_coronado
+260	1590	128	96		picture hbf1
+260	1702	128	96		picture le-mans-blue
+260	1814	128	96		picture n_pocono
+260	1926	128	96		picture gateway-purple
+
+TEXT
+x	y	width	height	size weight	color	text
+20	67	74	34	28 700	Ink	News
+32	121	20	20	17 600	AppBackground	All
+92	121	75	20	17 600	Ink	Formula 1
+207	121	74	20	17 600	Ink	GT World
+321	121	42	20	17 600	Ink	IMSA
+404	121	70	20	17 600	Ink	NASCAR
+513	121	63	20	17 600	Ink	IndyCar
+616	121	39	20	17 600	Ink	WEC
+28	199	146	19	15 600	InkSecondary	Staccata, 3 min read
+26	220	271	76	34 700	Ink	Why Austria is all about the brakes
+28	623	181	34	28 700	Ink	This weekend
+28	675	118	19	15 600	InkSecondary	ESPN, yesterday
+28	699	213	50	20 600	Ink	Russell beats the clock for pole in Austria
+28	787	128	19	15 600	InkSecondary	RACER, yesterday
+28	811	203	50	20 600	Ink	Track repairs delay qualifying at The Glen
+28	899	175	19	15 600	InkSecondary	Athlon Sports, yesterday
+28	923	204	50	20 600	Ink	Ty Gibbs takes pole at Sonoma
+28	1011	161	19	15 600	InkSecondary	NBC Sports, yesterday
+28	1035	178	76	20 600	Ink	Aitken and Cadillac set a record lap at The Glen
+28	1140	82	19	15 600	InkSecondary	SRO, Friday
+28	1164	204	50	20 600	Ink	Rovera puts Ferrari on pole for the 24 Hours
+28	1286	183	34	28 700	Ink	Earlier in June
+28	1338	112	19	15 600	InkSecondary	RACER, June 21
+28	1362	199	76	20 600	Ink	Lundgaard goes from last to first at Road America
+28	1467	155	19	15 600	InkSecondary	Racing News, June 21
+28	1491	171	76	20 600	Ink	Corey Heim gets his first Cup win in San Diego
+28	1596	86	19	15 600	InkSecondary	FIA, June 14
+28	1620	202	50	20 600	Ink	Hamilton gets his first win for Ferrari
+28	1708	112	19	15 600	InkSecondary	RACER, June 14
+28	1732	198	50	20 600	Ink	Toyota wins Le Mans again after four years
+28	1820	150	19	15 600	InkSecondary	Frontstretch, June 14
+28	1844	188	50	20 600	Ink	Hamlin wins Pocono for the eighth time
+28	1932	105	19	15 600	InkSecondary	RACER, June 7
+28	1956	190	50	20 600	Ink	Newgarden makes it six wins at Gateway

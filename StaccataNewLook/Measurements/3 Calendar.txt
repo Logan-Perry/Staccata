@@ -1,0 +1,91 @@
+SHAPES AND PICTURES
+x	y	width	height	corner radius	fill or picture
+10	112	382	380	34	Card
+334	378	44	36	18	Ink
+10	506	382	380	34	Card
+
+TEXT
+x	y	width	height	size weight	color	text
+26	134	93	49	40 700	Ink	June
+39	197	14	19	15 600	InkSecondary	M
+93	197	10	19	15 600	InkSecondary	T
+142	197	15	19	15 600	InkSecondary	W
+196	197	10	19	15 600	InkSecondary	T
+248	197	9	19	15 600	InkSecondary	F
+300	197	10	19	15 600	InkSecondary	S
+351	197	10	19	15 600	InkSecondary	S
+42	228	8	24	20 400	InkSecondary	1
+92	228	12	24	20 400	InkSecondary	2
+143	228	12	24	20 400	InkSecondary	3
+195	228	13	24	20 400	InkSecondary	4
+247	228	12	24	20 400	InkSecondary	5
+298	228	12	24	20 400	InkSecondary	6
+351	228	11	24	20 700	Ink	7
+40	280	12	24	20 400	InkSecondary	8
+92	280	12	24	20 400	InkSecondary	9
+139	280	20	24	20 400	InkSecondary	10
+193	280	15	24	20 400	InkSecondary	11
+243	280	20	24	20 400	InkSecondary	12
+295	280	20	24	20 400	InkSecondary	13
+345	280	21	24	20 700	Ink	14
+36	332	20	24	20 400	InkSecondary	15
+88	332	20	24	20 400	InkSecondary	16
+140	332	19	24	20 400	InkSecondary	17
+191	332	20	24	20 400	InkSecondary	18
+243	332	20	24	20 400	InkSecondary	19
+292	332	24	24	20 400	InkSecondary	20
+346	332	20	24	20 700	Ink	21
+34	384	24	24	20 400	InkSecondary	22
+86	384	24	24	20 400	InkSecondary	23
+137	384	24	24	20 400	InkSecondary	24
+189	384	24	24	20 400	InkSecondary	25
+241	384	24	24	20 400	InkSecondary	26
+293	384	23	24	20 400	InkSecondary	27
+344	384	25	24	20 700	Card	28
+34	436	24	24	20 400	InkSecondary	29
+85	436	24	24	20 400	InkSecondary	30
+26	528	79	49	40 700	Ink	July
+39	591	14	19	15 600	InkSecondary	M
+93	591	10	19	15 600	InkSecondary	T
+142	591	15	19	15 600	InkSecondary	W
+196	591	10	19	15 600	InkSecondary	T
+248	591	9	19	15 600	InkSecondary	F
+300	591	10	19	15 600	InkSecondary	S
+351	591	10	19	15 600	InkSecondary	S
+145	622	8	24	20 400	InkSecondary	1
+195	622	12	24	20 400	InkSecondary	2
+247	622	12	24	20 400	InkSecondary	3
+298	622	13	24	20 400	InkSecondary	4
+350	622	12	24	20 700	Ink	5
+40	674	12	24	20 400	InkSecondary	6
+92	674	11	24	20 400	InkSecondary	7
+143	674	12	24	20 400	InkSecondary	8
+195	674	12	24	20 400	InkSecondary	9
+243	674	20	24	20 400	InkSecondary	10
+297	674	15	24	20 400	InkSecondary	11
+346	674	20	24	20 700	Ink	12
+36	726	20	24	20 400	InkSecondary	13
+87	726	20	24	20 400	InkSecondary	14
+140	726	20	24	20 400	InkSecondary	15
+191	726	20	24	20 400	InkSecondary	16
+243	726	19	24	20 400	InkSecondary	17
+295	726	20	24	20 400	InkSecondary	18
+346	726	21	24	20 700	Ink	19
+33	778	25	24	20 700	Ink	20
+88	778	20	24	20 400	InkSecondary	21
+137	778	24	24	20 400	InkSecondary	22
+189	778	24	24	20 400	InkSecondary	23
+241	778	24	24	20 400	InkSecondary	24
+293	778	24	24	20 400	InkSecondary	25
+344	778	25	24	20 700	Ink	26
+34	830	23	24	20 400	InkSecondary	27
+86	830	24	24	20 400	InkSecondary	28
+137	830	24	24	20 400	InkSecondary	29
+189	830	24	24	20 400	InkSecondary	30
+243	830	20	24	20 400	InkSecondary	31
+41	908	67	19	15 500	Ink	Formula 1
+165	908	66	19	15 500	Ink	GT World
+289	908	37	19	15 500	Ink	IMSA
+41	938	62	19	15 500	Ink	NASCAR
+165	938	55	19	15 500	Ink	IndyCar
+289	938	35	19	15 500	Ink	WEC

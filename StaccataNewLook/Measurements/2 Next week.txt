@@ -1,0 +1,46 @@
+SHAPES AND PICTURES
+x	y	width	height	corner radius	fill or picture
+0	0	402	874		picture vemptyracehills
+5	136	392	293		picture silverstone
+20	568	362	54	27	Ink
+10	652	382	319	34	Card
+10	985	382	358	34	Card
+10	1357	382	289	34	Card
+
+TEXT
+x	y	width	height	size weight	color	text
+20	436	60	24	20 600	Ink	Britain
+18	456	179	77	64 700	Ink	10 AM
+300	498	82	24	20 600	InkSecondary	in 7 days
+20	529	134	20	17 400	InkSecondary	British Grand Prix
+157	585	89	20	17 600	AppBackground	Remind Me
+28	679	251	31	26 700	Ink	It is a sprint weekend
+28	721	336	44	17 400	InkSecondary	There is a short race on Saturday too, and it also gives points.
+28	795	54	19	15 600	InkSecondary	One lap
+205	795	57	19	15 600	InkSecondary	Corners
+28	816	83	24	20 600	Ink	5.891 km
+205	816	20	24	20 600	Ink	18
+28	841	96	19	15 500	InkSecondary	Long and fast
+205	841	104	19	15 500	InkSecondary	Most are quick
+28	883	35	19	15 600	InkSecondary	Race
+205	883	82	19	15 600	InkSecondary	Last winner
+28	904	67	24	20 600	Ink	52 laps
+205	904	57	24	20 600	Ink	Norris
+28	929	95	19	15 500	InkSecondary	About 90 min
+205	929	69	19	15 500	InkSecondary	In the rain
+28	1011	181	34	28 700	Ink	This weekend
+28	1069	65	20	17 600	Ink	Practice
+250	1069	124	20	17 600	Ink	Friday, 7:30 AM
+28	1125	130	20	17 600	Ink	Sprint qualifying
+246	1125	128	20	17 600	Ink	Friday, 11:30 AM
+28	1181	86	20	17 600	Ink	Sprint race
+254	1181	120	20	17 600	Ink	Saturday, 7 AM
+28	1237	81	20	17 600	Ink	Qualifying
+250	1237	124	20	17 600	Ink	Saturday, 11 AM
+28	1293	39	20	17 600	Ink	Race
+257	1293	117	20	17 600	Ink	Sunday, 10 AM
+28	1383	198	34	28 700	Ink	Worth knowing
+28	1436	197	58	24 600	Ink	Lando Norris won here last year
+28	1501	248	20	17 400	InkSecondary	His first home victory, in the rain
+28	1562	251	29	24 600	Ink	Points on Saturday too
+28	1598	197	20	17 400	InkSecondary	The sprint race is at 7 AM

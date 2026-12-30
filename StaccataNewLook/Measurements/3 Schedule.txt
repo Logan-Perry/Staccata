@@ -1,0 +1,163 @@
+SHAPES AND PICTURES
+x	y	width	height	corner radius	fill or picture
+0	0	402	874		picture vemptyracehills
+16	109	71	44	32	glass
+95	109	66	44	32	glass
+169	109	89	44	32	glass
+10	209	382	411	34	Card
+276	267	108	81		picture austria
+276	353	108	81		picture spa
+276	439	108	81		picture glen
+276	525	108	81		picture sonoma-sky
+10	560	402	700		picture vemptyracehills
+10	634	382	408	34	Card with mountains
+276	775	108	81		picture silverstone
+276	861	108	81		picture mid-ohio-purple
+276	947	108	81		picture h_chi
+10	1056	382	325	34	Card
+276	1114	108	81		picture interlagos
+276	1200	108	81		picture canadian-tire-green
+276	1286	108	81		picture h_atl
+10	1395	382	419	34	Card
+276	1453	108	81		picture misano-gold
+276	1539	108	81		picture spa-red
+276	1629	108	81		picture n_nwilkes
+276	1719	108	81		picture nashville-purple
+10	1828	382	202	34	Card
+276	1849	108	81		picture hungaroring-red
+276	1935	108	81		picture n_indy
+10	1970	402	700		picture vemptyracehills
+10	2044	382	322	34	Card with mountains
+276	2185	108	81		picture magny-cours-gold
+276	2271	108	81		picture road-america-green
+10	2380	382	202	34	Card
+276	2401	108	81		picture n_iowa
+276	2487	108	81		picture portland-purple
+10	2596	382	116	34	Card
+276	2617	108	81		picture n_richmond
+10	2726	382	116	34	Card
+276	2747	108	81		picture markham-purple
+10	2856	382	411	34	Card
+276	2914	108	81		picture zandvoort-red
+276	3000	108	81		picture vir-green
+276	3086	108	81		picture washington-purple
+276	3172	108	81		picture n_newhamp
+10	3281	382	116	34	Card
+276	3302	108	81		picture n_daytona
+
+TEXT
+x	y	width	height	size weight	color	text
+20	67	122	34	28 700	Ink	Schedule
+32	121	39	20	17 600	AppBackground	June
+111	121	34	20	17 600	Ink	July
+185	121	57	20	17 600	Ink	August
+20	175	102	20	17 500	BrandAccent	Earlier Races
+25	235	60	60	50 700	Ink	28
+110	244	164	19	15 600	InkSecondary	Two at once until 10:30
+110	274	67	24	20 600	Ink	Austria
+28	291	44	19	15 600	InkSecondary	Today
+110	300	90	20	17 600	Ink	Live, lap 32
+110	321	67	19	15 500	InkSecondary	Formula 1
+110	360	36	24	20 600	Ink	Spa
+110	386	128	20	17 600	Ink	Live, ends 10:30
+110	407	66	19	15 500	InkSecondary	GT World
+110	446	83	24	20 600	Ink	The Glen
+110	472	70	20	17 600	Ink	12:10 PM
+110	493	37	19	15 500	InkSecondary	IMSA
+110	532	77	24	20 600	Ink	Sonoma
+110	558	67	20	17 600	Ink	3:30 PM
+110	579	62	19	15 500	InkSecondary	NASCAR
+28	732	55	34	28 700	Ink	July
+25	780	30	60	50 700	Ink	5
+110	782	60	24	20 600	Ink	Britain
+110	808	49	20	17 600	Ink	10 AM
+110	829	67	19	15 500	InkSecondary	Formula 1
+28	836	54	19	15 600	InkSecondary	Sunday
+110	868	87	24	20 600	Ink	Mid-Ohio
+110	894	73	20	17 600	Ink	12:30 PM
+110	915	55	19	15 500	InkSecondary	IndyCar
+110	954	117	24	20 600	Ink	Chicagoland
+110	980	40	20	17 600	Ink	6 PM
+110	1001	62	19	15 500	InkSecondary	NASCAR
+25	1082	49	60	50 700	Ink	12
+110	1091	163	19	15 600	InkSecondary	Two at once from 2 PM
+110	1121	92	24	20 600	Ink	São Paulo
+28	1138	54	19	15 600	InkSecondary	Sunday
+110	1147	75	20	17 600	Ink	10:30 AM
+110	1168	35	19	15 500	InkSecondary	WEC
+110	1207	129	24	20 600	Ink	Canadian Tire
+110	1233	40	20	17 600	Ink	2 PM
+110	1254	37	19	15 500	InkSecondary	IMSA
+110	1293	66	24	20 600	Ink	Atlanta
+110	1319	39	20	17 600	Ink	7 PM
+110	1340	62	19	15 500	InkSecondary	NASCAR
+25	1421	50	60	50 700	Ink	19
+110	1430	164	19	15 600	InkSecondary	Two at once from 9 AM
+110	1460	68	24	20 600	Ink	Misano
+28	1477	54	19	15 600	InkSecondary	Sunday
+110	1486	68	20	17 600	Ink	8:30 AM
+110	1507	66	19	15 500	InkSecondary	GT World
+110	1546	75	24	20 600	Ink	Belgium
+110	1572	42	20	17 600	Ink	9 AM
+110	1593	67	19	15 500	InkSecondary	Formula 1
+110	1623	105	50	20 600	Ink	North Wilkesboro
+110	1675	39	20	17 600	Ink	7 PM
+110	1696	62	19	15 500	InkSecondary	NASCAR
+110	1726	85	24	20 600	Ink	Nashville
+110	1752	113	20	17 600	Ink	Monday, 3 PM
+110	1773	55	19	15 500	InkSecondary	IndyCar
+25	1854	59	60	50 700	Ink	26
+110	1856	81	24	20 600	Ink	Hungary
+110	1882	42	20	17 600	Ink	9 AM
+110	1903	67	19	15 500	InkSecondary	Formula 1
+28	1910	54	19	15 600	InkSecondary	Sunday
+110	1942	112	24	20 600	Ink	Indianapolis
+110	1968	40	20	17 600	Ink	2 PM
+110	1989	62	19	15 500	InkSecondary	NASCAR
+28	2142	95	34	28 700	Ink	August
+25	2190	29	60	50 700	Ink	2
+110	2192	128	24	20 600	Ink	Magny-Cours
+110	2218	68	20	17 600	Ink	9:30 AM
+110	2239	66	19	15 500	InkSecondary	GT World
+28	2246	54	19	15 600	InkSecondary	Sunday
+110	2278	130	24	20 600	Ink	Road America
+110	2304	72	20	17 600	Ink	11:40 AM
+110	2325	37	19	15 500	InkSecondary	IMSA
+25	2406	30	60	50 700	Ink	9
+110	2408	44	24	20 600	Ink	Iowa
+110	2434	67	20	17 600	Ink	3:30 PM
+110	2455	62	19	15 500	InkSecondary	NASCAR
+28	2462	54	19	15 600	InkSecondary	Sunday
+110	2494	79	24	20 600	Ink	Portland
+110	2520	41	20	17 600	Ink	4 PM
+110	2541	55	19	15 500	InkSecondary	IndyCar
+25	2622	49	60	50 700	Ink	15
+110	2624	94	24	20 600	Ink	Richmond
+110	2650	39	20	17 600	Ink	7 PM
+110	2671	62	19	15 500	InkSecondary	NASCAR
+28	2678	64	19	15 600	InkSecondary	Saturday
+25	2752	50	60	50 700	Ink	16
+110	2754	89	24	20 600	Ink	Markham
+110	2780	43	20	17 600	Ink	Noon
+110	2801	55	19	15 500	InkSecondary	IndyCar
+28	2808	54	19	15 600	InkSecondary	Sunday
+25	2882	59	60	50 700	Ink	23
+110	2891	160	19	15 600	InkSecondary	Two at once from 1 PM
+110	2921	114	24	20 600	Ink	Netherlands
+28	2938	54	19	15 600	InkSecondary	Sunday
+110	2947	42	20	17 600	Ink	9 AM
+110	2968	67	19	15 500	InkSecondary	Formula 1
+110	3007	71	24	20 600	Ink	Virginia
+110	3033	70	20	17 600	Ink	12:10 PM
+110	3054	37	19	15 500	InkSecondary	IMSA
+110	3093	111	24	20 600	Ink	Washington
+110	3119	37	20	17 600	Ink	1 PM
+110	3140	55	19	15 500	InkSecondary	IndyCar
+110	3179	148	24	20 600	Ink	New Hampshire
+110	3205	40	20	17 600	Ink	3 PM
+110	3226	62	19	15 500	InkSecondary	NASCAR
+25	3307	59	60	50 700	Ink	29
+110	3309	78	24	20 600	Ink	Daytona
+110	3335	65	20	17 600	Ink	7:30 PM
+110	3356	62	19	15 500	InkSecondary	NASCAR
+28	3363	64	19	15 600	InkSecondary	Saturday

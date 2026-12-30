@@ -1,0 +1,46 @@
+SHAPES AND PICTURES
+x	y	width	height	corner radius	fill or picture
+0	0	402	874		picture vemptyracehills
+10	256	382	646	34	Card
+240	264	148	155		picture qaustria
+240	422	148	155		picture qspa
+240	580	148	155		picture qglen
+240	738	148	155		picture n3sonoma
+10	916	382	330	34	Card
+
+TEXT
+x	y	width	height	size weight	color	text
+20	113	75	24	20 600	Ink	June 28
+18	134	258	49	40 700	Ink	This weekend
+20	204	48	31	26 700	InkSecondary	Thu
+90	204	31	31	26 700	InkSecondary	Fri
+156	204	40	31	26 700	InkSecondary	Sat
+222	204	48	31	26 700	Ink	Sun
+26	281	112	65	54 700	Ink	Now
+28	345	67	24	20 600	Ink	Austria
+28	370	85	19	15 500	InkSecondary	Lap 32 of 71
+26	439	112	65	54 700	Ink	Now
+28	503	36	24	20 600	Ink	Spa
+28	528	88	19	15 500	InkSecondary	49 min to go
+26	597	123	65	54 700	Ink	12:10
+155	629	31	24	20 600	Ink	PM
+28	661	83	24	20 600	Ink	The Glen
+28	686	137	19	15 500	InkSecondary	Six hours, until 6:10
+26	755	114	65	54 700	Ink	3:30
+146	787	31	24	20 600	Ink	PM
+28	819	77	24	20 600	Ink	Sonoma
+28	844	171	19	15 500	InkSecondary	While The Glen is still on
+28	942	148	34	28 700	Ink	By the hour
+96	1006	57	20	17 600	Ink	Austria
+238	1006	144	20	17 400	InkSecondary	Ends around 10:30
+96	1050	31	20	17 600	Ink	Spa
+297	1050	85	20	17 400	InkSecondary	Ends 10:30
+137	1091	71	20	17 600	Ink	The Glen
+314	1091	68	20	17 400	InkSecondary	12:10 PM
+92	1156	65	20	17 600	Ink	Sonoma
+165	1156	65	20	17 400	InkSecondary	3:30 PM
+40	1203	32	19	15 600	Ink	Now
+112	1203	38	19	15 400	InkSecondary	Noon
+192	1203	9	19	15 400	InkSecondary	2
+256	1203	10	19	15 400	InkSecondary	4
+307	1203	36	19	15 400	InkSecondary	6 PM

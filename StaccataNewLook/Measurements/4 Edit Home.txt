@@ -1,0 +1,44 @@
+SHAPES AND PICTURES
+x	y	width	height	corner radius	fill or picture
+10	174	382	390	34	Card
+262	255	64	32	16	Ink
+287	258	36	26	13	Card
+262	318	64	32	16	Ink
+287	321	36	26	13	Card
+262	381	64	32	16	Ink
+287	384	36	26	13	Card
+262	444	64	32	16	Ink
+287	447	36	26	13	Card
+262	507	64	32	16	Ink
+287	510	36	26	13	Card
+10	578	382	551	34	Card
+52	651	68	51		picture hbf1
+52	720	68	51		picture hbgtwc
+52	789	68	51		picture hbimsa
+52	858	68	51		picture hbnascar
+52	927	68	51		picture hbindy
+52	996	68	51		picture hbwec
+
+TEXT
+x	y	width	height	size weight	color	text
+18	109	180	46	38 700	Ink	Edit Home
+28	200	113	34	28 700	Ink	Sections
+28	261	164	20	17 600	Ink	The story of the race
+28	324	89	20	17 600	Ink	Quick facts
+28	387	84	20	17 600	Ink	Also today
+28	450	101	20	17 600	Ink	Next Sunday
+28	513	113	20	17 600	Ink	Worth reading
+28	604	82	34	28 700	Ink	Series
+28	666	7	20	17 600	InkSecondary	1
+128	666	75	20	17 600	Ink	Formula 1
+28	735	10	20	17 600	InkSecondary	2
+128	735	158	20	17 600	Ink	GT World Challenge
+28	804	10	20	17 600	InkSecondary	3
+128	804	42	20	17 600	Ink	IMSA
+28	873	11	20	17 600	InkSecondary	4
+128	873	70	20	17 600	Ink	NASCAR
+28	942	10	20	17 600	InkSecondary	5
+128	942	63	20	17 600	Ink	IndyCar
+28	1011	11	20	17 600	InkSecondary	6
+128	1011	39	20	17 600	Ink	WEC
+28	1066	299	40	15 400	InkSecondary	When two races are live at once, the series higher up goes first.

@@ -1,0 +1,17 @@
+SHAPES AND PICTURES
+x	y	width	height	corner radius	fill or picture
+0	0	402	874		picture vemptyracehills
+138	11	126	37	19	rgb(0, 0, 0)
+223	312	26	26	13	rgb(255, 255, 255)
+10	604	382	252	38	rgb(243, 243, 243)
+24	730	354	56	28	Ink
+
+TEXT
+x	y	width	height	size weight	color	text
+51	22	38	20	17 600	Ink	9:41
+18	503	176	65	54 700	Ink	Austria
+20	565	78	20	17 400	InkSecondary	Formula 1
+28	622	327	41	34 700	Ink	Every race. One app.
+28	668	342	20	17 400	InkSecondary	Schedules, results and news from six series.
+154	748	94	20	17 600	rgb(255, 255, 255)	Get Started
+89	802	223	19	15 400	InkSecondary	Free to use, no account needed

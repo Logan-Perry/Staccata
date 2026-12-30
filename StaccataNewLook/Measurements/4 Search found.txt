@@ -1,0 +1,20 @@
+SHAPES AND PICTURES
+x	y	width	height	corner radius	fill or picture
+0	0	402	874		picture vemptyracehills
+10	116	382	432	34	Card
+266	137	108	81		picture austria
+266	240	108	81		picture silverstone
+266	343	108	81		picture hbf1
+266	446	108	81		picture hbf1
+
+TEXT
+x	y	width	height	size weight	color	text
+20	67	92	34	28 700	Ink	Search
+28	155	181	24	20 600	Ink	Austrian Grand Prix
+28	180	136	19	15 500	InkSecondary	Live now, Formula 1
+28	258	162	24	20 600	Ink	British Grand Prix
+28	283	178	19	15 500	InkSecondary	Sunday, July 5, Formula 1
+28	361	128	24	20 600	Ink	Kimi Antonelli
+28	386	145	19	15 500	InkSecondary	Mercedes, Formula 1
+28	464	142	24	20 600	Ink	Lewis Hamilton
+28	489	121	19	15 500	InkSecondary	Ferrari, Formula 1

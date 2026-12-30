@@ -1,0 +1,44 @@
+SHAPES AND PICTURES
+x	y	width	height	corner radius	fill or picture
+0	0	402	874		picture vemptyracehills
+-26	70	520	388		picture hbf1
+10	634	382	404	34	Card
+10	1052	382	202	34	Card
+10	1268	382	298	34	Card
+
+TEXT
+x	y	width	height	size weight	color	text
+20	453	260	24	20 600	Ink	Won the Monaco Grand Prix
+18	473	222	68	56 700	Ink	Antonelli
+279	508	103	24	20 600	InkSecondary	6.3s ahead
+20	537	139	20	17 400	InkSecondary	Mercedes, June 7
+20	582	150	31	26 700	Ink	How he won
+192	582	70	31	26 700	InkSecondary	Order
+284	582	66	31	26 700	InkSecondary	Story
+28	660	223	29	24 600	Ink	Fastest in qualifying
+28	695	280	20	17 400	InkSecondary	He started first with a lap of 1:12.051.
+28	751	157	29	24 600	Ink	Led all 78 laps
+28	786	333	20	17 400	InkSecondary	And set the fastest lap of the race, 1:13.481.
+28	842	226	29	24 600	Ink	Won by 6.3 seconds
+28	877	298	20	17 400	InkSecondary	Ahead of Lewis Hamilton in the Ferrari.
+28	933	196	29	24 600	Ink	Five wins in a row
+28	968	248	44	17 400	InkSecondary	And at 19, the youngest Monaco winner ever.
+28	1078	34	19	15 600	InkSecondary	Laps
+205	1078	92	19	15 600	InkSecondary	Interruptions
+28	1099	23	24	20 600	Ink	78
+205	1099	120	24	20 600	Ink	2 safety cars
+28	1124	66	19	15 500	InkSecondary	260.3 km
+205	1124	151	19	15 500	InkSecondary	1 red flag, 40 minutes
+28	1166	60	19	15 600	InkSecondary	Finished
+205	1166	96	19	15 600	InkSecondary	Biggest climb
+28	1187	73	24	20 600	Ink	15 of 22
+205	1187	65	24	20 600	Ink	Alonso
+28	1212	61	19	15 500	InkSecondary	7 did not
+205	1212	119	19	15 500	InkSecondary	From 21st to 10th
+28	1294	259	34	28 700	Ink	Points after Monaco
+28	1347	82	24	20 600	Ink	Antonelli
+341	1347	33	24	20 600	Ink	156
+28	1417	83	24	20 600	Ink	Hamilton
+349	1417	25	24	20 600	Ink	90
+28	1487	67	24	20 600	Ink	Russell
+349	1487	25	24	20 600	Ink	88

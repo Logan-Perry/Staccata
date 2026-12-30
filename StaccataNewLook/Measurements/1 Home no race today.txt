@@ -1,0 +1,93 @@
+SHAPES AND PICTURES
+x	y	width	height	corner radius	fill or picture
+0	0	402	874		picture vemptyracehills
+16	112	115	44	22	Ink
+139	112	139	44	22	glass
+286	112	164	44	22	glass
+6	186	390	291		picture silverstone
+20	604	176	54	27	Ink
+206	604	176	54	27	PageFill
+10	692	382	495	34	Card
+10	1201	382	404	34	Card
+212	1281	176	131		picture mid-ohio-purple
+212	1439	176	131		picture h_chi
+10	1545	402	700		picture vemptyracehills
+10	1619	382	698	34	Card with mountains
+3	1751	396	296		picture interlagos
+20	2145	117	68	20	CardFill
+28	2241	346	54	27	Ink
+10	2331	382	872	34	Card
+-36	2451	620	442		picture disc
+28	2835	346	54	27	Ink
+28	3127	168	54	27	CardFill
+206	3127	168	54	27	CardFill
+
+TEXT
+x	y	width	height	size weight	color	text
+20	67	111	34	28 700	Ink	Tuesday
+31	124	51	20	17 600	AppBackground	Britain
+89	124	27	19	15 500	AppBackground	Sun
+154	124	74	20	17 600	Ink	Mid-Ohio
+235	124	27	19	15 500	InkSecondary	Sun
+301	124	100	20	17 600	Ink	Chicagoland
+407	124	27	19	15 500	InkSecondary	Sun
+18	503	155	65	54 700	Ink	Britain
+306	529	76	31	26 700	Ink	10 AM
+20	565	134	20	17 400	InkSecondary	British Grand Prix
+246	565	136	20	17 400	InkSecondary	Sunday, in 5 days
+64	621	89	20	17 600	AppBackground	Remind Me
+218	621	152	20	17 600	Ink	Watch on Apple TV
+28	719	251	31	26 700	Ink	It is a sprint weekend
+28	761	336	44	17 400	InkSecondary	There is a short race on Saturday too, and it also gives points.
+28	838	65	20	17 600	Ink	Practice
+254	838	120	20	17 400	InkSecondary	Friday, 7:30 AM
+28	888	130	20	17 600	Ink	Sprint qualifying
+249	888	125	20	17 400	InkSecondary	Friday, 11:30 AM
+28	938	86	20	17 600	Ink	Sprint race
+257	938	117	20	17 400	InkSecondary	Saturday, 7 AM
+28	988	81	20	17 600	Ink	Qualifying
+253	988	121	20	17 400	InkSecondary	Saturday, 11 AM
+28	1038	39	20	17 600	Ink	Race
+260	1038	114	20	17 400	InkSecondary	Sunday, 10 AM
+28	1099	54	19	15 600	InkSecondary	One lap
+146	1099	57	19	15 600	InkSecondary	Corners
+264	1099	35	19	15 600	InkSecondary	Race
+28	1120	83	24	20 600	Ink	5.891 km
+146	1120	20	24	20 600	Ink	18
+264	1120	67	24	20 600	Ink	52 laps
+28	1145	96	19	15 500	InkSecondary	Long and fast
+146	1145	104	19	15 500	InkSecondary	Most are quick
+264	1145	95	19	15 500	InkSecondary	About 90 min
+28	1227	202	34	28 700	Ink	Also on Sunday
+26	1286	134	65	54 700	Ink	12:30
+166	1318	31	24	20 600	Ink	PM
+28	1350	87	24	20 600	Ink	Mid-Ohio
+28	1375	113	19	15 500	InkSecondary	Honda Indy 200
+26	1444	33	65	54 700	Ink	6
+65	1476	31	24	20 600	Ink	PM
+28	1508	117	24	20 600	Ink	Chicagoland
+28	1533	64	19	15 500	InkSecondary	eero 400
+28	1717	221	34	28 700	Ink	The Sunday after
+320	1729	54	20	17 500	InkSecondary	July 12
+26	2051	191	51	42 700	Ink	São Paulo
+267	2071	107	29	24 600	Ink	10:30 AM
+28	2106	163	20	17 400	InkSecondary	6 Hours of São Paulo
+301	2106	73	20	17 400	InkSecondary	HBO Max
+32	2159	78	20	17 600	Ink	São Paulo
+155	2159	67	20	17 600	Ink	Mosport
+277	2159	56	20	17 600	Ink	Atlanta
+32	2181	67	19	15 500	InkSecondary	10:30 AM
+155	2181	36	19	15 500	InkSecondary	2 PM
+277	2181	35	19	15 500	InkSecondary	7 PM
+147	2258	108	20	17 600	Card	See Schedule
+28	2358	113	20	17 600	InkSecondary	Worth reading
+26	2386	271	80	34 700	Ink	Why Austria is all about the brakes
+155	2852	92	20	17 600	Card	Read, 3 min
+28	2936	110	19	15 500	InkSecondary	ESPN, Saturday
+28	2958	324	20	17 600	Ink	Russell beats the clock for pole in Austria
+28	3002	120	19	15 500	InkSecondary	RACER, Saturday
+28	3024	327	20	17 600	Ink	Track repairs delay qualifying at The Glen
+28	3068	81	19	15 500	InkSecondary	SRO, Friday
+28	3090	344	20	17 600	Ink	Rovera puts Ferrari on pole for the 24 Hours
+77	3144	69	20	17 600	Ink	All News
+250	3144	81	20	17 600	Ink	Edit Home

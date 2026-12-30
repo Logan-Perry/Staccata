@@ -1,0 +1,98 @@
+SHAPES AND PICTURES
+x	y	width	height	corner radius	fill or picture
+0	0	402	874		picture vemptyracehills
+-25	58	460	343		picture hbblack
+-25	58	460	343		picture hstripe-red
+10	489	382	132	34	Card
+31	513	170	32	16	rgb(255, 255, 255)
+28	568	34	34	17	rgb(23, 24, 26)
+80	568	34	34	17	rgb(224, 41, 13)
+132	568	34	34	17	rgb(240, 168, 28)
+184	568	34	34	17	rgb(18, 160, 131)
+236	568	34	34	17	rgb(31, 111, 229)
+288	568	34	34	17	rgb(130, 69, 224)
+340	568	34	34	17	rgb(250, 250, 250)
+10	635	382	220	34	Card
+28	711	92	92		picture padl
+144	711	92	92		picture icoh
+10	869	382	667	34	Card
+20	943	76	57		picture hbf1
+310	955	64	32	16	Ink
+335	958	36	26	13	Card
+20	1020	76	57		picture hbgtwc
+310	1032	64	32	16	Ink
+335	1035	36	26	13	Card
+20	1097	76	57		picture hbimsa
+310	1109	64	32	16	Ink
+335	1112	36	26	13	Card
+20	1174	76	57		picture hbnascar
+310	1186	64	32	16	Ink
+335	1189	36	26	13	Card
+20	1251	76	57		picture hbindy
+310	1263	64	32	16	Ink
+335	1266	36	26	13	Card
+20	1328	76	57		picture hbwec
+310	1340	64	32	16	Ink
+335	1343	36	26	13	Card
+28	1460	346	54	27	CardFill
+10	1550	382	327	34	Card
+310	1631	64	32	16	Ink
+335	1634	36	26	13	Card
+310	1694	64	32	16	Ink
+335	1697	36	26	13	Card
+310	1757	64	32	16	Hairline
+313	1760	36	26	13	rgb(255, 255, 255)
+310	1820	64	32	16	Hairline
+313	1823	36	26	13	rgb(255, 255, 255)
+10	1891	382	197	34	Card
+10	2102	382	136	34	Card
+10	2178	402	700		picture vemptyracehills
+10	2252	382	281	34	Card with mountains
+28	2457	346	54	27	Ink
+10	2547	382	436	34	Card
+
+TEXT
+x	y	width	height	size weight	color	text
+138	395	126	54	44 700	Ink	Logan
+132	450	139	20	17 400	InkSecondary	Following 6 series
+89	519	51	19	15 600	Ink	Helmet
+266	519	42	19	15 600	Ink	Stripe
+28	661	115	34	28 700	Ink	App icon
+28	812	79	20	17 600	Ink	Brake Pad
+144	812	97	20	17 600	Ink	Your Helmet
+28	895	127	34	28 700	Ink	My series
+104	959	88	24	20 600	Ink	Formula 1
+104	1036	185	24	20 600	Ink	GT World Challenge
+104	1113	50	24	20 600	Ink	IMSA
+104	1190	82	24	20 600	Ink	NASCAR
+104	1267	74	24	20 600	Ink	IndyCar
+104	1344	46	24	20 600	Ink	WEC
+28	1403	299	40	15 400	InkSecondary	When two races are live at once, the series higher up goes first.
+131	1477	140	20	17 600	Ink	Change the Order
+28	1576	118	34	28 700	Ink	Race day
+28	1627	89	20	17 600	Ink	Race starts
+28	1648	125	19	15 500	InkSecondary	15 minutes before
+28	1690	110	20	17 600	Ink	Live Activities
+28	1711	229	19	15 500	InkSecondary	Lock Screen and Dynamic Island
+28	1763	175	20	17 600	Ink	Add races to Calendar
+28	1816	94	20	17 600	Ink	Hide results
+28	1837	204	19	15 500	InkSecondary	Until you choose to see them
+28	1917	140	34	28 700	Ink	Reminders
+28	1967	137	20	17 600	Ink	British Grand Prix
+28	1988	154	19	15 500	InkSecondary	Sunday, July 5, 10 AM
+28	2028	126	20	17 600	Ink	Honda Indy 200
+28	2049	176	19	15 500	InkSecondary	Sunday, July 5, 12:30 PM
+28	2128	176	34	28 700	Ink	Saved stories
+28	2178	272	20	17 600	Ink	Why Austria is all about the brakes
+28	2199	144	19	15 500	InkSecondary	Staccata, 3 min read
+26	2347	204	39	32 700	Ink	Every lap, live
+28	2393	337	44	17 400	InkSecondary	Live timing in every series. Try Staccata Pro free for 7 days.
+134	2474	134	20	17 600	Card	See Staccata Pro
+28	2573	80	34	28 700	Ink	About
+28	2633	167	20	17 600	Ink	Manage subscription
+28	2694	148	20	17 600	Ink	Restore purchases
+28	2754	119	20	17 600	Ink	Send feedback
+28	2814	104	20	17 600	Ink	Data sources
+28	2874	103	20	17 600	Ink	Terms of use
+28	2934	111	20	17 600	Ink	Privacy policy
+20	2997	88	19	15 500	InkSecondary	Staccata 2.0

@@ -1,0 +1,36 @@
+SHAPES AND PICTURES
+x	y	width	height	corner radius	fill or picture
+10	172	186	188	30	Card
+206	172	186	188	30	Card
+16	182	172	128		picture hbf1
+212	182	172	128		picture hbgtwc
+118	312	64	32	16	Ink
+314	312	64	32	16	Ink
+143	315	36	26	13	Card
+339	315	36	26	13	Card
+10	370	186	188	30	Card
+206	370	186	188	30	Card
+16	380	172	128		picture hbimsa
+212	380	172	128		picture hbnascar
+118	510	64	32	16	Ink
+314	510	64	32	16	Ink
+143	513	36	26	13	Card
+339	513	36	26	13	Card
+10	568	186	188	30	Card
+206	568	186	188	30	Card
+16	578	172	128		picture hbindy
+212	578	172	128		picture hbwec
+118	708	64	32	16	Ink
+314	708	64	32	16	Ink
+143	711	36	26	13	Card
+339	711	36	26	13	Card
+
+TEXT
+x	y	width	height	size weight	color	text
+18	109	206	46	38 700	Ink	Show these
+24	317	79	21	18 600	Ink	Formula 1
+220	317	78	21	18 600	Ink	GT World
+24	515	45	21	18 600	Ink	IMSA
+220	515	74	21	18 600	Ink	NASCAR
+24	713	66	21	18 600	Ink	IndyCar
+220	713	41	21	18 600	Ink	WEC

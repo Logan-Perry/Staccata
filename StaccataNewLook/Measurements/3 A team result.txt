@@ -1,0 +1,36 @@
+SHAPES AND PICTURES
+x	y	width	height	corner radius	fill or picture
+0	0	402	874		picture vemptyracehills
+-26	70	520	388		picture hbwec
+10	643	382	452	34	Card
+10	1109	382	202	34	Card
+
+TEXT
+x	y	width	height	size weight	color	text
+20	453	274	24	20 600	Ink	Won the 24 Hours of Le Mans
+18	473	196	77	64 700	Ink	Toyota
+271	515	111	24	20 600	InkSecondary	10.9s ahead
+20	546	121	20	17 400	InkSecondary	Toyota, June 14
+20	591	174	31	26 700	Ink	How they won
+216	591	70	31	26 700	InkSecondary	Order
+307	591	66	31	26 700	InkSecondary	Story
+28	669	237	29	24 600	Ink	Won by 10.9 seconds
+28	704	323	20	17 400	InkSecondary	Ahead of the No. 20 BMW, after 24 hours.
+28	760	135	29	24 600	Ink	Started 14th
+28	795	296	44	17 400	InkSecondary	The furthest back any Le Mans winner has started.
+28	875	281	29	24 600	Ink	Fought back from trouble
+28	910	334	44	17 400	InkSecondary	A sensor fault cost them power. On Sunday morning they were fourth.
+28	990	318	29	24 600	Ink	Toyota’s first win since 2022
+28	1025	336	44	17 400	InkSecondary	The second for Kobayashi and Conway, the first for de Vries.
+28	1135	63	19	15 600	InkSecondary	Distance
+205	1135	106	19	15 600	InkSecondary	On the lead lap
+28	1156	76	24	20 600	Ink	381 laps
+205	1156	56	24	20 600	Ink	7 cars
+28	1181	79	19	15 500	InkSecondary	In 24 hours
+205	1181	157	19	15 500	InkSecondary	The second most ever
+28	1223	60	19	15 600	InkSecondary	Finished
+205	1223	77	19	15 600	InkSecondary	Fastest lap
+28	1244	70	24	20 600	Ink	14 of 18
+205	1244	87	24	20 600	Ink	Hirakawa
+28	1269	106	19	15 500	InkSecondary	In the top class
+205	1269	122	19	15 500	InkSecondary	3:25.041, lap 306

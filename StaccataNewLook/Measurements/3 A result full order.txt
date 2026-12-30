@@ -1,0 +1,119 @@
+SHAPES AND PICTURES
+x	y	width	height	corner radius	fill or picture
+0	0	402	874		picture vemptyracehills
+-26	70	520	388		picture hbf1
+10	634	382	1082	34	Card
+10	1730	382	530	34	Card
+
+TEXT
+x	y	width	height	size weight	color	text
+20	453	260	24	20 600	Ink	Won the Monaco Grand Prix
+18	473	222	68	56 700	Ink	Antonelli
+279	508	103	24	20 600	InkSecondary	6.3s ahead
+20	537	139	20	17 400	InkSecondary	Mercedes, June 7
+20	582	150	31	26 700	InkSecondary	How he won
+192	582	70	31	26 700	Ink	Order
+284	582	66	31	26 700	InkSecondary	Story
+66	663	82	24	20 600	Ink	Antonelli
+305	663	69	24	20 600	Ink	2:23:31
+28	675	7	20	17 600	InkSecondary	1
+66	688	138	19	15 500	InkSecondary	Mercedes, started 1
+309	688	65	19	15 500	InkSecondary	25 points
+66	733	83	24	20 600	Ink	Hamilton
+321	733	53	24	20 600	Ink	+6.3s
+28	745	10	20	17 600	InkSecondary	2
+66	758	117	19	15 500	InkSecondary	Ferrari, started 3
+311	758	63	19	15 500	InkSecondary	18 points
+66	803	61	24	20 600	Ink	Hadjar
+308	803	66	24	20 600	Ink	+23.4s
+28	815	10	20	17 600	InkSecondary	3
+66	828	128	19	15 500	InkSecondary	Red Bull, started 5
+312	828	62	19	15 500	InkSecondary	15 points
+66	873	58	24	20 600	Ink	Piastri
+309	873	65	24	20 600	Ink	+24.3s
+28	885	11	20	17 600	InkSecondary	4
+66	898	132	19	15 500	InkSecondary	McLaren, started 7
+312	898	62	19	15 500	InkSecondary	12 points
+66	943	73	24	20 600	Ink	Lawson
+309	943	65	24	20 600	Ink	+26.6s
+28	955	10	20	17 600	InkSecondary	5
+66	968	163	19	15 500	InkSecondary	Racing Bulls, started 10
+311	968	63	19	15 500	InkSecondary	10 points
+66	1013	80	24	20 600	Ink	Lindblad
+309	1013	65	24	20 600	Ink	+29.0s
+28	1025	11	20	17 600	InkSecondary	6
+66	1038	163	19	15 500	InkSecondary	Racing Bulls, started 15
+318	1038	56	19	15 500	InkSecondary	8 points
+66	1083	53	24	20 600	Ink	Gasly
+307	1083	67	24	20 600	Ink	+30.4s
+28	1095	9	20	17 600	InkSecondary	7
+66	1108	115	19	15 500	InkSecondary	Alpine, started 9
+318	1108	56	19	15 500	InkSecondary	6 points
+66	1153	55	24	20 600	Ink	Albon
+307	1153	67	24	20 600	Ink	+33.4s
+28	1165	11	20	17 600	InkSecondary	8
+66	1178	133	19	15 500	InkSecondary	Williams, started 11
+317	1178	57	19	15 500	InkSecondary	4 points
+66	1223	50	24	20 600	Ink	Ocon
+317	1223	57	24	20 600	Ink	+37.1s
+28	1235	11	20	17 600	InkSecondary	9
+66	1248	112	19	15 500	InkSecondary	Haas, started 17
+318	1248	56	19	15 500	InkSecondary	2 points
+66	1293	65	24	20 600	Ink	Alonso
+312	1293	62	24	20 600	Ink	+41.9s
+28	1305	18	20	17 600	InkSecondary	10
+66	1318	167	19	15 500	InkSecondary	Aston Martin, started 21
+329	1318	45	19	15 500	InkSecondary	1 point
+66	1363	85	24	20 600	Ink	Bortoleto
+309	1363	65	24	20 600	Ink	+42.7s
+28	1375	14	20	17 600	InkSecondary	11
+66	1388	109	19	15 500	InkSecondary	Audi, started 16
+317	1388	57	19	15 500	InkSecondary	0 points
+66	1433	67	24	20 600	Ink	Russell
+307	1433	67	24	20 600	Ink	+43.4s
+28	1445	17	20	17 600	InkSecondary	12
+66	1458	142	19	15 500	InkSecondary	Mercedes, started 6
+317	1458	57	19	15 500	InkSecondary	0 points
+66	1503	108	24	20 600	Ink	Hulkenberg
+313	1503	61	24	20 600	Ink	+44.1s
+28	1515	17	20	17 600	InkSecondary	13
+66	1528	109	19	15 500	InkSecondary	Audi, started 13
+317	1528	57	19	15 500	InkSecondary	0 points
+66	1573	89	24	20 600	Ink	Colapinto
+307	1573	67	24	20 600	Ink	+49.0s
+28	1585	18	20	17 600	InkSecondary	14
+66	1598	122	19	15 500	InkSecondary	Alpine, started 14
+317	1598	57	19	15 500	InkSecondary	0 points
+66	1643	53	24	20 600	Ink	Perez
+308	1643	66	24	20 600	Ink	+49.2s
+28	1655	17	20	17 600	InkSecondary	15
+66	1668	133	19	15 500	InkSecondary	Cadillac, started 18
+317	1668	57	19	15 500	InkSecondary	0 points
+28	1756	170	34	28 700	Ink	Did not finish
+28	1810	44	20	17 600	Ink	Sainz
+307	1810	67	20	17 600	Ink	Crashed
+28	1831	59	19	15 500	InkSecondary	Williams
+287	1831	87	19	15 500	InkSecondary	after 70 laps
+28	1874	58	20	17 600	Ink	Leclerc
+307	1874	67	20	17 600	Ink	Crashed
+28	1895	46	19	15 500	InkSecondary	Ferrari
+286	1895	88	19	15 500	InkSecondary	after 64 laps
+28	1938	41	20	17 600	Ink	Stroll
+307	1938	67	20	17 600	Ink	Crashed
+28	1959	90	19	15 500	InkSecondary	Aston Martin
+286	1959	88	19	15 500	InkSecondary	after 56 laps
+28	2002	49	20	17 600	Ink	Norris
+317	2002	57	20	17 600	Ink	Battery
+28	2023	62	19	15 500	InkSecondary	McLaren
+286	2023	88	19	15 500	InkSecondary	after 43 laps
+28	2066	71	20	17 600	Ink	Bearman
+318	2066	56	20	17 600	Ink	Retired
+28	2087	36	19	15 500	InkSecondary	Haas
+287	2087	87	19	15 500	InkSecondary	after 27 laps
+28	2130	50	20	17 600	Ink	Bottas
+318	2130	56	20	17 600	Ink	Retired
+28	2151	56	19	15 500	InkSecondary	Cadillac
+290	2151	84	19	15 500	InkSecondary	after 15 laps
+28	2194	92	20	17 600	Ink	Verstappen
+320	2204	54	20	17 600	Ink	Engine
+28	2215	57	19	15 500	InkSecondary	Red Bull

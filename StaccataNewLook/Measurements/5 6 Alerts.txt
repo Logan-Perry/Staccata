@@ -1,0 +1,16 @@
+SHAPES AND PICTURES
+x	y	width	height	corner radius	fill or picture
+-43	-17	466	1014		picture vemptyracehills
+138	11	126	37	19	rgb(0, 0, 0)
+16	60	44	44	22	rgba(255, 255, 255, 0.72)
+41	204	320	72	36	rgb(23, 23, 26)
+10	590	382	266	38	rgb(243, 243, 243)
+24	730	354	56	28	Ink
+
+TEXT
+x	y	width	height	size weight	color	text
+51	22	38	20	17 600	Ink	9:41
+28	608	287	41	34 700	Ink	Never miss a start
+28	657	338	44	17 400	InkSecondary	A heads-up 15 minutes before every race in the series you follow.
+141	748	119	20	17 600	rgb(255, 255, 255)	Turn On Alerts
+166	802	70	20	17 500	Ink	Not Now

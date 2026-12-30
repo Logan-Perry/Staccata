@@ -1,0 +1,135 @@
+SHAPES AND PICTURES
+x	y	width	height	corner radius	fill or picture
+682	80	124	93		picture road-america-purple
+48	92	158	158	28	rgb(243, 243, 243)
+250	92	158	158	28	rgb(243, 243, 243)
+452	92	158	158	28	rgb(243, 243, 243)
+654	92	158	158	28	rgb(243, 243, 243)
+856	92	158	158	28	rgb(243, 243, 243)
+1058	92	158	158	28	rgb(243, 243, 243)
+504	94	108	81		picture hbindy
+504	94	108	81		picture hstpaper
+908	94	108	81		picture hbf1
+908	94	108	81		picture hstpaper
+1094	94	122	91		picture hbblack
+1094	94	122	91		picture hstf1
+62	108	40	20	6.5	rgb(221, 31, 8)
+666	200	134	38	19	PageFill
+854	376	338	560		picture vemptyracehills
+48	438	338	158	28	rgb(243, 243, 243)
+451	438	338	158	28	rgb(243, 243, 243)
+854	438	338	158	28	rgb(243, 243, 243)
+868	460	146	109		picture silverstone
+1026	460	146	109		picture mid-ohio-purple
+48	738	338	354	28	rgb(243, 243, 243)
+451	738	741	124	28	rgb(61, 62, 71)
+64	756	40	20	6.5	rgb(221, 31, 8)
+1011	764	72	72	36	rgba(255, 255, 255, 0.18)
+1099	764	72	72	36	rgba(255, 255, 255, 0.12)
+467	998	158	158	28	rgba(255, 255, 255, 0.13)
+641	998	158	158	28	rgba(255, 255, 255, 0.13)
+815	998	338	158	28	rgba(255, 255, 255, 0.13)
+693	1000	108	81		picture hbf1
+693	1000	108	81		picture hstpaper
+481	1014	40	20	6.5	rgb(255, 255, 255)
+
+TEXT
+x	y	width	height	size weight	color	text
+48	40	71	34	28 700	Ink	Small
+68	110	28	15	12 700	rgb(255, 255, 255)	LIVE
+670	168	126	23	19 700	Ink	Road America
+468	171	85	16	13 500	InkSecondary	Road America
+872	171	60	16	13 500	InkSecondary	Formula 1
+266	187	105	31	26 700	Ink	The Glen
+468	187	126	31	26 700	Ink	Lundgaard
+872	187	103	31	26 700	Ink	Antonelli
+1074	187	78	31	26 700	Ink	7 days
+64	188	84	31	26 700	Ink	Austria
+689	209	88	19	15 600	Ink	Show Result
+266	217	91	19	15 500	InkSecondary	in 2 h 29 min
+468	217	110	19	15 500	InkSecondary	Malukas, Power
+872	217	128	19	15 500	InkSecondary	156 pts, 41 ahead
+1074	217	78	19	15 500	InkSecondary	until Britain
+64	219	124	17	14 500	InkSecondary	Ends around 10:30
+48	262	101	20	17 600	Ink	Race on now
+250	262	76	20	17 600	Ink	Next race
+452	262	82	20	17 600	Ink	Last result
+654	262	107	20	17 600	Ink	Result hidden
+856	262	79	20	17 600	Ink	Standings
+1058	262	94	20	17 600	Ink	Your helmet
+48	284	131	59	15 400	InkSecondary	When it ends. Laps change too fast for a widget
+250	284	149	19	15 400	InkSecondary	Counts down by itself
+452	284	146	39	15 400	InkSecondary	The winner first, then who was behind
+654	284	136	39	15 400	InkSecondary	Show works right in the widget
+856	284	158	39	15 400	InkSecondary	Hold the widget to pick a series
+1058	284	155	39	15 400	InkSecondary	Painted your way, with the days to go
+48	386	106	34	28 700	Ink	Medium
+872	452	102	20	17 700	Ink	Next Sunday
+981	452	43	19	15 500	InkSecondary	July 5
+469	454	95	23	19 700	Ink	2 h 29 min
+135	456	58	20	17 700	Ink	Austria
+237	456	133	19	15 500	InkSecondary	Ends around 10:30
+469	478	146	19	15 500	InkSecondary	Rain likely after 4 PM
+135	486	31	20	17 700	Ink	Spa
+290	486	80	19	15 500	InkSecondary	Ends 10:30
+169	514	72	20	17 700	Ink	The Glen
+301	514	69	19	15 500	InkSecondary	12:10 PM
+468	517	153	46	38 700	Ink	The Glen
+872	558	57	23	19 700	Ink	Britain
+1030	558	86	23	19 700	Ink	Mid-Ohio
+935	561	47	19	15 500	InkSecondary	10 AM
+1122	561	42	19	15 500	InkSecondary	12:30
+469	562	132	19	15 500	InkSecondary	Today at 12:10 PM
+84	570	29	16	13 700	Ink	Now
+147	570	33	16	13 500	InkSecondary	Noon
+216	570	8	16	13 500	InkSecondary	2
+272	570	8	16	13 500	InkSecondary	4
+317	570	32	16	13 500	InkSecondary	6 PM
+48	608	100	20	17 600	Ink	Your Sunday
+451	608	76	20	17 600	Ink	Next race
+854	608	86	20	17 600	Ink	Coming up
+48	630	202	19	15 400	InkSecondary	Every race today, by the hour
+451	630	226	19	15 400	InkSecondary	With the weather when it matters
+854	630	311	19	15 400	InkSecondary	The next day with races, with your mountains
+48	686	73	34	28 700	Ink	Large
+451	686	161	34	28 700	Ink	Lock Screen
+70	758	28	15	12 700	rgb(255, 255, 255)	LIVE
+659	769	72	20	17 700	rgb(255, 255, 255)	The Glen
+835	770	47	16	13 500	rgba(255, 255, 255, 0.78)	On now
+1117	784	36	20	17 700	rgb(255, 255, 255)	2:29
+835	788	118	19	15 600	rgb(255, 255, 255)	Austria, to 10:30
+472	790	171	20	17 600	rgb(255, 255, 255)	The Glen at 12:10 PM
+659	790	69	19	15 600	rgb(255, 255, 255)	12:10 PM
+1123	802	25	14	11 600	rgb(255, 255, 255)	Glen
+835	809	95	19	15 600	rgb(255, 255, 255)	Spa, to 10:30
+659	810	91	19	15 500	rgba(255, 255, 255, 0.78)	in 2 h 29 min
+1031	813	32	14	11 700	rgb(255, 255, 255)	10:30
+451	874	306	20	17 600	Ink	Above the time, and four to put under it
+451	896	331	19	15 400	InkSecondary	One color. iOS tints them to match the wallpaper
+451	930	206	34	28 700	Ink	Clear and tinted
+64	953	136	51	42 700	Ink	Austria
+235	975	133	19	15 500	InkSecondary	Ends around 10:30
+487	1016	28	15	12 700	rgb(58, 58, 66)	LIVE
+902	1016	58	20	17 700	rgb(255, 255, 255)	Austria
+1004	1016	133	19	15 500	rgba(255, 255, 255, 0.74)	Ends around 10:30
+66	1025	35	23	19 700	Ink	Spa
+227	1025	80	23	19 700	Ink	The Glen
+902	1046	31	20	17 700	rgb(255, 255, 255)	Spa
+1057	1046	80	19	15 500	rgba(255, 255, 255, 0.74)	Ends 10:30
+66	1049	80	19	15 500	InkSecondary	Ends 10:30
+227	1049	69	19	15 500	InkSecondary	12:10 PM
+936	1074	72	20	17 700	rgb(255, 255, 255)	The Glen
+1068	1074	69	19	15 500	rgba(255, 255, 255, 0.74)	12:10 PM
+657	1077	60	16	13 500	rgba(255, 255, 255, 0.74)	Formula 1
+657	1093	103	31	26 700	rgb(255, 255, 255)	Antonelli
+483	1094	84	31	26 700	rgb(255, 255, 255)	Austria
+48	1104	110	20	17 600	Ink	This weekend
+657	1123	128	19	15 500	rgba(255, 255, 255, 0.74)	156 pts, 41 ahead
+483	1125	124	17	14 500	rgba(255, 255, 255, 0.74)	Ends around 10:30
+48	1126	301	19	15 400	InkSecondary	The race on now, and everything else today
+851	1130	29	16	13 700	rgb(255, 255, 255)	Now
+914	1130	33	16	13 500	rgba(255, 255, 255, 0.74)	Noon
+983	1130	8	16	13 500	rgba(255, 255, 255, 0.74)	2
+1039	1130	8	16	13 500	rgba(255, 255, 255, 0.74)	4
+1084	1130	32	16	13 500	rgba(255, 255, 255, 0.74)	6 PM
+451	1183	715	19	15 400	InkSecondary	iOS takes the color away when someone picks clear or tinted icons, so every widget also wo

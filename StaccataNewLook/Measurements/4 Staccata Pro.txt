@@ -1,0 +1,34 @@
+SHAPES AND PICTURES
+x	y	width	height	corner radius	fill or picture
+0	0	402	874		picture vemptyracehills
+61	44	280	293		picture qaustria
+146	193	24	24	12	rgb(255, 255, 255)
+199	195	24	24	12	rgb(255, 255, 255)
+237	211	24	24	12	rgb(255, 255, 255)
+10	376	382	212	34	Card
+12	600	184	96	20	PageFill
+20	710	362	54	27	Ink
+
+TEXT
+x	y	width	height	size weight	color	text
+153	197	9	17	14 700	Ink	3
+207	199	9	17	14 700	Ink	2
+246	215	6	17	14 700	Ink	1
+18	323	229	44	36 700	Ink	Every lap, live
+28	396	241	24	20 600	Ink	Live timing in every series
+28	421	247	19	15 500	InkSecondary	Positions, gaps and tires, lap by lap
+28	460	230	24	20 600	Ink	See who is catching who
+28	485	181	19	15 500	InkSecondary	And the lap they will meet
+28	524	129	24	20 600	Ink	Live Activities
+28	549	211	19	15 500	InkSecondary	The race on your Lock Screen
+24	612	123	19	15 600	InkSecondary	Yearly, save 50%
+218	612	58	19	15 600	InkSecondary	Monthly
+24	632	89	31	26 700	Ink	$29.99
+218	632	73	31	26 700	Ink	$4.99
+24	664	102	19	15 500	InkSecondary	$2.50 a month
+218	664	130	19	15 500	InkSecondary	Billed every month
+118	727	167	20	17 600	AppBackground	Start 7-Day Free Trial
+73	773	255	19	15 400	InkSecondary	Then $29.99 a year. Cancel anytime.
+65	805	132	19	15 500	InkSecondary	Restore Purchases
+219	805	44	19	15 500	InkSecondary	Terms
+285	805	52	19	15 500	InkSecondary	Privacy

@@ -1,0 +1,47 @@
+SHAPES AND PICTURES
+x	y	width	height	corner radius	fill or picture
+0	0	402	874		picture vemptyracehills
+5	66	392	410		picture qaustria
+126	278	28	28	14	rgb(255, 255, 255)
+201	281	28	28	14	rgb(255, 255, 255)
+254	303	28	28	14	rgb(255, 255, 255)
+10	679	382	202	34	Card
+10	895	382	403	34	Card
+
+TEXT
+x	y	width	height	size weight	color	text
+135	282	10	19	15 700	Ink	3
+210	285	9	19	15 700	Ink	2
+265	307	6	19	15 700	Ink	1
+20	451	67	24	20 600	Ink	Austria
+18	471	193	77	64 700	Ink	Lap 32
+339	513	43	24	20 600	InkSecondary	of 71
+20	583	91	19	15 500	InkSecondary	39 laps to go
+20	627	70	31	26 700	InkSecondary	Order
+112	627	103	31	26 700	InkSecondary	Updates
+236	627	122	31	26 700	Ink	Right now
+28	705	97	19	15 600	InkSecondary	Russell’s tires
+205	705	77	19	15 600	InkSecondary	His last lap
+28	726	93	24	20 600	Ink	11 laps old
+205	726	51	24	20 600	Ink	1:09.1
+28	751	70	19	15 500	InkSecondary	Plenty left
+205	751	90	19	15 500	InkSecondary	Normal pace
+28	793	98	19	15 600	InkSecondary	Track surface
+205	793	31	19	15 600	InkSecondary	Rain
+28	814	48	24	20 600	Ink	118°F
+205	814	32	24	20 600	Ink	5%
+28	839	120	19	15 500	InkSecondary	Hotter than usual
+205	839	56	19	15 500	InkSecondary	Unlikely
+28	922	321	31	26 700	Ink	Norris is closing on Leclerc
+28	964	343	68	17 400	InkSecondary	0.9 seconds back and a quarter of a second quicker each lap. He could take fifth in about 
+28	1062	36	20	17 500	InkSecondary	Now
+324	1062	35	20	17 600	Ink	0.9s
+28	1102	54	20	17 500	InkSecondary	Lap 33
+268	1102	45	20	17 600	Ink	0.65s
+28	1142	54	20	17 500	InkSecondary	Lap 34
+213	1142	35	20	17 600	Ink	0.4s
+28	1182	53	20	17 500	InkSecondary	Lap 35
+160	1182	40	20	17 600	Ink	0.15s
+28	1222	54	20	17 500	InkSecondary	Lap 36
+114	1222	95	20	17 600	Ink	Side by side
+28	1256	219	19	15 400	InkSecondary	The gap, if both keep this pace.

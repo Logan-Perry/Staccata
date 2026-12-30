@@ -1,0 +1,118 @@
+SHAPES AND PICTURES
+x	y	width	height	corner radius	fill or picture
+48	92	371	102	34	rgb(243, 243, 243)
+459	92	371	150	34	rgb(243, 243, 243)
+870	92	371	156	34	rgb(243, 243, 243)
+48	350	371	150	34	rgb(243, 243, 243)
+459	350	371	150	34	rgb(243, 243, 243)
+870	350	371	150	34	rgb(243, 243, 243)
+682	358	158	118		picture hbf1
+682	358	158	118		picture hstpaper
+172	369	81	24	8	rgb(255, 204, 31)
+890	440	150	44	22	PageFill
+48	676	231	37	19	rgb(0, 0, 0)
+328	676	231	37	19	rgb(0, 0, 0)
+608	676	371	160	44	rgb(0, 0, 0)
+1019	676	194	81	22	rgb(28, 28, 30)
+48	790	231	37	19	rgb(0, 0, 0)
+328	790	126	37	19	rgb(0, 0, 0)
+462	790	37	37	19	rgb(0, 0, 0)
+48	904	231	37	19	rgb(0, 0, 0)
+328	904	231	37	19	rgb(0, 0, 0)
+
+TEXT
+x	y	width	height	size weight	color	text
+48	40	254	34	28 700	Ink	On the Lock Screen
+66	104	116	54	44 700	Ink	14:32
+478	105	97	36	30 700	Ink	Austria
+479	140	90	19	15 500	InkSecondary	Lap 32 of 71
+68	156	127	19	15 500	InkSecondary	until Austria starts
+890	163	78	29	24 700	Ink	Austria
+1072	163	42	29	24 700	Ink	Spa
+479	176	8	16	13 600	InkSecondary	1
+556	176	8	16	13 600	InkSecondary	2
+633	176	8	16	13 600	InkSecondary	3
+890	191	90	19	15 500	InkSecondary	Lap 32 of 71
+1072	191	88	19	15 500	InkSecondary	49 min to go
+479	192	51	19	15 650	Ink	Russell
+556	192	63	19	15 650	Ink	Antonelli
+633	192	63	19	15 650	Ink	Hamilton
+48	206	144	20	17 600	Ink	15 minutes before
+479	211	42	16	13 500	InkSecondary	Leader
+556	211	35	16	13 500	InkSecondary	+2.1s
+633	211	35	16	13 500	InkSecondary	+5.8s
+890	211	79	16	13 500	InkSecondary	Russell leads
+1072	211	85	16	13 500	InkSecondary	Porsche leads
+48	228	297	19	15 400	InkSecondary	Short, because there is not much to say yet
+459	254	121	20	17 600	Ink	During the race
+870	260	144	20	17 600	Ink	Two races at once
+459	276	237	19	15 400	InkSecondary	The track fills with color, lap by lap
+870	282	305	19	15 400	InkSecondary	One activity for both, so they never compete
+67	363	97	36	30 700	Ink	Austria
+478	363	189	36	30 700	Ink	Antonelli wins
+889	363	97	36	30 700	Ink	Austria
+180	373	65	16	13 700	rgb(20, 17, 14)	Safety car
+68	398	90	19	15 500	InkSecondary	Lap 40 of 71
+479	398	134	19	15 500	InkSecondary	Monaco Grand Prix
+890	398	90	19	15 500	InkSecondary	Lap 32 of 71
+68	434	8	16	13 600	InkSecondary	1
+145	434	8	16	13 600	InkSecondary	2
+222	434	8	16	13 600	InkSecondary	3
+479	434	8	16	13 600	InkSecondary	1
+562	434	8	16	13 600	InkSecondary	2
+645	434	8	16	13 600	InkSecondary	3
+68	450	51	19	15 650	Ink	Russell
+145	450	63	19	15 650	Ink	Antonelli
+222	450	63	19	15 650	Ink	Hamilton
+479	450	63	19	15 650	Ink	Antonelli
+562	450	63	19	15 650	Ink	Hamilton
+645	450	46	19	15 650	Ink	Hadjar
+910	452	110	19	15 600	Ink	Show the Order
+68	469	42	16	13 500	InkSecondary	Leader
+145	469	35	16	13 500	InkSecondary	+0.6s
+222	469	35	16	13 500	InkSecondary	+1.1s
+479	469	48	16	13 500	InkSecondary	2:23:31
+562	469	35	16	13 500	InkSecondary	+6.3s
+645	469	43	16	13 500	InkSecondary	+23.4s
+48	512	81	20	17 600	Ink	Safety car
+459	512	78	20	17 600	Ink	The finish
+870	512	116	20	17 600	Ink	Results hidden
+48	534	341	19	15 400	InkSecondary	Everything turns yellow and it lights up the screen
+459	534	271	19	15 400	InkSecondary	Stays for 30 minutes, then it goes away
+870	534	200	19	15 400	InkSecondary	No names until you tap Show
+48	624	278	34	28 700	Ink	In the Dynamic Island
+217	685	49	19	15 650	rgb(255, 255, 255)	Lap 32
+504	685	42	19	15 650	rgb(255, 255, 255)	14:32
+1033	690	78	29	24 700	rgb(255, 255, 255)	Austria
+631	695	97	36	30 700	rgb(255, 255, 255)	Austria
+1033	718	90	19	15 500	rgb(166, 166, 173)	Lap 32 of 71
+48	725	72	20	17 600	Ink	Compact
+328	725	122	20	17 600	Ink	Before the start
+632	730	90	19	15 500	rgb(166, 166, 173)	Lap 32 of 71
+48	747	184	19	15 400	InkSecondary	The track fills up lap by lap
+328	747	149	19	15 400	InkSecondary	Counts down by itself
+632	768	8	16	13 600	rgb(166, 166, 173)	1
+709	768	8	16	13 600	rgb(166, 166, 173)	2
+786	768	8	16	13 600	rgb(166, 166, 173)	3
+1019	769	200	20	17 600	Ink	Apple Watch and CarPlay
+632	784	51	19	15 650	rgb(255, 255, 255)	Russell
+709	784	63	19	15 650	rgb(255, 255, 255)	Antonelli
+786	784	63	19	15 650	rgb(255, 255, 255)	Hamilton
+1019	791	166	39	15 400	InkSecondary	The small version, in the Smart Stack
+217	799	49	19	15 650	rgb(255, 255, 255)	49 min
+472	801	17	16	13 700	rgb(255, 255, 255)	32
+632	803	42	16	13 500	rgb(166, 166, 173)	Leader
+709	803	35	16	13 500	rgb(166, 166, 173)	+2.1s
+786	803	35	16	13 500	rgb(166, 166, 173)	+5.8s
+48	839	188	20	17 600	Ink	A race against the clock
+328	839	62	20	17 600	Ink	Minimal
+608	848	79	20	17 600	Ink	Expanded
+48	861	206	39	15 400	InkSecondary	The track shows the series by its color
+328	861	196	19	15 400	InkSecondary	When another app is live too
+608	870	339	19	15 400	InkSecondary	Touch and hold. The same as on the Lock Screen
+219	913	47	19	15 650	rgb(255, 204, 31)	Safety
+497	913	49	19	15 650	rgb(255, 255, 255)	Lap 32
+48	953	81	20	17 600	Ink	Safety car
+328	953	116	20	17 600	Ink	Results hidden
+48	975	159	39	15 400	InkSecondary	The track and the word turn yellow
+328	975	151	19	15 400	InkSecondary	Never says who leads

@@ -1,0 +1,116 @@
+SHAPES AND PICTURES
+x	y	width	height	corner radius	fill or picture
+0	0	402	874		picture vemptyracehills
+16	112	123	44	22	Ink
+147	112	96	44	22	glass
+251	112	143	44	22	glass
+402	112	135	44	22	glass
+23	150	356	372		picture qaustria
+133	342	26	26	13	rgb(255, 255, 255)
+201	345	26	26	13	rgb(255, 255, 255)
+249	365	26	26	13	rgb(255, 255, 255)
+10	704	382	579	34	Card
+28	1207	168	54	27	Ink
+206	1207	168	54	27	CardFill
+10	1297	382	562	34	Card
+240	1365	148	155		picture qspa
+240	1523	148	155		picture qglen
+240	1681	148	155		picture n3sonoma
+10	1799	402	700		picture vemptyracehills
+10	1873	382	698	34	Card with mountains
+3	2005	396	296		picture silverstone
+20	2399	113	68	20	CardFill
+28	2495	346	54	27	Ink
+10	2585	382	872	34	Card
+-36	2705	620	442		picture disc
+28	3089	346	54	27	Ink
+28	3381	168	54	27	CardFill
+206	3381	168	54	27	CardFill
+
+TEXT
+x	y	width	height	size weight	color	text
+20	67	99	34	28 700	Ink	Sunday
+31	124	57	20	17 600	AppBackground	Austria
+95	124	29	19	15 500	AppBackground	Live
+162	124	31	20	17 600	Ink	Spa
+199	124	29	19	15 500	InkSecondary	Live
+266	124	71	20	17 600	Ink	The Glen
+344	124	35	19	15 500	InkSecondary	12:10
+417	124	65	20	17 600	Ink	Sonoma
+489	124	32	19	15 500	InkSecondary	3:30
+141	346	9	17	14 700	Ink	3
+209	349	9	17	14 700	Ink	2
+259	369	6	17	14 700	Ink	1
+18	503	175	65	54 700	Ink	Austria
+300	529	82	31	26 700	Ink	Lap 32
+20	565	150	20	17 400	InkSecondary	Austrian Grand Prix
+346	565	36	20	17 400	InkSecondary	of 71
+20	602	6	19	15 600	InkSecondary	1
+143	602	9	19	15 600	InkSecondary	2
+267	602	9	19	15 600	InkSecondary	3
+20	623	67	24	20 600	Ink	Russell
+143	623	82	24	20 600	Ink	Antonelli
+267	623	83	24	20 600	Ink	Hamilton
+20	649	54	20	17 500	InkSecondary	Leader
+143	649	40	20	17 500	InkSecondary	+2.1s
+267	649	44	20	17 500	InkSecondary	+5.8s
+28	731	321	31	26 700	Ink	Norris is closing on Leclerc
+28	773	343	68	17 400	InkSecondary	0.9 seconds back and a quarter of a second quicker each lap. He could take fifth in about 
+28	871	36	20	17 500	InkSecondary	Now
+324	871	35	20	17 600	Ink	0.9s
+28	911	54	20	17 500	InkSecondary	Lap 33
+268	911	45	20	17 600	Ink	0.65s
+28	951	54	20	17 500	InkSecondary	Lap 34
+213	951	35	20	17 600	Ink	0.4s
+28	991	53	20	17 500	InkSecondary	Lap 35
+160	991	40	20	17 600	Ink	0.15s
+28	1031	54	20	17 500	InkSecondary	Lap 36
+114	1031	95	20	17 600	Ink	Side by side
+28	1065	219	19	15 400	InkSecondary	The gap, if both keep this pace.
+28	1115	31	19	15 600	InkSecondary	Rain
+146	1115	40	19	15 600	InkSecondary	Track
+264	1115	97	19	15 600	InkSecondary	Russell’s tires
+28	1136	32	24	20 600	Ink	5%
+146	1136	48	24	20 600	Ink	118°F
+264	1136	59	24	20 600	Ink	11 laps
+28	1161	56	19	15 500	InkSecondary	Unlikely
+146	1161	25	19	15 500	InkSecondary	Hot
+264	1161	70	19	15 500	InkSecondary	Plenty left
+50	1224	124	20	17 600	Card	Follow the Race
+214	1224	152	20	17 600	Ink	Watch on Apple TV
+28	1323	138	34	28 700	Ink	Also today
+26	1382	112	65	54 700	Ink	Now
+28	1446	36	24	20 600	Ink	Spa
+28	1471	88	19	15 500	InkSecondary	49 min to go
+26	1540	123	65	54 700	Ink	12:10
+155	1572	31	24	20 600	Ink	PM
+28	1604	83	24	20 600	Ink	The Glen
+28	1629	137	19	15 500	InkSecondary	Six hours, until 6:10
+26	1698	114	65	54 700	Ink	3:30
+146	1730	31	24	20 600	Ink	PM
+28	1762	77	24	20 600	Ink	Sonoma
+28	1787	171	19	15 500	InkSecondary	While The Glen is still on
+28	1971	166	34	28 700	Ink	Next Sunday
+327	1983	47	20	17 500	InkSecondary	July 5
+26	2298	155	65	54 700	Ink	Britain
+305	2325	69	29	24 600	Ink	10 AM
+28	2360	134	20	17 400	InkSecondary	British Grand Prix
+303	2360	71	20	17 400	InkSecondary	Apple TV
+32	2413	51	20	17 600	Ink	Britain
+151	2413	74	20	17 600	Ink	Mid-Ohio
+270	2413	100	20	17 600	Ink	Chicagoland
+32	2435	43	19	15 500	InkSecondary	10 AM
+151	2435	65	19	15 500	InkSecondary	12:30 PM
+270	2435	36	19	15 500	InkSecondary	6 PM
+147	2512	108	20	17 600	Card	See Schedule
+28	2612	113	20	17 600	InkSecondary	Worth reading
+26	2640	271	80	34 700	Ink	Why Austria is all about the brakes
+155	3106	92	20	17 600	Card	Read, 3 min
+28	3190	117	19	15 500	InkSecondary	ESPN, yesterday
+28	3212	324	20	17 600	Ink	Russell beats the clock for pole in Austria
+28	3256	126	19	15 500	InkSecondary	RACER, yesterday
+28	3278	327	20	17 600	Ink	Track repairs delay qualifying at The Glen
+28	3322	81	19	15 500	InkSecondary	SRO, Friday
+28	3344	344	20	17 600	Ink	Rovera puts Ferrari on pole for the 24 Hours
+77	3398	69	20	17 600	Ink	All News
+250	3398	81	20	17 600	Ink	Edit Home

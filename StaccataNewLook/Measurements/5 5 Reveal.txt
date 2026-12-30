@@ -1,0 +1,14 @@
+SHAPES AND PICTURES
+x	y	width	height	corner radius	fill or picture
+-66	-31	523	1136		picture vemptyracehills
+138	11	126	37	19	rgb(0, 0, 0)
+16	60	44	44	22	rgba(255, 255, 255, 0.72)
+24	730	354	56	28	Ink
+10	916	382	252	38	rgb(243, 243, 243)
+
+TEXT
+x	y	width	height	size weight	color	text
+51	22	38	20	17 600	Ink	9:41
+69	549	265	65	54 700	Ink	Looks fast.
+44	620	313	20	17 400	InkSecondary	Red with a white stripe, painted by you.
+164	748	75	20	17 600	rgb(255, 255, 255)	Continue

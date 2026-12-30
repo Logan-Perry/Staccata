@@ -1,0 +1,40 @@
+SHAPES AND PICTURES
+x	y	width	height	corner radius	fill or picture
+0	0	402	874		picture vemptyracehills
+10	116	382	230	34	Card
+10	360	382	336	34	Card
+22	434	118	88		picture hbf1
+140	434	118	88		picture hbgtwc
+258	434	118	88		picture hbimsa
+22	564	118	88		picture hbnascar
+140	564	118	88		picture hbindy
+258	564	118	88		picture hbwec
+10	710	382	506	34	Card
+258	783	116	87		picture austria
+258	892	116	87		picture silverstone
+258	1001	116	87		picture suzuka
+258	1110	116	87		picture monza
+
+TEXT
+x	y	width	height	size weight	color	text
+20	67	92	34	28 700	Ink	Search
+28	142	91	34	28 700	Ink	Recent
+28	194	104	24	20 600	Ink	Silverstone
+28	246	83	24	20 600	Ink	Hamilton
+28	298	36	24	20 600	Ink	Spa
+28	386	82	34	28 700	Ink	Series
+28	523	75	20	17 600	Ink	Formula 1
+146	523	74	20	17 600	Ink	GT World
+264	523	42	20	17 600	Ink	IMSA
+28	653	70	20	17 600	Ink	NASCAR
+146	653	63	20	17 600	Ink	IndyCar
+264	653	39	20	17 600	Ink	WEC
+28	736	100	34	28 700	Ink	Circuits
+28	804	121	24	20 600	Ink	Red Bull Ring
+28	829	125	19	15 500	InkSecondary	Spielberg, Austria
+28	913	104	24	20 600	Ink	Silverstone
+28	938	57	19	15 500	InkSecondary	England
+28	1022	69	24	20 600	Ink	Suzuka
+28	1047	43	19	15 500	InkSecondary	Japan
+28	1131	64	24	20 600	Ink	Monza
+28	1156	30	19	15 500	InkSecondary	Italy

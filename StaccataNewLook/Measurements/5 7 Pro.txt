@@ -1,0 +1,49 @@
+SHAPES AND PICTURES
+x	y	width	height	corner radius	fill or picture
+-40	-13	450	979		picture vemptyracehills
+138	11	126	37	19	rgb(0, 0, 0)
+16	60	44	44	22	rgba(255, 255, 255, 0.72)
+317	60	69	44	22	rgba(255, 255, 255, 0.72)
+0	79	402	300		picture austria
+173	177	26	26	13	rgb(255, 255, 255)
+254	204	26	26	13	rgb(255, 255, 255)
+179	214	26	26	13	rgb(255, 255, 255)
+83	314	236	36	18	rgba(255, 255, 255, 0.72)
+10	358	382	498	38	rgb(243, 243, 243)
+28	445	42	42	21	PageFill
+28	495	42	42	21	PageFill
+28	545	42	42	21	PageFill
+22	597	174	94	24	PageFill
+99	607	83	22	8	Ink
+24	730	354	56	28	Ink
+
+TEXT
+x	y	width	height	size weight	color	text
+51	22	38	20	17 600	Ink	9:41
+334	72	35	20	17 500	Ink	Skip
+181	181	10	19	15 700	rgb(20, 17, 14)	4
+262	208	10	19	15 700	rgb(20, 17, 14)	1
+187	218	10	19	15 700	rgb(20, 17, 14)	2
+114	322	92	19	15 400	InkSecondary	Lap 32 of 71
+213	322	75	19	15 600	Ink	You’re 3rd
+28	370	218	41	34 700	Ink	Every lap, live
+28	415	305	20	17 400	InkSecondary	Staccata is free. Pro adds these three.
+84	446	215	20	17 600	Ink	Live timing in every series
+84	467	248	19	15 400	InkSecondary	Positions, gaps and tires, lap by lap
+84	496	205	20	17 600	Ink	See who is catching who
+84	517	182	19	15 400	InkSecondary	And the lap they will meet
+84	546	115	20	17 600	Ink	Live Activities
+84	567	213	19	15 400	InkSecondary	The race on your Lock Screen
+36	608	46	19	15 600	Ink	Yearly
+220	608	60	19	15 600	Ink	Monthly
+108	610	65	16	13 700	rgb(255, 255, 255)	Save 50%
+36	634	77	26	22 700	Ink	$29.99
+220	634	63	26	22 700	Ink	$4.99
+36	661	104	19	15 400	InkSecondary	$2.50 a month
+220	661	131	19	15 400	InkSecondary	Billed every month
+28	698	345	19	15 400	InkSecondary	7 days free, then $29.99 a year. Cancel anytime.
+111	748	179	20	17 600	rgb(255, 255, 255)	Start 7-Day Free Trial
+144	802	114	20	17 500	Ink	Continue Free
+84	830	115	16	13 400	InkSecondary	Restore Purchases
+216	830	38	16	13 400	InkSecondary	Terms
+273	830	46	16	13 400	InkSecondary	Privacy
